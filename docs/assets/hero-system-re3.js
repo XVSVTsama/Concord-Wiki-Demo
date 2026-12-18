@@ -182,7 +182,7 @@
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     canvas.style.width = W + "px"; canvas.style.height = H + "px";
     var head = frame.querySelector(".art-head"), foot = frame.querySelector(".art-foot");
-    var top = 86, bot = 40;
+    var top = 18, bot = 18;
     if (head) top = head.getBoundingClientRect().bottom - rect.top + 10;
     if (foot) bot = rect.bottom - foot.getBoundingClientRect().top + 8;
     TOP_IN = top; BOT_IN = bot;
@@ -2121,6 +2121,14 @@
         tri: TRI, L0: L0, L1: L1, L2: L2, L3: L3, reduced: isReduced(), width: W, height: H };
     },
     triggerMitm: triggerMitm,
+    originPoints: function () {
+      var points = [];
+      for (var oi = 0; oi < ORIGINS.length; oi++) {
+        var pp = project(originWorld(oi, state.t));
+        points.push({ origin: oi, x: pp.x, y: pp.y });
+      }
+      return points;
+    },
     triggerModule: function (key) { if (!state.modEvents[key]) return; var dur = key === "script" ? 5.6 : key === "rules" ? 5.0 : key === "dns" ? 4.6 : 4.4; state.modEvents[key].push({ age: 0, dur: dur, seed: rand(0, TAU), pick: Math.floor(Math.random() * 3) }); },
     getMods: function () { var o = {}; Object.keys(state.modEvents).forEach(function (k) { o[k] = state.modEvents[k].map(function (e) { return { age: e.age, dur: e.dur, p: e.age / e.dur }; }); }); return o; },
     getTri: function () { var n = triNodes(state.t); return { client: n.client, node: n.node, target: n.target, centroid: [(n.client[0]+n.node[0]+n.target[0])/3, (n.client[1]+n.node[1]+n.target[1])/3, (n.client[2]+n.node[2]+n.target[2])/3], base: state.triBase }; },

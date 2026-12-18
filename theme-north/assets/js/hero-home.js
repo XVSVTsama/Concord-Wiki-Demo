@@ -27,7 +27,5 @@
   try { window.sessionStorage.setItem(storeKey, chosen.id); } catch (err) {}
   frames.forEach(function (frame) {
     frame.dataset.version = chosen.id;
-    var tags = frame.querySelectorAll("[data-north-hero-tag]");
-    tags.forEach(function (tag) { tag.textContent = chosen.tag; });
   });
 })();

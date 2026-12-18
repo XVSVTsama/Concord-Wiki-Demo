@@ -124,16 +124,9 @@ h1 small { font: 500 clamp(10px, 1.4vw, 12px)/1 var(--mono); letter-spacing: .16
   </header>
   <section class="stage" aria-label="交互示意图预览">
     <div class="hero-art" data-version="m3-re3">
-      <canvas id="scene" tabindex="0" role="img" aria-label="Concord 内核太阳系示意。拖动环绕，双指缩放，点击行星或顶部原点条切换缩放原点，点击空白触发 MITM 拦截。"></canvas>
-      <header class="art-head">
-        <div class="art-top">
-          <h2>Concord</h2>
-          <div class="art-meta"><strong>Signal Monitor</strong><em>m3-re3 / plate</em></div>
-        </div>
-        <nav class="origin-bar" aria-label="Focus origin"><button type="button" data-origin="0" aria-pressed="false">SUN</button><button type="button" data-origin="1" aria-pressed="false">DNS</button><button type="button" data-origin="2" aria-pressed="false">SNIFF</button><button type="button" data-origin="3" aria-pressed="false">MITM</button><button type="button" data-origin="4" aria-pressed="false">RULES</button><button type="button" data-origin="5" aria-pressed="false">SCRIPT</button><button type="button" data-origin="6" aria-pressed="false">CLIENT</button></nav>
-      </header>
+      <canvas id="scene" tabindex="0" role="img" aria-label="Concord 内核太阳系示意。拖动环绕，双指缩放，点击行星或太阳切换缩放原点，点击空白触发 MITM 拦截。"></canvas>
     </div>
-    <div class="under"><div><b>缩放与原点</b>：原点条或点行星 / 太阳切换原点（1–7 键）；双指缩放，桌面 Ctrl+滚轮或 + / -，0 复位。</div><div><b>文字</b>：粒子海 + concord → 行星系名 → 原点主标签；放大后文字随模块流程粒子出现。</div><div><b>模块流程</b>：DNS QUERY → NAMESERVER → ANSWER；RULES MATCH → PROXY / DIRECT / REJECT；SNIFF PROTOCOL → HOST / TLS；SCRIPT LOAD → REQUEST → RESPONSE；MITM 保留 TLS → HTTP → REWRITE → TLS。</div><div><b>三太阳系</b>：极限缩小彩蛋；每次进入随机初始位置，三角几何中心居中；无连线，仅上下行粒子；本版规律为 three-body drift。</div></div>
+    <div class="under"><div><b>缩放与原点</b>：点行星 / 太阳切换原点（1–7 键）；双指缩放，桌面 Ctrl+滚轮或 + / -，0 复位。</div><div><b>文字</b>：粒子海 + concord → 行星系名 → 原点主标签；放大后文字随模块流程粒子出现。</div><div><b>模块流程</b>：DNS QUERY → NAMESERVER → ANSWER；RULES MATCH → PROXY / DIRECT / REJECT；SNIFF PROTOCOL → HOST / TLS；SCRIPT LOAD → REQUEST → RESPONSE；MITM 保留 TLS → HTTP → REWRITE → TLS。</div><div><b>三太阳系</b>：极限缩小彩蛋；每次进入随机初始位置，三角几何中心居中；无连线，仅上下行粒子；本版规律为 three-body drift。</div></div>
     <p class="navline"><a href="hero-m-re3.html">← 返回 RE3 版本列表</a><span>三太阳系彩蛋：三体缓漂；每次进入随机初始位置，以三角几何中心居中。</span></p>
   </section>
 </main>
