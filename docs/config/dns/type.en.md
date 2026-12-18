@@ -27,7 +27,7 @@ Default port 53.
 
 ## DNS over TLS
 
-Default port 853.
+DNS over TLS uses `tls://` and defaults to port 853.
 
 ```{.yaml linenums="1"}
 - tls://1.1.1.1
@@ -36,7 +36,7 @@ Default port 853.
 
 ## DNS over HTTPS
 
-Default port 443. The path is written as in the URL; with no path, `/` is requested.
+DNS over HTTPS defaults to port 443. It requests the path in the HTTPS URL, or `/` when no path is specified.
 
 ```{.yaml linenums="1"}
 - https://doh.pub/dns-query
@@ -44,7 +44,7 @@ Default port 443. The path is written as in the URL; with no path, `/` is reques
 
 ## DNS over HTTP
 
-Plaintext HTTP. Default port 80. The path is written as in the URL; with no path, `/` is requested.
+Plaintext DNS over HTTP uses port 80 by default; requests follow the HTTP URL path and use `/` if the path is omitted.
 
 ```{.yaml linenums="1"}
 - http://dns.example.com/dns-query
@@ -52,7 +52,7 @@ Plaintext HTTP. Default port 80. The path is written as in the URL; with no path
 
 ## DNS over QUIC
 
-Default port 853.
+DNS over QUIC uses `quic://`; when no port is specified, it connects to port 853.
 
 ```{.yaml linenums="1"}
 - quic://dns.adguard.com:784

@@ -2,7 +2,7 @@
 description: "Обзор конфигурации Concord: поля верхнего уровня формата Clash profile, минимальный пример и ссылки на главы конфигурации."
 ---
 
-# Конфигурация
+# Обзор архитектуры конфигурации
 
 Файл конфигурации — это профиль Clash в формате YAML.
 
@@ -113,7 +113,7 @@ rules:
 
 ### `sniffer`
 
-Сниффинг доменов。[Сниффинг доменов](sniff/index.md)
+[Сниффинг доменов](sniff/index.md)
 
 ### `listeners`, `ss-config`, `vmess-config`, `tuic-server`
 
@@ -129,7 +129,7 @@ rules:
 
 ### `proxy-providers`
 
-Провайдеры прокси。[Провайдеры прокси](proxy-providers/index.md)
+[Провайдеры прокси](proxy-providers/index.md)
 
 ### `proxy-groups`
 
@@ -141,7 +141,7 @@ rules:
 
 ### `rule-providers`
 
-Провайдеры правил。[Провайдеры правил](rule-providers/index.md)
+[Провайдеры правил](rule-providers/index.md)
 
 ### `geox-url`, `geo-auto-update`, `geo-update-interval`
 

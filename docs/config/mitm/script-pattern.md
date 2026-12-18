@@ -53,7 +53,7 @@ Content-Type: application/json
 
 ```
 
-行尾为 CRLF，最后一个空行。
+`request-head`：行尾为 CRLF，最后一个空行。
 
 ## <span class="concord-new-field">response-head</span> {#response-head}
 
@@ -75,4 +75,4 @@ Content-Type: application/json
 
 ```
 
-行尾为 CRLF，最后一个空行。
+`response-head`：行尾为 CRLF，最后一个空行。

@@ -87,7 +87,7 @@ description: "Concord MITM 重写行 url-rewrite：URL 替换、重定向与拒�
 ^https://ads\.example\.com/banner reject-img
 ```
 
-以 200 应答 1×1 GIF，`Content-Type: image/gif`
+`reject-img`：以 200 应答 1×1 GIF，`Content-Type: image/gif`
 
 ## <span class="concord-new-field">reject-tinygif</span> {#reject-tinygif}
 
@@ -95,7 +95,7 @@ description: "Concord MITM 重写行 url-rewrite：URL 替换、重定向与拒�
 ^https://ads\.example\.com/banner reject-tinygif
 ```
 
-以 200 应答 1×1 GIF，`Content-Type: image/gif`
+`reject-tinygif`：以 200 应答 1×1 GIF，`Content-Type: image/gif`
 
 ## <span class="concord-new-field">reject-dict</span> {#reject-dict}
 

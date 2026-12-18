@@ -1,0 +1,142 @@
+<span id="_1" class="anchor-alias"></span>
+<span id="全局配置" class="anchor-alias"></span>
+<section class="field-block" data-trace="field" data-trace-title="Concord / 入站端口" data-trace-detail="所有代理入站监听端口默认均为 0，即关闭该监听。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.md" data-trace-version="来源未指定版本">
+  <h2 id="_2">入站端口</h2>
+  <p class="lead">各代理入站的监听端口，默认均为 <code>0</code>（关闭该监听）。端口细节见 <a href="inbound/port.md" data-doc="config/inbound/port.md">代理端口</a>。</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-0-1"></span>mixed-port: 7890   # HTTP 与 SOCKS 混合端口
+<span id="__codelineno-0-2"></span>port: 7891         # HTTP 代理端口
+<span id="__codelineno-0-3"></span>socks-port: 7892   # SOCKS 代理端口
+<span id="__codelineno-0-4"></span>redir-port: 7893   # redirect 入站端口
+<span id="__codelineno-0-5"></span>tproxy-port: 7894  # TProxy 入站端口</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / allow-lan" data-trace-detail="允许其他设备通过 Concord 代理端口访问互联网；默认 false。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.md" data-trace-version="来源未指定版本">
+  <h2 id="allow-lan">allow-lan</h2>
+  <p>允许其他设备经过 Concord 的<a href="inbound/port.md" data-doc="config/inbound/port.md">代理端口</a>访问互联网，默认 <code>false</code>。</p>
+  <p class="field-note">可选值 <code>true/false</code></p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-1-1"></span>allow-lan: true</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / bind-address" data-trace-detail="allow-lan 为 true 时通过绑定地址访问；为 false 时仅使用回环地址且此字段不生效。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.md" data-trace-version="来源未指定版本">
+  <h3 id="bind-address">bind-address</h3>
+  <p>绑定地址，默认 <code>"*"</code>。当 <code>allow-lan</code> 为 <code>true</code> 时，其他设备通过此地址访问；当 <code>allow-lan</code> 为 <code>false</code> 时仅使用回环地址，此字段不生效。</p>
+  <ul><li><strong><code>"*"</code></strong> 绑定所有 IP 地址</li><li><strong><code>192.168.31.31</code></strong> 绑定单个 IPv4 地址</li><li><strong><code>[aaaa::a8aa:ff:fe09:57d8]</code></strong> 绑定单个 IPv6 地址</li></ul>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-2-1"></span>bind-address: "*"</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / lan-allowed-ips" data-trace-detail="代理端口始终检查允许地址列表，allow-lan 为 false 时回环连接同样受限。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.md" data-trace-version="来源未指定版本">
+  <h3 id="lan-allowed-ips">lan-allowed-ips</h3>
+  <p>允许连接的源 IP 地址段，对代理端口连接恒检查，<code>allow-lan: false</code> 时回环连接同样受限。</p>
+  <p>默认值为 <code>0.0.0.0/0</code> 和 <code>::/0</code>。写为空列表时，任何地址（含回环）都不能连接。</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-3-1"></span>lan-allowed-ips:
+<span id="__codelineno-3-2"></span>- 0.0.0.0/0
+<span id="__codelineno-3-3"></span>- ::/0</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / lan-disallowed-ips" data-trace-detail="禁止地址列表优先于允许列表，默认空。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.md" data-trace-version="来源未指定版本">
+  <h3 id="lan-disallowed-ips">lan-disallowed-ips</h3>
+  <p>禁止连接的 IP 地址段，黑名单优先级高于白名单，默认值为空。</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-4-1"></span>lan-disallowed-ips:
+<span id="__codelineno-4-2"></span>- 192.168.0.3/32</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / authentication" data-trace-detail="用于 http(s)、socks 和 mixed 代理认证；没有冒号的条目会被忽略。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.md" data-trace-version="来源未指定版本">
+  <h3 id="authentication">authentication</h3>
+  <p><code>http(s)</code>/<code>socks</code>/<code>mixed</code> 代理的用户验证，默认空。</p>
+  <p>每项为 <code>用户名:密码</code>，密码可含冒号；没有冒号的条目会被忽略。</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-5-1"></span>authentication:
+<span id="__codelineno-5-2"></span>- "user1:pass1"
+<span id="__codelineno-5-3"></span>- "user2:pass2"</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / skip-auth-prefixes" data-trace-detail="每个跳过认证的 IP 段必须包含前缀长度；默认列表为空。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.md" data-trace-version="来源未指定版本">
+  <h3 id="skip-auth-prefixes">skip-auth-prefixes</h3>
+  <p>设置允许跳过验证的 IP 段，默认空。</p>
+  <p>每项必须带前缀长度。</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-6-1"></span>skip-auth-prefixes:
+<span id="__codelineno-6-2"></span>- 127.0.0.1/8
+<span id="__codelineno-6-3"></span>- ::1/128</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / mode" data-trace-detail="选择规则匹配、全局代理或全局直连；默认为规则模式。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.md" data-trace-version="来源未指定版本">
+  <h2 id="mode">mode</h2>
+  <ul><li><strong><code>rule</code></strong> 规则匹配</li><li><strong><code>global</code></strong> 全局代理（在 GLOBAL 策略组选择代理/策略）</li><li><strong><code>direct</code></strong> 全局直连</li></ul>
+  <p>此项拥有默认值，默认为规则模式。</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre data-code-label="rule"><code class="language-yaml"><span id="__codelineno-7-1"></span>mode: rule</code></pre>
+  <pre data-code-label="global"><code class="language-yaml">mode: global</code></pre>
+<pre data-code-label="direct"><code class="language-yaml">mode: direct</code></pre>
+</div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / log-level" data-trace-detail="日志仅输出到控制台和控制页面，默认等级为 info。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.md" data-trace-version="来源未指定版本">
+  <h2 id="log-level">log-level</h2>
+  <p>Concord 输出日志的等级，仅在控制台和控制页面输出，默认 <code>info</code>。</p>
+  <ul><li><strong><code>silent</code></strong> 静默，不输出</li><li><strong><code>error</code></strong> 仅输出发生错误至无法使用的日志</li><li><strong><code>warning</code></strong> 输出发生错误但不影响运行的日志，以及 error 级别内容</li><li><strong><code>info</code></strong> 输出一般运行的内容，以及 error 和 warning 级别的日志</li><li><strong><code>debug</code></strong> 尽可能输出运行中所有的信息</li></ul>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-8-1"></span>log-level: info</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / ipv6" data-trace-detail="控制内核是否接受 IPv6 流量；默认 true。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.md" data-trace-version="来源未指定版本">
+  <h2 id="ipv6">ipv6</h2>
+  <p>是否允许内核接受 IPv6 流量。</p>
+  <p class="field-note">可选值 <code>true/false</code>，默认为 <code>true</code>。</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-9-1"></span>ipv6: true</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / TCP Keep Alive 设置" data-trace-detail="作用于拨出和接受的 TCP 连接；0 按 15 秒处理，Android 固定关闭 keep-alive。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.md" data-trace-version="来源未指定版本">
+  <h2 id="tcp-keep-alive">TCP Keep Alive 设置</h2>
+  <p>作用于拨出与接受的 TCP 连接。</p>
+  <p><code>keep-alive-idle</code> 与 <code>keep-alive-interval</code> 默认 <code>0</code>，<code>0</code> 按 15 秒处理。<code>disable-keep-alive</code> 默认 <code>false</code>。Android 上 keep-alive 固定关闭。</p>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / keep-alive-idle" data-trace-detail="TCP Keep Alive 的最大空闲时间，单位为秒。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.md" data-trace-version="来源未指定版本">
+  <h3 id="keep-alive-idle">keep-alive-idle</h3>
+  <p>TCP Keep Alive 的最大空闲时间，单位为秒：</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-10-1"></span>keep-alive-idle: 15</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / keep-alive-interval" data-trace-detail="TCP Keep Alive 包间隔，单位为秒。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.md" data-trace-version="来源未指定版本">
+  <h3 id="keep-alive-interval">keep-alive-interval</h3>
+  <p>TCP Keep Alive 包的间隔，单位为秒：</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-11-1"></span>keep-alive-interval: 15</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / disable-keep-alive" data-trace-detail="设置为 true 时禁用 TCP Keep Alive。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.md" data-trace-version="来源未指定版本">
+  <h3 id="disable-keep-alive">disable-keep-alive</h3>
+  <p>禁用 TCP Keep Alive：</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-12-1"></span>disable-keep-alive: false</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / find-process-mode" data-trace-detail="控制 Concord 是否匹配进程；默认 strict，由 Concord 判断。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.md" data-trace-version="来源未指定版本">
+  <h2 id="find-process-mode">find-process-mode</h2>
+  <p>控制是否让 Concord 去匹配进程。</p>
+  <ul><li><strong><code>always</code></strong> 开启，强制匹配所有进程</li><li><strong><code>strict</code></strong> 默认，由 Concord 判断是否开启</li><li><strong><code>off</code></strong> 不匹配进程</li></ul>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-13-1"></span>find-process-mode: strict</code></pre>
+  </div>
+</section>
+<nav class="related-links" aria-label="相关页面"><ul><li><a href="./general/external-controller.md" data-doc="config/general/external-controller.md">外部控制</a></li><li><a href="./general/profile.md" data-doc="config/general/profile.md">缓存</a></li><li><a href="./general/outbound.md" data-doc="config/general/outbound.md">出站</a></li><li><a href="./general/tls.md" data-doc="config/general/tls.md">TLS</a></li><li><a href="./general/geo.md" data-doc="config/general/geo.md">Geo 数据</a></li><li><a href="./general/memory-watchdog.md" data-doc="config/general/memory-watchdog.md">内存看门狗</a></li></ul></nav>

@@ -78,11 +78,11 @@ QUIC traffic obfuscator password.
 
 ## obfs-min-packet-size
 
-Minimum on-wire packet size, in bytes. Set only for `gecko`.
+Minimum on-wire packet size, in bytes. For `obfs-min-packet-size`, set only for `gecko`.
 
 ## obfs-max-packet-size
 
-Maximum on-wire packet size, in bytes. Set only for `gecko`.
+Maximum on-wire packet size, in bytes. For `obfs-max-packet-size`, set only for `gecko`.
 
 ## bbr-profile
 
@@ -130,11 +130,11 @@ Ignored; the ALPN is fixed to `http/1.1`.
 
 ## initial-stream-receive-window / max-stream-receive-window
 
-Initial and maximum values of the per-stream receive window, in bytes. The actual window is the larger of the two; `0` or unset uses the default.
+Initial and maximum values of the per-stream receive window, in bytes. For `initial-stream-receive-window / max-stream-receive-window`, the actual window is the larger of the two; `0` or unset uses the default.
 
 ## initial-connection-receive-window / max-connection-receive-window
 
-Initial and maximum values of the connection-level receive window, in bytes. The actual window is the larger of the two; `0` or unset uses the default.
+Initial and maximum values of the connection-level receive window, in bytes. For `initial-connection-receive-window / max-connection-receive-window`, the actual window is the larger of the two; `0` or unset uses the default.
 
 ## handshake-timeout
 

@@ -2,7 +2,7 @@
 
 Rule providers are divided by `behavior` into `classical`, `domain`, and `ipcidr`, and by `format` into `yaml`, `text`, `mrs`, and `domain-set`.
 
-`yaml` lists entries line by line under the `payload:` (or `rules:`) key. `text` and `domain-set` list entries line by line, skipping empty lines and lines starting with `#` or `//`. `mrs` is a binary format used only for `domain` and `ipcidr`.
+`yaml` lists entries line by line under the `payload:` (or `rules:`) key. `text` and `domain-set` list entries line by line, skipping empty lines and lines starting with `#` or `//`. `mrs` is a binary format used only for `domain` and `ipcidr`. All three behaviors use the same error handling: entries that cannot be parsed are skipped with a warning, and the rest take effect as usual.
 
 ## classical
 
@@ -14,7 +14,7 @@ The supported rule types are the same as in `rules`, but `MATCH`, `SUB-RULE`, an
 
 `RULE-SET` cannot be an entry on its own; it can only appear inside `AND` / `OR` / `NOT`, and the referenced provider must declare `behavior: domain` or `ipcidr`.
 
-Entries that cannot be parsed are skipped with a warning, and the rest take effect as usual.
+
 
 === "yaml"
     ```{.yaml linenums="1"}
@@ -50,7 +50,7 @@ A `domain` entry is a domain wildcard pattern:
 - `.blogger.com` matches only subdomains of `blogger.com`, not `blogger.com` itself;
 - the `*` in `*.example.com` matches only one label, such as `www.example.com`, not `a.b.example.com` and not `example.com` itself; `*` must occupy a whole label, so `*.*.microsoft.com` matches two labels.
 
-Entries that cannot be parsed are skipped with a warning, and the rest take effect as usual.
+
 
 === "yaml"
     ```{.yaml linenums="1"}
@@ -75,7 +75,7 @@ Entries that cannot be parsed are skipped with a warning, and the rest take effe
 
 An `ipcidr` entry is an IP network with a prefix length, IPv4 or IPv6, such as `10.0.0.1/32`. Bare IP addresses are not recognized, except during inference when `behavior` is omitted; see below.
 
-Entries that cannot be parsed are skipped with a warning, and the rest take effect as usual.
+
 
 === "yaml"
     ```{.yaml linenums="1"}

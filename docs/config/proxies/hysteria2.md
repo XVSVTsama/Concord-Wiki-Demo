@@ -78,11 +78,11 @@ QUIC 流量混淆器密码。
 
 ## obfs-min-packet-size
 
-最小线上数据包大小，单位为字节。仅 `gecko` 时填写。
+最小线上数据包大小，单位为字节。`obfs-min-packet-size`：仅 `gecko` 时填写。
 
 ## obfs-max-packet-size
 
-最大线上数据包大小，单位为字节。仅 `gecko` 时填写。
+最大线上数据包大小，单位为字节。`obfs-max-packet-size`：仅 `gecko` 时填写。
 
 ## bbr-profile
 
@@ -130,11 +130,11 @@ STUN 服务器列表（字符串数组），如 `stun.nextcloud.com:3478`。
 
 ## initial-stream-receive-window / max-stream-receive-window
 
-单条流接收窗口的初始值与最大值，单位为字节。实际窗口取两者较大者，`0` 或不填时使用默认值。
+单条流接收窗口的初始值与最大值，单位为字节。`initial-stream-receive-window / max-stream-receive-window`：实际窗口取两者较大者，`0` 或不填时使用默认值。
 
 ## initial-connection-receive-window / max-connection-receive-window
 
-连接级接收窗口的初始值与最大值，单位为字节。实际窗口取两者较大者，`0` 或不填时使用默认值。
+连接级接收窗口的初始值与最大值，单位为字节。`initial-connection-receive-window / max-connection-receive-window`：实际窗口取两者较大者，`0` 或不填时使用默认值。
 
 ## handshake-timeout
 

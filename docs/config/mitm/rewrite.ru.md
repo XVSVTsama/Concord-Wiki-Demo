@@ -73,7 +73,7 @@ http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 ^https://api\.example\.com/.*$ https://new.example.com/$& header
 ```
 
-Весь совпавший текст.
+Для `$&` весь совпавший текст.
 
 ## <span class="concord-new-field">$0</span> {#ref-0}
 
@@ -81,7 +81,7 @@ http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 ^https://api\.example\.com/.*$ https://new.example.com/$0 header
 ```
 
-Весь совпавший текст.
+Для `$0` весь совпавший текст.
 
 ## <span class="concord-new-field">$`</span> {#ref-backtick}
 

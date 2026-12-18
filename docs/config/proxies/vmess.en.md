@@ -75,11 +75,11 @@ Uses XUDP encoding, taking precedence over `packet-addr` and `packet-encoding: p
 
 ## global-padding
 
-A protocol parameter; when enabled, traffic is randomly padded. Disabled by default. Takes effect only with AEAD (`cipher: auto`/`aes-128-gcm`/`chacha20-poly1305`); ignored with `none`/`zero`/`aes-128-cfb`.
+A protocol parameter; when enabled, traffic is randomly padded. Disabled by default. For `global-padding`, takes effect only with AEAD (`cipher: auto`/`aes-128-gcm`/`chacha20-poly1305`); ignored with `none`/`zero`/`aes-128-cfb`.
 
 ## authenticated-length
 
-A protocol parameter; enables length-block encryption. Disabled by default. Takes effect only with AEAD (`cipher: auto`/`aes-128-gcm`/`chacha20-poly1305`); ignored with `none`/`zero`/`aes-128-cfb`.
+A protocol parameter; enables length-block encryption. Disabled by default. For `authenticated-length`, takes effect only with AEAD (`cipher: auto`/`aes-128-gcm`/`chacha20-poly1305`); ignored with `none`/`zero`/`aes-128-cfb`.
 
 ## network
 

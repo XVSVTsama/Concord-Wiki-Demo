@@ -31,7 +31,7 @@ description: "Concord MITM 重写行 map-local：以固定数据响应匹配的 
 ^https://api\.example\.com/notice data-type=text data="hello world"
 ```
 
-文本正文原样应答。缺省 `Content-Type`：`text/plain; charset=utf-8`。
+`text`：文本正文原样应答。缺省 `Content-Type`：`text/plain; charset=utf-8`。
 
 ### <span class="concord-new-field">json</span> {#data-type-json}
 
@@ -39,7 +39,7 @@ description: "Concord MITM 重写行 map-local：以固定数据响应匹配的 
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}"
 ```
 
-文本正文原样应答。缺省 `Content-Type`：`application/json`。
+`json`：文本正文原样应答。缺省 `Content-Type`：`application/json`。
 
 ### <span class="concord-new-field">base64</span> {#data-type-base64}
 

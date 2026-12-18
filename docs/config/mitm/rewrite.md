@@ -73,7 +73,7 @@ URL 正则命中完整 URL 中的任一段时，该行即命中；`^` 将命中�
 ^https://api\.example\.com/.*$ https://new.example.com/$& header
 ```
 
-整个命中文本。
+`$&`：整个命中文本。
 
 ## <span class="concord-new-field">$0</span> {#ref-0}
 
@@ -81,7 +81,7 @@ URL 正则命中完整 URL 中的任一段时，该行即命中；`^` 将命中�
 ^https://api\.example\.com/.*$ https://new.example.com/$0 header
 ```
 
-整个命中文本。
+`$0`：整个命中文本。
 
 ## <span class="concord-new-field">$`</span> {#ref-backtick}
 

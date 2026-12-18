@@ -111,7 +111,7 @@ The keys are argument names and the values keep the declared type, see [new-styl
 argument=[{host},{enabled}]
 ```
 
-Arguments correspond by name and keep their type.
+For `argument=[{host},{enabled}]`, arguments correspond by name and keep their type.
 
 ## <span class="concord-new-title">argument={host,enabled}</span> {#argument-set}
 
@@ -119,4 +119,4 @@ Arguments correspond by name and keep their type.
 argument={host,enabled}
 ```
 
-Arguments correspond by name and keep their type.
+For `argument={host,enabled}`, arguments correspond by name and keep their type.

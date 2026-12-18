@@ -149,7 +149,7 @@ HTTP-метод передачи восходящих данных. Можно �
 
 ### xhttp-opts.session-placement
 
-Место размещения идентификатора сессии. Возможные значения: `path`/`query`/`cookie`/`header`.
+Место размещения идентификатора сессии. Для `xhttp-opts.session-placement` возможные значения: `path`/`query`/`cookie`/`header`.
 
 ### xhttp-opts.session-key
 
@@ -165,7 +165,7 @@ HTTP-метод передачи восходящих данных. Можно �
 
 ### xhttp-opts.seq-placement
 
-Место размещения порядкового номера. Возможные значения: `path`/`query`/`cookie`/`header`. Если `session-placement` равен `path`, `seq-placement` тоже должен быть `path`.
+Место размещения порядкового номера. Для `xhttp-opts.seq-placement` возможные значения: `path`/`query`/`cookie`/`header`. Если `session-placement` равен `path`, `seq-placement` тоже должен быть `path`.
 
 ### xhttp-opts.seq-key
 

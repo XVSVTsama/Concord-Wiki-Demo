@@ -41,7 +41,7 @@ Rejects the request, without producing an HTTP response body either.
 ^https://ads\.example\.com/ reject-drop
 ```
 
-The response is the same as `reject`.
+For `reject-drop`, the response is the same as `reject`.
 
 ## <span class="concord-new-title">reject-no-drop</span> {#reject-no-drop}
 
@@ -49,7 +49,7 @@ The response is the same as `reject`.
 ^https://ads\.example\.com/ reject-no-drop
 ```
 
-The response is the same as `reject`.
+For `reject-no-drop`, the response is the same as `reject`.
 
 ## <span class="concord-new-title">reject-200</span> {#reject-200}
 

@@ -58,7 +58,7 @@ DOMAIN-SUFFIX,example.com,REJECT-DROP
 DOMAIN-SUFFIX,example.com,REJECT-TINYGIF
 ```
 
-Отклонить; на HTTP-запрос MITM отвечает крошечный GIF.
+Для `REJECT-TINYGIF` отклонить; на HTTP-запрос MITM отвечает крошечный GIF.
 
 ## <span class="concord-new-title">REJECT-IMG</span> {#reject-img}
 
@@ -66,7 +66,7 @@ DOMAIN-SUFFIX,example.com,REJECT-TINYGIF
 DOMAIN-SUFFIX,example.com,REJECT-IMG
 ```
 
-Отклонить; на HTTP-запрос MITM отвечает крошечный GIF.
+Для `REJECT-IMG` отклонить; на HTTP-запрос MITM отвечает крошечный GIF.
 
 ## <span class="concord-new-title">REJECT-DICT</span> {#reject-dict}
 
@@ -90,7 +90,7 @@ DOMAIN-SUFFIX,example.com,REJECT-ARRAY
 DOMAIN-SUFFIX,example.com,REJECT-200
 ```
 
-Отклонить; на HTTP-запрос MITM отвечает пустой ответ 200.
+Для `REJECT-200` отклонить; на HTTP-запрос MITM отвечает пустой ответ 200.
 
 ## <span class="concord-new-title">REJECT-VIDEO</span> {#reject-video}
 
@@ -98,7 +98,7 @@ DOMAIN-SUFFIX,example.com,REJECT-200
 DOMAIN-SUFFIX,example.com,REJECT-VIDEO
 ```
 
-Отклонить; на HTTP-запрос MITM отвечает пустой ответ 200.
+Для `REJECT-VIDEO` отклонить; на HTTP-запрос MITM отвечает пустой ответ 200.
 
 ## <span class="concord-new-title">DOMAIN</span> {#domain}
 

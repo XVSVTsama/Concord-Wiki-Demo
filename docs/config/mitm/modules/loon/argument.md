@@ -111,7 +111,7 @@ cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 argument=[{host},{enabled}]
 ```
 
-参数按名对应，类型保留。
+`argument=[{host},{enabled}]`：参数按名对应，类型保留。
 
 ## <span class="concord-new-title">argument={host,enabled}</span> {#argument-set}
 
@@ -119,4 +119,4 @@ argument=[{host},{enabled}]
 argument={host,enabled}
 ```
 
-参数按名对应，类型保留。
+`argument={host,enabled}`：参数按名对应，类型保留。

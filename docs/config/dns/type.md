@@ -27,7 +27,7 @@
 
 ## DNS over TLS
 
-默认端口 853。
+DNS over TLS 使用 `tls://`，默认端口为 853。
 
 ```{.yaml linenums="1"}
 - tls://1.1.1.1
@@ -52,7 +52,7 @@
 
 ## DNS over QUIC
 
-默认端口 853。
+DNS over QUIC 使用 `quic://`，未指定端口时连接 853。
 
 ```{.yaml linenums="1"}
 - quic://dns.adguard.com:784

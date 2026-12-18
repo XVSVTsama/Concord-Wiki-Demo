@@ -56,11 +56,11 @@ rule-providers:
 
 行为，可选值 `domain` / `ipcidr` / `classical`，对应不同的内容写法，请按实际内容填写。
 
-也可省略，由内容推断，见[规则集合内容](content.md)。
+`behavior`：也可省略，由内容推断，见[规则集合内容](content.md)。
 
 ## format
 
-格式，可选值 `yaml` / `text` / `mrs` / `domain-set`。也可省略，由内容推断，见[规则集合内容](content.md)。
+格式，可选值 `yaml` / `text` / `mrs` / `domain-set`。`format`：也可省略，由内容推断，见[规则集合内容](content.md)。
 
 `inline` 类型不读此项，条目只按 `behavior` 读取；`behavior` 省略时由条目推断。
 

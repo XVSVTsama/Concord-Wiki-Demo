@@ -46,8 +46,8 @@ http:
 
 ## <span class="concord-new-title">transparent</span> {#transparent}
 
-替换必填；改写请求 URL 后转发，不向客户端返回重定向。
+`transparent`：替换必填；改写请求 URL 后转发，不向客户端返回重定向。
 
 ## <span class="concord-new-title">header</span> {#header}
 
-替换必填；改写请求 URL 后转发，不向客户端返回重定向。
+`header`：替换必填；改写请求 URL 后转发，不向客户端返回重定向。

@@ -146,15 +146,15 @@ Required. The proxy node type; see above for the values.
 
 ## server
 
-The proxy node server (domain name or IP). Required for every protocol except `direct`, `reject`, `dns`, and `rematch`.
+The proxy node server (domain name or IP). `server` is required for every protocol except `direct`, `reject`, `dns`, and `rematch`.
 
-When `wireguard` uses the `peers` form, fill it in within each peer instead.
+For `server`, when `wireguard` uses the `peers` form, fill it in within each peer instead.
 
 ## port
 
-The proxy node port. Required for every protocol except `direct`, `reject`, `dns`, and `rematch`.
+The proxy node port. `port` is required for every protocol except `direct`, `reject`, `dns`, and `rematch`.
 
-`hysteria` and `hysteria2` may use a `ports` port-hopping range instead, and `mieru` may use `port-range`. When `wireguard` uses the `peers` form, fill it in within each peer instead.
+`hysteria` and `hysteria2` may use a `ports` port-hopping range instead, and `mieru` may use `port-range`. For `port`, when `wireguard` uses the `peers` form, fill it in within each peer instead.
 
 ## ip-version
 
@@ -185,11 +185,11 @@ The routing mark attached when the node initiates a connection. Effective on Lin
 
 ## tfo
 
-Enables TCP Fast Open, effective on Linux, Android, macOS and iOS and not on Windows. Applies to TCP connections only; disabled by default.
+Enables TCP Fast Open, effective on Linux, Android, macOS and iOS and not on Windows. `tfo` applies only to TCP connections and is disabled by default.
 
 ## mptcp
 
-Enables Multipath TCP, effective on Linux only (not Android); elsewhere plain TCP is used. Applies to TCP connections only; disabled by default.
+Enables Multipath TCP, effective on Linux only (not Android); elsewhere plain TCP is used. `mptcp` is disabled by default and affects TCP connections only.
 
 ## dialer-proxy
 

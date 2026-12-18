@@ -31,7 +31,7 @@ description: "Строка перезаписи map-local MITM в Concord: от�
 ^https://api\.example\.com/notice data-type=text data="hello world"
 ```
 
-Текстовое тело отвечает как написано. `Content-Type` по умолчанию: `text/plain; charset=utf-8`.
+Для `text` текстовое тело отвечает как написано. `Content-Type` по умолчанию: `text/plain; charset=utf-8`.
 
 ### <span class="concord-new-field">json</span> {#data-type-json}
 
@@ -39,7 +39,7 @@ description: "Строка перезаписи map-local MITM в Concord: от�
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}"
 ```
 
-Текстовое тело отвечает как написано. `Content-Type` по умолчанию: `application/json`.
+Для `json` текстовое тело отвечает как написано. `Content-Type` по умолчанию: `application/json`.
 
 ### <span class="concord-new-field">base64</span> {#data-type-base64}
 

@@ -31,7 +31,7 @@ When the same parameter appears several times, the last one is the one that take
 ^https://api\.example\.com/notice data-type=text data="hello world"
 ```
 
-A text body, answered as written. Default `Content-Type`: `text/plain; charset=utf-8`.
+For `text`, a text body, answered as written. Default `Content-Type`: `text/plain; charset=utf-8`.
 
 ### <span class="concord-new-field">json</span> {#data-type-json}
 
@@ -39,7 +39,7 @@ A text body, answered as written. Default `Content-Type`: `text/plain; charset=u
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}"
 ```
 
-A text body, answered as written. Default `Content-Type`: `application/json`.
+For `json`, a text body, answered as written. Default `Content-Type`: `application/json`.
 
 ### <span class="concord-new-field">base64</span> {#data-type-base64}
 

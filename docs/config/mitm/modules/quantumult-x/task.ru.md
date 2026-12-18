@@ -106,7 +106,7 @@ event-network https://cdn.test/on-network.js, tag=Network
 
 ### <span class="concord-new-title">Если опущено</span> {#event-network-omitted}
 
-Скрипт обязателен.
+Для `event-network` скрипт обязателен.
 
 ### <span class="concord-new-title">Вид `event`</span> {#event-network-kind}
 
@@ -132,7 +132,7 @@ event-interaction https://cdn.test/manual.js, tag=Manual
 
 ### <span class="concord-new-title">Если опущено</span> {#event-interaction-omitted}
 
-Скрипт обязателен.
+Для `event-interaction` скрипт обязателен.
 
 ### <span class="concord-new-title">Вид `generic`</span> {#event-interaction-kind}
 

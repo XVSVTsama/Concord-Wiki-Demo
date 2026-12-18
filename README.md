@@ -1,4 +1,6 @@
-# Concord Wiki (Unofficial)
+# Concord Wiki (Unofficial) — NORTH Demo
+
+> **Demo repository:** This repository mirrors the core Concord Wiki content and hosts the isolated NORTH editorial UI prototype. It is a preview only and does not publish to the main Wiki or its custom domain.
 
 > **⚠️ Unofficial notice: This is third-party unofficial documentation. It is not affiliated with or endorsed by the official [concord-net/concord](https://github.com/concord-net/concord) project. The content is compiled by a third party and may lag behind or contain errors; for fields and behaviour, the official repository and source code prevail.**
 
@@ -6,7 +8,8 @@ This site is based on the mihomo configuration documentation from [MetaCubeX/Met
 
 A documentation site for [Concord](https://github.com/concord-net/concord), objectively describing the configuration fields and behaviour of the Concord core.
 
-- Site: https://concord-wiki.xvsvt.dynv6.net/ (Simplified Chinese), https://concord-wiki.xvsvt.dynv6.net/en/ (English), https://concord-wiki.xvsvt.dynv6.net/ru/ (Russian)
+- Demo site: https://xvsvtsama.github.io/Concord-Wiki-Demo/ (Simplified Chinese), https://xvsvtsama.github.io/Concord-Wiki-Demo/en/ (English), https://xvsvtsama.github.io/Concord-Wiki-Demo/ru/ (Russian)
+- Main Wiki (unchanged by this Demo): https://concord-wiki.xvsvt.dynv6.net/
 - Community: FlClash Telegram [channel](https://t.me/FlClash) and [group](https://t.me/+G-veVtwBOl4wODc1) (the FlClash community, not official Concord channels)
 - Scope: Handbook (complete example), configuration documentation (general, DNS, inbound, outbound proxies, proxy providers, proxy groups, rules, rule providers, MITM, Mesh, NTP, etc.), in Simplified Chinese, English and Russian (Chinese by default, English under `/en/`, Russian under `/ru/`).
 
@@ -22,14 +25,14 @@ A documentation site for [Concord](https://github.com/concord-net/concord), obje
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/mkdocs serve   # local preview
-.venv/bin/mkdocs build --strict   # build into the site/ directory
+.venv/bin/pip install -r requirements-north.txt
+.venv/bin/mkdocs serve -f mkdocs.north.yml       # local NORTH preview
+.venv/bin/mkdocs build --strict -f mkdocs.north.yml   # build into site-north/
 ```
 
 ## Deployment
 
-Pushing to the `main` branch triggers GitHub Actions (`.github/workflows/deploy.yml`) to build the site with MkDocs Material and deploy it to GitHub Pages. The Source under repository Settings → Pages must be set to **GitHub Actions**. A scheduled daily run also redeploys the site to refresh the project statistics shown on the homepage.
+Pushing to the `main` branch triggers GitHub Actions (`.github/workflows/deploy.yml`) to install `requirements-north.txt`, build with `mkdocs.north.yml` and deploy `site-north/` to GitHub Pages. The Source under repository Settings → Pages must be set to **GitHub Actions**. The legacy Material `mkdocs.yml` and `overrides/` remain for reference and are not used by the Demo workflow.
 
 ## Licence
 
@@ -40,4 +43,4 @@ The content of this site is categorised by source, with different rights and lic
 - **Written by this site** (the Handbook section): the configuration syntax and the complete example are written by this site, with example field semantics checked against the Concord source code, released under GPL-3.0-or-later.
 - **Translations by this site** (the English and Russian versions): translated from this site's Chinese originals as a contribution of this site, released under GPL-3.0-or-later; translating the configuration documentation does not change the rights in the parts adapted from Meta-Docs (see above).
 - **Original and adaptation contributions of this site**: Copyright © 2026 Concord-Wiki contributors, released under GPL-3.0-or-later. This licence covers only the parts the contributors have the right to license, and does not cover the rights in the original Meta-Docs text mentioned above.
-- **Third-party components** (pulled in at build time, not vendored into this repository): Material for MkDocs (MIT), MkDocs (BSD-2-Clause), mkdocs-git-revision-date-localized-plugin (MIT), mkdocs-static-i18n (MIT), jieba (MIT), Font Awesome icons (CC BY 4.0), Material icons (Apache-2.0), Twemoji graphics (CC BY 4.0).
+- **Third-party components**: MkDocs (BSD-2-Clause), mkdocs-static-i18n (MIT), PyMdown Extensions (MIT), jieba (MIT), and the self-hosted Playfair Display, DM Sans, DM Mono, Noto Sans, Noto Serif, Noto Sans SC and Noto Serif SC fonts (SIL Open Font License; licence texts are included beside the fonts).

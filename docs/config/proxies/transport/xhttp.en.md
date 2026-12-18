@@ -149,7 +149,7 @@ The HTTP method for uplink data transfer. Any method that supports a request bod
 
 ### xhttp-opts.session-placement
 
-Where the session ID is placed. Possible values: `path`/`query`/`cookie`/`header`.
+Where the session ID is placed. For `xhttp-opts.session-placement`, possible values: `path`/`query`/`cookie`/`header`.
 
 ### xhttp-opts.session-key
 
@@ -165,7 +165,7 @@ The session ID length range. The starting value must not be `0`, and the total I
 
 ### xhttp-opts.seq-placement
 
-Where the sequence number is placed. Possible values: `path`/`query`/`cookie`/`header`. When `session-placement` is `path`, `seq-placement` must also be `path`.
+Where the sequence number is placed. For `xhttp-opts.seq-placement`, possible values: `path`/`query`/`cookie`/`header`. When `session-placement` is `path`, `seq-placement` must also be `path`.
 
 ### xhttp-opts.seq-key
 

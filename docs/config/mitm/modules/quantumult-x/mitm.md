@@ -102,7 +102,7 @@ skip_validating_cert = true
 
 ### <span class="concord-new-title">`true`</span> {#skip-validating-cert-true}
 
-`true` 不分大小写，免校验，其他值不免校验。
+`skip_validating_cert`：`true` 不分大小写，免校验，其他值不免校验。
 
 ### <span class="concord-new-title">默认</span> {#skip-validating-cert-default}
 
@@ -210,7 +210,7 @@ skip-server-cert-verify = true
 
 ### <span class="concord-new-title">`true`</span> {#skip-server-cert-verify-true}
 
-`true` 不分大小写，免校验，其他值不免校验。
+`skip-server-cert-verify`：`true` 不分大小写，免校验，其他值不免校验。
 
 ### <span class="concord-new-title">默认</span> {#skip-server-cert-verify-default}
 

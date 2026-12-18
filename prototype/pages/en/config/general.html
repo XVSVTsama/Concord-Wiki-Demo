@@ -1,0 +1,141 @@
+<span id="general-settings" class="anchor-alias"></span>
+<section class="field-block" data-trace="field" data-trace-title="Concord / Inbound ports" data-trace-detail="All proxy inbounds listen on port 0 by default, which leaves that listener disabled." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.en.md" data-trace-version="Not specified in source">
+  <h2 id="inbound-ports">Inbound ports</h2>
+  <p class="lead">The listening ports of the proxy inbounds; all default to <code>0</code> (that listener is disabled). For port details, see <a href="inbound/port.md" data-doc="config/inbound/port.md">proxy ports</a>.</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-0-1"></span>mixed-port: 7890   # HTTP and SOCKS mixed port
+<span id="__codelineno-0-2"></span>port: 7891         # HTTP proxy port
+<span id="__codelineno-0-3"></span>socks-port: 7892   # SOCKS proxy port
+<span id="__codelineno-0-4"></span>redir-port: 7893   # redirect inbound port
+<span id="__codelineno-0-5"></span>tproxy-port: 7894  # TProxy inbound port</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / allow-lan" data-trace-detail="When enabled, other devices may reach the internet through Concord proxy ports; the default is false." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.en.md" data-trace-version="Not specified in source">
+  <h2 id="allow-lan">allow-lan</h2>
+  <p>Allows other devices to access the internet through Concord's <a href="inbound/port.md" data-doc="config/inbound/port.md">proxy ports</a>. Default <code>false</code>.</p>
+  <p class="field-note">Allowed values: <code>true/false</code></p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-1-1"></span>allow-lan: true</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / bind-address" data-trace-detail="Other devices may connect only through this address; the source page documents the default wildcard address." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.en.md" data-trace-version="Not specified in source">
+  <h3 id="bind-address">bind-address</h3>
+  <p>Bind address: other devices may connect only through this address. Default <code>"*"</code>.</p>
+  <ul><li><strong><code>"*"</code></strong> binds all IP addresses</li><li><strong><code>192.168.31.31</code></strong> binds a single IPv4 address</li><li><strong><code>[aaaa::a8aa:ff:fe09:57d8]</code></strong> binds a single IPv6 address</li></ul>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-2-1"></span>bind-address: "*"</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / lan-allowed-ips" data-trace-detail="The allow list is checked for every proxy-port connection, including loopback connections when allow-lan is false." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.en.md" data-trace-version="Not specified in source">
+  <h3 id="lan-allowed-ips">lan-allowed-ips</h3>
+  <p>Source IP ranges allowed to connect; always checked for proxy-port connections, and loopback connections are equally restricted when <code>allow-lan: false</code>.</p>
+  <p>The defaults are <code>0.0.0.0/0</code> and <code>::/0</code>. If written as an empty list, no address, loopback included, may connect.</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-3-1"></span>lan-allowed-ips:
+<span id="__codelineno-3-2"></span>- 0.0.0.0/0
+<span id="__codelineno-3-3"></span>- ::/0</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / lan-disallowed-ips" data-trace-detail="The deny list takes priority over the allow list and is empty by default." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.en.md" data-trace-version="Not specified in source">
+  <h3 id="lan-disallowed-ips">lan-disallowed-ips</h3>
+  <p>IP ranges forbidden to connect; the blacklist takes priority over the whitelist. Default empty.</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-4-1"></span>lan-disallowed-ips:
+<span id="__codelineno-4-2"></span>- 192.168.0.3/32</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / authentication" data-trace-detail="Authentication entries apply to http(s), socks and mixed proxies; entries without a colon are ignored." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.en.md" data-trace-version="Not specified in source">
+  <h3 id="authentication">authentication</h3>
+  <p>User authentication for the <code>http(s)</code>/<code>socks</code>/<code>mixed</code> proxies. Default empty.</p>
+  <p>Each entry is <code>username:password</code>; the password may contain colons. Entries without a colon are ignored.</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-5-1"></span>authentication:
+<span id="__codelineno-5-2"></span>- "user1:pass1"
+<span id="__codelineno-5-3"></span>- "user2:pass2"</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / skip-auth-prefixes" data-trace-detail="Each bypass range must include a prefix length; the default list is empty." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.en.md" data-trace-version="Not specified in source">
+  <h3 id="skip-auth-prefixes">skip-auth-prefixes</h3>
+  <p>Sets the IP ranges allowed to skip authentication. Default empty.</p>
+  <p>Each entry must include a prefix length.</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-6-1"></span>skip-auth-prefixes:
+<span id="__codelineno-6-2"></span>- 127.0.0.1/8
+<span id="__codelineno-6-3"></span>- ::1/128</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / mode" data-trace-detail="The mode selects rule matching, global proxy selection or global direct connection; the default is rule mode." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.en.md" data-trace-version="Not specified in source">
+  <h2 id="mode">mode</h2>
+  <ul><li><strong><code>rule</code></strong> rule matching</li><li><strong><code>global</code></strong> global proxy (select the proxy/policy in the GLOBAL proxy group)</li><li><strong><code>direct</code></strong> global direct</li></ul>
+  <p>This option has a default value: rule mode.</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre data-code-label="rule"><code class="language-yaml"><span id="__codelineno-7-1"></span>mode: rule</code></pre>
+  <pre data-code-label="global"><code class="language-yaml">mode: global</code></pre>
+<pre data-code-label="direct"><code class="language-yaml">mode: direct</code></pre>
+</div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / log-level" data-trace-detail="Logs are emitted only on the console and control page; the default level is info." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.en.md" data-trace-version="Not specified in source">
+  <h2 id="log-level">log-level</h2>
+  <p>The level of logs Concord outputs, shown only on the console and the control page. Default <code>info</code>.</p>
+  <ul><li><strong><code>silent</code></strong> silent, no output</li><li><strong><code>error</code></strong> only logs errors severe enough to make it unusable</li><li><strong><code>warning</code></strong> logs errors that do not affect operation, plus error-level content</li><li><strong><code>info</code></strong> logs general operation, plus error- and warning-level logs</li><li><strong><code>debug</code></strong> logs as much runtime information as possible</li></ul>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-8-1"></span>log-level: info</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / ipv6" data-trace-detail="This boolean controls whether the core accepts IPv6 traffic; the default is true." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.en.md" data-trace-version="Not specified in source">
+  <h2 id="ipv6">ipv6</h2>
+  <p>Whether the kernel accepts IPv6 traffic.</p>
+  <p class="field-note">Allowed values: <code>true/false</code>. Default <code>true</code>.</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-9-1"></span>ipv6: true</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / TCP Keep Alive settings" data-trace-detail="The keep-alive settings apply to dialed and accepted TCP connections; zero is treated as 15 seconds and Android keeps keep-alive disabled." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.en.md" data-trace-version="Not specified in source">
+  <h2 id="tcp-keep-alive-settings">TCP Keep Alive settings</h2>
+  <p>Applies to dialed and accepted TCP connections.</p>
+  <p><code>keep-alive-idle</code> and <code>keep-alive-interval</code> default to <code>0</code>; <code>0</code> is treated as 15 seconds. <code>disable-keep-alive</code> defaults to <code>false</code>. On Android, keep-alive is fixed off.</p>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / keep-alive-idle" data-trace-detail="The maximum TCP Keep Alive idle time is expressed in seconds." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.en.md" data-trace-version="Not specified in source">
+  <h3 id="keep-alive-idle">keep-alive-idle</h3>
+  <p>Maximum TCP Keep Alive idle time, in seconds:</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-10-1"></span>keep-alive-idle: 15</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / keep-alive-interval" data-trace-detail="The interval between TCP Keep Alive packets is expressed in seconds." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.en.md" data-trace-version="Not specified in source">
+  <h3 id="keep-alive-interval">keep-alive-interval</h3>
+  <p>Interval between TCP Keep Alive packets, in seconds:</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-11-1"></span>keep-alive-interval: 15</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / disable-keep-alive" data-trace-detail="This boolean disables TCP Keep Alive when true." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.en.md" data-trace-version="Not specified in source">
+  <h3 id="disable-keep-alive">disable-keep-alive</h3>
+  <p>Disable TCP Keep Alive:</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-12-1"></span>disable-keep-alive: false</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / find-process-mode" data-trace-detail="This setting controls whether Concord matches processes; strict is the default decision mode." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.en.md" data-trace-version="Not specified in source">
+  <h2 id="find-process-mode">find-process-mode</h2>
+  <p>Controls whether Concord matches processes.</p>
+  <ul><li><strong><code>always</code></strong> on; forcibly match all processes</li><li><strong><code>strict</code></strong> default; Concord decides whether to enable it</li><li><strong><code>off</code></strong> do not match processes</li></ul>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-13-1"></span>find-process-mode: strict</code></pre>
+  </div>
+</section>
+<nav class="related-links" aria-label="Related pages"><ul><li><a href="./general/external-controller.md" data-doc="config/general/external-controller.md">External Controller</a></li><li><a href="./general/profile.md" data-doc="config/general/profile.md">Profile</a></li><li><a href="./general/outbound.md" data-doc="config/general/outbound.md">Outbound</a></li><li><a href="./general/tls.md" data-doc="config/general/tls.md">TLS</a></li><li><a href="./general/geo.md" data-doc="config/general/geo.md">Geo Data</a></li><li><a href="./general/memory-watchdog.md" data-doc="config/general/memory-watchdog.md">Memory Watchdog</a></li></ul></nav>

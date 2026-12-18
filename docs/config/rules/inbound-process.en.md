@@ -36,23 +36,23 @@ Matches by full process path; case-insensitive.
 
 ### PROCESS-PATH-WILDCARD
 
-Matches by process path wildcard; case-insensitive. Only the `*` and `?` wildcards are supported: `*` matches zero or more characters, `?` matches one character.
+Matches by process path wildcard; case-insensitive. For `PROCESS-PATH-WILDCARD`, only the `*` and `?` wildcards are supported: `*` matches zero or more characters, `?` matches one character.
 
 ### PROCESS-PATH-REGEX
 
-Matches by process path regular expression. The regex may contain commas; the target is taken from after the last comma.
+Matches by process path regular expression. For `PROCESS-PATH-REGEX`, the regex may contain commas; the target is taken from after the last comma.
 
 ### PROCESS-NAME
 
-Matches by process name; case-insensitive. On Android it can match package names.
+Matches by process name; case-insensitive. For `PROCESS-NAME`, on Android it can match package names.
 
 ### PROCESS-NAME-WILDCARD
 
-Matches by process name wildcard; case-insensitive. On Android it can match package names. Only the `*` and `?` wildcards are supported: `*` matches zero or more characters, `?` matches one character.
+Matches by process name wildcard; case-insensitive. For `PROCESS-NAME-WILDCARD`, on Android it can match package names. For `PROCESS-NAME-WILDCARD`, only the `*` and `?` wildcards are supported: `*` matches zero or more characters, `?` matches one character.
 
 ### PROCESS-NAME-REGEX
 
-Matches by process name regular expression; on Android it can match package names. The regex may contain commas; the target is taken from after the last comma.
+Matches by process name regular expression; on Android it can match package names. For `PROCESS-NAME-REGEX`, the regex may contain commas; the target is taken from after the last comma.
 
 ### UID
 

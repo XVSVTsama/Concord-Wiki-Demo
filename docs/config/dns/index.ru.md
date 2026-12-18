@@ -188,7 +188,7 @@ DNS по умолчанию, используется для разрешени�
 
 ## proxy-server-nameserver
 
-Серверы разрешения доменов прокси-узлов; используются только для разрешения доменов прокси-узлов. Если поле опущено, применяется конфигурация `nameserver-policy`, `nameserver` и `fallback`.
+Серверы разрешения доменов прокси-узлов; используются только для разрешения доменов прокси-узлов. Для `proxy-server-nameserver` если поле опущено, применяется конфигурация `nameserver-policy`, `nameserver` и `fallback`.
 
 ## proxy-server-nameserver-policy
 
@@ -196,7 +196,7 @@ DNS по умолчанию, используется для разрешени�
 
 ## direct-nameserver
 
-DNS-серверы для разрешения доменов на прямых выходах. Если поле опущено, применяется конфигурация `nameserver-policy`, `nameserver` и `fallback`.
+DNS-серверы для разрешения доменов на прямых выходах. Для `direct-nameserver` если поле опущено, применяется конфигурация `nameserver-policy`, `nameserver` и `fallback`.
 
 ## direct-nameserver-follow-policy
 

@@ -111,7 +111,7 @@ cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 argument=[{host},{enabled}]
 ```
 
-Аргументы соответствуют по имени и сохраняют тип.
+Для `argument=[{host},{enabled}]` аргументы соответствуют по имени и сохраняют тип.
 
 ## <span class="concord-new-title">argument={host,enabled}</span> {#argument-set}
 
@@ -119,4 +119,4 @@ argument=[{host},{enabled}]
 argument={host,enabled}
 ```
 
-Аргументы соответствуют по имени и сохраняют тип.
+Для `argument={host,enabled}` аргументы соответствуют по имени и сохраняют тип.

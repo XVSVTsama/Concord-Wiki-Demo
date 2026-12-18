@@ -2,7 +2,7 @@
 description: "Concord 配置总览：Clash profile 格式的顶层字段、最小示例与各配置章节入口。"
 ---
 
-# 配置
+# 配置架构总览
 
 配置文件为 YAML 格式的 Clash profile。
 
@@ -113,7 +113,7 @@ TUN 入站。[Tun](inbound/tun.md)
 
 ### `sniffer`
 
-域名嗅探。[域名嗅探](sniff/index.md)
+[域名嗅探](sniff/index.md)
 
 ### `listeners`、`ss-config`、`vmess-config`、`tuic-server`
 
@@ -129,7 +129,7 @@ TUN 入站。[Tun](inbound/tun.md)
 
 ### `proxy-providers`
 
-代理集合。[代理集合](proxy-providers/index.md)
+[代理集合](proxy-providers/index.md)
 
 ### `proxy-groups`
 
@@ -141,7 +141,7 @@ TUN 入站。[Tun](inbound/tun.md)
 
 ### `rule-providers`
 
-规则集合。[规则集合](rule-providers/index.md)
+[规则集合](rule-providers/index.md)
 
 ### `geox-url`、`geo-auto-update`、`geo-update-interval`
 

@@ -46,8 +46,8 @@ The replacement is required; a 307 redirect with `Location` set to the replaceme
 
 ## <span class="concord-new-title">transparent</span> {#transparent}
 
-The replacement is required; the URL is rewritten with the replacement and forwarded without notifying the client.
+For `transparent`, the replacement is required; the URL is rewritten with the replacement and forwarded without notifying the client.
 
 ## <span class="concord-new-title">header</span> {#header}
 
-The replacement is required; the URL is rewritten with the replacement and forwarded without notifying the client.
+For `header`, the replacement is required; the URL is rewritten with the replacement and forwarded without notifying the client.

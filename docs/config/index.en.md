@@ -2,7 +2,9 @@
 description: "Concord configuration overview: top-level fields of the Clash profile format, a minimal example and entry points to each configuration chapter."
 ---
 
-# Configuration
+# Configuration Architecture Overview
+
+<span id="configuration" class="anchor-alias"></span>
 
 The configuration file is a Clash profile in YAML format.
 
@@ -113,7 +115,7 @@ TUN inbound。[Tun](inbound/tun.md)
 
 ### `sniffer`
 
-Domain sniffing。[Domain sniffing](sniff/index.md)
+[Domain sniffing](sniff/index.md)
 
 ### `listeners`, `ss-config`, `vmess-config`, `tuic-server`
 
@@ -129,7 +131,7 @@ Outbound nodes。[Outbound proxies](proxies/index.md)
 
 ### `proxy-providers`
 
-Proxy providers。[Proxy providers](proxy-providers/index.md)
+[Proxy providers](proxy-providers/index.md)
 
 ### `proxy-groups`
 
@@ -141,7 +143,7 @@ Routing rules and sub-rules。[Routing rules](rules/index.md), [Sub-rules](sub-r
 
 ### `rule-providers`
 
-Rule providers。[Rule providers](rule-providers/index.md)
+[Rule providers](rule-providers/index.md)
 
 ### `geox-url`, `geo-auto-update`, `geo-update-interval`
 

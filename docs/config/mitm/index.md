@@ -59,7 +59,7 @@ url-rewrite:
   - '^https://ads\.example\.com/ _ reject'
 ```
 
-列表，默认为空。改写 URL、重定向或拒绝请求。语法见[重写行](url-rewrite.md#url-rewrite)。
+列表，默认为空。改写 URL、重定向或拒绝请求。`url-rewrite`：语法见[重写行](url-rewrite.md#url-rewrite)。
 
 ## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
 
@@ -68,7 +68,7 @@ header-rewrite:
   - 'http-request ^https://api\.example\.com/ header-add X-Client concord'
 ```
 
-列表，默认为空。增删改请求头或响应头。语法见[重写行](header-rewrite.md#header-rewrite)。
+列表，默认为空。增删改请求头或响应头。`header-rewrite`：语法见[重写行](header-rewrite.md#header-rewrite)。
 
 ## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
 
@@ -77,7 +77,7 @@ body-rewrite:
   - 'http-response-jq ^https://api\.example\.com/ .data |= map(select(.ad != true))'
 ```
 
-列表，默认为空。用正则或 jq 改写请求体或响应体。语法见[重写行](body-rewrite.md#body-rewrite)。
+列表，默认为空。用正则或 jq 改写请求体或响应体。`body-rewrite`：语法见[重写行](body-rewrite.md#body-rewrite)。
 
 ## <span class="concord-new-field">map-local</span> {#map-local}
 
@@ -86,7 +86,7 @@ map-local:
   - '^https://api\.example\.com/ping data-type=json data={"ok":true}'
 ```
 
-列表，默认为空。用本地数据直接应答请求，不访问上游。语法见[重写行](map-local.md#map-local)。
+列表，默认为空。用本地数据直接应答请求，不访问上游。`map-local`：语法见[重写行](map-local.md#map-local)。
 
 ## <span class="concord-new-field">request-body-mock</span> {#request-body-mock}
 
@@ -95,7 +95,7 @@ request-body-mock:
   - '^https://api\.example\.com/ping data-type=json data={"ping":1}'
 ```
 
-列表，默认为空。用本地数据替换请求体，再发往上游。参数同 `map-local`，但不带 `status-code`。语法见[重写行](request-body-mock.md#request-body-mock)。
+列表，默认为空。用本地数据替换请求体，再发往上游。参数同 `map-local`，但不带 `status-code`。`request-body-mock`：语法见[重写行](request-body-mock.md#request-body-mock)。
 
 ## <span class="concord-new-field">script</span> {#script}
 

@@ -59,7 +59,7 @@ url-rewrite:
   - '^https://ads\.example\.com/ _ reject'
 ```
 
-Список, по умолчанию пуст. Перезапись URL, перенаправление и отклонение запросов. Синтаксис см. в разделе [Строки перезаписи](url-rewrite.md#url-rewrite).
+Список, по умолчанию пуст. Перезапись URL, перенаправление и отклонение запросов. Для `url-rewrite` синтаксис см. в разделе [Строки перезаписи](url-rewrite.md#url-rewrite).
 
 ## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
 
@@ -68,7 +68,7 @@ header-rewrite:
   - 'http-request ^https://api\.example\.com/ header-add X-Client concord'
 ```
 
-Список, по умолчанию пуст. Добавление, удаление и изменение заголовков запроса или ответа. Синтаксис см. в разделе [Строки перезаписи](header-rewrite.md#header-rewrite).
+Список, по умолчанию пуст. Добавление, удаление и изменение заголовков запроса или ответа. Для `header-rewrite` синтаксис см. в разделе [Строки перезаписи](header-rewrite.md#header-rewrite).
 
 ## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
 
@@ -77,7 +77,7 @@ body-rewrite:
   - 'http-response-jq ^https://api\.example\.com/ .data |= map(select(.ad != true))'
 ```
 
-Список, по умолчанию пуст. Перезапись тела запроса или ответа регулярным выражением или jq. Синтаксис см. в разделе [Строки перезаписи](body-rewrite.md#body-rewrite).
+Список, по умолчанию пуст. Перезапись тела запроса или ответа регулярным выражением или jq. Для `body-rewrite` синтаксис см. в разделе [Строки перезаписи](body-rewrite.md#body-rewrite).
 
 ## <span class="concord-new-field">map-local</span> {#map-local}
 
@@ -86,7 +86,7 @@ map-local:
   - '^https://api\.example\.com/ping data-type=json data={"ok":true}'
 ```
 
-Список, по умолчанию пуст. Ответ на запрос напрямую локальными данными, без обращения наверх. Синтаксис см. в разделе [Строки перезаписи](map-local.md#map-local).
+Список, по умолчанию пуст. Ответ на запрос напрямую локальными данными, без обращения наверх. Для `map-local` синтаксис см. в разделе [Строки перезаписи](map-local.md#map-local).
 
 ## <span class="concord-new-field">request-body-mock</span> {#request-body-mock}
 
@@ -95,7 +95,7 @@ request-body-mock:
   - '^https://api\.example\.com/ping data-type=json data={"ping":1}'
 ```
 
-Список, по умолчанию пуст. Тело запроса заменяется локальными данными и затем отправляется наверх. Параметры те же, что у `map-local`, но без `status-code`. Синтаксис см. в разделе [Строки перезаписи](request-body-mock.md#request-body-mock).
+Список, по умолчанию пуст. Тело запроса заменяется локальными данными и затем отправляется наверх. Параметры те же, что у `map-local`, но без `status-code`. Для `request-body-mock` синтаксис см. в разделе [Строки перезаписи](request-body-mock.md#request-body-mock).
 
 ## <span class="concord-new-field">script</span> {#script}
 

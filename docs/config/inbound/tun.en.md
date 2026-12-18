@@ -101,7 +101,7 @@ Disable ICMP forwarding; default `false`.
 
 `include-interface` restricts which interfaces are routed; `exclude-interface` excludes interfaces from routing.
 Neither restricts anything by default; when `include-interface` is non-empty, `exclude-interface` is ignored.
-Linux only, and requires `auto-route`.
+For `include-interface / exclude-interface`, linux only, and requires `auto-route`.
 
 ## include-uid / exclude-uid
 
@@ -115,4 +115,4 @@ Neither restricts anything by default.
 
 Exclude traffic from TUN routing by source or destination port.
 Lists of port numbers; neither restricts anything by default.
-Linux only, and requires `auto-route`.
+For `exclude-src-port / exclude-dst-port`, linux only, and requires `auto-route`.

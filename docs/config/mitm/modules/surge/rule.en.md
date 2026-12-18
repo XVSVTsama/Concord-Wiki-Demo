@@ -58,7 +58,7 @@ Reject, silently dropping.
 DOMAIN-SUFFIX,example.com,REJECT-TINYGIF
 ```
 
-Reject; an MITM HTTP request is answered with a tiny GIF.
+For `REJECT-TINYGIF`, reject; an MITM HTTP request is answered with a tiny GIF.
 
 ## <span class="concord-new-title">REJECT-IMG</span> {#reject-img}
 
@@ -66,7 +66,7 @@ Reject; an MITM HTTP request is answered with a tiny GIF.
 DOMAIN-SUFFIX,example.com,REJECT-IMG
 ```
 
-Reject; an MITM HTTP request is answered with a tiny GIF.
+For `REJECT-IMG`, reject; an MITM HTTP request is answered with a tiny GIF.
 
 ## <span class="concord-new-title">REJECT-DICT</span> {#reject-dict}
 
@@ -90,7 +90,7 @@ Reject; an MITM HTTP request is answered with `[]`.
 DOMAIN-SUFFIX,example.com,REJECT-200
 ```
 
-Reject; an MITM HTTP request is answered with an empty 200 response.
+For `REJECT-200`, reject; an MITM HTTP request is answered with an empty 200 response.
 
 ## <span class="concord-new-title">REJECT-VIDEO</span> {#reject-video}
 
@@ -98,7 +98,7 @@ Reject; an MITM HTTP request is answered with an empty 200 response.
 DOMAIN-SUFFIX,example.com,REJECT-VIDEO
 ```
 
-Reject; an MITM HTTP request is answered with an empty 200 response.
+For `REJECT-VIDEO`, reject; an MITM HTTP request is answered with an empty 200 response.
 
 ## <span class="concord-new-title">DOMAIN</span> {#domain}
 

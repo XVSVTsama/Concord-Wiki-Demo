@@ -106,7 +106,7 @@ event-network https://cdn.test/on-network.js, tag=Network
 
 ### <span class="concord-new-title">省略时</span> {#event-network-omitted}
 
-脚本必填。
+`event-network`：脚本必填。
 
 ### <span class="concord-new-title">`event` 类</span> {#event-network-kind}
 
@@ -132,7 +132,7 @@ event-interaction https://cdn.test/manual.js, tag=Manual
 
 ### <span class="concord-new-title">省略时</span> {#event-interaction-omitted}
 
-脚本必填。
+`event-interaction`：脚本必填。
 
 ### <span class="concord-new-title">`generic` 类</span> {#event-interaction-kind}
 

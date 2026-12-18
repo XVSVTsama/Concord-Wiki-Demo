@@ -190,7 +190,7 @@ SYSTEM_VERSION == '17'
 DEVICE_MODEL == 'example'
 ```
 
-当前值为空，因此与非空字符串的比较不成立。
+`DEVICE_MODEL`：当前值为空，因此与非空字符串的比较不成立。
 
 ### <span class="concord-new-field">DEVICE_NAME</span> {#device-name}
 
@@ -198,7 +198,7 @@ DEVICE_MODEL == 'example'
 DEVICE_NAME == 'example'
 ```
 
-当前值为空，因此与非空字符串的比较不成立。
+`DEVICE_NAME`：当前值为空，因此与非空字符串的比较不成立。
 
 ### <span class="concord-new-field">单行需求</span> {#line-requirement}
 

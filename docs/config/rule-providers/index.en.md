@@ -50,17 +50,17 @@ The update interval for the `http` type, in seconds. `0` or omitted means no int
 
 ## proxy
 
-`http` type only. Downloads/updates through the specified proxy; give a node, a proxy group, or `DIRECT`.
+For `proxy`, `http` type only. Downloads/updates through the specified proxy; give a node, a proxy group, or `DIRECT`.
 
 ## behavior
 
 The behavior: `domain` / `ipcidr` / `classical`, corresponding to different content syntaxes. Set it according to the actual content.
 
-It can also be omitted and inferred from the content; see [Rule Provider Content](content.md).
+For `behavior`, it can also be omitted and inferred from the content; see [Rule Provider Content](content.md).
 
 ## format
 
-The format: `yaml` / `text` / `mrs` / `domain-set`. It can also be omitted and inferred from the content; see [Rule Provider Content](content.md).
+The format: `yaml` / `text` / `mrs` / `domain-set`. For `format`, it can also be omitted and inferred from the content; see [Rule Provider Content](content.md).
 
 The `inline` type does not read this field; entries are read by `behavior` only, and when `behavior` is omitted it is inferred from the entries.
 
@@ -68,13 +68,13 @@ The `inline` type does not read this field; entries are read by `behavior` only,
 
 ## size-limit
 
-`http` type only. The size limit for the downloaded file, in bytes.
+For `size-limit`, `http` type only. The size limit for the downloaded file, in bytes.
 
 A positive value is the limit; `0`, a negative value, or omitted means 64 MiB. An update exceeding the limit fails, and the previously loaded content is kept.
 
 ## header
 
-`http` type only. Custom HTTP request headers; each header name maps to a list of strings, or a single string may be given.
+For `header`, `http` type only. Custom HTTP request headers; each header name maps to a list of strings, or a single string may be given.
 
 ## payload
 

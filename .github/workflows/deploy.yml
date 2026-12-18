@@ -1,4 +1,4 @@
-name: Deploy docs
+name: Deploy NORTH Demo
 
 on:
   push:
@@ -25,44 +25,12 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: requirements.txt
-      - run: pip install -r requirements.txt
-      - name: Refresh project stats fallback
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 - <<'PYEOF'
-          import json, os, pathlib, re, urllib.request
-          p = pathlib.Path('overrides/main.html')
-          s = p.read_text()
-          for repo in ('concord-net/FlClash', 'concord-net/concord'):
-              try:
-                  req = urllib.request.Request(
-                      f'https://api.github.com/repos/{repo}',
-                      headers={'Accept': 'application/vnd.github+json',
-                               'Authorization': 'Bearer ' + os.environ['GH_TOKEN']})
-                  with urllib.request.urlopen(req, timeout=30) as response:
-                      data = json.load(response)
-                  stars = data['stargazers_count']
-                  forks = data['forks_count']
-                  if any(type(value) is not int or value < 0 for value in (stars, forks)):
-                      raise ValueError('GitHub returned invalid repository counts')
-              except (OSError, ValueError, KeyError, TypeError) as exc:
-                  print(f'::warning::Could not refresh {repo} stats; keeping fallback: {exc}')
-                  continue
-              entry = f"'{repo}': {{ stars: "
-              pattern = re.escape(entry) + '[0-9]+, forks: [0-9]+'
-              updated, count = re.subn(pattern, lambda match: entry + str(stars) + ', forks: ' + str(forks), s)
-              if count != 1:
-                  raise SystemExit(f'Expected one stats fallback for {repo}, found {count}')
-              s = updated
-              print(repo, stars, forks)
-          p.write_text(s)
-          PYEOF
-      - run: mkdocs build --strict
+          cache-dependency-path: requirements-north.txt
+      - run: pip install -r requirements-north.txt
+      - run: mkdocs build --strict -f mkdocs.north.yml
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: site-north
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -72,4 +40,3 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-

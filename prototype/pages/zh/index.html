@@ -1,0 +1,76 @@
+<span id="concord" class="anchor-alias"></span>
+<section class="home-hero" id="proj-hero-slot" aria-labelledby="home-title">
+  <div class="hero-copy">
+    <p class="eyebrow">CONCORD / FIELD NOTES</p>
+    <h1 id="home-title">Concord <span>非官方文档</span></h1>
+    <p class="hero-lead">Concord 是 Rust 编写的代理内核，读取 Clash 格式配置。本页从配置字段、MITM 行为与 Mesh 路由开始，记录可核对的技术事实。</p>
+    <div class="hero-actions">
+      <a class="button-link" href="config/index.md" data-doc="config/index.md">浏览配置 <span aria-hidden="true">↗</span></a>
+      <a class="button-link button-link-quiet" href="handbook/example.md" data-doc="handbook/example.md">打开完整示例 <span aria-hidden="true">↗</span></a>
+      <button class="button-link button-link-quiet" type="button" data-open-tools data-tool-focus="reader">阅读工具 <span aria-hidden="true">⌘</span></button>
+    </div>
+    <div class="hero-meta"><span>RUST CORE</span><span aria-hidden="true">/</span><span>CLASH FORMAT</span><span aria-hidden="true">/</span><span>三语手册</span></div>
+  </div>
+  <div class="hero-art" data-trace="component" data-trace-title="NORTH / 路由示意" data-trace-detail="首页网络示意图，连接入站、代理与 tailnet。">
+    <svg viewBox="0 0 560 400" role="img" aria-labelledby="hero-art-title hero-art-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="hero-art-title">Concord 路由示意</title>
+      <desc id="hero-art-desc">中央 Concord 节点连接入站流量、代理路径与 tailnet。</desc>
+      <defs><linearGradient id="route-brass-zh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7a267"/><stop offset="1" stop-color="#806137"/></linearGradient></defs>
+      <path d="M70 86H238M322 86h168M70 314h168M322 314h168M280 40v94M280 266v94" fill="none" stroke="url(#route-brass-zh)" stroke-width="1.5" stroke-dasharray="5 8" opacity=".72"/>
+      <path d="M70 86c52 0 74 46 128 46h82c54 0 76-46 140-46M70 314c54 0 75-46 128-46h82c53 0 76 46 140 46" fill="none" stroke="#d9c29a" stroke-width="2" opacity=".86"/>
+      <rect x="238" y="134" width="84" height="132" rx="3" fill="#1d1e1a" stroke="#b99962" stroke-width="2"/>
+      <path d="M256 169h48M256 188h29M256 207h48M256 226h35" stroke="#d9c29a" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+      <circle cx="70" cy="86" r="8" fill="#b99962"/><circle cx="490" cy="86" r="8" fill="#b99962"/><circle cx="70" cy="314" r="8" fill="#b99962"/><circle cx="490" cy="314" r="8" fill="#b99962"/>
+      <circle cx="280" cy="134" r="4" fill="#f2e6cb"/><circle cx="280" cy="266" r="4" fill="#f2e6cb"/>
+      <text x="42" y="62" fill="#d9c29a" font-size="12" font-family="monospace" letter-spacing="2">INBOUND</text>
+      <text x="407" y="62" fill="#d9c29a" font-size="12" font-family="monospace" letter-spacing="2">PROXY</text>
+      <text x="42" y="347" fill="#d9c29a" font-size="12" font-family="monospace" letter-spacing="2">MESH</text>
+      <text x="408" y="347" fill="#d9c29a" font-size="12" font-family="monospace" letter-spacing="2">ROUTE</text>
+      <text x="280" y="288" text-anchor="middle" fill="#f2e6cb" font-size="11" font-family="monospace" letter-spacing="2">CONCORD</text>
+    </svg>
+  </div>
+</section>
+<section class="callout home-notice" aria-labelledby="notice-title">
+  <p class="eyebrow" id="notice-title">非官方声明</p>
+  <p>本站为<strong>第三方非官方文档</strong>，与 <a href="https://github.com/concord-net/concord">concord-net/concord</a> 官方项目无隶属关系，未经其背书。内容可能滞后或有误；字段与行为以官方仓库与源码为准。</p>
+</section>
+<section class="home-index" aria-labelledby="home-index-title">
+  <div class="section-heading"><p class="eyebrow">START HERE</p><h2 id="home-index-title">按主题进入 Concord</h2><p>从顶层配置开始，沿着真实的配置路径进入 MITM、脚本和整机路由。</p></div>
+  <div class="index-grid">
+    <article class="index-card">
+      <p class="card-kicker">01 / CONFIGURATION</p>
+      <h3>配置</h3>
+      <p>全局、DNS、入站、出站代理、代理组与路由规则；手册含完整示例。</p>
+      <div class="card-footer"><a href="config/index.md" data-doc="config/index.md">查看配置 <span aria-hidden="true">↗</span></a><a href="handbook/example.md" data-doc="handbook/example.md">完整示例</a></div>
+    </article>
+    <article class="index-card">
+      <p class="card-kicker">02 / MITM</p>
+      <h3>MITM</h3>
+      <p>HTTPS 拦截、重写、脚本与模块兼容。Surge 模块的脚本类型和参数从这里展开。</p>
+      <div class="card-footer"><a href="config/mitm/index.md" data-doc="config/mitm/index.md">查看 MITM <span aria-hidden="true">↗</span></a><a href="config/mitm/modules/surge/script.md" data-doc="config/mitm/modules/surge/script.md">脚本参考</a></div>
+    </article>
+    <article class="index-card">
+      <p class="card-kicker">03 / MESH</p>
+      <h3>Mesh</h3>
+      <p>整机加入 tailnet 并接管路由，记录设备如何进入 Concord 的网络边界。</p>
+      <div class="card-footer"><a href="config/mesh/index.md" data-doc="config/mesh/index.md">查看 Mesh <span aria-hidden="true">↗</span></a></div>
+    </article>
+  </div>
+</section>
+<section class="feature-row" aria-labelledby="feature-title">
+  <div><p class="eyebrow">FIELD GUIDE</p><h2 class="section-heading" id="feature-title">从字段到行为</h2><p>每个配置页保留字段说明、代码示例、相对链接与原始锚点，便于沿着文档和源码交叉核对。</p></div>
+  <div class="hero-stats" aria-label="Concord 仓库统计">
+    <a href="https://github.com/concord-net/concord"><span class="stat-value" data-github-stars aria-label="GitHub stars">—</span><span class="stat-label">stars</span></a>
+    <a href="https://github.com/concord-net/concord"><span class="stat-value" data-github-forks aria-label="GitHub forks">—</span><span class="stat-label">forks</span></a>
+  </div>
+</section>
+<section class="downloads" id="concord-downloads" data-release-assets aria-labelledby="downloads-title">
+  <p class="release-status">最新版本 <span data-release-version>以官方发布页为准</span></p>
+  <div class="section-heading"><p class="eyebrow">OFFICIAL LINKS</p><h2 id="downloads-title">项目与版本</h2><p>版本信息与下载由官方仓库提供，页面保持可追溯的外部来源。</p></div>
+  <div class="download-links">
+    <a class="button-link" href="https://github.com/concord-net/concord/releases">版本下载 <span aria-hidden="true">↗</span></a>
+    <a class="button-link button-link-quiet" href="https://github.com/concord-net/concord">官方项目 <span aria-hidden="true">↗</span></a>
+    <a class="button-link button-link-quiet" href="https://github.com/XVSVTsama/Concord-Wiki-Demo">文档仓库 <span aria-hidden="true">↗</span></a>
+    <a class="button-link button-link-quiet" href="https://t.me/FlClash">社群 <span aria-hidden="true">↗</span></a>
+  </div>
+</section>

@@ -41,7 +41,7 @@
 ^https://ads\.example\.com/ reject-drop
 ```
 
-Ответ — как у `reject`.
+Для `reject-drop` ответ — как у `reject`.
 
 ## <span class="concord-new-title">reject-no-drop</span> {#reject-no-drop}
 
@@ -49,7 +49,7 @@
 ^https://ads\.example\.com/ reject-no-drop
 ```
 
-Ответ — как у `reject`.
+Для `reject-no-drop` ответ — как у `reject`.
 
 ## <span class="concord-new-title">reject-200</span> {#reject-200}
 

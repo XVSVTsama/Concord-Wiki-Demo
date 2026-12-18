@@ -73,7 +73,7 @@ The content of the named capture group `(?<host>…)`
 ^https://api\.example\.com/.*$ https://new.example.com/$& header
 ```
 
-The whole matched text.
+For `$&`, the whole matched text.
 
 ## <span class="concord-new-field">$0</span> {#ref-0}
 
@@ -81,7 +81,7 @@ The whole matched text.
 ^https://api\.example\.com/.*$ https://new.example.com/$0 header
 ```
 
-The whole matched text.
+For `$0`, the whole matched text.
 
 ## <span class="concord-new-field">$`</span> {#ref-backtick}
 

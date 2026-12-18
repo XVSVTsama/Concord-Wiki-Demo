@@ -115,11 +115,11 @@ Equivalent to enabling both `include-all-proxies` and `include-all-providers`.
 
 ## include-all-proxies
 
-Includes all [outbound proxies](../proxies/index.md). The default is `false`, and the order is sorted by name.
+Includes all [outbound proxies](../proxies/index.md). For `include-all-proxies`, the default is `false`, and the order is sorted by name.
 
 ## include-all-providers
 
-Includes all [proxy providers](../proxy-providers/index.md). The default is `false`, and the order is sorted by name. When enabled, the contents of `use` are replaced by all providers.
+Includes all [proxy providers](../proxy-providers/index.md). For `include-all-providers`, the default is `false`, and the order is sorted by name. When enabled, the contents of `use` are replaced by all providers.
 
 ## filter
 
@@ -129,11 +129,11 @@ Multiple regular expressions can be separated with `` ` ``; brought-in members a
 
 ## exclude-filter
 
-Excludes members whose names match a keyword or regular expression; multiple regular expressions can be separated with `` ` ``. It applies to all members.
+Excludes members whose names match a keyword or regular expression; multiple regular expressions can be separated with `` ` ``. For `exclude-filter`, it applies to all members.
 
 ## exclude-type
 
-Excludes members by type. separate multiple types with `|`. It applies to all members.
+Excludes members by type. separate multiple types with `|`. For `exclude-type`, it applies to all members.
 
 The comparison uses the member's type display name, case-insensitively, such as `Shadowsocks`, `Vmess`, `Http`, and `Socks5`. Proxy groups are `Selector`, `URLTest`, `Fallback`, `LoadBalance`, and `Smart`.
 

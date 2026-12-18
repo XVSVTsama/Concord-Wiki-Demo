@@ -188,7 +188,7 @@ Values may be a string or an array.
 
 ## proxy-server-nameserver
 
-Resolution servers for proxy node domains, used only to resolve proxy nodes' domains. If omitted, the `nameserver-policy`, `nameserver`, and `fallback` configuration is followed.
+Resolution servers for proxy node domains, used only to resolve proxy nodes' domains. For `proxy-server-nameserver`, if omitted, the `nameserver-policy`, `nameserver`, and `fallback` configuration is followed.
 
 ## proxy-server-nameserver-policy
 
@@ -196,7 +196,7 @@ Same format as `nameserver-policy`, used only for node domain resolution, and ef
 
 ## direct-nameserver
 
-DNS servers for resolving domains on direct exits. If omitted, the `nameserver-policy`, `nameserver`, and `fallback` configuration is followed.
+DNS servers for resolving domains on direct exits. For `direct-nameserver`, if omitted, the `nameserver-policy`, `nameserver`, and `fallback` configuration is followed.
 
 ## direct-nameserver-follow-policy
 

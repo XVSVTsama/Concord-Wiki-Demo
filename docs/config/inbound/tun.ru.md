@@ -101,7 +101,7 @@ ICMP echo пересылается; возвращаются только echo-�
 
 `include-interface` ограничивает маршрутизируемые интерфейсы; `exclude-interface` исключает интерфейсы из маршрутизации.
 По умолчанию ни одно не ограничивает; при непустом `include-interface` `exclude-interface` игнорируется.
-Только Linux, требуется `auto-route`.
+Для `include-interface / exclude-interface` только Linux, требуется `auto-route`.
 
 ## include-uid / exclude-uid
 
@@ -115,4 +115,4 @@ ICMP echo пересылается; возвращаются только echo-�
 
 Исключать трафик из маршрутизации TUN по порту источника или назначения.
 Списки номеров портов; по умолчанию ни один не ограничивает.
-Только Linux, требуется `auto-route`.
+Для `exclude-src-port / exclude-dst-port` только Linux, требуется `auto-route`.

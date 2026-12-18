@@ -2,7 +2,7 @@
 
 规则集合按 `behavior` 分为 `classical`、`domain`、`ipcidr`，按 `format` 分为 `yaml`、`text`、`mrs`、`domain-set`。
 
-`yaml` 以 `payload:`（或 `rules:`）为键逐行列出条目。`text` 与 `domain-set` 逐行列出，空行和以 `#`、`//` 开头的行跳过。`mrs` 为二进制格式，仅用于 `domain` 与 `ipcidr`。
+`yaml` 以 `payload:`（或 `rules:`）为键逐行列出条目。`text` 与 `domain-set` 逐行列出，空行和以 `#`、`//` 开头的行跳过。`mrs` 为二进制格式，仅用于 `domain` 与 `ipcidr`。 以下三种行为均采用相同的错误处理：无法解析的条目跳过并警告，其余照常生效。
 
 ## classical
 
@@ -14,7 +14,7 @@
 
 `RULE-SET` 不能单独作条目，只能出现在 `AND` / `OR` / `NOT` 内，且所引集合须声明 `behavior: domain` 或 `ipcidr`。
 
-无法解析的条目跳过并警告，其余照常生效。
+
 
 === "yaml"
     ```{.yaml linenums="1"}
@@ -50,7 +50,7 @@
 - `.blogger.com` 只匹配 `blogger.com` 的子域名，不含 `blogger.com` 本身；
 - `*.example.com` 中的 `*` 只匹配一级域名，如 `www.example.com`，不匹配 `a.b.example.com`，也不匹配 `example.com` 本身；`*` 必须单独占一级，如 `*.*.microsoft.com` 匹配两级。
 
-无法解析的条目跳过并警告，其余照常生效。
+
 
 === "yaml"
     ```{.yaml linenums="1"}
@@ -75,7 +75,7 @@
 
 `ipcidr` 条目是带前缀长度的 IP 网段，IPv4 与 IPv6 均可，如 `10.0.0.1/32`。裸 IP 不认，只在省略 `behavior` 推断时认，见下文。
 
-无法解析的条目跳过并警告，其余照常生效。
+
 
 === "yaml"
     ```{.yaml linenums="1"}

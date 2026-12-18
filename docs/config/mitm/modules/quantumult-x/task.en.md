@@ -106,7 +106,7 @@ event-network https://cdn.test/on-network.js, tag=Network
 
 ### <span class="concord-new-title">When omitted</span> {#event-network-omitted}
 
-The script is required.
+For `event-network`, the script is required.
 
 ### <span class="concord-new-title">`event` kind</span> {#event-network-kind}
 
@@ -132,7 +132,7 @@ event-interaction https://cdn.test/manual.js, tag=Manual
 
 ### <span class="concord-new-title">When omitted</span> {#event-interaction-omitted}
 
-The script is required.
+For `event-interaction`, the script is required.
 
 ### <span class="concord-new-title">`generic` kind</span> {#event-interaction-kind}
 

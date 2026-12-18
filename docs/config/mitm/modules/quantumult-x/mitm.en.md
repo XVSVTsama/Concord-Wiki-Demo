@@ -102,7 +102,7 @@ skip_validating_cert = true
 
 ### <span class="concord-new-title">`true`</span> {#skip-validating-cert-true}
 
-`true` is case-insensitive and exempts from verification; any other value does not.
+For `skip_validating_cert`, `true` is case-insensitive and exempts from verification; any other value does not.
 
 ### <span class="concord-new-title">Default</span> {#skip-validating-cert-default}
 
@@ -210,7 +210,7 @@ skip-server-cert-verify = true
 
 ### <span class="concord-new-title">`true`</span> {#skip-server-cert-verify-true}
 
-`true` is case-insensitive and exempts from verification; any other value does not.
+For `skip-server-cert-verify`, `true` is case-insensitive and exempts from verification; any other value does not.
 
 ### <span class="concord-new-title">Default</span> {#skip-server-cert-verify-default}
 

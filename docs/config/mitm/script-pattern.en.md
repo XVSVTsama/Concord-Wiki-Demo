@@ -34,7 +34,7 @@ A condition pattern for the request head, optional.
 
 ### <span class="concord-new-field">Match condition</span> {#request-head-match}
 
-The line runs when both `pattern` and it match. It matches the request head text.
+For `request-head`, the line runs when both `pattern` and it match. It matches the request head text.
 
 ### <span class="concord-new-field">No match</span> {#request-head-no-match}
 
@@ -53,7 +53,7 @@ Content-Type: application/json
 
 ```
 
-CRLF line endings, and a final blank line.
+For `request-head`, CRLF line endings, and a final blank line.
 
 ## <span class="concord-new-field">response-head</span> {#response-head}
 
@@ -65,7 +65,7 @@ A condition pattern for the response head, optional, used by `http-response`.
 
 ### <span class="concord-new-field">Match condition</span> {#response-head-match}
 
-The line runs when both `pattern` and it match.
+For `response-head`, the line runs when both `pattern` and it match.
 
 ### <span class="concord-new-field">Response head text</span> {#response-head-text}
 
@@ -75,4 +75,4 @@ Content-Type: application/json
 
 ```
 
-CRLF line endings, and a final blank line.
+For `response-head`, CRLF line endings, and a final blank line.

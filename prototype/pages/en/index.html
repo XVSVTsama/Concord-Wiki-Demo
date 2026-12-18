@@ -1,0 +1,76 @@
+<span id="concord-unofficial-documentation" class="anchor-alias"></span>
+<section class="home-hero" id="proj-hero-slot" aria-labelledby="home-title">
+  <div class="hero-copy">
+    <p class="eyebrow">CONCORD / FIELD NOTES</p>
+    <h1 id="home-title">Concord <span>Unofficial Documentation</span></h1>
+    <p class="hero-lead">Concord is a proxy core written in Rust. It reads Clash-format configuration. This field guide records its configuration fields, MITM behaviour and Mesh routing with links back to the source.</p>
+    <div class="hero-actions">
+      <a class="button-link" href="config/index.md" data-doc="config/index.md">Browse configuration <span aria-hidden="true">↗</span></a>
+      <a class="button-link button-link-quiet" href="handbook/example.md" data-doc="handbook/example.md">Open the complete example <span aria-hidden="true">↗</span></a>
+      <button class="button-link button-link-quiet" type="button" data-open-tools data-tool-focus="reader">Reader tools <span aria-hidden="true">⌘</span></button>
+    </div>
+    <div class="hero-meta"><span>RUST CORE</span><span aria-hidden="true">/</span><span>CLASH FORMAT</span><span aria-hidden="true">/</span><span>THREE LANGUAGES</span></div>
+  </div>
+  <div class="hero-art" data-trace="component" data-trace-title="NORTH / Routing field" data-trace-detail="Inline network and routing diagram for the editorial home hero.">
+    <svg viewBox="0 0 560 400" role="img" aria-labelledby="hero-art-title hero-art-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="hero-art-title">Concord routing field</title>
+      <desc id="hero-art-desc">A central Concord node connects inbound traffic, a proxy path and a tailnet.</desc>
+      <defs><linearGradient id="route-brass-en" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7a267"/><stop offset="1" stop-color="#806137"/></linearGradient></defs>
+      <path d="M70 86H238M322 86h168M70 314h168M322 314h168M280 40v94M280 266v94" fill="none" stroke="url(#route-brass-en)" stroke-width="1.5" stroke-dasharray="5 8" opacity=".72"/>
+      <path d="M70 86c52 0 74 46 128 46h82c54 0 76-46 140-46M70 314c54 0 75-46 128-46h82c53 0 76 46 140 46" fill="none" stroke="#d9c29a" stroke-width="2" opacity=".86"/>
+      <rect x="238" y="134" width="84" height="132" rx="3" fill="#1d1e1a" stroke="#b99962" stroke-width="2"/>
+      <path d="M256 169h48M256 188h29M256 207h48M256 226h35" stroke="#d9c29a" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+      <circle cx="70" cy="86" r="8" fill="#b99962"/><circle cx="490" cy="86" r="8" fill="#b99962"/><circle cx="70" cy="314" r="8" fill="#b99962"/><circle cx="490" cy="314" r="8" fill="#b99962"/>
+      <circle cx="280" cy="134" r="4" fill="#f2e6cb"/><circle cx="280" cy="266" r="4" fill="#f2e6cb"/>
+      <text x="42" y="62" fill="#d9c29a" font-size="12" font-family="monospace" letter-spacing="2">INBOUND</text>
+      <text x="407" y="62" fill="#d9c29a" font-size="12" font-family="monospace" letter-spacing="2">PROXY</text>
+      <text x="42" y="347" fill="#d9c29a" font-size="12" font-family="monospace" letter-spacing="2">MESH</text>
+      <text x="408" y="347" fill="#d9c29a" font-size="12" font-family="monospace" letter-spacing="2">ROUTE</text>
+      <text x="280" y="288" text-anchor="middle" fill="#f2e6cb" font-size="11" font-family="monospace" letter-spacing="2">CONCORD</text>
+    </svg>
+  </div>
+</section>
+<section class="callout home-notice" aria-labelledby="notice-title">
+  <p class="eyebrow" id="notice-title">Unofficial notice</p>
+  <p>This is <strong>third-party unofficial documentation</strong>, not affiliated with or endorsed by the official <a href="https://github.com/concord-net/concord">concord-net/concord</a> project. The content may lag behind or contain errors; for fields and behaviour, the official repository and source code prevail.</p>
+</section>
+<section class="home-index" aria-labelledby="home-index-title">
+  <div class="section-heading"><p class="eyebrow">START HERE</p><h2 id="home-index-title">Enter Concord by subject</h2><p>Start with top-level configuration, then follow the real paths into MITM, scripts and whole-machine routing.</p></div>
+  <div class="index-grid">
+    <article class="index-card">
+      <p class="card-kicker">01 / CONFIGURATION</p>
+      <h3>Configuration</h3>
+      <p>General settings, DNS, inbound and outbound proxies, proxy groups and routing rules; the handbook covers a complete example.</p>
+      <div class="card-footer"><a href="config/index.md" data-doc="config/index.md">View configuration <span aria-hidden="true">↗</span></a><a href="handbook/example.md" data-doc="handbook/example.md">Complete example</a></div>
+    </article>
+    <article class="index-card">
+      <p class="card-kicker">02 / MITM</p>
+      <h3>MITM</h3>
+      <p>HTTPS interception, rewriting, scripts and module compatibility. Start with the Surge module script types and parameters.</p>
+      <div class="card-footer"><a href="config/mitm/index.md" data-doc="config/mitm/index.md">View MITM <span aria-hidden="true">↗</span></a><a href="config/mitm/modules/surge/script.md" data-doc="config/mitm/modules/surge/script.md">Script reference</a></div>
+    </article>
+    <article class="index-card">
+      <p class="card-kicker">03 / MESH</p>
+      <h3>Mesh</h3>
+      <p>The whole machine joins the tailnet and takes over routing, defining Concord’s network boundary.</p>
+      <div class="card-footer"><a href="config/mesh/index.md" data-doc="config/mesh/index.md">View Mesh <span aria-hidden="true">↗</span></a></div>
+    </article>
+  </div>
+</section>
+<section class="feature-row" aria-labelledby="feature-title">
+  <div><p class="eyebrow">FIELD GUIDE</p><h2 class="section-heading" id="feature-title">From fields to behaviour</h2><p>Each page keeps field explanations, code examples, relative links and source anchors so readers can cross-check the documentation and code.</p></div>
+  <div class="hero-stats" aria-label="Concord repository statistics">
+    <a href="https://github.com/concord-net/concord"><span class="stat-value" data-github-stars aria-label="GitHub stars">—</span><span class="stat-label">stars</span></a>
+    <a href="https://github.com/concord-net/concord"><span class="stat-value" data-github-forks aria-label="GitHub forks">—</span><span class="stat-label">forks</span></a>
+  </div>
+</section>
+<section class="downloads" id="concord-downloads" data-release-assets aria-labelledby="downloads-title">
+  <p class="release-status">Latest release <span data-release-version>See the official releases page</span></p>
+  <div class="section-heading"><p class="eyebrow">OFFICIAL LINKS</p><h2 id="downloads-title">Project and releases</h2><p>Release information and downloads come from the official repository, keeping the path to the source visible.</p></div>
+  <div class="download-links">
+    <a class="button-link" href="https://github.com/concord-net/concord/releases">Releases <span aria-hidden="true">↗</span></a>
+    <a class="button-link button-link-quiet" href="https://github.com/concord-net/concord">Official project <span aria-hidden="true">↗</span></a>
+    <a class="button-link button-link-quiet" href="https://github.com/XVSVTsama/Concord-Wiki-Demo">Wiki repository <span aria-hidden="true">↗</span></a>
+    <a class="button-link button-link-quiet" href="https://t.me/FlClash">Community <span aria-hidden="true">↗</span></a>
+  </div>
+</section>

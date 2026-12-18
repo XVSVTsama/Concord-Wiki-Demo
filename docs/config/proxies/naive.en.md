@@ -60,11 +60,11 @@ Receive window per HTTP/2 stream, in bytes. `0` or unset uses the default (128 M
 
 ## <span class="concord-new-field">quic-session-receive-window</span>
 
-QUIC session receive window, in bytes. `0` or unset uses the default. Effective only with `quic: true`.
+QUIC session receive window, in bytes. `0` or unset uses the default. For `quic-session-receive-window`, effective only with `quic: true`.
 
 ## <span class="concord-new-field">quic-congestion-control</span>
 
-QUIC congestion control algorithm: `bbr`, `cubic`, or `reno`. If unset, the default algorithm is used. Effective only with `quic: true`.
+QUIC congestion control algorithm: `bbr`, `cubic`, or `reno`. If unset, the default algorithm is used. For `quic-congestion-control`, effective only with `quic: true`.
 
 ## TLS fields
 

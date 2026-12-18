@@ -1,0 +1,140 @@
+<span id="script" class="anchor-alias"></span>
+<p class="lead">Lines enter the configuration <code>mitm.script</code> after the configuration's own lines, modules in module order and lines in line order, omitting this section leaving the configuration <code>mitm.script</code> unchanged; an omitted or empty <code>type</code> means <code>generic</code>, values are case-insensitive, and the script file is given by <a href="#script-path"><code>script-path</code></a> on the same line.</p>
+<div class="codebox">
+<div class="codehead"><span>Surge / Script</span><span class="code-language">TEXT</span></div>
+<pre><code class="language-text">[Script]
+clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=https://cdn.test/clean.js
+clean2 = type=HTTP-RESPONSE,pattern=^https://api\.example\.com/,script-path=https://cdn.test/clean.js</code></pre>
+</div>
+<details class="script-reference" open><summary>Quick reference: script types and documented parameters</summary>
+<div class="table-wrap">
+  <table>
+    <caption>Seven script types documented on this page</caption>
+    <thead><tr><th scope="col"><code>type</code></th><th scope="col">When it runs</th><th scope="col">Trigger on the same line</th></tr></thead>
+    <tbody>
+      <tr data-trace="field" data-trace-title="http-request" data-trace-detail="The first request script matching pattern and header conditions runs." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source"><th scope="row"><code>http-request</code></th><td>Before the request is sent; the first line whose pattern and header conditions match runs.</td><td><code>pattern</code></td></tr>
+      <tr data-trace="field" data-trace-title="http-response" data-trace-detail="The first response script matching pattern and header conditions runs." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source"><th scope="row"><code>http-response</code></th><td>After the response returns and before it reaches the client; the first matching line runs.</td><td><code>pattern</code></td></tr>
+      <tr data-trace="field" data-trace-title="cron" data-trace-detail="A cronexp expression triggers the script on a local-time schedule." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source"><th scope="row"><code>cron</code></th><td>On a local-time schedule, or manually by the host by name.</td><td><code>cronexp</code></td></tr>
+      <tr data-trace="field" data-trace-title="event" data-trace-detail="The event-name selects the trigger event for event scripts." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source"><th scope="row"><code>event</code></th><td>When the named event occurs, or manually by the host by name.</td><td><code>event-name</code></td></tr>
+      <tr data-trace="field" data-trace-title="generic" data-trace-detail="This type carries no pattern, cronexp or event-name trigger condition." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source"><th scope="row"><code>generic</code></th><td>Manually by the host by name; omitted or empty type also means generic.</td><td>None</td></tr>
+      <tr data-trace="field" data-trace-title="rule" data-trace-detail="The rule policy decides the outbound on a match; the script has no policy." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source"><th scope="row"><code>rule</code></th><td>When referenced by name from a SCRIPT rule; it answers whether that rule matches.</td><td><a href="rule.md#script" data-doc="config/mitm/modules/surge/rule.md"><code>SCRIPT</code> rule</a></td></tr>
+      <tr data-trace="field" data-trace-title="dns" data-trace-detail="The Host reference decides which domain the script resolves." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source"><th scope="row"><code>dns</code></th><td>When referenced by name from a Host script target; it answers the domain resolution result.</td><td><a href="host.md#script-target" data-doc="config/mitm/modules/surge/host.md"><code>[Host]</code> target</a></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="table-wrap">
+  <table>
+    <caption>Parameters described in the source sections and examples</caption>
+    <thead><tr><th scope="col">Parameter</th><th scope="col">Documented behaviour</th><th scope="col">Values or reference</th></tr></thead>
+    <tbody>
+      <tr data-trace="field" data-trace-title="type" data-trace-detail="Script type values are case-insensitive; empty and omitted values mean generic." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source"><th scope="row"><code>type</code></th><td>Chooses when the script runs. Omitted or empty means generic; values are case-insensitive.</td><td>Seven types above</td></tr>
+      <tr data-trace="field" data-trace-title="pattern" data-trace-detail="The first HTTP line whose pattern and header conditions match runs." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source"><th scope="row"><code>pattern</code></th><td>Matches the HTTP request URL alongside header conditions.</td><td>HTTP request and response examples</td></tr>
+      <tr data-trace="field" data-trace-title="requires-body" data-trace-detail="True waits for the complete body; false or omitted runs on headers." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source"><th scope="row"><code>requires-body</code></th><td>True waits for the complete request or response body; omitted or false runs on headers.</td><td><code>true</code> / <code>false</code></td></tr>
+      <tr data-trace="field" data-trace-title="cronexp" data-trace-detail="Cron schedules run in local time." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source"><th scope="row"><code>cronexp</code></th><td>Cron expression for a schedule in local time.</td><td><code>0 9 * * *</code> example</td></tr>
+      <tr data-trace="field" data-trace-title="event-name" data-trace-detail="Only event scripts are triggered by event-name." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source"><th scope="row"><code>event-name</code></th><td>Selects the trigger event for event scripts; does not trigger other types.</td><td><code>network-changed</code>, <code>engine-started</code>, <code>profile-reloaded</code></td></tr>
+      <tr data-trace="field" data-trace-title="enable" data-trace-detail="With any other value or omission the script runs by its type unless enabled is false." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source"><th scope="row"><code>enable</code></th><td>False disables this line. Either enable or enabled being false prevents execution.</td><td><code>false</code> is case-insensitive</td></tr>
+      <tr data-trace="field" data-trace-title="enabled" data-trace-detail="With any other value or omission the script runs by its type unless enable is false." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source"><th scope="row"><code>enabled</code></th><td>False disables this line. Either enabled or enable being false prevents execution.</td><td><code>false</code> is case-insensitive</td></tr>
+      <tr data-trace="field" data-trace-title="script-path" data-trace-detail="A relative script-path is the corresponding file in attachments." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source"><th scope="row"><code>script-path</code></th><td>Names the script file, independently of type; a URL is fetched in the background.</td><td>Relative paths refer to <code>attachments</code></td></tr>
+    </tbody>
+  </table>
+</div>
+</details>
+<section class="field-block" data-trace="field" data-trace-title="Concord / http-request" data-trace-detail="The first line matching the request pattern and header conditions runs before the request is sent." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source">
+  <h2 id="http-request">http-request</h2>
+  <p>Runs before the request is sent, the first line whose <code>pattern</code> and header conditions both match running; <code>requires-body=true</code> waits for the complete request body, omission or <code>false</code> runs when the request headers arrive.</p>
+  <div class="codebox">
+  <div class="codehead"><span>Surge / http-request</span><span class="code-language">TEXT</span></div>
+  <pre><code class="language-text">check = type=http-request,pattern=^https://api\.example\.com/,requires-body=true,script-path=check.js
+check2 = type=http-request,pattern=^https://api\.example\.com/,requires-body=false,script-path=check.js</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / http-response" data-trace-detail="The first line matching the response pattern and header conditions runs before the response reaches the client." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source">
+  <h2 id="http-response">http-response</h2>
+  <p>Runs after the response returns and before it reaches the client, the first line whose <code>pattern</code> and header conditions both match running; <code>requires-body=true</code> waits for the complete response body, omission or <code>false</code> runs when the response headers arrive.</p>
+  <div class="codebox">
+  <div class="codehead"><span>Surge / http-response</span><span class="code-language">TEXT</span></div>
+  <pre><code class="language-text">clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
+clean2 = type=http-response,pattern=^https://api\.example\.com/,requires-body=false,script-path=clean.js</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / cron" data-trace-detail="A cron script runs on a local-time schedule and may also be run manually by the host by name." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source">
+  <h2 id="cron">cron</h2>
+  <p>Runs on schedule in local time by the <code>cronexp</code> cron expression on the same line, is not triggered by traffic, and can also be run manually by the host by name.</p>
+  <div class="codebox">
+  <div class="codehead"><span>Surge / cron</span><span class="code-language">TEXT</span></div>
+  <pre><code class="language-text">daily = type=cron,cronexp="0 9 * * *",script-path=daily.js</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / event" data-trace-detail="An event script runs when the named event occurs and may also be run manually by the host by name." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source">
+  <h2 id="event">event</h2>
+  <p>Runs when the event named by <a href="#event-name"><code>event-name</code></a> on the same line occurs, is not triggered by traffic, and can also be run manually by the host by name.</p>
+  <div class="codebox">
+  <div class="codehead"><span>Surge / event</span><span class="code-language">TEXT</span></div>
+  <pre><code class="language-text">net = type=event,event-name=network-changed,script-path=net.js</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / generic" data-trace-detail="Generic scripts run manually by name; an omitted or empty type likewise means generic and adds no trigger condition." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source">
+  <h2 id="generic">generic</h2>
+  <p>Runs when run manually by the host by name, a script line with <code>type</code> omitted or empty likewise being <code>generic</code>; this type carries no trigger condition (<code>pattern</code>, <code>cronexp</code>, <code>event-name</code>).</p>
+  <div class="codebox">
+  <div class="codehead"><span>Surge / generic</span><span class="code-language">TEXT</span></div>
+  <pre><code class="language-text">tool = type=generic,script-path=tool.js
+tool2 = script-path=tool.js
+tool3 = type=,script-path=tool.js</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / rule" data-trace-detail="A SCRIPT rule calls the script by name; the script answers the match and the rule policy decides the outbound." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source">
+  <h2 id="rule">rule</h2>
+  <p>Runs when referenced by name from a <a href="rule.md#script" data-doc="config/mitm/modules/surge/rule.md"><code>SCRIPT</code></a> rule, the script answering whether that rule matches; the rule's policy decides the outbound on a match and the script itself carries no policy.</p>
+  <div class="codebox">
+  <div class="codehead"><span>Surge / rule</span><span class="code-language">TEXT</span></div>
+  <pre><code class="language-text">pick = type=rule,script-path=pick.js
+[Rule]
+SCRIPT,pick,Proxy</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / dns" data-trace-detail="A Host script target calls the script by name and the script answers the domain resolution result." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source">
+  <h2 id="dns">dns</h2>
+  <p>Runs when referenced by name from a <a href="host.md#script-target" data-doc="config/mitm/modules/surge/host.md"><code>[Host]</code></a> <code>script:&lt;name&gt;</code> target, the script answering that domain's resolution result, the reference deciding only which domain the script resolves.</p>
+  <div class="codebox">
+  <div class="codehead"><span>Surge / DNS</span><span class="code-language">TEXT</span></div>
+  <pre><code class="language-text">resolve = type=dns,script-path=resolve.js
+[Host]
+api.example.com = script:resolve</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / event-name" data-trace-detail="This field chooses an event script trigger; other script types are not triggered by it." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source">
+  <h2 id="event-name">event-name</h2>
+  <p>The event name on which an <code>event</code> script runs (<code>network-changed</code> for a network change, <code>engine-started</code> for engine start, <code>profile-reloaded</code> for a configuration reload), deciding only the trigger event of <code>event</code> scripts, other types not being triggered by it.</p>
+  <div class="codebox">
+  <div class="codehead"><span>Surge / event-name</span><span class="code-language">TEXT</span></div>
+  <pre><code class="language-text">net = type=event,event-name=network-changed,script-path=net.js
+net2 = type=event,event-name=engine-started,script-path=net.js
+net3 = type=event,event-name=profile-reloaded,script-path=net.js</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / enable" data-trace-detail="Case-insensitive false disables the script; either enable or enabled false prevents execution." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source">
+  <h2 id="enable">enable</h2>
+  <p>With <code>enable=false</code> (<code>false</code> case-insensitive) this line's script does not run, and with any other value or omission it runs by its <code>type</code>; if either this or <a href="#enabled"><code>enabled</code></a> is <code>false</code>, the script does not run.</p>
+  <div class="codebox">
+  <div class="codehead"><span>Surge / enable</span><span class="code-language">TEXT</span></div>
+  <pre><code class="language-text">clean = type=http-response,pattern=^https://api\.example\.com/,enable=false,script-path=clean.js</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / enabled" data-trace-detail="Case-insensitive false disables the script; either enabled or enable false prevents execution." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source">
+  <h2 id="enabled">enabled</h2>
+  <p>With <code>enabled=false</code> (<code>false</code> case-insensitive) this line's script does not run, and with any other value or omission it runs by its <code>type</code>; if either this or <a href="#enable"><code>enable</code></a> is <code>false</code>, the script does not run.</p>
+  <div class="codebox">
+  <div class="codehead"><span>Surge / enabled</span><span class="code-language">TEXT</span></div>
+  <pre><code class="language-text">clean = type=http-response,pattern=^https://api\.example\.com/,enabled=false,script-path=clean.js</code></pre>
+  </div>
+</section>
+<section class="field-block" data-trace="field" data-trace-title="Concord / script-path" data-trace-detail="This field selects the script file; URL fetches are asynchronous and relative paths name files in attachments." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.en.md" data-trace-version="Not specified in source">
+  <h2 id="script-path">script-path</h2>
+  <p>The script file run when this line runs, independent of <code>type</code> (<code>type</code> decides when it runs); a URL is fetched in the background, a relative path is the corresponding file in <code>attachments</code>.</p>
+  <div class="codebox">
+  <div class="codehead"><span>Surge / script-path</span><span class="code-language">TEXT</span></div>
+  <pre><code class="language-text">clean = type=http-response,pattern=^https://api\.example\.com/,script-path=https://cdn.test/clean.js
+daily = type=cron,cronexp="0 9 * * *",script-path=daily.js</code></pre>
+  </div>
+</section>

@@ -87,7 +87,7 @@ Answer with a 200 empty response
 ^https://ads\.example\.com/banner reject-img
 ```
 
-Answer 200 with a 1×1 GIF, `Content-Type: image/gif`
+For `reject-img`, answer 200 with a 1×1 GIF, `Content-Type: image/gif`
 
 ## <span class="concord-new-field">reject-tinygif</span> {#reject-tinygif}
 
@@ -95,7 +95,7 @@ Answer 200 with a 1×1 GIF, `Content-Type: image/gif`
 ^https://ads\.example\.com/banner reject-tinygif
 ```
 
-Answer 200 with a 1×1 GIF, `Content-Type: image/gif`
+For `reject-tinygif`, answer 200 with a 1×1 GIF, `Content-Type: image/gif`
 
 ## <span class="concord-new-field">reject-dict</span> {#reject-dict}
 

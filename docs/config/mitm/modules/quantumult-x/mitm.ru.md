@@ -102,7 +102,7 @@ skip_validating_cert = true
 
 ### <span class="concord-new-title">`true`</span> {#skip-validating-cert-true}
 
-`true` без учёта регистра освобождает от проверки; любое другое значение — нет.
+Для `skip_validating_cert` `true` без учёта регистра освобождает от проверки; любое другое значение — нет.
 
 ### <span class="concord-new-title">По умолчанию</span> {#skip-validating-cert-default}
 
@@ -210,7 +210,7 @@ skip-server-cert-verify = true
 
 ### <span class="concord-new-title">`true`</span> {#skip-server-cert-verify-true}
 
-`true` без учёта регистра освобождает от проверки; любое другое значение — нет.
+Для `skip-server-cert-verify` `true` без учёта регистра освобождает от проверки; любое другое значение — нет.
 
 ### <span class="concord-new-title">По умолчанию</span> {#skip-server-cert-verify-default}
 

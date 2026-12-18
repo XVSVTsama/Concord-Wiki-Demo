@@ -112,11 +112,11 @@ Client key copied from the `<tls-crypt-v2>` tag of an `.ovpn` file; the tags nee
 
 ## ping
 
-Keepalive ping interval, in seconds. A non-zero value set here takes precedence; if unset or `0`, the non-zero value pushed by the server is used. If neither is present, it is not enabled.
+Keepalive ping interval, in seconds. For `ping`, a non-zero value set here takes precedence; if unset or `0`, the non-zero value pushed by the server is used. For `ping`, if neither is present, it is not enabled.
 
 ## ping-restart
 
-How long without received data before the connection is restarted, in seconds. A non-zero value set here takes precedence; if unset or `0`, the non-zero value pushed by the server is used. If neither is present, it is not enabled.
+How long without received data before the connection is restarted, in seconds. For `ping-restart`, a non-zero value set here takes precedence; if unset or `0`, the non-zero value pushed by the server is used. For `ping-restart`, if neither is present, it is not enabled.
 
 ## peer-info
 

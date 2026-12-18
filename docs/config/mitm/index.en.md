@@ -59,7 +59,7 @@ url-rewrite:
   - '^https://ads\.example\.com/ _ reject'
 ```
 
-A list, empty by default. URL rewriting, redirection, and request rejection. For the syntax, see [Rewrite lines](url-rewrite.md#url-rewrite).
+A list, empty by default. URL rewriting, redirection, and request rejection. For `url-rewrite`, for the syntax, see [Rewrite lines](url-rewrite.md#url-rewrite).
 
 ## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
 
@@ -68,7 +68,7 @@ header-rewrite:
   - 'http-request ^https://api\.example\.com/ header-add X-Client concord'
 ```
 
-A list, empty by default. Addition, removal, and modification of request or response headers. For the syntax, see [Rewrite lines](header-rewrite.md#header-rewrite).
+A list, empty by default. Addition, removal, and modification of request or response headers. For `header-rewrite`, for the syntax, see [Rewrite lines](header-rewrite.md#header-rewrite).
 
 ## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
 
@@ -77,7 +77,7 @@ body-rewrite:
   - 'http-response-jq ^https://api\.example\.com/ .data |= map(select(.ad != true))'
 ```
 
-A list, empty by default. Request or response body rewriting with regexes or jq. For the syntax, see [Rewrite lines](body-rewrite.md#body-rewrite).
+A list, empty by default. Request or response body rewriting with regexes or jq. For `body-rewrite`, for the syntax, see [Rewrite lines](body-rewrite.md#body-rewrite).
 
 ## <span class="concord-new-field">map-local</span> {#map-local}
 
@@ -86,7 +86,7 @@ map-local:
   - '^https://api\.example\.com/ping data-type=json data={"ok":true}'
 ```
 
-A list, empty by default. Requests are answered directly with local data, without going upstream. For the syntax, see [Rewrite lines](map-local.md#map-local).
+A list, empty by default. Requests are answered directly with local data, without going upstream. For `map-local`, for the syntax, see [Rewrite lines](map-local.md#map-local).
 
 ## <span class="concord-new-field">request-body-mock</span> {#request-body-mock}
 
@@ -95,7 +95,7 @@ request-body-mock:
   - '^https://api\.example\.com/ping data-type=json data={"ping":1}'
 ```
 
-A list, empty by default. The request body is replaced with local data, then sent upstream. Same parameters as `map-local`, but without `status-code`. For the syntax, see [Rewrite lines](request-body-mock.md#request-body-mock).
+A list, empty by default. The request body is replaced with local data, then sent upstream. Same parameters as `map-local`, but without `status-code`. For `request-body-mock`, for the syntax, see [Rewrite lines](request-body-mock.md#request-body-mock).
 
 ## <span class="concord-new-field">script</span> {#script}
 

@@ -101,7 +101,7 @@ UDP NAT 过期时间，单位秒，默认 `300`。
 
 `include-interface` 限制被路由的接口，`exclude-interface` 排除路由的接口。
 默认均不限制；`include-interface` 非空时 `exclude-interface` 被忽略。
-仅 Linux 生效，并需要 `auto-route`。
+`include-interface / exclude-interface`：仅 Linux 生效，并需要 `auto-route`。
 
 ## include-uid / exclude-uid
 
@@ -115,4 +115,4 @@ UDP NAT 过期时间，单位秒，默认 `300`。
 
 按来源或目标端口排除被 TUN 路由的流量。
 端口号列表，默认均不限制。
-仅 Linux 生效，并需要 `auto-route`。
+`exclude-src-port / exclude-dst-port`：仅 Linux 生效，并需要 `auto-route`。

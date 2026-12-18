@@ -34,7 +34,7 @@ clean = type=http-request,pattern=^https://api\.example\.com/,request-head="^POS
 
 ### <span class="concord-new-field">Условие совпадения</span> {#request-head-match}
 
-Строка выполняется, когда совпадают и `pattern`, и он. Он совпадает с текстом заголовков запроса.
+Для `request-head` строка выполняется, когда совпадают и `pattern`, и он. Он совпадает с текстом заголовков запроса.
 
 ### <span class="concord-new-field">Нет совпадения</span> {#request-head-no-match}
 
@@ -53,7 +53,7 @@ Content-Type: application/json
 
 ```
 
-Окончания строк CRLF и завершающая пустая строка.
+Для `request-head` окончания строк CRLF и завершающая пустая строка.
 
 ## <span class="concord-new-field">response-head</span> {#response-head}
 
@@ -65,7 +65,7 @@ clean = type=http-response,pattern=^https://api\.example\.com/,response-head=" 2
 
 ### <span class="concord-new-field">Условие совпадения</span> {#response-head-match}
 
-Строка выполняется, когда совпадают и `pattern`, и он.
+Для `response-head` строка выполняется, когда совпадают и `pattern`, и он.
 
 ### <span class="concord-new-field">Текст заголовков ответа</span> {#response-head-text}
 
@@ -75,4 +75,4 @@ Content-Type: application/json
 
 ```
 
-Окончания строк CRLF и завершающая пустая строка.
+Для `response-head` окончания строк CRLF и завершающая пустая строка.

@@ -87,7 +87,7 @@ URL замены заменяет только совпавшую часть, н
 ^https://ads\.example\.com/banner reject-img
 ```
 
-Ответить 200 с GIF 1×1, `Content-Type: image/gif`
+Для `reject-img` ответить 200 с GIF 1×1, `Content-Type: image/gif`
 
 ## <span class="concord-new-field">reject-tinygif</span> {#reject-tinygif}
 
@@ -95,7 +95,7 @@ URL замены заменяет только совпавшую часть, н
 ^https://ads\.example\.com/banner reject-tinygif
 ```
 
-Ответить 200 с GIF 1×1, `Content-Type: image/gif`
+Для `reject-tinygif` ответить 200 с GIF 1×1, `Content-Type: image/gif`
 
 ## <span class="concord-new-field">reject-dict</span> {#reject-dict}
 
