@@ -33,6 +33,40 @@
     Number.isFinite(Number(value))
       ? Math.min(max, Math.max(min, Number(value)))
       : fallback;
+  function forcedInspection() {
+    let grid = false,
+      trace = false;
+    const on = new Set(["", "1", "true", "on", "all", "both"]),
+      off = /^(0|false|off|no)$/i;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      for (const key of ["inspect", "check"]) {
+        for (const raw of params.getAll(key)) {
+          const value = raw.trim().toLowerCase();
+          if (on.has(value)) {
+            grid = true;
+            trace = true;
+            continue;
+          }
+          if (off.test(value)) continue;
+          const parts = value.split(/[+,\s]+/).filter(Boolean);
+          if (parts.includes("grid")) grid = true;
+          if (parts.includes("trace") || parts.includes("trace-mode")) trace = true;
+        }
+      }
+      for (const key of ["grid", "trace"]) {
+        if (!params.has(key)) continue;
+        const values = params.getAll(key);
+        if (!values.some((value) => !off.test(value.trim()))) continue;
+        if (key === "grid") grid = true;
+        else trace = true;
+      }
+    } catch {}
+    return { grid, trace };
+  }
+  const inspection = forcedInspection();
+  if (inspection.grid) root.dataset.grid = "on";
+  if (inspection.trace) root.dataset.traceMode = "on";
   const stored = read("concord-reader", {});
   let prefs = {
       size: clamp(stored.size, 15, 21, 16),
@@ -183,10 +217,6 @@
   $("reader-motion-preview").addEventListener("click", () =>
     $("motion-preview-dot").classList.toggle("motion-shift"),
   );
-  $("reader-grid-toggle").addEventListener(
-    "change",
-    (e) => (root.dataset.grid = e.target.checked ? "on" : "off"),
-  );
   let traceOrigin;
   const panel = $("trace-panel");
   function closeTrace() {
@@ -201,11 +231,6 @@
       e.stopPropagation();
       closeTrace();
     }
-  });
-  $("reader-trace-toggle").addEventListener("change", (e) => {
-    root.dataset.traceMode = e.target.checked ? "on" : "off";
-    if (e.target.checked) closeModal(dialog);
-    else closeTrace();
   });
   function inspectTarget(target, button) {
     traceOrigin = button;
@@ -251,114 +276,6 @@
       target.append(button);
     });
   }
-  function luminance(value) {
-    const node = document.createElement("span");
-    node.style.color = value;
-    node.hidden = true;
-    document.body.append(node);
-    const color = getComputedStyle(node).color;
-    node.remove();
-    return (color.match(/[0-9.]+/g) || [])
-      .slice(0, 3)
-      .map(Number)
-      .map((v) => {
-        v /= 255;
-        return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-      })
-      .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
-  }
-  function renderPalette() {
-    const style = getComputedStyle(root),
-      list = $("reader-palette");
-    list.replaceChildren();
-    for (const token of [
-      "--bg",
-      "--panel",
-      "--fg",
-      "--soft",
-      "--gold-bright",
-    ]) {
-      const value = style.getPropertyValue(token).trim(),
-        button = document.createElement("button"),
-        swatch = document.createElement("span"),
-        label = document.createElement("span"),
-        code = document.createElement("code");
-      button.className = "palette-token";
-      button.type = "button";
-      swatch.className = "palette-swatch";
-      swatch.style.background = value;
-      swatch.setAttribute("aria-hidden", "true");
-      label.textContent = token;
-      code.textContent = value;
-      button.append(swatch, label, code);
-      button.setAttribute("aria-label", t.copy + " " + token + " " + value);
-      button.addEventListener("click", () => copy(value));
-      list.append(button);
-    }
-    const a = luminance(style.getPropertyValue("--fg")),
-      b = luminance(style.getPropertyValue("--bg"));
-    $("reader-contrast").textContent =
-      ((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toFixed(2) + ":1";
-  }
-  renderPalette();
-  document.addEventListener("concord:theme", renderPalette);
-  let mode = "rule";
-  function config() {
-    const port = $("config-mixed-port"),
-      valid = port.validity.valid && Number.isInteger(Number(port.value));
-    port.setAttribute("aria-invalid", String(!valid));
-    $("config-port-error").textContent = valid ? "" : t.invalidPort;
-    document.querySelector('[data-copy-target="config-snippet"]').disabled =
-      !valid;
-    $("config-mode-detail").textContent = t[mode];
-    document
-      .querySelectorAll("[data-config-mode]")
-      .forEach((b) =>
-        b.setAttribute("aria-pressed", String(b.dataset.configMode === mode)),
-      );
-    if (valid)
-      $("config-snippet").textContent = [
-        "mode: " + mode,
-        "allow-lan: " + $("config-allow-lan").checked,
-        "mixed-port: " + Number(port.value),
-      ].join(String.fromCharCode(10));
-  }
-  document.querySelectorAll("[data-config-mode]").forEach((b) =>
-    b.addEventListener("click", () => {
-      mode = b.dataset.configMode;
-      config();
-    }),
-  );
-  $("config-mixed-port").addEventListener("input", config);
-  $("config-allow-lan").addEventListener("change", config);
-  config();
-  $("config-compare").addEventListener("change", (e) => {
-    const on = e.target.checked;
-    if (motion) motion.visibility($("config-before"), on);
-    else $("config-before").hidden = !on;
-    for (const node of [$("config-reveal"), $("config-reveal-label")]) {
-      if (motion) motion.visibility(node, on, { collapse: true });
-      else node.hidden = !on;
-    }
-    document
-      .querySelector(".config-comparison")
-      .classList.toggle("comparing", on);
-  });
-  $("config-reveal").addEventListener("input", (e) =>
-    document
-      .querySelector(".config-comparison")
-      .style.setProperty(
-        "--comparison-split",
-        Number(e.target.value) / (100 - Number(e.target.value)) + "fr",
-      ),
-  );
-  document
-    .querySelectorAll("[data-copy-target]")
-    .forEach((b) =>
-      b.addEventListener("click", () =>
-        copy($(b.dataset.copyTarget).textContent),
-      ),
-    );
   window.ConcordCode?.setup({ copy, t, motion });
   document.querySelectorAll(".prose table").forEach((table) => {
     let wrap = table.closest(".table-wrap, .table-scroll-wrapper");
