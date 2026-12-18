@@ -45,13 +45,15 @@ h1 small { font: 500 clamp(10px, 1.4vw, 12px)/1 var(--mono); letter-spacing: .16
 .theme-toggle { border: 1px solid var(--edge-strong); background: transparent; color: var(--fg); font: 10px/1 var(--mono); letter-spacing: .12em; padding: 11px 14px; cursor: pointer; white-space: nowrap; }
 .hero-art {
   position: relative; width: 100%; max-width: 720px; margin: 0 auto;
-  border: 1px solid var(--edge);
-  background: radial-gradient(ellipse at 50% 52%, rgba(163, 131, 80, .15), transparent 62%), var(--bg-elevated);
+  border: 0;
+  background: radial-gradient(ellipse at 50% 52%, rgba(163, 131, 80, .10), transparent 66%);
   aspect-ratio: 1 / 1.04; overflow: hidden; isolation: isolate;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
 }
-[data-theme="light"] .hero-art { background: radial-gradient(ellipse at 50% 52%, rgba(137, 106, 59, .12), transparent 62%), var(--bg-elevated); }
-.hero-art::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 90px 10px rgba(0, 0, 0, .38); background: linear-gradient(to bottom, rgba(23,24,21,.62), transparent 16%, transparent 85%, rgba(23,24,21,.62)); z-index: 1; }
-[data-theme="light"] .hero-art::after { box-shadow: inset 0 0 80px 4px rgba(137, 106, 59, .16); background: linear-gradient(to bottom, rgba(238,235,227,.7), transparent 17%, transparent 84%, rgba(238,235,227,.7)); }
+[data-theme="light"] .hero-art { background: radial-gradient(ellipse at 50% 52%, rgba(137, 106, 59, .08), transparent 66%); }
 #scene {
   position: absolute; inset: 0; width: 100%; height: 100%; display: block;
   cursor: grab; touch-action: pan-y; z-index: 0;
