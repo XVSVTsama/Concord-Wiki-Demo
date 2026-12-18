@@ -1271,8 +1271,6 @@
       ctx.beginPath(); ctx.moveTo(fp.x + (al === "left" ? 4 : -4), fp.y - 4); ctx.lineTo(lx - (al === "left" ? 3 : -3), ly + 3); ctx.stroke();
       label(lab, lx, ly, f.dir === 0 ? "bright" : "ivory", 0.92, lfs, { align: al });
     }
-    label("pattern / " + mode.triName, W - 14, H - BOT_IN - 24, "muted", 0.85, sm ? 7.8 : 9, { align: "right", font: serifFont(sm ? 7.8 : 9), ls: 0.2 });
-    label("PINCH IN TO RETURN", W - 14, H - BOT_IN - 10, "muted", 0.7, sm ? 7 : 8, { align: "right" });
   }
   function drawCore(t) {
     var c = project([0, 0, 0]);

@@ -30,11 +30,4 @@
     var tags = frame.querySelectorAll("[data-north-hero-tag]");
     tags.forEach(function (tag) { tag.textContent = chosen.tag; });
   });
-  document.querySelectorAll("[data-north-hero-tag]").forEach(function (tag) {
-    if (!tag.closest(".hero-art")) tag.textContent = chosen.tag;
-  });
-  var reroll = document.querySelector("[data-north-hero-reroll]");
-  if (reroll) {
-    reroll.addEventListener("click", function () { window.location.reload(); });
-  }
 })();
