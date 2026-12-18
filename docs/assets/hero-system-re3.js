@@ -2102,7 +2102,7 @@
     new MutationObserver(function () {
       palette = readPalette(); lastTs = 0;
       if (isReduced()) render(); else schedule();
-    }).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-motion", "data-motion-effective", "class", "style"] });
+    }).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-tone", "data-motion", "data-motion-effective", "class", "style"] });
   }
   if (reducedQuery) {
     var onReduced = function () { lastTs = 0; if (isReduced()) render(); else schedule(); };
@@ -2121,6 +2121,7 @@
         tri: TRI, L0: L0, L1: L1, L2: L2, L3: L3, reduced: isReduced(), width: W, height: H };
     },
     triggerMitm: triggerMitm,
+    getPalette: function () { return palette ? { light: palette.light, gold: palette.gold, bright: palette.bright, muted: palette.muted, fg: palette.fg, bg: palette.bg } : null; },
     originPoints: function () {
       var points = [];
       for (var oi = 0; oi < ORIGINS.length; oi++) {

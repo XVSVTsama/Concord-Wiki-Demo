@@ -1,0 +1,87 @@
+/* NORTH color tones — semantic palette overrides for both themes.
+   The default (brass) is intentionally defined in north.css: it must stay the
+   current palette and is only overridden when root[data-tone] names another tone. */
+:root[data-tone="celadon"] {
+  --bg: #141a17;
+  --bg-elevated: #1a211d;
+  --panel: #1e2621;
+  --panel-subtle: #232c27;
+  --fg: #eef0e8;
+  --soft: #b8c1b6;
+  --muted: #99a498;
+  --gold: #7e9b85;
+  --gold-bright: #a7c3ad;
+  --gold-tint: rgba(126, 155, 133, 0.12);
+  --edge: rgba(238, 240, 232, 0.13);
+  --edge-strong: rgba(238, 240, 232, 0.25);
+}
+:root[data-theme="light"][data-tone="celadon"] {
+  --bg: #edf0e8;
+  --bg-elevated: #f4f6ee;
+  --panel: #f7f9f2;
+  --panel-subtle: #e2e7dd;
+  --fg: #222821;
+  --soft: #4f5b50;
+  --muted: #5f6b60;
+  --gold: #52705a;
+  --gold-bright: #45644f;
+  --gold-tint: rgba(82, 112, 90, 0.10);
+  --edge: rgba(47, 62, 49, 0.20);
+  --edge-strong: rgba(47, 62, 49, 0.36);
+}
+:root[data-tone="slate"] {
+  --bg: #12161c;
+  --bg-elevated: #171c24;
+  --panel: #1b212a;
+  --panel-subtle: #202731;
+  --fg: #eef0f4;
+  --soft: #b7bfc9;
+  --muted: #95a0ad;
+  --gold: #7893b3;
+  --gold-bright: #a3bdd9;
+  --gold-tint: rgba(120, 147, 179, 0.12);
+  --edge: rgba(238, 240, 244, 0.13);
+  --edge-strong: rgba(238, 240, 244, 0.25);
+}
+:root[data-theme="light"][data-tone="slate"] {
+  --bg: #eaeef3;
+  --bg-elevated: #f2f5f9;
+  --panel: #f5f8fb;
+  --panel-subtle: #dfe5ed;
+  --fg: #202630;
+  --soft: #495461;
+  --muted: #5a6674;
+  --gold: #4d6c8d;
+  --gold-bright: #3d5d7f;
+  --gold-tint: rgba(77, 108, 141, 0.10);
+  --edge: rgba(47, 62, 80, 0.20);
+  --edge-strong: rgba(47, 62, 80, 0.36);
+}
+:root[data-tone="clay"] {
+  --bg: #191512;
+  --bg-elevated: #201b17;
+  --panel: #251f1a;
+  --panel-subtle: #2b241e;
+  --fg: #f1ece3;
+  --soft: #c1b6a8;
+  --muted: #a29484;
+  --gold: #a8765d;
+  --gold-bright: #c99a7f;
+  --gold-tint: rgba(168, 118, 93, 0.12);
+  --edge: rgba(241, 236, 227, 0.13);
+  --edge-strong: rgba(241, 236, 227, 0.25);
+}
+:root[data-theme="light"][data-tone="clay"] {
+  --bg: #f0ebe2;
+  --bg-elevated: #f7f2e9;
+  --panel: #f9f5ed;
+  --panel-subtle: #e6dfd3;
+  --fg: #2a241e;
+  --soft: #5d5247;
+  --muted: #6c6053;
+  --gold: #8b5e47;
+  --gold-bright: #7a4f3b;
+  --gold-tint: rgba(139, 94, 71, 0.10);
+  --edge: rgba(72, 55, 42, 0.20);
+  --edge-strong: rgba(72, 55, 42, 0.36);
+}

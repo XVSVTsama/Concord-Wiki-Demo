@@ -1057,7 +1057,7 @@ kbd {
   position: relative;
   border: 1px solid var(--edge);
   background:
-    radial-gradient(ellipse at 52% 42%, #a3835012, transparent 68%),
+    radial-gradient(ellipse at 52% 42%, var(--gold-tint), transparent 68%),
     var(--bg-elevated);
   aspect-ratio: 1/1.05;
   display: grid;

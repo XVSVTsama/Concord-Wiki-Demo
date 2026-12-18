@@ -511,3 +511,43 @@ th > .trace-hotspot {
     display: none !important;
   }
 }
+
+.tone-options {
+  display: grid;
+  gap: 8px;
+}
+.tone-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  background: none;
+  color: var(--soft);
+  text-align: left;
+  transition:
+    border-color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+.tone-option:hover {
+  border-color: var(--gold);
+}
+.tone-option[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--gold-tint);
+}
+.tone-option-name {
+  font: 500 11px/1.5 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--fg);
+}
+.tone-option[aria-pressed="true"] .tone-option-name {
+  color: var(--gold-bright);
+}
+.tone-option-desc {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted);
+}

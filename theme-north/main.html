@@ -11,7 +11,7 @@
 {% endfor %}</ol>
 {%- endmacro %}
 <!doctype html>
-<html lang="{{ 'zh-CN' if lang=='zh' else lang }}" data-theme="dark" data-density="comfortable" data-motion="standard">
+<html lang="{{ 'zh-CN' if lang=='zh' else lang }}" data-theme="dark" data-tone="brass" data-density="comfortable" data-motion="standard">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#171815">
@@ -22,7 +22,7 @@
 <meta property="og:type" content="article"><meta property="og:title" content="{{ page.title|default(config.site_name)|striptags|e }}"><meta property="og:description" content="{{ north.description|default(config.site_description)|e }}"><meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="{{ 'assets/images/concord-mark.svg'|url }}">
 <script src="{{ 'assets/js/boot.js'|url }}"></script>
-<link rel="stylesheet" href="{{ 'assets/css/fonts.css'|url }}"><link rel="stylesheet" href="{{ 'assets/css/north.css'|url }}"><link rel="stylesheet" href="{{ 'assets/css/tools.css'|url }}"><link rel="stylesheet" href="{{ 'assets/css/motion.css'|url }}"><link rel="stylesheet" href="{{ 'assets/css/code.css'|url }}">{% if north.is_home %}<link rel="stylesheet" href="{{ 'assets/css/hero-home.css'|url }}">{% endif %}
+<link rel="stylesheet" href="{{ 'assets/css/fonts.css'|url }}"><link rel="stylesheet" href="{{ 'assets/css/north.css'|url }}"><link rel="stylesheet" href="{{ 'assets/css/tones.css'|url }}"><link rel="stylesheet" href="{{ 'assets/css/tools.css'|url }}"><link rel="stylesheet" href="{{ 'assets/css/motion.css'|url }}"><link rel="stylesheet" href="{{ 'assets/css/code.css'|url }}">{% if north.is_home %}<link rel="stylesheet" href="{{ 'assets/css/hero-home.css'|url }}">{% endif %}
 </head>
 <body class="{% if north.is_home %}page-home{% else %}page-document{% endif %}" data-lang="{{ lang }}" data-search-index="{{ 'reader-search.json'|url }}" data-site-root="{{ '.'|url }}">
 <a class="skip-link" href="#content">{{ ui.skip }}</a><div class="reading-progress" aria-hidden="true"></div>

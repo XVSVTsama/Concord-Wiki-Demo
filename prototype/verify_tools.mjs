@@ -21,8 +21,16 @@ try{
     for(const locale of ['en','ru']){await visit(locale+'/config/general/');assert.equal(await page.locator('html').evaluate(e=>e.style.getPropertyValue('--reader-size')),expected+'px');assert.equal(await page.locator('html').getAttribute('data-density'),'compact');assert.equal(await page.locator('html').getAttribute('data-motion'),'reduced');}
     const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('concord-reader')));assert.equal(stored.size,expected);assert.equal(stored.density,'compact');assert.equal(stored.motion,'reduced');
   });
+  await check('Color tones are textual, selectable and persist across pages',async()=>{
+    await visit('config/general/');await openTools();await reveal('#tool-tone');
+    assert.deepEqual(await page.locator('[data-tone-value]').evaluateAll(nodes=>nodes.map(n=>n.dataset.toneValue)),['brass','celadon','slate','clay']);
+    const text=await page.locator('#tool-tone').innerText();assert(!/#[0-9a-fA-F]{3,8}|--[a-z-]+/.test(text));assert.equal(await page.locator('.palette-token').count(),0);
+    await page.locator('[data-tone-value="celadon"]').click();assert.equal(await page.locator('html').getAttribute('data-tone'),'celadon');await closeTools();
+    await visit('ru/config/general/');assert.equal(await page.locator('html').getAttribute('data-tone'),'celadon');
+    await openTools();await reveal('#tool-tone');await page.locator('[data-tone-value="brass"]').click();assert.equal(await page.locator('html').getAttribute('data-tone'),'brass');await closeTools();
+  });
   await check('Reader contains only preferences and checklist, and GRID comes from the URL',async()=>{
-    await openTools();assert.deepEqual(await page.locator('.reader-section').evaluateAll(nodes=>nodes.map(n=>n.id)),['tool-reader','tool-checklist']);
+    await openTools();assert.deepEqual(await page.locator('.reader-section').evaluateAll(nodes=>nodes.map(n=>n.id)),['tool-reader','tool-tone','tool-checklist']);
     assert.equal(await page.locator('#reader-grid-toggle,#reader-trace-toggle,#reader-palette,#tool-trace,#tool-config,#config-snippet').count(),0);await closeTools();
     await visit('config/general/?inspect=grid');assert.equal(await page.locator('html').getAttribute('data-grid'),'on');assert.equal(await page.locator('#reader-grid').evaluate(e=>getComputedStyle(e).display),'grid');
     await page.screenshot({path:path.join(output,'screenshots','grid-overlay-desktop.png')});await visit('config/general/');assert.notEqual(await page.locator('html').getAttribute('data-grid'),'on');

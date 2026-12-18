@@ -6,7 +6,7 @@
   max-width: none;
   margin: 0;
   border: 0;
-  background: radial-gradient(ellipse at 50% 52%, rgba(163, 131, 80, .10), transparent 66%);
+  background: radial-gradient(ellipse at 50% 52%, var(--gold-tint), transparent 66%);
   aspect-ratio: 1 / 1.04;
   overflow: hidden;
   isolation: isolate;
@@ -14,9 +14,6 @@
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
   mask-composite: intersect;
-}
-[data-theme="light"] .home-hero .hero-art {
-  background: radial-gradient(ellipse at 50% 52%, rgba(137, 106, 59, .08), transparent 66%);
 }
 .home-hero .hero-art::before {
   content: none;

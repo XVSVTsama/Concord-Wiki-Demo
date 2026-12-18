@@ -10,13 +10,15 @@
   const t = JSON.parse(document.getElementById("reader-i18n").textContent),
     root = document.documentElement,
     $ = (id) => document.getElementById(id);
-  const defaults = {
-    size: 16,
-    measure: 70,
-    density: "comfortable",
-    motion: "standard",
-    duration: 225,
-  };
+  const tones = ["brass", "celadon", "slate", "clay"],
+    defaults = {
+      size: 16,
+      measure: 70,
+      density: "comfortable",
+      motion: "standard",
+      duration: 225,
+      tone: "brass",
+    };
   function read(key, fallback) {
     try {
       return JSON.parse(localStorage.getItem(key)) ?? fallback;
@@ -74,6 +76,7 @@
       density: stored.density === "compact" ? "compact" : "comfortable",
       motion: stored.motion === "reduced" ? "reduced" : "standard",
       duration: clamp(stored.duration, 0, 500, 225),
+      tone: tones.includes(stored.tone) ? stored.tone : "brass",
     },
     lastTrigger,
     toastTimer;
@@ -123,6 +126,7 @@
     root.style.setProperty("--duration", prefs.duration + "ms");
     root.dataset.density = prefs.density;
     root.dataset.motion = prefs.motion;
+    root.dataset.tone = prefs.tone;
     for (const key of ["size", "measure", "duration"]) {
       $("reader-" + key).value = String(prefs[key]);
       $("reader-" + key + "-value").textContent =
@@ -145,6 +149,14 @@
           String(b.dataset.motionValue === prefs.motion),
         ),
       );
+    document
+      .querySelectorAll("[data-tone-value]")
+      .forEach((b) =>
+        b.setAttribute(
+          "aria-pressed",
+          String(b.dataset.toneValue === prefs.tone),
+        ),
+      );
     save("concord-reader", prefs);
     document.dispatchEvent(new CustomEvent("concord:reader"));
   }
@@ -162,6 +174,12 @@
   document.querySelectorAll("[data-motion-value]").forEach((b) =>
     b.addEventListener("click", () => {
       prefs.motion = b.dataset.motionValue;
+      apply();
+    }),
+  );
+  document.querySelectorAll("[data-tone-value]").forEach((b) =>
+    b.addEventListener("click", () => {
+      prefs.tone = b.dataset.toneValue;
       apply();
     }),
   );

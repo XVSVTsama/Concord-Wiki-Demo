@@ -1,10 +1,13 @@
 (() => {
   const root = document.documentElement;
+  const tones = ["brass", "celadon", "slate", "clay"];
   root.classList.add("js");
+  root.dataset.tone = "brass";
   try {
     root.dataset.theme =
       localStorage.getItem("concord-theme") === "light" ? "light" : "dark";
     const p = JSON.parse(localStorage.getItem("concord-reader") || "{}");
+    if (tones.includes(p.tone)) root.dataset.tone = p.tone;
     if (Number.isFinite(p.size))
       root.style.setProperty(
         "--reader-size",
