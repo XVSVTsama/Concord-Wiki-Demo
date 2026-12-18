@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: '23 18 * * *'
 
 permissions:
   contents: read
@@ -75,44 +73,3 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-      # Notify IndexNow (Bing/Yandex) about all sitemap URLs after a push deploy;
-      # scheduled rebuilds skip this to avoid repeated submissions.
-      - name: Submit URLs to IndexNow
-        if: github.event_name == 'push'
-        continue-on-error: true
-        run: |
-          python3 - <<'PYEOF'
-          import json, time, urllib.request
-          from urllib.error import URLError
-          from xml.etree import ElementTree
-          HOST = 'concord-wiki.xvsvt.dynv6.net'
-          KEY = '749cb90997bfc7d1d02c8e69b733bcc8'
-          urls = []
-          namespace = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
-          for attempt in range(8):
-              try:
-                  req = urllib.request.Request(f'https://{HOST}/sitemap.xml',
-                                               headers={'User-Agent': 'concord-wiki-indexnow'})
-                  with urllib.request.urlopen(req, timeout=30) as response:
-                      sitemap = ElementTree.fromstring(response.read())
-                  urls = [node.text for node in sitemap.iter(namespace + 'loc') if node.text]
-                  if urls:
-                      break
-              except (OSError, URLError, ElementTree.ParseError, ValueError) as exc:
-                  print('sitemap fetch failed:', exc)
-              if attempt < 7:
-                  time.sleep(15)
-          if not urls:
-              print('No sitemap URLs fetched; skipping IndexNow submission')
-              raise SystemExit(0)
-          payload = json.dumps({
-              'host': HOST,
-              'key': KEY,
-              'keyLocation': f'https://{HOST}/{KEY}.txt',
-              'urlList': urls,
-          }).encode()
-          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=payload,
-                                       headers={'Content-Type': 'application/json; charset=utf-8'})
-          with urllib.request.urlopen(req, timeout=30) as resp:
-              print('IndexNow response:', resp.status, 'URLs submitted:', len(urls))
-          PYEOF
