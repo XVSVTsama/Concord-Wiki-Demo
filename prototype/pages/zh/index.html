@@ -11,23 +11,36 @@
     </div>
     <div class="hero-meta"><span>RUST CORE</span><span aria-hidden="true">/</span><span>CLASH FORMAT</span><span aria-hidden="true">/</span><span>三语手册</span></div>
   </div>
-  <div class="hero-art" data-trace="component" data-trace-title="NORTH / 路由示意" data-trace-detail="首页网络示意图，连接入站、代理与 tailnet。">
-    <svg viewBox="0 0 560 400" role="img" aria-labelledby="hero-art-title hero-art-desc" xmlns="http://www.w3.org/2000/svg">
-      <title id="hero-art-title">Concord 路由示意</title>
-      <desc id="hero-art-desc">中央 Concord 节点连接入站流量、代理路径与 tailnet。</desc>
-      <defs><linearGradient id="route-brass-zh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7a267"/><stop offset="1" stop-color="#806137"/></linearGradient></defs>
-      <path d="M70 86H238M322 86h168M70 314h168M322 314h168M280 40v94M280 266v94" fill="none" stroke="url(#route-brass-zh)" stroke-width="1.5" stroke-dasharray="5 8" opacity=".72"/>
-      <path d="M70 86c52 0 74 46 128 46h82c54 0 76-46 140-46M70 314c54 0 75-46 128-46h82c53 0 76 46 140 46" fill="none" stroke="#d9c29a" stroke-width="2" opacity=".86"/>
-      <rect x="238" y="134" width="84" height="132" rx="3" fill="#1d1e1a" stroke="#b99962" stroke-width="2"/>
-      <path d="M256 169h48M256 188h29M256 207h48M256 226h35" stroke="#d9c29a" stroke-width="2" stroke-linecap="round" opacity=".9"/>
-      <circle cx="70" cy="86" r="8" fill="#b99962"/><circle cx="490" cy="86" r="8" fill="#b99962"/><circle cx="70" cy="314" r="8" fill="#b99962"/><circle cx="490" cy="314" r="8" fill="#b99962"/>
-      <circle cx="280" cy="134" r="4" fill="#f2e6cb"/><circle cx="280" cy="266" r="4" fill="#f2e6cb"/>
-      <text x="42" y="62" fill="#d9c29a" font-size="12" font-family="monospace" letter-spacing="2">INBOUND</text>
-      <text x="407" y="62" fill="#d9c29a" font-size="12" font-family="monospace" letter-spacing="2">PROXY</text>
-      <text x="42" y="347" fill="#d9c29a" font-size="12" font-family="monospace" letter-spacing="2">MESH</text>
-      <text x="408" y="347" fill="#d9c29a" font-size="12" font-family="monospace" letter-spacing="2">ROUTE</text>
-      <text x="280" y="288" text-anchor="middle" fill="#f2e6cb" font-size="11" font-family="monospace" letter-spacing="2">CONCORD</text>
-    </svg>
+  <div class="hero-visual">
+    <div class="hero-art" data-version="m1-re3" data-trace="component" data-trace-title="NORTH / Kernel solar system" data-trace-detail="Randomly selected M1–M4 RE3 interactive kernel diagram.">
+      <canvas id="scene" tabindex="0" role="img" aria-label="Concord 内核太阳系示意。拖动环绕，双指缩放，点击行星或顶部原点条切换缩放原点，点击空白触发 MITM 拦截。"></canvas>
+      <header class="art-head">
+        <div class="art-top">
+          <h2>Concord</h2>
+          <div class="art-meta"><strong>Signal Monitor</strong><em data-north-hero-tag>m1–m4 / re3</em></div>
+        </div>
+        <nav class="origin-bar" aria-label="切换缩放原点">
+          <button type="button" data-origin="0" aria-pressed="false">SUN</button>
+          <button type="button" data-origin="1" aria-pressed="false">DNS</button>
+          <button type="button" data-origin="2" aria-pressed="false">SNIFF</button>
+          <button type="button" data-origin="3" aria-pressed="false">MITM</button>
+          <button type="button" data-origin="4" aria-pressed="false">RULES</button>
+          <button type="button" data-origin="5" aria-pressed="false">SCRIPT</button>
+          <button type="button" data-origin="6" aria-pressed="false">CLIENT</button>
+        </nav>
+      </header>
+      <footer class="art-foot">
+        <span class="art-live"><i aria-hidden="true"></i>MITM ACTIVE</span>
+        <span class="art-hint">DRAG · PINCH · TAP</span>
+      </footer>
+    </div>
+    <div class="hero-kernel-caption">
+      <span class="hero-kernel-note"><b>随机展示</b> M1–M4 · 每次打开随机一种视觉方向 · <span class="hero-kernel-tag" data-north-hero-tag>m1–m4 / re3</span></span>
+      <span class="hero-kernel-actions">
+        <button type="button" data-north-hero-reroll>换一种</button>
+        <a href="hero-m-re3.html">四版说明 <span aria-hidden="true">↗</span></a>
+      </span>
+    </div>
   </div>
 </section>
 <section class="callout home-notice" aria-labelledby="notice-title">
