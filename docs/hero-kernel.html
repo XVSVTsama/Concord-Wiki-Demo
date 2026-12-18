@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NORTH — 首页示意图 · 内核星场</title>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #171815; --bg-elevated: #1e1f1b; --panel: #22231e; --fg: #f1eee7;
+  --soft: #b8b2a5; --muted: #9b9588; --gold: #a38350; --gold-bright: #c6a56e;
+  --edge: rgba(241, 238, 231, 0.13); --edge-strong: rgba(241, 238, 231, 0.25);
+  --serif: "Playfair Display", "Noto Serif SC", "Noto Serif", Georgia, serif;
+  --sans: "DM Sans", "Noto Sans SC", "Noto Sans", sans-serif;
+  --mono: "DM Mono", monospace;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eeebe3; --bg-elevated: #f6f3eb; --fg: #292a24; --soft: #5e5c52;
+  --muted: #6c675b; --gold: #896a3b; --gold-bright: #806137;
+  --edge: rgba(66, 57, 40, 0.18); --edge-strong: rgba(66, 57, 40, 0.32);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.7 var(--sans); -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+button, a, summary, label { touch-action: manipulation; }
+button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 4px; }
+.page { max-width: 1000px; margin: 0 auto; padding: clamp(24px, 4.5vw, 56px) clamp(18px, 4.5vw, 56px) 80px; }
+.masthead { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; border-bottom: 1px solid var(--edge); padding-bottom: 24px; margin-bottom: 30px; }
+.eyebrow { font: 10px/1.8 var(--mono); letter-spacing: .16em; color: var(--gold-bright); margin: 0 0 10px; text-transform: uppercase; }
+h1 { font: 400 clamp(32px, 5vw, 52px)/1.08 var(--serif); margin: 0 0 12px; }
+h1 em { font-style: italic; color: var(--gold-bright); }
+.lead { color: var(--soft); max-width: 62ch; margin: 0; }
+.theme-toggle { border: 1px solid var(--edge-strong); background: transparent; color: var(--fg); font: 10px/1 var(--mono); letter-spacing: .12em; padding: 11px 14px; cursor: pointer; white-space: nowrap; }
+.stage { margin-top: 8px; }
+.hero-art {
+  position: relative; width: 100%; max-width: 720px; margin: 0 auto;
+  border: 1px solid var(--edge);
+  background: radial-gradient(ellipse at 50% 52%, rgba(163, 131, 80, .15), transparent 62%), var(--bg-elevated);
+  aspect-ratio: 1 / 1.04; overflow: hidden; isolation: isolate;
+}
+[data-theme="light"] .hero-art { background: radial-gradient(ellipse at 50% 52%, rgba(137, 106, 59, .12), transparent 62%), var(--bg-elevated); }
+.hero-art::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 90px 10px rgba(0, 0, 0, .38); z-index: 1; }
+[data-theme="light"] .hero-art::after { box-shadow: inset 0 0 80px 4px rgba(137, 106, 59, .16); }
+#kernel-scene {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  cursor: grab; touch-action: pan-y; z-index: 0;
+  user-select: none; -webkit-user-select: none;
+}
+#kernel-scene:active { cursor: grabbing; }
+#kernel-scene:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: -4px; }
+.art-head, .art-foot {
+  position: absolute; left: clamp(16px, 4.4%, 28px); right: clamp(16px, 4.4%, 28px);
+  display: flex; justify-content: space-between; z-index: 2; pointer-events: none;
+}
+.art-head { top: clamp(16px, 4%, 26px); align-items: flex-start; padding-bottom: 10px; border-bottom: 1px solid var(--edge); }
+.art-head h2 { font: 400 clamp(22px, 3.4vw, 30px)/1 var(--serif); margin: 0; letter-spacing: .01em; }
+.art-meta { text-align: right; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+.art-meta strong { font: 500 9px/1 var(--mono); letter-spacing: .17em; color: var(--gold-bright); text-transform: uppercase; }
+.art-meta em { font-family: var(--serif); font-style: italic; font-size: clamp(10px, 1.5vw, 12px); color: var(--muted); }
+.art-foot {
+  bottom: clamp(14px, 3.4%, 22px); align-items: center;
+  font: 9px/1.4 var(--mono); letter-spacing: .14em; color: var(--muted);
+  text-transform: uppercase; gap: 12px;
+}
+.art-live { display: inline-flex; align-items: center; gap: 8px; color: var(--gold-bright); white-space: nowrap; }
+.art-live i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--gold-bright); position: relative; display: inline-block; }
+.art-live i::after { content: ""; position: absolute; inset: 1.5px; border-radius: 50%; background: var(--gold-bright); opacity: var(--live, .9); }
+.art-hint { white-space: nowrap; }
+.under { max-width: 720px; margin: 18px auto 0; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.under b { color: var(--soft); font-weight: 500; }
+@media (max-width: 520px) {
+  .masthead { flex-direction: column; }
+  .art-head h2 { font-size: 22px; }
+  .art-hint { letter-spacing: .08em; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <div>
+      <p class="eyebrow">NORTH / Hero Art 04 — Kernel Field</p>
+      <h1>内核星场 <em>MITM 拦截可视化</em></h1>
+      <p class="lead">以 04 的仪表版面为骨架，用三维轨道、太阳系式倾角、夸克簇与不断流入的加密流，表现 Concord 内核在高密度流量下的拦截与处理。</p>
+    </div>
+    <button class="theme-toggle" type="button" id="theme-toggle">深 / 浅色切换</button>
+  </header>
+  <section class="stage" aria-label="交互示意图预览">
+    <div class="hero-art" id="hero-art">
+      <canvas id="kernel-scene" tabindex="0" role="img" aria-label="Concord 内核星场：三维轨道、粒子与 MITM 拦截层。拖动旋转视角，点击或轻触触发一次 TLS 拦截。"></canvas>
+      <header class="art-head">
+        <h2>Concord</h2>
+        <div class="art-meta"><strong>Signal Monitor</strong><em>rust core / mitm</em></div>
+      </header>
+      <footer class="art-foot">
+        <span class="art-live"><i aria-hidden="true"></i>MITM ACTIVE</span>
+        <span class="art-hint">DRAG · ORBIT — TAP · INTERCEPT</span>
+      </footer>
+    </div>
+    <p class="under">
+      <span><b>拖动</b> 环绕观察三维星场（移动端可横向滑动，纵向仍可滚动页面）。</span>
+      <span><b>点击 / 轻触</b> 触发一次 MITM 拦截脉冲。</span>
+      <span><b>键盘</b> 方向键旋转，空格触发拦截。</span>
+    </p>
+  </section>
+</main>
+<script src="assets/hero-kernel.js"></script>
+<script>
+  (function () {
+    var rb = document.getElementById("theme-toggle");
+    if (rb) rb.addEventListener("click", function () {
+      var root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    });
+  })();
+</script>
+</body>
+</html>
