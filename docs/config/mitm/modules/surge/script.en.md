@@ -1,6 +1,6 @@
 # Scripts {#script}
 
-Each line in `[Script]` declares a JavaScript script. Scripts can be triggered by HTTP requests/responses, rules, DNS, system events, timers or manual invocation.
+Each line of `[Script]` corresponds to one JavaScript script definition; its trigger source may be an HTTP request or response, a rule match, a DNS query, a system event, a scheduled task, or manual execution.
 
 ```text
 [Script]
@@ -10,28 +10,28 @@ pick = type=rule,script-path=pick.js
 resolve = type=dns,script-path=resolve.js
 ```
 
-The declaration format is `name = comma-separated key=value`; `script-path` is required: an HTTP(S) URL is downloaded and cached as a remote script, and any other value must be an attachment key in this module's `attachments`; when the attachment is missing the script line is ignored.
+Declarations take the form `name = key=value,...`, with multiple parameters separated by commas. `script-path` cannot be omitted: if the value is an HTTP(S) URL, it is downloaded and cached as a remote script; otherwise it must correspond to an attachment key in this module's `attachments`, and when the attachment is missing the entire script line is discarded.
 
 ## Script types {#types}
 
 | `type` | Trigger | Required parameters |
 | --- | --- | --- |
-| `http-request` | Before the request is forwarded | `pattern` |
-| `http-response` | Before the response is returned | `pattern` |
-| `rule` | Referenced by a `SCRIPT` rule | none |
-| `dns` | Referenced by `script:<name>` in `[Host]` | none |
-| `event` | System event | `event-name` |
-| `cron` | Scheduled run | `cronexp` |
-| `generic` | Manual run, shortcut or panel invocation | none |
+| `http-request` | Before the request is forwarded upstream | `pattern` |
+| `http-response` | Before the response is returned to the client | `pattern` |
+| `rule` | Called by reference from a `SCRIPT` rule | none |
+| `dns` | Called by `script:<name>` in `[Host]` | none |
+| `event` | When a specific system event occurs | `event-name` |
+| `cron` | Runs on a schedule according to a time expression | `cronexp` |
+| `generic` | Manual trigger, shortcut or panel invocation | none |
 
 ## Common parameters {#parameters}
 
-- `pattern`: regex matching the request URL for HTTP scripts. At most one matching request script and one matching response script run per request.
-- `requires-body=true`: buffers the complete request or response body, allowing the script to read and replace the body.
-- `max-size=<bytes>`: limits the body size for `requires-body`.
-- `timeout=<seconds>`: maximum script execution time, default 5 seconds.
-- `argument=<text>` / `argument-json=<JSON>`: provides `$argument` to the script.
-- `binary-body-mode=true`: provides `body` in binary form; `full-header-mode=true`: provides `headers` as an array of entries.
-- `enable=false` / `enabled=false`: does not run the line.
+- `pattern`: the regular expression an HTTP script uses to match the request URL. At most one matching request script and one matching response script run per request.
+- `requires-body=true`: buffers the complete request or response body first so that the script can read and rewrite it.
+- `max-size=<bytes>`: sets an upper size limit for a body for which `requires-body` is enabled.
+- `timeout=<seconds>`: the maximum time limit for the script to run; defaults to 5 seconds.
+- `argument=<text>` / `argument-json=<JSON>`: passes the content to the script as `$argument`.
+- `binary-body-mode=true`: passes `body` to the script in binary form; `full-header-mode=true`: passes `headers` to the script as an array of entries.
+- `enable=false` / `enabled=false`: disables the line so the corresponding script is not executed.
 
-HTTP body scripts buffer the complete body; enable `requires-body` only when needed. `event-name` for `event` accepts only `network-changed`, `engine-started` and `profile-reloaded`; `notification` is refused. `script-update-interval`, `engine` and `debug` are not read and have no effect when written.
+HTTP scripts that need to read or rewrite bodies buffer the entire body, so enable `requires-body` only when necessary. For `event` scripts, `event-name` supports only the three values `network-changed`, `engine-started` and `profile-reloaded`; names such as `notification` are refused. In addition, `script-update-interval`, `engine` and `debug` are not parsed, and writing them has no effect.

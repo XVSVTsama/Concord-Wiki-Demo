@@ -12,15 +12,15 @@ mitm:
     max-sessions: 0
 ```
 
-映射，默认为空，字段为 MITM 的资源上限。各平台缺省相同。
+该字段是映射，默认不写；用于调整 MITM 的资源用量上限。所有平台使用同一组默认值。
 
 ### 正数 {#limits-positive}
 
-为正数的字段覆盖缺省值。
+填写正数时，以该数值覆盖对应的默认上限。
 
 ### 零或负数 {#limits-non-positive}
 
-写零或负数则保持缺省。
+填写 `0` 或负数不会生效，仍采用默认上限。
 
 ### 脚本固定上限 {#limits-script-fixed}
 
@@ -30,7 +30,7 @@ mitm:
 $persistentStore.write(value, key)
 ```
 
-总量上限 8 MiB。单值上限 4 MiB。
+所有键值合计最多占用 8 MiB，单个值最大 4 MiB。
 
 #### console.log {#limits-console-log}
 
@@ -38,7 +38,7 @@ $persistentStore.write(value, key)
 console.log(message)
 ```
 
-为手动运行保留至多 200 行。
+手动执行脚本时，最多留存 200 行控制台输出。
 
 #### $httpClient {#limits-http-client}
 
@@ -46,7 +46,7 @@ console.log(message)
 $httpClient.get(url, callback)
 ```
 
-至多跟随 20 次重定向。`timeout` 缺省 5 秒，小于 300 按秒计、300 及以上按毫秒计。
+单次请求最多跟随 20 次重定向。`timeout` 默认 5 秒；数值小于 300 时单位是秒，大于等于 300 时单位是毫秒。
 
 ### script-concurrency {#script-concurrency}
 
@@ -54,7 +54,7 @@ $httpClient.get(url, callback)
 script-concurrency: 4
 ```
 
-同时运行的脚本数上限，HTTP、任务与钩子脚本合计计数。默认 `4`。
+引擎范围内允许同时运行的脚本数，默认 `4`。HTTP 脚本、任务类脚本以及规则和 DNS 等钩子脚本共同占用这些名额。
 
 ### max-body-size {#max-body-size}
 
@@ -62,7 +62,7 @@ script-concurrency: 4
 max-body-size: 10485760
 ```
 
-正文处理上限（字节）。默认 `10 MiB`。
+默认情况下单个正文的读取上限（字节），默认 `10 MiB`；脚本未单独设置 `max-size` 时也使用这个值。
 
 ### body-buffer {#body-buffer}
 
@@ -70,11 +70,11 @@ max-body-size: 10485760
 body-buffer: 83886080
 ```
 
-请求与响应正文合计的缓冲上限。正数值低于 `max-body-size` 时按 `max-body-size` 取值。默认 `80 MiB`。脚本返回并随消息发送的正文（含直接应答）在发送前也计入此缓冲；空间不足时本次运行按失败处理，消息按原样发出，请求脚本原本要直接应答的请求改为发往上游。
+请求正文与响应正文共享的缓冲额度。默认 `80 MiB`；若填写的正数小于 `max-body-size`，实际按 `max-body-size` 计算。脚本通过 `$done` 返回并随消息发送的正文（包括直接构造的应答）在发出前同样占用这份额度；额度不足时该次脚本运行被判为失败，消息沿用原内容发送，原本准备由请求脚本直接应答的请求则继续发往上游。
 
 #### 未写 body-buffer {#body-buffer-unset}
 
-上限为 `2 × script-concurrency × max-body-size`。且不小于 `max-body-size`。
+未显式配置时，额度取 `2 × script-concurrency × max-body-size`，且结果不会低于 `max-body-size`。
 
 ### script-memory {#script-memory}
 
@@ -82,15 +82,15 @@ body-buffer: 83886080
 script-memory: 503316480
 ```
 
-脚本内存总量上限。默认 `480 MiB`。配置值必须不小于 `script-concurrency`，否则配置被拒。
+全部并发脚本共享的 QuickJS 堆内存上限，默认 `480 MiB`。配置值若小于 `script-concurrency`，配置会被拒绝。
 
 #### 每个并发脚本 {#script-memory-per-script}
 
-每个并发脚本的上限为总量除以 `script-concurrency`。
+每个并发槽位可分得的上限等于总量除以 `script-concurrency`。
 
 #### 未写 script-memory {#script-memory-unset}
 
-上限为 `12 × script-concurrency × max-body-size`。
+未显式配置时，总量取 `12 × script-concurrency × max-body-size`。
 
 ### capture-entries {#capture-entries}
 
@@ -98,7 +98,7 @@ script-memory: 503316480
 capture-entries: 2000
 ```
 
-保留的 HTTP 捕获记录数上限。默认 `2000`。
+保留的 HTTP 捕获条目数量上限，默认 `2000`。
 
 ### capture-bytes {#capture-bytes}
 
@@ -106,7 +106,7 @@ capture-entries: 2000
 capture-bytes: 67108864
 ```
 
-捕获正文字节上限。默认 `64 MiB`。
+捕获内容中正文字节的总额上限，默认 `64 MiB`。
 
 ### certificate-cache {#certificate-cache}
 
@@ -114,7 +114,7 @@ capture-bytes: 67108864
 certificate-cache: 1024
 ```
 
-缓存的叶子证书数量上限。默认 `1024`。
+缓存已签发叶子证书的数量上限，默认 `1024`。
 
 ### max-sessions {#max-sessions}
 
@@ -122,4 +122,4 @@ certificate-cache: 1024
 max-sessions: 0
 ```
 
-并发解密 TLS 会话上限。默认 `0`（不限）。
+同时保持解密状态的 TLS 会话上限，默认 `0`，表示不限制。

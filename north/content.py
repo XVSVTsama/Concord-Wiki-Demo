@@ -1,22 +1,21 @@
-"""Standalone NORTH build hooks for the Concord documentation prototype."""
+"""Content pipeline: HTML processing, navigation context and search indexing."""
 from __future__ import annotations
 
 import html
-import json
 import math
 import posixpath
 import re
 import subprocess
-from datetime import date, datetime, timezone
+import unicodedata
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urljoin, urlsplit, urlunsplit
-import unicodedata
 
 import jieba
-from mkdocs.plugins import event_priority
-from mkdocs.utils import get_relative_url
-from mkdocs.structure.toc import AnchorLink, TableOfContents
+
+from .reading import promote_residual_title
+from .urls import get_relative_url
 
 LANGUAGES = ("zh", "en", "ru")
 LANGUAGE_LABELS = {"zh": "简体中文", "en": "English", "ru": "Русский"}
@@ -24,11 +23,6 @@ SECTIONS = {
     "zh": {"01": "简介", "02": "手册", "03": "配置"},
     "en": {"01": "Introduction", "02": "Handbook", "03": "Configuration"},
     "ru": {"01": "Введение", "02": "Руководство", "03": "Конфигурация"},
-}
-PROTOTYPES = {
-    "index.md",
-    "config/general.md",
-    "config/mitm/modules/surge/script.md",
 }
 ICON_SHORTCODE = re.compile(r":(?:material|octicons|fontawesome|simple)-[A-Za-z0-9-]+(?:@[0-9]+)?:")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
@@ -39,8 +33,6 @@ MD_LINK_ATTR = re.compile(r"(?P<prefix>\b(?P<name>href|data-doc)\s*=\s*)(?P<quot
 HEADING = re.compile(r"^h([1-4])$", re.I)
 HEADING_TAG = re.compile(r"<h([1-4])\b([^>]*)>(.*?)</h[1-4]\s*>", re.I | re.S)
 ID_ATTR = re.compile(r"\bid=([\x22\x27])(.*?)\1", re.I | re.S)
-_SEARCH_DOCS: dict[str, dict] = {}
-_PAGE_DATES: dict[str, str] = {}
 MONTHS = {
     "en": ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"),
     "ru": ("января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"),
@@ -186,10 +178,6 @@ def _strip_icon_shortcodes(markdown: str) -> str:
     return "\n".join(output)
 
 
-def on_page_markdown(markdown, page, config, files):
-    return _strip_icon_shortcodes(markdown)
-
-
 def _strip_concord_markers(content: str) -> str:
     content = CONCORD_BADGE.sub("", content)
     def clean_classes(match):
@@ -233,14 +221,15 @@ OVERVIEW_TOPICS = {
 
 
 def _build_toc(headings, logical: str, lang: str):
+    from .model import TocItem
     roots = []
-    stack: list[AnchorLink] = []
+    stack = []
     for heading in headings:
         title = heading.get("title", "")
         anchor = heading.get("id", "")
         if not title or not anchor or int(heading["level"]) == 1:
             continue
-        link = AnchorLink(title, anchor, int(heading["level"]))
+        link = TocItem(title, anchor, int(heading["level"]))
         link.label = title
         if logical == "config/index.md" and link.level == 3:
             first_field = re.match(r"[a-zA-Z][a-zA-Z0-9-]*", title)
@@ -254,12 +243,12 @@ def _build_toc(headings, logical: str, lang: str):
         else:
             roots.append(link)
         stack.append(link)
-    return TableOfContents(roots)
+    return roots
 
 
-def _restore_source_heading_ids(fragment: str, page) -> str:
+def _restore_source_heading_ids(fragment: str, toc_items) -> str:
     source_ids = {}
-    for item in _flatten_toc(getattr(page, "toc", [])):
+    for item in _flatten_toc(toc_items):
         anchor = getattr(item, "id", "")
         title = _title_key(_plain(getattr(item, "title", "")))
         if anchor and title:
@@ -276,8 +265,8 @@ def _restore_source_heading_ids(fragment: str, page) -> str:
         used[title] = index + 1
         anchor = html.escape(candidates[index], quote=True)
         attrs = ID_ATTR.sub("", match.group(2))
-        attrs = f"{attrs} id=\"{anchor}\""
-        return f"<h{match.group(1)}{attrs}>{match.group(3)}</h{match.group(1)}>"
+        attrs = attrs + " id=\"" + anchor + "\""
+        return "<h" + match.group(1) + attrs + ">" + match.group(3) + "</h" + match.group(1) + ">"
     return HEADING_TAG.sub(restore, fragment)
 
 
@@ -319,7 +308,7 @@ def _promote_duplicate_page_title(content: str, page, headings: list[dict], logi
     def demote(match):
         if match.group(1) != "1":
             return match.group(0)
-        return f"<h2{match.group(2)}>{match.group(3)}</h2>"
+        return "<h2" + match.group(2) + ">" + match.group(3) + "</h2>"
 
     return HEADING_TAG.sub(demote, content)
 
@@ -375,10 +364,7 @@ def _find_target_file(page_file, logical: str, lang: str, files):
     if _logical_uri(page_file) == logical and _locale(page_file) == lang:
         return page_file
     if files is not None:
-        try:
-            candidates = files.documentation_pages()
-        except AttributeError:
-            candidates = files
+        candidates = files.values() if isinstance(files, dict) else files
         for candidate in candidates:
             if _logical_uri(candidate) == logical and _locale(candidate) == lang:
                 return candidate
@@ -417,18 +403,8 @@ def _rewrite_local_markdown_links(content: str, page, files, lang: str, logical:
         new_value = _resolve_md_url(value, page.file, logical, lang, files, name == "data-doc", page.url)
         escaped = html.escape(new_value, quote=True).replace("&#x27;", "&#39;")
         quote = match.group("quote")
-        return f"{match.group('prefix')}{quote}{escaped}{quote}"
+        return match.group("prefix") + quote + escaped + quote
     return MD_LINK_ATTR.sub(replace, content)
-
-
-def _prototype_content(page, logical: str, lang: str) -> str | None:
-    if logical not in PROTOTYPES:
-        return None
-    relative = PurePosixPath(logical).with_suffix(".html")
-    source = Path(__file__).resolve().parent / "pages" / lang / Path(*relative.parts)
-    if not source.is_file():
-        return None
-    return source.read_text(encoding="utf-8")
 
 
 def _reading_time(text: str, lang: str) -> int:
@@ -452,118 +428,6 @@ def _search_terms(text: str, lang: str) -> list[str]:
             seen.add(token)
             result.append(token)
     return result
-
-
-def _page_record(page, content: str, logical: str, lang: str) -> None:
-    parsed = _parse_content(content)
-    title = _plain(getattr(page, "title", None)) or next((item["title"] for item in parsed.headings if item.get("title")), logical)
-    text = parsed.text
-    route = _route(getattr(page, "url", None)) or "index.html"
-    location = route
-    _SEARCH_DOCS[location] = {"title": title, "text": text, "location": location, "lang": lang, "terms": _search_terms(title + " " + text, lang)}
-    for heading in parsed.headings:
-        if not heading.get("id") or not heading.get("title"):
-            continue
-        heading_location = f"{route}#{heading['id']}"
-        heading_text = heading.get("text") or heading["title"]
-        _SEARCH_DOCS[heading_location] = {"title": heading["title"], "text": heading_text, "location": heading_location, "lang": lang, "terms": _search_terms(heading["title"] + " " + heading_text, lang)}
-
-
-def _project_root(config) -> Path:
-    return Path(getattr(config, "config_file_path", Path(__file__).resolve().parent.parent)).resolve().parent
-
-
-def _collect_page_dates(config) -> dict[str, str]:
-    """Map each documentation source file to its most recent author date."""
-    try:
-        result = subprocess.run(
-            [
-                "git", "-C", str(_project_root(config)), "-c", "core.quotepath=false",
-                "log", "--pretty=format:\x1e%as", "--name-only", "--no-renames",
-                "--", "docs", "prototype/pages",
-            ],
-            check=True, capture_output=True, text=True, encoding="utf-8",
-            errors="replace", timeout=60,
-        )
-    except (OSError, subprocess.SubprocessError):
-        return {}
-    dates: dict[str, str] = {}
-    current = ""
-    for line in result.stdout.split("\n"):
-        if not line:
-            continue
-        if line.startswith("\x1e"):
-            value = line[1:].strip()
-            current = value if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) else ""
-            continue
-        if current:
-            dates.setdefault(line, current)
-    return dates
-
-
-def _source_paths(page, config, logical: str, lang: str) -> list[str]:
-    root = _project_root(config)
-    paths: list[str] = []
-    source = getattr(page.file, "abs_src_path", None)
-    if not source:
-        source = posixpath.join(str(config.docs_dir), str(getattr(page.file, "src_uri", "")))
-    try:
-        paths.append(Path(source).resolve().relative_to(root).as_posix())
-    except (OSError, ValueError):
-        pass
-    if logical in PROTOTYPES:
-        relative = PurePosixPath(logical).with_suffix(".html")
-        prototype = root / "prototype" / "pages" / lang / Path(*relative.parts)
-        if prototype.is_file():
-            paths.append(prototype.relative_to(root).as_posix())
-    return paths
-
-
-def _updated_info(page, config, logical: str, lang: str) -> dict | None:
-    paths = _source_paths(page, config, logical, lang)
-    stamps = [(path, _PAGE_DATES[path]) for path in paths if path in _PAGE_DATES]
-    if not stamps:
-        return None
-    value = max(stamp for _, stamp in stamps)
-    try:
-        day = date.fromisoformat(value)
-    except ValueError:
-        return None
-    if lang == "zh":
-        display = f"{day.year}年{day.month}月{day.day}日"
-        label = "更新于"
-        title = f"本页最后更新于 {display}"
-    elif lang == "ru":
-        display = f"{day.day} {MONTHS['ru'][day.month - 1]} {day.year} г."
-        label = "Обновлено"
-        title = f"Страница обновлена {display}"
-    else:
-        display = f"{MONTHS['en'][day.month - 1]} {day.day}, {day.year}"
-        label = "Updated"
-        title = f"Page last updated {display}"
-    return {"iso": value, "display": display, "label": label, "title": title}
-
-
-def on_pre_build(config):
-    _PAGE_DATES.clear()
-    _PAGE_DATES.update(_collect_page_dates(config))
-
-
-def on_page_content(content, page, config, files):
-    logical = _logical_uri(page.file)
-    lang = _locale(page.file)
-    fragment = _prototype_content(page, logical, lang)
-    if fragment is not None:
-        content = _restore_source_heading_ids(fragment, page)
-    content = _strip_concord_markers(content)
-    content = _rewrite_local_markdown_links(content, page, files, lang, logical)
-    content = _strip_link_directory_sections(content)
-    parsed = _parse_content(content)
-    content = _promote_duplicate_page_title(content, page, parsed.headings, logical)
-    parsed = _parse_content(content)
-    page.toc = _build_toc(parsed.headings, logical, lang)
-    _page_record(page, content, logical, lang)
-    return content
 
 
 def _nav_items(navigation):
@@ -669,69 +533,184 @@ def _find_breadcrumbs(navigation, page) -> list[dict]:
     return walk(_nav_items(navigation), []) or []
 
 
+class ContentProcessor:
+    def __init__(self, config) -> None:
+        self.config = config
+        self.project_root = config.project_root
+        self.prototype_root = config.prototype_pages_root
+        self.prototypes = set(config.prototype_pages)
+        self.page_dates: dict[str, str] = {}
+        self.search_docs: dict[str, dict] = {}
 
+    def prepare_dates(self) -> None:
+        self.page_dates = self._collect_page_dates()
 
+    def _prototype_content(self, logical: str, lang: str) -> str | None:
+        if logical not in self.prototypes:
+            return None
+        relative = PurePosixPath(logical).with_suffix(".html")
+        source = self.prototype_root / lang / Path(*relative.parts)
+        if not source.is_file():
+            return None
+        return source.read_text(encoding="utf-8")
 
-def on_page_context(context, page, config, nav):
-    logical = _logical_uri(page.file)
-    lang = _locale(page.file, context)
-    number, section = _section(logical, lang)
-    pagination = _leaf_sibling_pagination(nav, page)
-    previous_page, next_page = pagination["previous"], pagination["next"]
-    root = _site_root(config)
-    alternates = getattr(page.file, "alternates", {}) or {}
-    languages = []
-    for code in LANGUAGES:
-        target = alternates.get(code) if hasattr(alternates, "get") else None
-        if target is None and code == lang:
-            target = page.file
-        if target is None:
-            continue
-        route = _route(getattr(target, "url", None))
-        languages.append({"code": code, "label": LANGUAGE_LABELS[code], "url": route, "canonical_url": _canonical(root, route), "active": code == lang})
-    title = _plain(getattr(page, "title", None))
-    meta = getattr(page, "meta", {}) or {}
-    description = _plain(str(meta.get("description", ""))) if meta.get("description") else ""
-    if not description:
-        content = getattr(page, "content", "") or ""
+    def _collect_page_dates(self) -> dict[str, str]:
+        try:
+            docs_rel = self.config.docs_dir.resolve().relative_to(self.project_root).as_posix()
+        except ValueError:
+            docs_rel = "docs"
+        try:
+            proto_rel = self.prototype_root.resolve().relative_to(self.project_root).as_posix()
+        except ValueError:
+            proto_rel = "prototype/pages"
+        try:
+            result = subprocess.run(
+                [
+                    "git", "-C", str(self.project_root), "-c", "core.quotepath=false",
+                    "log", "--pretty=format:\x1e%as", "--name-only", "--no-renames",
+                    "--", docs_rel, proto_rel,
+                ],
+                check=True, capture_output=True, text=True, encoding="utf-8",
+                errors="replace", timeout=60,
+            )
+        except (OSError, subprocess.SubprocessError):
+            return {}
+        dates: dict[str, str] = {}
+        current = ""
+        for line in result.stdout.split("\n"):
+            if not line:
+                continue
+            if line.startswith("\x1e"):
+                value = line[1:].strip()
+                current = value if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) else ""
+                continue
+            if current:
+                dates.setdefault(line, current)
+        return dates
+
+    def _source_paths(self, page, logical: str, lang: str) -> list[str]:
+        root = self.project_root
+        paths: list[str] = []
+        source = getattr(page.file, "abs_src_path", None)
+        if not source:
+            source = posixpath.join(str(self.config.docs_dir), str(getattr(page.file, "src_uri", "")))
+        try:
+            paths.append(Path(source).resolve().relative_to(root).as_posix())
+        except (OSError, ValueError):
+            pass
+        if logical in self.prototypes:
+            relative = PurePosixPath(logical).with_suffix(".html")
+            prototype = self.prototype_root / lang / Path(*relative.parts)
+            if prototype.is_file():
+                try:
+                    paths.append(prototype.resolve().relative_to(root).as_posix())
+                except (OSError, ValueError):
+                    pass
+        return paths
+
+    def _updated_info(self, page, logical: str, lang: str) -> dict | None:
+        paths = self._source_paths(page, logical, lang)
+        stamps = [(path, self.page_dates[path]) for path in paths if path in self.page_dates]
+        if not stamps:
+            return None
+        value = max(stamp for _, stamp in stamps)
+        try:
+            day = date.fromisoformat(value)
+        except ValueError:
+            return None
+        if lang == "zh":
+            display = f"{day.year}年{day.month}月{day.day}日"
+            label = "更新于"
+            title = f"本页最后更新于 {display}"
+        elif lang == "ru":
+            display = f"{day.day} {MONTHS['ru'][day.month - 1]} {day.year} г."
+            label = "Обновлено"
+            title = f"Страница обновлена {display}"
+        else:
+            display = f"{MONTHS['en'][day.month - 1]} {day.day}, {day.year}"
+            label = "Updated"
+            title = f"Page last updated {display}"
+        return {"iso": value, "display": display, "label": label, "title": title}
+
+    def _record_page(self, page, content: str, logical: str, lang: str) -> None:
         parsed = _parse_content(content)
-        description = next((paragraph for paragraph in parsed.paragraphs if len(paragraph) > 20), parsed.text[:240])
-    description = description[:320].strip()
-    explicit_standfirst = _plain(str(meta.get("standfirst", ""))) if meta.get("standfirst") else ""
-    authored_html_pages = {"config/general.md", "config/mitm/modules/surge/script.md"}
-    standfirst = explicit_standfirst or ("" if logical in authored_html_pages else description)
-    route = _route(getattr(page, "url", None))
-    page.canonical_url = _canonical(root, route)
-    is_home = logical == "index.md"
-    context["north"] = {
-        "lang": lang,
-        "logical": logical,
-        "is_home": is_home,
-        "title": title,
-        "page_heading_id": getattr(page, "north_heading_id", ""),
-        "description": description,
-        "standfirst": standfirst,
-        "section": section,
-        "section_number": number,
-        "previous_page": previous_page,
-        "next_page": next_page,
-        "toc_count": sum(1 for _ in _flatten_toc(page.toc)),
-        "reading_time": _reading_time(_plain(getattr(page, "content", "") or ""), lang),
-        "languages": languages,
-        "breadcrumbs": _find_breadcrumbs(nav, page),
-        "stats": {"stars": None, "forks": None},
-        "prototype": logical in PROTOTYPES,
-        "updated": _updated_info(page, config, logical, lang),
-    }
-    return context
+        title = _plain(getattr(page, "title", None)) or next((item["title"] for item in parsed.headings if item.get("title")), logical)
+        text = parsed.text
+        route = _route(getattr(page, "url", None)) or "index.html"
+        location = route
+        self.search_docs[location] = {"title": title, "text": text, "location": location, "lang": lang, "terms": _search_terms(title + " " + text, lang)}
+        for heading in parsed.headings:
+            if not heading.get("id") or not heading.get("title"):
+                continue
+            heading_location = f"{route}#{heading['id']}"
+            heading_text = heading.get("text") or heading["title"]
+            self.search_docs[heading_location] = {"title": heading["title"], "text": heading_text, "location": heading_location, "lang": lang, "terms": _search_terms(heading["title"] + " " + heading_text, lang)}
 
+    def process_page(self, page, files, lang: str) -> str:
+        logical = _logical_uri(page.file)
+        fragment = self._prototype_content(logical, lang)
+        if fragment is not None:
+            content = _restore_source_heading_ids(fragment, page.toc)
+        else:
+            content = page.content
+        content = _strip_concord_markers(content)
+        content = _rewrite_local_markdown_links(content, page, files, lang, logical)
+        content = _strip_link_directory_sections(content)
+        parsed = _parse_content(content)
+        content = _promote_duplicate_page_title(content, page, parsed.headings, logical)
+        parsed = _parse_content(content)
+        page.toc = _build_toc(parsed.headings, logical, lang)
+        self._record_page(page, content, logical, lang)
+        page.content = content
+        promote_residual_title(page)
+        return page.content
 
-@event_priority(-200)
-def on_post_build(config):
-    root_dir = Path(getattr(config, "config_file_path", Path(__file__).resolve().parent.parent)).resolve().parent
-    output_dir = Path(str(getattr(config, "site_dir", "site")))
-    if not output_dir.is_absolute():
-        output_dir = root_dir / output_dir
-    output_dir.mkdir(parents=True, exist_ok=True)
-    payload = {"docs": sorted(_SEARCH_DOCS.values(), key=lambda item: (item["lang"], item["location"])), "generated": datetime.now(timezone.utc).isoformat()}
-    (output_dir / "reader-search.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    def north_context(self, page, nav, lang: str) -> dict:
+        logical = _logical_uri(page.file)
+        number, section = _section(logical, lang)
+        pagination = _leaf_sibling_pagination(nav, page)
+        previous_page, next_page = pagination["previous"], pagination["next"]
+        root = _site_root(self.config)
+        languages = []
+        for code in LANGUAGES:
+            target = page.file.alternates.get(code)
+            if target is None and code == lang:
+                target = page.file
+            if target is None:
+                continue
+            route = _route(getattr(target, "url", None))
+            languages.append({"code": code, "label": LANGUAGE_LABELS[code], "url": route, "canonical_url": _canonical(root, route), "active": code == lang})
+        title = _plain(getattr(page, "title", None))
+        meta = getattr(page, "meta", {}) or {}
+        description = _plain(str(meta.get("description", ""))) if meta.get("description") else ""
+        if not description:
+            content = getattr(page, "content", "") or ""
+            parsed = _parse_content(content)
+            description = next((paragraph for paragraph in parsed.paragraphs if len(paragraph) > 20), parsed.text[:240])
+        description = description[:320].strip()
+        explicit_standfirst = _plain(str(meta.get("standfirst", ""))) if meta.get("standfirst") else ""
+        authored_html_pages = {"config/general.md", "config/mitm/modules/surge/script.md"}
+        standfirst = explicit_standfirst or ("" if logical in authored_html_pages else description)
+        route = _route(getattr(page, "url", None))
+        page.canonical_url = _canonical(root, route)
+        is_home = logical == "index.md"
+        return {
+            "lang": lang,
+            "logical": logical,
+            "is_home": is_home,
+            "title": title,
+            "page_heading_id": getattr(page, "north_heading_id", ""),
+            "description": description,
+            "standfirst": standfirst,
+            "section": section,
+            "section_number": number,
+            "previous_page": previous_page,
+            "next_page": next_page,
+            "toc_count": sum(1 for _ in _flatten_toc(page.toc)),
+            "reading_time": _reading_time(_plain(getattr(page, "content", "") or ""), lang),
+            "languages": languages,
+            "breadcrumbs": _find_breadcrumbs(nav, page),
+            "stats": {"stars": None, "forks": None},
+            "prototype": logical in self.prototypes,
+            "updated": self._updated_info(page, logical, lang),
+        }

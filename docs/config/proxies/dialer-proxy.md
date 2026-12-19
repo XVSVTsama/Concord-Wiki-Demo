@@ -19,11 +19,11 @@ rules:
   - MATCH,ss1
 ```
 
-指定当前 `proxies` 通过 `dialer-proxy` 建立网络连接。值可以为[策略组](../proxy-groups/index.md)/[出站代理](../proxies/index.md)的 `name`。
+`dialer-proxy` 用来指定节点建立底层连接时借道哪个出口，取值为某个[策略组](../proxy-groups/index.md)或[出站代理](../proxies/index.md)的 `name`。
 
-上述示例中，ss1 通过 ss2 建立连接。
+示例里，`ss1` 的实际连接先由 `ss2` 承载。
 
-当通过 ss1 代理时，就组成了一条 `內核 ---ss1--> ss2包裝器 ===ss2==> ss2服務端 ---ss1--> ss1服務端 --> 目标` 的代理链
+访问经 ss1 转发时，链路会按如下方式串联：内核先按 ss1 的目标生成封装，再交由 ss2 包装器经 ss2 送达 ss2 服务端，由其转交 ss1 服务端并最终抵达目标。
 
 ## 常见实例
 
@@ -77,11 +77,11 @@ rules:
 
 ## 多跳链
 
-多跳链通过给后一跳节点设置 `dialer-proxy` 组成。
+要串起多跳代理链，只需在链路中靠后的节点上配置 `dialer-proxy`，让它经由前一跳拨号。
 
 ### 链中包含多个 select
 
-组成「先经 select1、再经 select2」的两跳链时，将第二跳节点定义到 proxy-provider 中。通过 override 给该 provider 中所有 proxy 设置 `dialer-proxy`，指向第一跳的组：
+若希望链路先经过 `select1`、再经过 `select2`，可把第二跳节点放进 `proxy-provider`，并用 `override` 统一为其中的节点设置 `dialer-proxy`，令其指向第一跳所在的策略组：
 
 ```{.yaml linenums="1"}
 proxies:
@@ -103,4 +103,4 @@ rules:
 ```
 
 !!! note
-    `hysteria2` 节点启用 `realm-opts` 时不能同时设置 `dialer-proxy`。
+    注意：`hysteria2` 若启用了 `realm-opts`，就不要再为它配置 `dialer-proxy`，两者无法并用。

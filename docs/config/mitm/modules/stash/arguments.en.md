@@ -1,6 +1,6 @@
 # Override parameters {#arguments}
 
-`arguments` declares fillable parameters for an override. Parameters take effect only in the current override and are not written into the final configuration; reference them in the override body as [`${args.region}`](#args-fill), and declaration order is the form's display order:
+`arguments` declares the parameters an override accepts and generates the parameter form from them. These declarations do not enter the final configuration; the override body references parameters through `${args.<parameter name>}`. The order in which parameters are written in the mapping is their display order in the form:
 
 ```yaml
 arguments:
@@ -26,7 +26,7 @@ arguments:
     type: select
 ```
 
-Values: `input`, `select`, `switch`, omitted meaning `input`. `input` is a text box, `select` a single-choice list, and `switch` a toggle; a switch value is boolean.
+Values: `input`, `select`, or `switch`; when omitted it is `input`. The three types correspond to a text box, a single-choice list, and a toggle, respectively; a switch's value is a boolean.
 
 ## title {#title}
 
@@ -34,7 +34,7 @@ Values: `input`, `select`, `switch`, omitted meaning `input`. `input` is a text 
     title: Region
 ```
 
-Type: string, omitted meaning empty; the argument's title, independent of the argument name, references writing the name and `title` taking no part in `${args.<name>}` matching.
+Type: string; empty when omitted. It is the parameter's display title, independent of the parameter name: body references use the parameter name, and `title` does not take part in resolving `${args.<name>}`.
 
 ## description {#description}
 
@@ -42,7 +42,7 @@ Type: string, omitted meaning empty; the argument's title, independent of the ar
     description: Region
 ```
 
-Type: string, omitted meaning empty; it changes neither the argument value nor reference matching.
+Type: string; empty when omitted. It is only for interface help and changes neither the parameter value nor reference matching.
 
 ## default {#default}
 
@@ -50,7 +50,7 @@ Type: string, omitted meaning empty; it changes neither the argument value nor r
     default: HK
 ```
 
-Type: any scalar (string, number, boolean), omitted meaning empty, or `false` under `type: switch`; the argument's value when none is chosen, a chosen value taking precedence.
+Type: a scalar such as a string, number, or boolean, stored as text after reading; when omitted it is an empty string, and with `type: switch` it is `false`. The default is used when the user provides no value; when a value is provided, the user's value takes precedence.
 
 ## options {#options}
 
@@ -61,7 +61,7 @@ Type: any scalar (string, number, boolean), omitted meaning empty, or `false` un
       - JP
 ```
 
-Type: list, empty when omitted; it gives the `type: select` options in option order, each item written as a scalar or `{value, label}`; for a mapping item only `value` is read, and `label` is not kept as an option value. When all options are integers the argument value is a number, of number type at whole-string references.
+Type: list; empty when omitted. It lists the choices of `type: select`; their written order is the display order. Each item may be a scalar or a `{value, label}` mapping; for a mapping item only `value` is used as the choice value, while `label` is only for display. When all choice values are integers, the parameter is treated as numeric, and whole-string references yield a number.
 
 ## value-type {#value-type}
 
@@ -69,11 +69,11 @@ Type: list, empty when omitted; it gives the `type: select` options in option or
     value-type: integer
 ```
 
-Values: `integer`; when omitted the argument value is a string (except a `select` whose `options` are all integers). `value-type: integer` makes the argument value accept any JSON Number—a number at whole-string references and the number's text inside a string—without checking that it is an integer.
+Values: `integer`. When unset, the parameter value is treated as a string, except for a `select` whose options are all integers. When set to `integer`, the parameter value is parsed as a JSON Number: a whole-string reference yields a number, and a reference embedded in text is written as the number's text form; parsing only requires a JSON number, not necessarily an integer.
 
 ## ${args.region} {#args-fill}
 
-`${args.<name>}` may appear only in values of the override body, not in key names, display fields or parameter declarations. References recursively fill strings in mappings and lists; user-provided content is not expanded again. A reference ends as the chosen value, or the declared `default` when none is chosen, and one string may hold several references, substituted one by one:
+`${args.<name>}` may appear in values of the override body; key names, metadata display fields, and parameter declarations themselves are not replaced this way. Replacement recurses into mappings and lists and runs only once, so user-provided content is not expanded again:
 
 ```yaml
 http:
@@ -85,21 +85,21 @@ http:
       argument: "region=${args.region}"
 ```
 
-### Whole-string references {#args-whole-string}
+### Whole-string reference {#args-whole-string}
 
 ```yaml
       timeout: "${args.retries}"
 ```
 
-The final value keeps the argument type: boolean for `switch`, number for numeric arguments, string otherwise.
+When a string consists of exactly one reference to a declared parameter, the result keeps the parameter's type: a switch yields a boolean, a numeric parameter yields a JSON number, and the rest yield a string.
 
-### In-string references {#args-in-string}
+### In-string reference {#args-in-string}
 
 ```yaml
       argument: "region=${args.region}"
 ```
 
-That spot is the value's text.
+When a reference is concatenated with other text, it expands to the text form of the parameter value.
 
 ### `${args.region|json}` {#args-json}
 
@@ -107,7 +107,7 @@ That spot is the value's text.
       argument: "${args.region|json}"
 ```
 
-`|json` makes that spot the value's JSON form: strings quoted with special characters escaped, and booleans and numbers output as JSON.
+`|json` encodes the parameter value as JSON text: strings are quoted with special characters escaped, while booleans and numbers are written as in JSON; this suits JSON parameters that a script needs.
 
 ### `$${args.region}` {#args-escaped}
 
@@ -115,7 +115,7 @@ That spot is the value's text.
       argument: "$${args.region}"
 ```
 
-It ends as the literal text `${args.region}`.
+The leading `$$` is used for escaping, ending as the literal `${args.region}`.
 
 ### `${args.undeclared}` {#args-undeclared}
 
@@ -123,11 +123,11 @@ It ends as the literal text `${args.region}`.
       argument: "${args.undeclared}"
 ```
 
-An undeclared reference ends as that reference text.
+When the reference is not declared in `arguments`, the original text stays unchanged.
 
 ## YAML anchors and merge keys {#yaml-anchors}
 
-An alias (`*name`) ends as the contents at the anchor (`&name`); a merge key (`<<`) brings the merged mapping's keys into the current mapping, its value a mapping or list of mappings:
+An alias `*name` expands to the content at the anchor `&name`. The merge key `<<` merges the keys of a source mapping into the current mapping; the source may be a mapping or a list of mappings. Explicitly written keys of the same name take precedence, and when the source is a list, the earlier mapping takes precedence:
 
 ```yaml
 http:
@@ -140,4 +140,4 @@ http:
       name: clean-copy
 ```
 
-The second item above ends as `name: clean-copy` plus the anchor's `type` and `match`; a same-named key takes the explicitly written value, and with a list of mappings the earlier mapping's value.
+In the example above, the second item's `name` is `clean-copy`, and it inherits `type` and `match` from the anchor.

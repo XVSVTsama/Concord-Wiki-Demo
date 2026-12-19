@@ -1,6 +1,6 @@
-# Script management {#script-providers}
+# Managed scripts {#script-providers}
 
-`script-providers` gives script code by name; its keys correspond to the `name` of `http.script` and `cron.script`, and the same script may be referenced from several places:
+`script-providers` stores script bodies keyed by script name; the names correspond to `name` in `http.script` and `cron.script`, and one script name may be referenced from several places:
 
 ```yaml
 script-providers:
@@ -11,7 +11,7 @@ script-providers:
       $done();
 ```
 
-The script body is taken from one of the item's `url`, `path` and `payload`; a module selects them in that order.
+Within one item, the module chooses the script body in the order `url`, `path`, `payload`: first `url`, then `path` if absent, and finally `payload`.
 
 ## url {#url}
 
@@ -19,7 +19,7 @@ The script body is taken from one of the item's `url`, `path` and `payload`; a m
     url: https://cdn.test/clean.js
 ```
 
-Type: string. When omitted, the item's `path` is used, and failing that its `payload`.
+Type: string. When set, it takes precedence over the same item's `path` and `payload`; the script body is loaded from this address, with the same address resolution rules as `path`. When omitted, the same item's `path` is checked next, and only if that is also absent is `payload` used.
 
 ## path {#path}
 
@@ -27,7 +27,7 @@ Type: string. When omitted, the item's `path` is used, and failing that its `pay
     path: clean.js
 ```
 
-Type: string. When starting with `http://` or `https://` it is read as a remote URL; any other value must correspond to a module attachment, and a missing attachment makes the script rejected or ignored. When omitted the item's `payload` is used; when `url` is given, `url` wins.
+Type: string. When starting with `http://` or `https://`, it is read as a remote URL; any other form must correspond to a module attachment, and a missing attachment causes the script to be ignored. When `url` is provided, `url` takes precedence; `payload` is used only when neither `url` nor `path` is provided.
 
 ## payload {#payload}
 
@@ -36,4 +36,4 @@ Type: string. When starting with `http://` or `https://` it is read as a remote 
       $done();
 ```
 
-Type: string, the full script text. When omitted the script body comes from the item's `url` or `path`.
+Type: string, containing the complete script source. It takes effect only when the same item has neither `url` nor `path`; the module writes the inline content as a resource file for script rules referencing that name to read.

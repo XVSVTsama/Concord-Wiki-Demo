@@ -10,11 +10,11 @@ description: "Concord MITM 模块：#!requirement 表达式。"
 
 ### 条件成立 {#requirement-true}
 
-条件成立时模块保留。
+整个模块的 `#!requirement` 条件为真时，模块正常生效。
 
 ### 条件不成立 {#requirement-false}
 
-条件不成立时，整个模块被跳过。
+条件为假时，整个模块会被跳过，内容不会合并；表达式无法解析时同样不生效。
 
 ### && {#requirement-op-0}
 
@@ -142,7 +142,7 @@ LANGUAGE ENDSWITH 'Hans'
 LANGUAGE LIKE 'zh*'
 ```
 
-`*`、`?` 为通配。
+模式中的 `*` 匹配任意长度字符，`?` 匹配单个字符，匹配覆盖整个字符串。
 
 ### MATCHES {#requirement-op-21}
 
@@ -150,7 +150,7 @@ LANGUAGE LIKE 'zh*'
 LANGUAGE MATCHES 'zh.*'
 ```
 
-正则，整串匹配。
+右侧按正则表达式解释，且要求从开头到结尾完整匹配。
 
 ### SYSTEM {#system}
 
@@ -158,7 +158,7 @@ LANGUAGE MATCHES 'zh.*'
 SYSTEM == 'iOS'
 ```
 
-在以下系统上为相应系统名：macOS、iOS、tvOS其他系统上与这三个系统名的相等比较均不成立。
+在 macOS、iOS、tvOS 平台上取对应的系统名称；其他平台上该变量为空字符串，因此与这三个名称的相等比较都不成立。
 
 ### LANGUAGE {#language}
 
@@ -166,7 +166,7 @@ SYSTEM == 'iOS'
 LANGUAGE == 'zh-Hans'
 ```
 
-`module-language` 的值
+取 `module-language` 配置项的值，未配置时为空字符串。
 
 ### CORE_VERSION {#core-version}
 
@@ -174,7 +174,7 @@ LANGUAGE == 'zh-Hans'
 CORE_VERSION >= 20
 ```
 
-参与数值比较，比较结果参与决定模块或行是否保留
+提供可参与数值比较的版本号，当前固定为 `6010000`（对应 Surge Mac 6.10.0 的版本编码），比较结果决定模块或单行是否保留。
 
 ### SYSTEM_VERSION {#system-version}
 
@@ -182,7 +182,7 @@ CORE_VERSION >= 20
 SYSTEM_VERSION == '17'
 ```
 
-与非空字符串的相等比较均不成立
+当前始终为空字符串，因此与任何非空字符串作相等比较都不成立。
 
 ### DEVICE_MODEL {#device-model}
 
@@ -190,7 +190,7 @@ SYSTEM_VERSION == '17'
 DEVICE_MODEL == 'example'
 ```
 
-`DEVICE_MODEL`：当前值为空，因此与非空字符串的比较不成立。
+当前值固定为空字符串，所以与任何非空字符串比较都不相等。
 
 ### DEVICE_NAME {#device-name}
 
@@ -198,11 +198,11 @@ DEVICE_MODEL == 'example'
 DEVICE_NAME == 'example'
 ```
 
-`DEVICE_NAME`：当前值为空，因此与非空字符串的比较不成立。
+同样固定为空字符串，与任何非空字符串的相等比较都不成立。
 
 ### 单行需求 {#line-requirement}
 
-单行需求决定该行是否保留：条件成立时保留，条件不成立时跳过。
+写在行首或行尾的需求只控制这一行：条件成立则保留，不成立就跳过该行。
 
 #### #!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com {#line-requirement-0}
 
@@ -216,7 +216,7 @@ DEVICE_NAME == 'example'
 hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'
 ```
 
-也可写 ` //!REQUIREMENT SYSTEM == 'iOS'`
+行尾形式也支持把标记写成 `//!REQUIREMENT ...`。
 
 #### hostname = %APPEND% *.example.com #!IOS-ONLY {#line-requirement-2}
 
@@ -226,4 +226,4 @@ hostname = %APPEND% *.example.com #!MACOS-ONLY
 hostname = %APPEND% *.example.com #!TVOS-ONLY
 ```
 
-只在 iOS 保留；`#!MACOS-ONLY`、`#!TVOS-ONLY` 同理，系统标记也可写 `//!` 开头
+带 `#!IOS-ONLY` 的行只在 iOS 保留；`#!MACOS-ONLY` 与 `#!TVOS-ONLY` 分别只在 macOS、tvOS 保留。这些系统标记同样可以写成 `//!` 前缀。

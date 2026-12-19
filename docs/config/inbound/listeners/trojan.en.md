@@ -6,7 +6,7 @@ listeners:
     type: trojan
     port: 10819
     listen: 0.0.0.0
-    # routing-mark: 0 # set routing-mark on the listening socket (Linux / Android only)
+    # routing-mark: 0 # sets routing-mark on the listening socket (Linux / Android only)
     # rule: sub-rule-name1
     # proxy: proxy
     users:
@@ -20,7 +20,7 @@ listeners:
     # client-auth-cert: ./client-ca.crt
     # ech-key: |
     #   -----BEGIN ECH KEYS-----
-    #...
+    #   ...
     #   -----END ECH KEYS-----
     # shadow-tls: # see "Security Wrappers" under Common Fields
     #   enable: true
@@ -53,11 +53,11 @@ listeners:
     #     after-bytes: 0
     #     bytes-per-sec: 0
     #     burst-bytes-per-sec: 0
-    # ss-option: # wrap an extra Shadowsocks layer around Trojan
+    # ss-option: # wraps another Shadowsocks layer around Trojan
     #   enabled: false
     #   method: aes-128-gcm
     #   password: "example"
-    # allow-insecure: false # allow serving without TLS encryption (only behind nginx/Caddy)
+    # allow-insecure: false # allow serving without TLS encryption (only when behind nginx or Caddy)
     # mux-option: # see "mux-option" under Common Fields
     #   padding: true
 ```
@@ -65,31 +65,31 @@ listeners:
 ## [Common Fields](./index.md)
 
 See [Common Fields](./index.md#tls) for the TLS fields.
-`reality-config`, `shadow-tls` and `jls-config` are mutually exclusive with plain TLS; only one can be enabled. See [Common Fields](./index.md#security) for the full fields.
+Plain TLS, `reality-config`, `shadow-tls` and `jls-config` are mutually exclusive — only one can be enabled; see [Common Fields](./index.md#security) for the complete fields.
 
-When `allow-insecure` is not `true`, at least one of `certificate` with `private-key`, `shadow-tls`, `jls-config`, `reality-config` or `ss-option` must be set.
+If `allow-insecure` is not `true`, at least one of `certificate` with `private-key`, `shadow-tls`, `jls-config`, `reality-config` or `ss-option` must be configured, otherwise the inbound is skipped.
 
 ## Protocol Settings
 
 ### users
 
-User list, required. Each entry has `password`; `username` may be omitted. The matched username can be used in `IN-USER` rules.
+User list, required. Each entry must have `password`; `username` may be omitted. A username that passes authentication can be used in `IN-USER` rules.
 
 ### ss-option
 
-Wrap an extra Shadowsocks layer around Trojan. Enabled with `enabled: true`; `password` is required.
+Wraps an extra Shadowsocks layer around Trojan; it takes effect only with `enabled: true`, and in that case `password` must be filled in.
 #### ss-option.method
 
-`method` is one of `aes-128-gcm`, `aes-256-gcm`, `aes-128-ccm`, `aes-256-ccm`, `chacha20-ietf-poly1305`, `xchacha20-ietf-poly1305`, etc.; names in the `AEAD_AES_128_GCM` form are also accepted. Empty means `aes-128-gcm`.
+`method` can be `aes-128-gcm`, `aes-256-gcm`, `aes-128-ccm`, `aes-256-ccm`, `chacha20-ietf-poly1305`, `xchacha20-ietf-poly1305` and so on; spellings such as `AEAD_AES_128_GCM` are also supported. Empty is treated as `aes-128-gcm`.
 
 ### ws-path
 
-Transport fields; see [Common Fields](./index.md#carriers).
+Configuration fields for the WebSocket transport; see [Common Fields](./index.md#carriers).
 
 ### grpc-service-name
 
-Transport fields; see [Common Fields](./index.md#carriers).
+Configuration fields for the gRPC transport; see [Common Fields](./index.md#carriers).
 
 ### allow-insecure
 
-Allow serving without TLS or another security wrapper; default `false`.
+When set to `true`, allows serving without TLS or another security wrapper; default `false`.

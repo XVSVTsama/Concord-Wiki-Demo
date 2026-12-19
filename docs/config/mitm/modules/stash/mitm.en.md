@@ -1,6 +1,6 @@
 # mitm {#http-mitm}
 
-After MitM is enabled, matching HTTPS requests are decrypted with the configured CA certificate and then handed to the HTTP engine. Each item is one host, supporting wildcards and a port; when the port is omitted it matches only 443:
+Once MITM is enabled, matching HTTPS requests are decrypted with the configured CA and then handed to the HTTP engine. Each list item is a host pattern supporting wildcards and a port; when no port is written, it matches only 443:
 
 ```yaml
 http:
@@ -10,12 +10,12 @@ http:
     - "api.example.org:8443"
 ```
 
-Entries merge into the configuration's MITM `hostname` list and the first matching entry in list order is taken; when a broad entry is placed before an exclusion the later exclusion does not take effect. Matching HTTPS traffic is decrypted into the HTTP engine, where rewrites, `mock` and `script` apply to its requests and responses; plain HTTP does not depend on this list.
+These entries are appended to the target configuration's MITM `hostname` list, after the configuration's own entries. Matching takes the first matching rule in list order, so an exclusion placed after a broad rule is never reached. Decrypted requests and responses can be rewritten and processed by `mock` and `script`; plaintext HTTP does not depend on this list.
 
 ## `*.example.com:*` {#mitm-host-all-ports}
 
-A port written as `*` means all ports; a specific port decrypts only that port.
+A port written as `*` (or `0`) means all ports; a specific port matches only that port.
 
 ## `-ads.example.com` {#mitm-host-exclusion}
 
-A `-` prefix on the host name marks exclusion; entries take the first match in list order, and exclusions must be placed before broad rules or they are matched by the broad rule first. A port written as `*` or `0` means all ports; an omitted port matches only 443.
+A leading `-` on the host name means exclusion. Entries match in list order, so exclusions must be placed before broader rules; otherwise the broad rule matches first and the exclusion has no effect. A port written as `*` or `0` means all ports; an omitted port matches only 443.

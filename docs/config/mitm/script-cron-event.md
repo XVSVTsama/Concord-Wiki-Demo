@@ -19,11 +19,11 @@ daily = type=cron,cronexp="0 9 1 * mon",script-path=daily.js
 daily = type=cron,cronexp="0 9 * * mon-fri",script-path=daily.js
 ```
 
-`cron` 类脚本的运行时刻表达式，必填。五段：分 时 日 月 周。六段时首段为秒。`*`、`?`、单值、逗号列表、`a-b` 范围、`/步长`。月可写 `jan` 至 `dec`，周可写 `sun` 至 `sat`；周的 `0` 与 `7` 都是周日。日与周都限定时，任一命中即运行。运行时刻按设备本地时间。
+`cron` 脚本的触发时间表达式，必填。标准写法为五段，依次是分、时、日、月、周；写成六段时第一段表示秒。每段支持 `*`、`?`、单个值、逗号列表、`a-b` 范围和 `/步长`。月份可用 `jan` 到 `dec` 的英文缩写，星期可用 `sun` 到 `sat`，其中 `0` 和 `7` 都代表星期日。当“日”和“周”都指定了非通配条件时，两者任一匹配就会触发。所有时间均按设备本地时区计算。
 
 ## event-name {#event-name}
 
-`event` 类脚本运行的事件名，必填。`network-changed`、`engine-started`、`profile-reloaded`
+`event` 脚本必须指定 `event-name`，可用事件包括 `network-changed`、`engine-started` 和 `profile-reloaded`。
 
 ## tag {#tag}
 
@@ -31,7 +31,7 @@ daily = type=cron,cronexp="0 9 * * mon-fri",script-path=daily.js
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true
 ```
 
-旧式行的名称。
+旧式脚本行用 `tag` 指定脚本名称。
 
 ### 命名行 {#tag-named-line}
 
@@ -41,7 +41,7 @@ clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean
 
 ### 旧式行不写 tag {#tag-legacy-omitted}
 
-不写时，名称为脚本文件名或类型后的值，见下。HTTP 类、`cron`、`event` 以脚本文件名作名称；`generic`、`rule`、`dns` 以类型后的值作名称，值也没有时用文件名。
+省略 `tag` 时，名称按脚本类型决定：HTTP 类、`cron` 和 `event` 直接取脚本文件名；`generic`、`rule`、`dns` 取类型关键字后面的那个值，若没有这个值则同样回退到脚本文件名。
 
 #### http-request {#tag-legacy-http-request}
 

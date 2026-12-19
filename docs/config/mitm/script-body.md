@@ -6,7 +6,7 @@ description: "Concord MITM 脚本参数：requires-body、binary-body-mode、ful
 
 ## requires-body {#requires-body}
 
-HTTP 类脚本的正文读取形式，默认 `false`。
+控制 HTTP 类脚本是否读取完整正文，默认 `false`。
 
 #### true {#requires-body-true}
 
@@ -14,11 +14,11 @@ HTTP 类脚本的正文读取形式，默认 `false`。
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 ```
 
-等正文读完再运行。正文在 `$request.body` 或 `$response.body`。
+等完整正文读完后再执行脚本，正文出现在 `$request.body` 或 `$response.body` 中。
 
 ##### Content-Encoding {#requires-body-encoding}
 
-正文带 `Content-Encoding` 时，脚本读到的是解码后的正文。脚本未改动正文时，原编码原样发出。
+如果正文带有 `Content-Encoding`，脚本拿到的是解码后的文本；脚本没有改动正文时，原始压缩数据和编码头原样发出，改动过则去掉编码头按未压缩发送。
 
 #### false {#requires-body-false}
 
@@ -26,19 +26,19 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=false,script-path=clean.js
 ```
 
-头部到达即运行。`$request.body` 与 `$response.body` 不出现。
+头部一到就运行，不读取正文，因此 `$request.body` 和 `$response.body` 都不会出现。
 
 ### 取值写法 {#requires-body-spellings}
 
-`true`、`1`、`yes`、`false`、`0`、`no`。以上写法不区分大小写，写空为 `false`。`binary-body-mode` 与 `full-header-mode` 同此。
+这些开关接受 `true`、`1`、`yes`、`false`、`0`、`no`，大小写不敏感，留空等价于 `false`。`binary-body-mode` 与 `full-header-mode` 使用同一套写法。
 
 ### 正文为空 {#requires-body-empty}
 
-正文为空时，即使写了 `true`，`body` 属性也不出现。
+即使打开了 `requires-body=true`，只要正文为空，脚本里的 `body` 属性依然不会出现。
 
 ## binary-body-mode {#binary-body-mode}
 
-HTTP 类脚本中 `body` 的形式，默认 `false`。与 `requires-body=true` 同用时，`body` 取下述形式。
+决定 HTTP 类脚本中 `body` 的表示方式，默认 `false`；只在 `requires-body=true` 时真正影响传入的正文。
 
 #### false {#binary-body-mode-false}
 
@@ -46,7 +46,7 @@ HTTP 类脚本中 `body` 的形式，默认 `false`。与 `requires-body=true` �
 raw = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,binary-body-mode=false,script-path=raw.js
 ```
 
-`body` 是字符串。
+`body` 以字符串形式传入。
 
 #### true {#binary-body-mode-true}
 
@@ -54,15 +54,15 @@ raw = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,
 raw = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,binary-body-mode=true,script-path=raw.js
 ```
 
-`body` 是 `Uint8Array`，可直接读取。返回正文也可给 `ArrayBuffer` 或其视图。
+`body` 以 `Uint8Array` 传入，可直接按下标处理字节；通过 `$done` 返回正文时也可以交给 `ArrayBuffer` 或它的视图。
 
 ### Quantumult X 模块行 {#binary-body-mode-quantumult-x}
 
-Quantumult X 模块行中，`body` 是字符串，非 UTF-8 时为字节。另有 `bodyBytes`（`ArrayBuffer`）。
+在 Quantumult X 模块行对应的脚本中，`body` 通常是字符串，遇到非 UTF-8 内容时变为字节；同时还会提供 `bodyBytes`（`ArrayBuffer`）。
 
 ## full-header-mode {#full-header-mode}
 
-HTTP 类脚本中 `headers` 的形式，默认 `false`。
+决定 HTTP 类脚本里 `headers` 的表示结构，默认 `false`。
 
 #### false {#full-header-mode-false}
 
@@ -70,7 +70,7 @@ HTTP 类脚本中 `headers` 的形式，默认 `false`。
 clean = type=http-response,pattern=^https://api\.example\.com/,full-header-mode=false,script-path=clean.js
 ```
 
-`headers` 是对象，键为规范形式的头部名，同名多值以 `, ` 连接。按名称读写不区分大小写。
+`headers` 是普通对象，键使用规范化后的头部名，同名多个值用 `, ` 拼接成一个字符串；按名称读取、写入或删除时都不区分大小写。
 
 #### true {#full-header-mode-true}
 
@@ -78,19 +78,19 @@ clean = type=http-response,pattern=^https://api\.example\.com/,full-header-mode=
 clean = type=http-response,pattern=^https://api\.example\.com/,full-header-mode=true,script-path=clean.js
 ```
 
-`headers` 是 `{field, value}` 条目数组，按名称排序。同名多值各占一条。
+`headers` 变为 `{field, value}` 条目数组，按头部名称排序，每个同名值单独占一条记录。
 
 ### $done 返回的 headers {#full-header-mode-done}
 
-两种形式下，`$done` 返回的 `headers` 都可写对象或条目数组。
+无论当前是哪种模式，`$done` 里回传的 `headers` 都可以写成对象或 `{field, value}` 数组。
 
 ### trailers {#full-header-mode-trailers}
 
-响应尾部 `trailers` 同此形式。读过完整正文且存在时出现。
+响应的尾部头部 `trailers` 也遵循同样的格式，只有在完整正文读完且确实存在尾部头部时才会出现。
 
 ## max-size {#max-size}
 
-脚本可读正文的上限，单位字节，默认值为 `limits.max-body-size`。用于 HTTP 类，且在 `requires-body=true` 时起作用。
+限制脚本可读取的正文大小，单位为字节，默认取 `limits.max-body-size`，仅对开启了 `requires-body=true` 的 HTTP 类脚本有效。超过上限时脚本不会执行，正文按原样继续传递。
 
 #### 0 {#max-size-0}
 
@@ -98,7 +98,7 @@ clean = type=http-response,pattern=^https://api\.example\.com/,full-header-mode=
 big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,max-size=0,script-path=big.js
 ```
 
-不写或写 `0`：上限为 `limits.max-body-size`。
+不写该参数或写成 `0` 时，使用 `limits.max-body-size` 作为上限。
 
 #### max-size=1048576 {#max-size-positive}
 
@@ -106,7 +106,7 @@ big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,
 big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,max-size=1048576,script-path=big.js
 ```
 
-写正数：以该值为上限，但不超过 `limits.body-buffer`。
+写成正数时，以该数值为上限，但不会超过 `limits.body-buffer`。
 
 #### -1 {#max-size-minus-1}
 
@@ -114,6 +114,6 @@ big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,
 big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,max-size=-1,script-path=big.js
 ```
 
-写 `-1`：取满 `limits.body-buffer`。
+写成 `-1` 时会允许使用整个 `limits.body-buffer`。
 
-脚本通过 `$done` 返回并随消息发送的正文（含直接应答）在发送前计入 `limits.body-buffer`；空间不足时本次运行按失败处理，消息按原样发出，请求脚本原本要直接应答的请求改为发往上游。
+脚本用 `$done` 产生并随消息发出的正文（包括直接构造的应答）在真正发送前同样要占用 `limits.body-buffer`。如果缓冲额度不够，本次脚本运行按失败处理：消息保持原样发送，请求脚本原本想直接应答的请求改为转发给上游。

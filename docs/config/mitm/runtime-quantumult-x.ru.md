@@ -1,10 +1,10 @@
 ---
-description: "API среды выполнения MITM в Concord: объекты формы Quantumult X."
+description: "MITM в Concord: API среды выполнения — объекты формы Quantumult X."
 ---
 
 # Объекты совместимости Quantumult X {#quantumult}
 
-Когда скрипт содержит любую из этих форм, у него также есть объекты формы Quantumult X: `$task.fetch`, `$prefs.`, `$notify(`. И он не содержит этих форм: `$httpClient`, `$persistentStore`, `$notification`
+Когда в исходном коде скрипта встречается любое из написаний `$task.fetch`, `$prefs.` или `$notify(`, а `$httpClient`, `$persistentStore` и `$notification` полностью отсутствуют, среда выполнения дополнительно внедряет объекты совместимости в стиле Quantumult X.
 
 ### $task.fetch {#task-fetch}
 
@@ -12,15 +12,15 @@ description: "API среды выполнения MITM в Concord: объект�
 $task.fetch("https://api.example.com/")
 ```
 
-`$task.fetch(request)` возвращает Promise.
+`$task.fetch(request)` выполняет запрос и возвращает Promise; `request` может быть строкой URL или объектом параметров.
 
 #### Результат {#task-fetch-result}
 
-Результат содержит: `statusCode`, `headers`, `body`, `bodyBytes`
+Promise разрешается объектом, содержащим `statusCode`, `headers`, `body` и `bodyBytes`, где `body` — текст в UTF-8, а `bodyBytes` — буфер исходных байтов.
 
 #### opts {#task-fetch-opts}
 
-`opts.redirection`, `opts['skip-cert-verify']`. Опции выше действуют.
+В `request.opts` распознаются `redirection` и `skip-cert-verify`: установка первого в `false` отключает автоматические перенаправления, а истинное значение второго пропускает проверку сертификата.
 
 ### $prefs.valueForKey {#prefs-valueforkey}
 
@@ -28,7 +28,7 @@ $task.fetch("https://api.example.com/")
 $prefs.valueForKey("key")
 ```
 
-Чтение `$prefs`, как `$persistentStore`. Возвращает `undefined`, когда отсутствует.
+Поведение совпадает с `$persistentStore.read`, но при отсутствии ключа возвращается `undefined`, а не `null`.
 
 ### $prefs.setValueForKey {#prefs-setvalueforkey}
 
@@ -36,7 +36,7 @@ $prefs.valueForKey("key")
 $prefs.setValueForKey("value", "key")
 ```
 
-Запись `$prefs`, как `$persistentStore`.
+Поведение совпадает с `$persistentStore.write`: значение записывается по соответствующему ключу.
 
 ### $prefs.removeAllValues {#prefs-removeallvalues}
 
@@ -44,7 +44,7 @@ $prefs.setValueForKey("value", "key")
 $prefs.removeAllValues()
 ```
 
-Ничего не делает, всегда возвращает `false` и не удаляет значения.
+Этот вызов не выполняет никакой очистки, всегда возвращает `false`, а существующие ключи и значения не удаляются.
 
 ### $prefs.removeValueForKey {#prefs-removevalueforkey}
 
@@ -52,7 +52,7 @@ $prefs.removeAllValues()
 $prefs.removeValueForKey("key")
 ```
 
-Удаление `$prefs`, как `$persistentStore`.
+Поведение совпадает с `$persistentStore.write(null, key)` — удаление указанного ключа.
 
 ### $notify {#notify}
 
@@ -60,4 +60,4 @@ $prefs.removeValueForKey("key")
 $notify("title", "subtitle", "message")
 ```
 
-`$notify(title, subtitle, message, options)`: как `$notification.post`.
+`$notify(title, subtitle, message, options)` имеет те же аргументы и тот же эффект, что и `$notification.post`.

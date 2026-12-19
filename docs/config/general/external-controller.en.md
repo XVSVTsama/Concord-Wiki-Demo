@@ -2,11 +2,11 @@
 
 ## external-controller
 
-The external controller can control the Concord kernel through a RESTful API.
+Configures the external control service used to control the Concord kernel through a RESTful API.
 
-When running standalone, the fields in this section are read from the configuration file. Applications embedding Concord set these values themselves.
+Standalone runs read the fields in this section from the configuration file; applications embedding Concord set these values themselves, and the corresponding fields in the configuration file are ignored.
 
-API listening address. Default empty (not listening).
+API listen address; default empty, meaning no listener is opened.
 
 ```{.yaml linenums="1"}
 external-controller: 127.0.0.1:9090
@@ -14,7 +14,7 @@ external-controller: 127.0.0.1:9090
 
 ### secret
 
-API access secret; requests carry it as `Authorization: Bearer <secret>`. Default empty.
+API access secret; default empty. Requests must send the secret in the `Authorization: Bearer <secret>` header.
 
 ```{.yaml linenums="1"}
 secret: ""
@@ -22,9 +22,9 @@ secret: ""
 
 ### external-controller-cors
 
-API CORS header configuration.
+CORS configuration for API requests.
 
-`allow-origins` defaults to `['*']`; an empty list is also treated as `*`. `allow-private-network` defaults to `true`.
+`allow-origins` specifies the browser origins allowed to call the API; default `['*']`, and an empty list is likewise treated as `*`. `allow-private-network` controls whether private-network access is allowed; default `true`.
 
 ```{.yaml linenums="1"}
 external-controller-cors:

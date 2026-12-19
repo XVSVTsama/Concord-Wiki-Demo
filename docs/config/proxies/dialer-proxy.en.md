@@ -4,10 +4,10 @@
 proxies:
 - name: "ss1"
   dialer-proxy: dialer
-  # ... remaining node fields
+  # ... 其余节点字段
 
 - name: "ss2"
-  # ... remaining node fields
+  # ... 其余节点字段
 
 proxy-groups:
 - name: dialer
@@ -19,11 +19,11 @@ rules:
   - MATCH,ss1
 ```
 
-Specifies that the current `proxies` entry establishes its network connection through `dialer-proxy`. The value can be the `name` of a [proxy group](../proxy-groups/index.md) / [outbound proxy](../proxies/index.md).
+`dialer-proxy` specifies which egress a node uses when establishing its underlying connection; the value is the `name` of a [proxy group](../proxy-groups/index.md) or [outbound proxy](../proxies/index.md).
 
-In the example above, ss1 establishes its connection through ss2.
+In the example, the actual connection of `ss1` is first carried by `ss2`.
 
-When proxying through ss1, this forms a proxy chain: `core ---ss1--> ss2 wrapper ===ss2==> ss2 server ---ss1--> ss1 server --> target`
+When traffic is forwarded through ss1, the chain is linked as follows: the core first generates the encapsulation for ss1's destination, then hands it to the ss2 wrapper to deliver via ss2 to the ss2 server, which forwards it to the ss1 server and finally to the destination.
 
 ## Common Examples
 
@@ -33,7 +33,7 @@ When proxying through ss1, this forms a proxy chain: `core ---ss1--> ss2 wrapper
 proxies:
 - name: "ss1"
   dialer-proxy: dialer
-  # ... remaining node fields
+  # ... 其余节点字段
 
 proxy-providers:
   provider1:
@@ -50,7 +50,6 @@ rules:
   - MATCH,ss1
 ```
 
-Here, put the subscription URL in provider1 and the node set up on your own VPS in ss1. When browsing, the IP shown is ss1's.
 
 ### Connecting to subscription nodes through a specific socks proxy
 
@@ -75,15 +74,14 @@ rules:
   - MATCH,select1
 ```
 
-This example applies when external network access is only possible through a specific socks proxy (such as an environment with internal/external network isolation). Put the socks configuration provided by the environment in socks1 and the subscription URL in provider1; when browsing, the IP shown is that of a node in the subscription.
 
 ## Multi-hop Chains
 
-A multi-hop chain is formed by setting `dialer-proxy` on the later-hop node.
+To build a multi-hop proxy chain, configure `dialer-proxy` on a later node in the chain so that it dials through the previous hop.
 
-### A chain containing multiple select groups
+### Chain with Multiple select Groups
 
-To form a two-hop chain of "first via select1, then via select2", define the second-hop nodes in a proxy-provider. Use override to set `dialer-proxy` on all proxies in that provider, pointing to the first-hop group:
+If you want the chain to pass through `select1` first and then `select2`, put the second-hop nodes into a `proxy-provider` and use `override` to set `dialer-proxy` for all of them at once, pointing to the proxy group that contains the first hop:
 
 ```{.yaml linenums="1"}
 proxies:
@@ -105,4 +103,4 @@ rules:
 ```
 
 !!! note
-    A `hysteria2` node with `realm-opts` enabled cannot also have `dialer-proxy` set.
+    Note: if `hysteria2` has `realm-opts` enabled, do not configure `dialer-proxy` for it; the two cannot be used together.

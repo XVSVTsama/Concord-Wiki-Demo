@@ -10,23 +10,23 @@ cron 0 9 * * * script-path=daily.js,tag=daily
 network-changed script-path=net.js,tag=net
 ```
 
-`tag` gives the name, and the parameters are the same as in named lines.
+This legacy form uses `tag` to provide the script name; the other parameters are the same as in named lines with `type=`.
 
 ### HTTP type value {#legacy-http-value}
 
-The HTTP types' value is `pattern`.
+For `http-request` and `http-response`, the first field after the type name is `pattern`.
 
 ### cron value {#legacy-cron-value}
 
-The several fields of a `cron` value together form `cronexp`.
+The multiple space-separated fields after `cron` are joined into `cronexp`.
 
 ### event value {#legacy-event-value}
 
-The `event` value is the event name.
+The field after `event` is used as the event name.
 
 ### network-changed {#legacy-network-changed}
 
-`network-changed` at the start of a line equals the `network-changed` event of the `event` type.
+A legacy line beginning with `network-changed` is equivalent to an `event` script listening for the `network-changed` event.
 
 ### URL pattern case {#legacy-pattern-case}
 
@@ -34,4 +34,4 @@ The `event` value is the event name.
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean
 ```
 
-In legacy HTTP lines in modules, the URL pattern is case-insensitive. In the configuration's own legacy lines, the URL pattern is case-sensitive.
+Legacy HTTP script lines in modules automatically get case-insensitive handling for the URL pattern at compile time; legacy lines written directly in the configuration's `mitm.script` remain case-sensitive.

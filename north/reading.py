@@ -1,9 +1,11 @@
 """Render atomic reading terms without changing source code or destinations."""
+from __future__ import annotations
+
 from html import escape, unescape
 from html.parser import HTMLParser
 import re
+
 from markupsafe import Markup
-from mkdocs.plugins import event_priority
 
 PHRASES = (
     "DNS over HTTP/3", "DNS over HTTPS", "DNS over HTTP", "DNS over TLS",
@@ -18,6 +20,7 @@ TERM = re.compile(
 )
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 BLOCKED = {"pre", "code", "script", "style", "textarea", "kbd", "svg"}
+
 
 class ReadingTerms(HTMLParser):
     def __init__(self):
@@ -60,43 +63,23 @@ class ReadingTerms(HTMLParser):
     def handle_decl(self, data):
         self.output.append("<!" + data + ">")
 
+
 def reading_html(content):
     parser = ReadingTerms()
     parser.feed(str(content))
     parser.close()
     return Markup("".join(parser.output))
 
+
 def reading_title(title):
     return reading_html(escape(str(title)))
 
+
 def title_key(value):
     value = unescape(str(value))
-    value = re.sub(r"<a\b[^>]*>\s*¶\s*</a>", "", value, flags=re.I)
+    value = re.sub(r"<a\b[^>]*>\s*\u00b6\s*</a>", "", value, flags=re.I)
     return re.sub(r"\s+", "", unescape(re.sub(r"<[^>]*>", "", value))).casefold()
 
-@event_priority(-50)
-def on_page_content(content, page, config, files):
-    """Promote a residual leading title even when its spacing differs."""
-    match = re.match(r"\A\s*<h([1-6])\b([^>]*)>(.*?)</h\1>", content, re.S | re.I)
-    if not match or title_key(match.group(3)) != title_key(page.title):
-        return content
-    anchor_parser = HeadingAnchor()
-    anchor_parser.feed(match.group(0))
-    if anchor_parser.anchor:
-        page.north_heading_id = anchor_parser.anchor
-    toc = page.toc
-    items = toc if isinstance(toc, list) else toc.items
-    if items:
-        first = items[0]
-        title = first.get("title", "") if isinstance(first, dict) else first.title
-        children = first.get("children", []) if isinstance(first, dict) else first.children
-        if title_key(title) == title_key(page.title):
-            promoted = list(children) + list(items[1:])
-            if isinstance(toc, list):
-                toc[:] = promoted
-            else:
-                toc.items = promoted
-    return content[match.end():]
 
 class HeadingAnchor(HTMLParser):
     def __init__(self):
@@ -107,7 +90,21 @@ class HeadingAnchor(HTMLParser):
         if re.fullmatch(r"h[1-6]", tag):
             self.anchor = dict(attrs).get("id", "")
 
-def on_env(env, config, files):
-    env.filters["north_reading"] = reading_html
-    env.filters["north_title"] = reading_title
-    return env
+
+def promote_residual_title(page) -> str:
+    """Promote a residual leading title even when its spacing differs."""
+    content = page.content
+    match = re.match(r"\A\s*<h([1-6])\b([^>]*)>(.*?)</h\1>", content, re.S | re.I)
+    if not match or title_key(match.group(3)) != title_key(page.title):
+        return content
+    anchor_parser = HeadingAnchor()
+    anchor_parser.feed(match.group(0))
+    if anchor_parser.anchor:
+        page.north_heading_id = anchor_parser.anchor
+    items = page.toc
+    if items:
+        first = items[0]
+        if title_key(first.title) == title_key(page.title):
+            page.toc = list(first.children) + list(items[1:])
+    page.content = content[match.end():]
+    return page.content

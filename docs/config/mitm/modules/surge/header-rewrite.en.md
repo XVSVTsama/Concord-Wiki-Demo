@@ -1,6 +1,6 @@
 # Header Rewrite {#header-rewrite}
 
-`[Header Rewrite]` modifies HTTP headers before a request is forwarded or before a response is returned.
+`[Header Rewrite]` can add, delete and replace HTTP headers before a request is sent upstream or before a response is returned to the client.
 
 ```text
 [Header Rewrite]
@@ -10,17 +10,17 @@ http-request ^http://example.com header-replace User-Agent Unknown
 http-response ^http://example.com header-replace-regex Date 2022 2023
 ```
 
-Each line gives the direction, URL regex, action, field and argument in that order; `header-text-replace` is an exception: it takes no field name, and the whole-head regex and replacement text follow the action directly. The direction may be omitted, in which case it is `http-request`. HTTPS requires enabling MITM for the host.
+An ordinary line gives, in order, the direction, URL regex, action, field name and arguments; `header-text-replace` is the exception: it has no field name, and the regex and replacement string for the whole header text follow the action directly. The direction may be omitted, in which case it is treated as `http-request`. HTTPS requests require enabling MITM for the corresponding host first.
 
 ## Actions {#actions}
 
 | Action | Effect |
 | --- | --- |
-| `header-add` | Appends a header line, even when the field already exists |
-| `header-del` | Deletes that field |
-| `header-replace` | Replaces the field value; does nothing when the field does not exist |
-| `header-replace-regex` | Replaces the field value using a regex and replacement template; does nothing when the field does not exist |
-| `header-text-replace` | Applies a regex replacement to the whole request head or response head text (including the request line or status line); it may change the method, path or status code, but not Host |
+| `header-add` | Appends a header; it is added even when a header of the same name already exists |
+| `header-del` | Deletes the specified field from the headers |
+| `header-replace` | Replaces the field's existing value with a new value; makes no change when the field does not exist |
+| `header-replace-regex` | Rewrites the field value using a regex and replacement template; makes no change when the field does not exist |
+| `header-text-replace` | Performs a regex replacement on the entire request or response header text (including the first request line or status line), so it may change the method, path or status code, but Host does not change with it |
 
 ```text
 [Header Rewrite]
@@ -28,4 +28,4 @@ Each line gives the direction, URL regex, action, field and argument in that ord
 ^http://example.com header-add DNT 1
 ```
 
-To replace when present and add when absent, use `header-del` followed by `header-add` as in the example above. `Content-Length` or `Transfer-Encoding` is rejected directly while parsing and the line does not take effect; do not use rewrites to change message framing.
+To replace a field when it exists and fill it in when absent, write `header-del` and `header-add` on two consecutive lines, as in the example above. Lines involving `Content-Length` or `Transfer-Encoding` are rejected at the parsing stage and do not take effect; message framing should be left to the transport layer, not changed through header rewriting.

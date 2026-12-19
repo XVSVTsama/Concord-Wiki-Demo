@@ -1,5 +1,5 @@
 ---
-description: "Concord MITM modules: comment lines and the #!name, #!desc, #!author, #!icon, #!homepage, #!category, #!system, and #!tag keys."
+description: "Concord MITM: comment lines and the #!name, #!desc, #!author, #!icon, #!homepage, #!category, #!system, and #!tag keys."
 ---
 
 # Comments and #! Keys
@@ -17,40 +17,40 @@ description: "Concord MITM modules: comment lines and the #!name, #!desc, #!auth
 
 ### #!name=example {#meta-name}
 
-Module name.
+Sets the module's display name.
 
 ### #!desc=example {#meta-desc}
 
-Description.
+Sets a short description for the module.
 
 ### #!author=example {#meta-author}
 
-Author.
+Records the module author.
 
 ### #!icon=https://example.com/icon.png {#meta-icon}
 
-Icon.
+Specifies the URL of the module icon.
 
 ### #!homepage=https://example.com/ {#meta-homepage}
 
-Homepage.
+Specifies the module's homepage address.
 
 ### #!category=example {#meta-category}
 
-Category.
+Specifies the category the module belongs to.
 
 ### #!arguments-desc=example {#meta-arguments-desc}
 
-Argument description.
+Describes the purpose of the parameters declared by the module.
 
 ### #!system=iOS {#meta-system}
 
-Only displays the current environment value; it does not enable or disable the module. Whether the module is kept is controlled by `#!requirement`.
+This key is only for displaying the system the module targets; it does not enable or disable the module. Whether the module is in effect is determined by `#!requirement`.
 
 ### #!tag=example {#meta-tag}
 
-Loon's category; the category when `#!category` is not given
+Category information used by Loon; when the module does not provide `#!category`, `#!tag` is used as the category.
 
 ### Key values {#meta-values}
 
-For these keys, the first non-empty value is the value. `\n` in a value is a line break.
+Each key takes its first non-empty value, and later duplicate declarations are ignored; `\n` in a value is converted into a line break.

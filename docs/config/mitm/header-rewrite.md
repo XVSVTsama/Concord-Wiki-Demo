@@ -12,23 +12,23 @@ http-response ^https://api\.example\.com/ response-head "^HTTP/1\.1 200" header-
 
 ## 方向前缀 {#header-rewrite-direction}
 
-方向前缀缺省为 `http-request`。前缀与动作名不区分大小写。
+未写方向前缀时默认作用于请求侧，即 `http-request`；响应侧需显式写 `http-response`。方向前缀和动作名称都不区分大小写。
 
 ## 执行顺序 {#header-rewrite-order}
 
-命中的行全部按列表顺序执行。后面的行看到前面改过的头部。
+所有命中的行按列表顺序依次应用，后续行操作的是前面行修改后的头部。
 
 ## 值取行尾余下文本 {#header-rewrite-value-to-end}
 
-`header-add` 与 `header-replace` 的值取行尾余下全部文本，可含空格。
+`header-add` 和 `header-replace` 把动作名与头部名之后的整行剩余内容作为值，因此值里可以包含空格。
 
 ## 正则替换 {#header-rewrite-regex}
 
-正则替换可引用捕获组。`header-replace-regex` 的目标头部不存在或没有命中时，头部保持不变。
+正则替换的替换文本可引用捕获组。若 `header-replace-regex` 指定的头部不存在，或该头部没有匹配到正则，头部内容不做任何改变。
 
 ## 头部名大小写 {#header-rewrite-name-case}
 
-头部动作按名称查找头部时不区分大小写。
+查找和匹配头部名称时忽略大小写。
 
 ## 整头替换 {#header-rewrite-whole-head}
 
@@ -37,7 +37,7 @@ http-request ^https://api\.example\.com/legacy header-text-replace "^GET " "POST
 http-response ^https://api\.example\.com/ header-text-replace "^HTTP/1\.1 404" "HTTP/1.1 200"
 ```
 
-整头替换后，请求的方法与路径、响应的状态码可与原值不同，路径以 `/` 开头。目标主机仍为原主机。
+整头替换可以改动请求方法、路径和头部，也可以改动响应状态行与头部，但请求路径必须以 `/` 开头；请求发往的目标主机保持原样，`Host` 若被改成其他主机也会恢复为原主机，且不能借整头替换改写 `Content-Length` 或 `Transfer-Encoding`。
 
 ## header-add {#header-add}
 
@@ -45,7 +45,7 @@ http-response ^https://api\.example\.com/ header-text-replace "^HTTP/1\.1 404" "
 http-request ^https://api\.example\.com/ header-add X-Client concord
 ```
 
-追加一个头部。已有同名头部时并存，不覆盖
+再追加一个同名头部值。已有同名头部时两者并存，不会覆盖旧值。
 
 ## header-replace {#header-replace}
 
@@ -53,7 +53,7 @@ http-request ^https://api\.example\.com/ header-add X-Client concord
 http-request ^https://api\.example\.com/ header-replace User-Agent MyApp/2.0 (iPhone)
 ```
 
-把同名头部的全部值换成这一个。原本没有该头部时头部保持不变
+把该头部原有的所有值替换成这里给出的单个值；若请求或响应里原本没有这个头部，则不做添加，保持原状。
 
 ## header-del {#header-del}
 
@@ -61,7 +61,7 @@ http-request ^https://api\.example\.com/ header-replace User-Agent MyApp/2.0 (iP
 http-response ^https://api\.example\.com/ header-del X-Powered-By
 ```
 
-删除同名头部的全部值。原本没有时头部保持不变
+移除该名称下的全部头部值；头部本来不存在时也什么都不会改变。
 
 ## header-replace-regex {#header-replace-regex}
 
@@ -69,7 +69,7 @@ http-response ^https://api\.example\.com/ header-del X-Powered-By
 http-request ^https://api\.example\.com/ header-replace-regex Cookie "session=([0-9a-f]+)" "session=$1; theme=dark"
 ```
 
-对同名头部的每个值做正则替换，值内全部命中都换
+逐个对同名的每个头部值执行正则替换，每个值内部的所有匹配都会替换。
 
 ## header-text-replace {#header-text-replace}
 
@@ -77,4 +77,4 @@ http-request ^https://api\.example\.com/ header-replace-regex Cookie "session=([
 http-request ^https://api\.example\.com/legacy header-text-replace "^GET " "POST "
 ```
 
-对整个头部文本做正则替换，全部命中都换，可改方法、路径、状态码与头部
+把整个头部文本（包含起始行和所有头部行）当作字符串做正则替换，替换所有命中位置；因此请求方法、路径以及响应状态码和头部都可以一起被改写。

@@ -1,6 +1,6 @@
 # Rule sets {#ruleset}
 
-`RULE-SET` binds a group of rules to the same policy. The payload may be a URL, the built-in `LAN`/`SYSTEM` sets, a `[Ruleset <name>]` inline section or a module `attachments` file; inline rule sets with the same name merge into one set across modules.
+`RULE-SET` groups several rules under one policy. Its payload may be a remote URL, the built-in `LAN`/`SYSTEM`, an inline section declared by `[Ruleset <name>]`, or an attachment provided in the module's `attachments`; if multiple modules write inline rule sets with the same name, they are combined into the same set.
 
 ```text
 [Ruleset Streaming]
@@ -16,29 +16,29 @@ RULE-SET,LAN,DIRECT
 
 ## Source order {#sources}
 
-A rule-set payload is resolved in this order: URL; built-in `SYSTEM` or `LAN`; `[Ruleset <name>]` inline sections; module attachments.
+When resolving a rule-set payload, recognition follows this priority order: first whether it is a URL, then whether it equals the built-in `SYSTEM` or `LAN`, next whether a same-named `[Ruleset <name>]` inline section exists, and only last searching among the module attachments.
 
-## Rule set files {#file}
+## Rule-set files {#file}
 
-An external file holds one policy-less rule per line and allows comments and per-line options:
+An external rule-set file writes only one rule per line and carries no policy; it may contain comments and can also write options at the end of a line:
 
 ```text
-# comment
+# 注释
 DOMAIN-SUFFIX,example.com
 IP-CIDR,203.0.113.0/24,no-resolve
 IP-ASN,13335
 ```
 
-`FINAL` and `MATCH` cannot appear in rule set files. Invalid lines are skipped and a warning is recorded.
+`FINAL` or `MATCH` is not allowed in rule-set files. Lines that cannot be parsed are ignored, and a warning is recorded at the same time.
 
 ## Options {#options}
 
-- `no-resolve`: prevents rules in the set from triggering DNS resolution.
-- `update-interval=<seconds>`: sets the URL re-download interval; the key is case-sensitive; when omitted, negative or 0 it is treated as 0 and automatic updates are disabled.
-- `extended-matching` is accepted but has no effect on rule sets (domain rules inside the set do not check SNI or Host because of it).
+- `no-resolve`: no rule in the set triggers DNS resolution when matching.
+- `update-interval=<seconds>`: configures the re-download period of a URL rule set; the key name is case-sensitive. When omitted, the host default is used; writing 0 or a negative number disables automatic updates.
+- `extended-matching` can be written on a line, but it has no effect on rule sets; domain rules inside the set do not check SNI or Host because of it.
 
 ```text
 RULE-SET,https://example.com/social.list,Proxy,no-resolve,update-interval=43200
 ```
 
-Inline rule sets use the same rule syntax as `[Rule]`, but each line omits the policy.
+The `[Ruleset <name>]` inline section follows the rule syntax of `[Rule]`, except that each line does not need a policy.

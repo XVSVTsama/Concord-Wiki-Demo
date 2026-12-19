@@ -1,5 +1,5 @@
 ---
-description: "Concord MITM Loon plugins: [Argument] declarations, legacy and new-style [Rewrite] lines, new-style script lines."
+description: "Structure, arguments, rules, rewrites, and script syntax of the Concord MITM Loon plugin module."
 ---
 
 # Loon plugins {#loon}
@@ -7,8 +7,8 @@ description: "Concord MITM Loon plugins: [Argument] declarations, legacy and new
 ```text
 #!name=Example
 [Argument]
-enabled = switch,true,tag=Enable
-host = input,api.example.com,tag=API host
+enabled = switch,true,tag=启用
+host = input,api.example.com,tag=接口域名
 [Rule]
 DOMAIN-SUFFIX,example.com
 [Rewrite]
@@ -21,32 +21,34 @@ cron "0 9 * * *" then script("https://cdn.test/daily.js") with tag="Daily"
 hostname = api.example.com, ads.example.com
 ```
 
-A Loon plugin is a collection of configuration for rules, rewrites, scripts and so on, and may contain `[General]`, `[Rule]`, `[Rewrite]`, `[Host]`, `[Script]` and `[MITM]` together. A plugin rule without a policy defaults to `DIRECT`; a policy name may be `DIRECT`, the `REJECT` family or any name, and named policies are mapped through `module-policy`, falling back to the outbound of the same name when unmapped.
+A Loon plugin places rules, rewrites, scripts, and argument declarations in several sections and attaches to Concord as a module. A plugin can write `[General]`, `[Rule]`, `[Remote Rule]`, `[Rewrite]`, `[Host]`, `[Script]`, `[MITM]`, and other sections at the same time; each line is read according to Loon syntax and then merged into the corresponding list in the configuration.
+
+A rule without a policy is treated as `DIRECT`; when `DIRECT` or the built-in `REJECT` family is written, that policy is used directly, and other names are passed to `module-policy` for mapping, falling back to an outbound of the same name when unmapped.
 
 ## Arguments {#argument}
 
-See [Arguments](argument.md).
+See [Arguments](argument.md) for the declaration and reference rules of the `[Argument]` section.
 
-## General aliases and differences {#general-aliases}
+## General configuration aliases and differences {#general-aliases}
 
-See [General aliases and differences](general.md).
+See [General configuration aliases and differences](general.md) for how each key in `[General]` corresponds to configuration fields.
 
 ## Rules {#rule-remote-rule}
 
-See [Rules](rule.md).
+See [Rules](rule.md) for the matching rules, policy omission, and options of `[Rule]` lines.
 
 ## Remote rule sets {#remote-rule}
 
-See [Remote rule sets](remote-rule.md).
+See [Remote rule sets](remote-rule.md) for which parameters the `[Remote Rule]` section accepts and how lines are enabled.
 
 ## Rewrite (legacy syntax) {#rewrite-legacy}
 
-See [Rewrite (legacy syntax)](rewrite-legacy.md).
+See [Rewrite (legacy syntax)](rewrite-legacy.md) for legacy `[Rewrite]` actions such as `reject`, `header-add`, and `mock-response-body`.
 
 ## Rewrite (new syntax) {#rewrite-new}
 
-See [Rewrite (new syntax)](rewrite-new.md).
+See [Rewrite (new syntax)](rewrite-new.md) for `[Rewrite]` lines in the `request if … then …` and `response if … then …` forms.
 
 ## Scripts (new syntax) {#script-new}
 
-See [Scripts (new syntax)](script.md).
+See [Scripts (new syntax)](script.md) for how to write script lines such as `request`, `response`, `cron`, `generic`, and `network-changed`.

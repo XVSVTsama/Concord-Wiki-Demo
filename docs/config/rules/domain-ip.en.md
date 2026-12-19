@@ -2,66 +2,66 @@
 
 ### DOMAIN
 
-Matches a complete domain.
+Matches when the domain in the rule is exactly the same as the requested domain.
 
 ### DOMAIN-SUFFIX
 
-Matches a domain suffix.
+Matches by domain suffix; the scope includes the suffix domain itself and its subdomains.
 
-Example: `google.com` matches `www.google.com`, `mail.google.com`, and `google.com`, but not `content-google.com`.
+For example, the condition `google.com` matches `www.google.com`, `mail.google.com`, and `google.com`, but not `content-google.com`.
 
 ### DOMAIN-KEYWORD
 
-Domain keyword matching.
+Checks whether the domain contains the given keyword.
 
 ### DOMAIN-WILDCARD
 
-Wildcard matching; only the `*` and `?` wildcards are supported: `*` matches zero or more characters, `?` matches one character.
+Matches using a wildcard pattern, supporting `*` (zero or more characters) and `?` (exactly one character).
 
-Here `*` can match across `.`, unlike the wildcards in rule provider `domain` entries.
+Here `*` can cross `.`, unlike the wildcard rules for `domain` entries in rule collections that are limited to one label.
 
 ### DOMAIN-REGEX
 
-Domain regular expression matching; case-insensitive by default. The regex may contain commas; the target is taken from after the last comma.
+Matches domains with a regular expression, case-insensitive by default. Commas can appear inside the regular expression; when parsing, the field after the last comma is taken as the target.
 
 ### GEOSITE
 
-Matches domains in the specified category of the GeoSite data, as in `GEOSITE,youtube,PROXY`.
+Queries the domains contained in a category of the GeoSite data, for example `GEOSITE,youtube,PROXY`.
 
-Prefix the category with `!` to negate it, as in `GEOSITE,!cn,PROXY`. Append `@attribute` after the category to take only entries carrying that attribute, as in `GEOSITE,google@ads,PROXY`; multiple attributes can be appended in sequence.
+Prefixing the category with `!` means negation, for example `GEOSITE,!cn,PROXY`. After the category, `@attribute` can be used to match only records carrying a specific attribute, for example `GEOSITE,google@ads,PROXY`; when multiple `@attribute` are written consecutively, the entry must have all of these attributes at the same time.
 
 ### IP-CIDR
 
-Matches a target IP address range; accepts IPv4 and IPv6 ranges.
+Matches whether the target IP falls within the given network range; both IPv4 and IPv6 ranges are supported.
 
 ### IP-CIDR6
 
-Matches a target IP address range; accepts IPv4 and IPv6 ranges. `IP-CIDR6` is just an alias of `IP-CIDR`.
+`IP-CIDR6` behaves the same as `IP-CIDR` and likewise accepts IPv4 and IPv6 ranges; it is only an alias of `IP-CIDR`.
 
 ### IP-SUFFIX
 
-Matches a target IP suffix range.
+Matches the target IP by the specified number of trailing bits of the address, written as the address plus `/bits`; both IPv4 and IPv6 are supported.
 
 ### IP-ASN
 
-Matches the ASN of the target IP, based on `ASN.mmdb`; it does not match while that file is not yet loaded.
+Matches the target IP by ASN, with data from `ASN.mmdb`; when that file has not yet been loaded, this rule does not match, and even placing it inside `NOT` does not turn it into a match.
 
 ### GEOIP
 
-Matches the country code of the target IP, based on the mmdb data. Prefix the code with `!` to negate it, as in `GEOIP,!CN,PROXY`; `LAN` matches LAN addresses.
+Matches the target IP by country code, with data from mmdb. Prefixing the code with `!` reverses the result, such as `GEOIP,!CN,PROXY`; `LAN` is used to match LAN addresses.
 
 ### SRC-GEOIP
 
-Matches the country code of the source IP; `!` negation and `LAN` are likewise supported.
+Matches the source IP by country code; `!` negation and `LAN` are likewise supported.
 
 ### SRC-IP-ASN
 
-Matches the ASN of the source IP, based on `ASN.mmdb`; it does not match while that file is not yet loaded.
+Matches the source IP by ASN and likewise depends on `ASN.mmdb`; when the file has not finished loading, it does not match.
 
 ### SRC-IP-CIDR
 
-Matches a source IP address range.
+Matches whether the source IP is within the given network range.
 
 ### SRC-IP-SUFFIX
 
-Matches a source IP suffix range.
+Matches the source IP address by the number of trailing bits.

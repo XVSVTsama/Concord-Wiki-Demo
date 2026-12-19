@@ -1,8 +1,10 @@
 ---
-description: "Concord MITM Quantumult X snippets: sections and bare lines, MITM keys, filter rules, rewrites and task line forms."
+description: "Concord MITM Quantumult X snippets: sections and bare lines, MITM keys, filter rules, rewrites, and task line forms."
 ---
 
 # Quantumult X snippets {#quantumult-x}
+
+Quantumult X snippets describe MITM keys, filter rules, rewrites, and tasks in QX line forms. Section headers can be omitted, or only one of the sections can be written; when reading, each line's form decides where it goes, and lines are then merged by their position in the snippet. Below are examples of the four line forms and common section headers; see the following pages for the details of each topic.
 
 ### MITM key {#form-mitm-key}
 
@@ -10,11 +12,15 @@ description: "Concord MITM Quantumult X snippets: sections and bare lines, MITM 
 hostname = *.example.com
 ```
 
+A setting line in `key = value` form can appear as a bare line or inside the `[mitm]` section.
+
 ### Rewrite {#form-rewrite}
 
 ```text
 ^https://ads\.example\.com/ url reject-dict
 ```
+
+A URL regex followed by `url` and a specific type; when the request header also needs to match, use the `url-and-header` form instead.
 
 ### Filter rule {#form-filter}
 
@@ -22,11 +28,15 @@ hostname = *.example.com
 host-suffix, ads.example.com, reject
 ```
 
+A comma-separated rule line writing the type, payload, and policy in order, optionally followed by options.
+
 ### Task {#form-task}
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 ```
+
+A cron expression or an `event-network` or `event-interaction` trigger word followed by a script path and optional arguments.
 
 ### Line form and section name {#form-and-section}
 
@@ -34,6 +44,8 @@ host-suffix, ads.example.com, reject
 [rewrite_local]
 host-suffix, ads.example.com, reject
 ```
+
+A section header is written as `[section name]`; the section name itself does not limit the line form, and lines within the section are still classified by their form.
 
 ## Sections and bare lines {#sections}
 
@@ -44,7 +56,7 @@ host-suffix, ads.example.com, reject
 [mitm]
 ```
 
-[Sections and bare lines](sections.md)
+Section headers, bare lines, and merge order are in [Sections and bare lines](sections.md).
 
 ## `[rewrite_local]` {#rewrite-local}
 
@@ -62,11 +74,11 @@ host-suffix, ads.example.com, reject
 
 [MitM section](mitm-section.md)
 
-## MitM keys {#mitm-keys}
+## MitM decryption keys {#mitm-keys}
 
-Bare lines or the `[mitm]` section both accept: `hostname`, `skip_validating_cert`, `skip_src_ip`; only the `[mitm]` section accepts: `hostname-disabled`, `h2`, `skip-server-cert-verify`, `client-source-address`.
+Bare lines and the `[mitm]` section can both write `hostname`, `skip_validating_cert`, and `skip_src_ip`; `hostname-disabled`, `h2`, `skip-server-cert-verify`, and `client-source-address` can appear only inside the `[mitm]` section. See the page below for the values and defaults of each key.
 
-[MitM keys](mitm.md)
+[MitM decryption keys](mitm.md)
 
 ## Filter rules {#filter}
 

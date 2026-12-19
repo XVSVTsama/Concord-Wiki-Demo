@@ -33,27 +33,27 @@ dns:
 
 ## Query sources
 
-With `dns.enable: true` and a non-empty `dns.listen`, DNS queries are listened for.
+When `dns.enable: true` and `dns.listen` is non-empty, the kernel listens on that address and receives DNS queries.
 
 When TUN is running, queries whose destination address matches `tun.dns-hijack` enter the same processing chain.
 
-Queries from outbounds of type `dns` enter the same processing chain.
+Queries sent by `dns`-type outbounds also enter the same processing chain.
 
-With `dns.enable: false`, nothing is listened for; TUN hijacking and `dns` outbounds still answer, using only system DNS and `hosts`, without fake-ip, redir-host, `nameserver-policy`, or `fallback`.
+When `dns.enable: false`, nothing is listened on; TUN hijacking and `dns` outbounds still answer, but only system DNS and `hosts` are used, with fake-ip, redir-host, `nameserver-policy`, and `fallback` not enabled.
 
 `enhanced-mode` defaults to `redir-host` and takes effect only when `dns.enable: true`.
 
 ## Internal domain resolution
 
-Direct exits use `direct-nameserver`; proxy node domains use `proxy-server-nameserver`.
+Direct outbounds use `direct-nameserver` when resolving target domain names, and proxy nodes use `proxy-server-nameserver` when resolving their own domain names.
 
-When the corresponding item is not configured, the main resolution group is used: `nameserver-policy`, `nameserver`, `fallback`.
+When the corresponding dedicated list is not configured, the main resolution group is used, processed in the order `nameserver-policy`, `nameserver`, `fallback`.
 
-The `proxy-server-nameserver` group uses `proxy-server-nameserver-policy`, with no `fallback`.
+The `proxy-server-nameserver` group can be used with `proxy-server-nameserver-policy` and does not use `fallback`.
 
-The `direct-nameserver` group has no `fallback`; with `direct-nameserver-follow-policy: true`, it shares `nameserver-policy`.
+The `direct-nameserver` group does not use `fallback`; when `direct-nameserver-follow-policy: true`, it shares `nameserver-policy` rules.
 
-Internal resolution checks `hosts` first, allocates no fake-ip, and records no IP-to-domain mapping. `use-hosts` does not affect the `hosts` lookup in internal resolution.
+Internal resolution queries `hosts` first, but does not allocate fake-ip or record the IP-to-domain mapping; the `use-hosts` switch does not affect `hosts` queries during internal resolution.
 
 ## Flow
 
@@ -92,66 +92,66 @@ flowchart TD
 
 ### hosts
 
-`use-hosts` defaults to `true`. It controls only the `hosts` stage of the DNS query chain.
+`use-hosts` defaults to `true` and controls only the `hosts` stage in the DNS query chain.
 
-For A/AAAA queries, the alias chain is followed within the `hosts` table; if the chain ends in an IP, the answer is the IP directly, with no CNAME attached.
+When an A/AAAA query encounters an alias, it follows the alias chain within the `hosts` table; if the end of the chain is an IP, that IP is used directly as the answer, without a CNAME attached.
 
-If the alias at the end of the chain is not in the table, the final target is queried instead. The answer includes the CNAME from the original name to the final target. `hosts` is not checked again.
+If the final target of the alias chain is not in the table, the final target is queried instead, and the answer includes a CNAME from the original name to the final target, without continuing to query `hosts`.
 
-CNAME queries match only alias entries. Only the CNAME is returned; the target is not queried.
+CNAME queries match only alias entries and return only the CNAME record, without querying the target address.
 
-On an address family mismatch, an empty answer is returned. The upstream query does not continue.
+When an A/AAAA query matches an entry but the address family does not match, an empty answer is returned without continuing to query upstream.
 
-In internal resolution, if an alias points outside the table, the original name is queried. The alias target is not queried instead.
+When internal resolution encounters an alias pointing outside the table, it keeps querying by the original name and does not query the alias target instead.
 
 ### fake-ip
 
-A/AAAA queries are answered with an allocated fake-ip; with no corresponding address pool or on allocation failure, an empty answer is returned.
+A/AAAA queries allocate a fake-ip from the corresponding address pool and answer with it; when there is no corresponding address pool or allocation fails, an empty answer is returned.
 
-SVCB/HTTPS queries return an empty answer and are not forwarded upstream.
+SVCB/HTTPS queries directly return an empty answer and are not forwarded upstream.
 
-Other types are queried for real upstream.
+Other record types continue with real upstream queries.
 
-Domains filtered by `fake-ip-filter` are queried for real; all IP hints are stripped from SVCB/HTTPS answers.
+Domains filtered by `fake-ip-filter` undergo real queries; all IP hints are stripped from their SVCB/HTTPS answers.
 
 ### redir-host
 
-`redir-host` and real queries in fake-ip mode record the IP-to-domain mapping.
+Both `redir-host` mode and fake-ip mode record the IP-to-domain correspondence when performing real queries.
 
-The mapping records only global unicast IPs; IPs in `hosts` answers are not limited to global unicast.
+The mapping records only global unicast IPs; IPs answered directly by `hosts` are not subject to this restriction.
 
 ### normal
 
-`normal` does not record the IP-to-domain mapping.
+`normal` mode does not record the IP-to-domain correspondence.
 
 ### ipv6
 
-Top-level `ipv6` defaults to `true`; `dns.ipv6` defaults to `false`.
+Of the two related switches, top-level `ipv6` defaults to `true`, while `dns.ipv6` defaults to `false`.
 
-In the DNS query chain, if either is `false`, upstream AAAA queries return an empty answer, `hosts` matches are still answered from `hosts`, and IPv6 hints are stripped from SVCB/HTTPS answers.
+In the DNS query chain, if either one is `false`, upstream AAAA queries return an empty answer; `hosts` matches are still answered according to `hosts` content, and IPv6 hints are stripped from SVCB/HTTPS answers.
 
-Internal resolution considers only top-level `ipv6`.
+Internal resolution is affected only by the top-level `ipv6`.
 
 ### nameserver
 
-Servers in the same resolution group are queried concurrently, and the first usable result is taken; errors, SERVFAIL, and REFUSED are not usable, while NXDOMAIN and empty answers are usable.
+Servers in the same resolution group are queried concurrently, and the first usable result obtained is used; errors, SERVFAIL, and REFUSED do not count as usable results, while NXDOMAIN and empty answers do.
 
-Results of all types are cached by TTL, except TXT for `_acme-challenge`; the TTL is the minimum across the answer sections, and a TTL of 0 is not cached.
+Results of all types are cached according to TTL, except TXT queries for `_acme-challenge`; the cache TTL is the minimum across the answer sections, and a TTL of 0 is not cached.
 
-The cache is isolated by resolution group; expired entries are answered with TTL 1 and refreshed in the background.
+Each resolution group has its own cache; expired entries are answered with TTL 1 while a refresh is started in the background.
 
 ### fallback
 
-`fallback` participates only in IN-class A/AAAA/CNAME queries; on a `nameserver-policy` match, only the policy servers are queried.
+`fallback` participates only in IN-class A/AAAA/CNAME queries; when a query matches `nameserver-policy`, only the policy-specified servers are asked.
 
-When the domain matches `geosite`/`domain` in `fallback-filter`, only `fallback` is queried.
+When the domain matches `geosite` or `domain` in `fallback-filter`, only `fallback` is queried.
 
-Otherwise `nameserver` is queried: the result is kept if it is non-empty and no IP triggers the filter; on failure, no IP, or any IP triggering the filter, the `fallback` result is used, and if `fallback` fails, the whole query fails.
+Otherwise `nameserver` is queried first: the result is kept if it is non-empty and no IP triggers the filter conditions; when the query fails, returns no IP, or any IP triggers the filter, the `fallback` result is used instead; if `fallback` also fails, the whole query fails.
 
-With `geoip-code: CN`, an IP outside CN triggers the filter, an IP with no country record also triggers it, and LAN addresses do not; an `ipcidr` match triggers the filter.
+With `geoip-code: CN`, addresses outside CN trigger the filter, as do addresses with no country record in the database; LAN addresses do not trigger it; matching `ipcidr` likewise triggers the filter.
 
-`fallback-lazy-query` defaults to `false`: `nameserver` and `fallback` are queried concurrently, and the choice is made after evaluation; with `true`, `fallback` is queried only when needed.
+`fallback-lazy-query` defaults to `false`, with `nameserver` and `fallback` queried concurrently and chosen between after evaluation; when set to `true`, `fallback` is queried only when needed.
 
 ### default-nameserver
 
-The domains of the upstream servers in each resolution group are resolved by `default-nameserver`; its entries are plain IPs or `system`.
+The domain names of the upstream servers in each resolution group are resolved by `default-nameserver`; its entries must be pure IPs or `system`.

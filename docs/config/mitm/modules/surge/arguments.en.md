@@ -1,6 +1,6 @@
 # Arguments {#arguments}
 
-Concord modules can declare substitutable parameters with `#!arguments` and reference them in any section with `{{{name}}}`.
+In Concord modules, `#!arguments` defines parameters that can be substituted at load time; any section body can reference their values through `{{{name}}}` placeholders.
 
 ```text
 #!arguments=host:api.example.com,on:true
@@ -18,9 +18,9 @@ hostname = {{{host}}}
 #!arguments=first:one,second:"two, two"
 ```
 
-With only a name the default is the empty string; the text after the colon is the default. Double quotes let the default contain commas, and the outer quotes are not included when written into a reference. Spaces around the name and the default are removed.
+When an entry gives only a name, its default value is the empty string; when a colon follows the name, the text to the right of the colon is the default. If the default needs a comma, wrap it in double quotes; the outer quotes are removed when the value is substituted into the body. Whitespace at both ends of the name and default is trimmed.
 
-When the default is exactly `true` or `false`, the parameter is declared as a switch parameter; any other default is treated as text. A value passed in the module configuration's arguments overrides the default and is substituted as text.
+Parameters whose default is exactly `true` or `false` are declared as switches; the rest are treated as text parameters. Parameter values given in the module configuration take precedence over defaults and are always substituted as text.
 
 ## Reference parameters {#argument-reference}
 
@@ -32,4 +32,4 @@ always-real-ip = {{{host}}}
 DOMAIN-SUFFIX,{{{host}}},Proxy
 ```
 
-Placeholders match by their literal name, case-sensitively. An undeclared placeholder stays literal; repeated references to one parameter use the same final value. When a parameter is declared repeatedly, the first declaration's default is used.
+The name inside a placeholder must match its declaration exactly and is case-sensitive. A placeholder with no matching declaration is left as written; when the same name appears in multiple places, all occurrences are replaced with the same final value. If a name is declared multiple times, the default from the first declaration applies.

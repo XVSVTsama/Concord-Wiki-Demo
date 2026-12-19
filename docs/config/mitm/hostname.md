@@ -13,7 +13,7 @@ mitm:
     - "*.example.com"
 ```
 
-要解密的主机列表，默认为空。没写进来的 HTTPS 主机不会被解密。按列表顺序取首个匹配项；排除项放在宽规则后可能不会生效。
+指定需要解密的服务器名称，默认为空；未列入的 HTTPS 连接不会被解密。匹配按条目出现顺序进行，以第一条命中的条目为准，所以排除条目若写在范围更宽的条目之后，可能来不及生效。按目标地址匹配时，无端口的包含条目覆盖 80 与 443 端口；对 TCP/TLS 拦截按嗅探名或 ClientHello 的 SNI 匹配时，裸条目可匹配任意端口。
 
 ### `*.example.com, api.example.com` {#hostname-语法}
 
@@ -23,7 +23,7 @@ hostname:
   - "API.EXAMPLE.COM"
 ```
 
-仅大小写不同的写法等价。令牌条目不带端口。
+主机名大小写不敏感，同一行还可以用逗号分隔多个条目。以 `<` 开头的令牌条目只描述主机类别，不能跟端口。
 
 #### - {#hostname-exclude}
 
@@ -31,7 +31,7 @@ hostname:
 - "-ads.example.com"
 ```
 
-排除。
+条目最前面加 `-`，表示把匹配到的主机从解密范围中排除。
 
 #### :8443 {#hostname-port}
 
@@ -40,7 +40,7 @@ hostname:
 - "[fd7a::1]:8443"
 ```
 
-限定到该端口。
+在主机名后追加 `:端口`，条目只对该端口生效；IPv6 地址需要用方括号包住。
 
 #### &lt;ip-address&gt; {#hostname-ip-address}
 
@@ -49,7 +49,7 @@ hostname:
 - "-<ip-address>"
 ```
 
-`<ip-address>` 表示以 IP 地址直连、无 SNI 名称的服务器。
+`<ip-address>` 匹配直接用 IP 地址连接且 TLS 握手没有服务器名称的服务器，加 `-` 则排除此类连接。
 
 #### &lt;ipv4-address&gt; {#hostname-ipv4-address}
 
@@ -58,7 +58,7 @@ hostname:
 - "-<ipv4-address>"
 ```
 
-`<ipv4-address>` 表示以 IPv4 地址直连、无 SNI 名称的服务器。
+`<ipv4-address>` 只匹配以 IPv4 地址直连且没有 SNI 名称的服务器，加 `-` 则排除。
 
 #### &lt;ipv6-address&gt; {#hostname-ipv6-address}
 
@@ -67,7 +67,7 @@ hostname:
 - "-<ipv6-address>"
 ```
 
-`<ipv6-address>` 表示以 IPv6 地址直连、无 SNI 名称的服务器。
+`<ipv6-address>` 只匹配以 IPv6 地址直连且没有 SNI 名称的服务器，加 `-` 则排除。
 
 #### &lt;simple-hostname&gt; {#hostname-simple-hostname}
 
@@ -76,7 +76,7 @@ hostname:
 - "-<simple-hostname>"
 ```
 
-`<simple-hostname>` 表示不带点的名称。
+`<simple-hostname>` 匹配不含点号的简单主机名（不是 IP 地址，也不是带域的主机名），加 `-` 则排除。
 
 #### api.example.com. {#hostname-trailing-dot}
 
@@ -85,7 +85,7 @@ hostname:
 - "api.example.com"
 ```
 
-与不带 `.` 等价。
+解析条目时会去掉末尾的根点，所以两种写法匹配效果一致。
 
 #### fd7a::1 {#hostname-bare-ipv6}
 
@@ -94,11 +94,11 @@ hostname:
 - "[fd7a::1]:8443"
 ```
 
-不限定端口。
+裸 IPv6 地址没有附带端口限制，会对任意端口生效；要限定端口请使用上面的方括号写法。
 
 ## hostname-disabled {#hostname-disabled}
 
-列表，默认为空。
+用于从 `hostname` 列表中移除条目的列表，默认为空。
 
 ### 与 hostname 完全相同的条目 {#hostname-disabled-identical}
 
@@ -109,7 +109,7 @@ hostname-disabled:
   - "*.example.com"
 ```
 
-与 `hostname` 中完全相同的条目不再生效。相同包括 `-` 排除标记与端口。
+凡是在 `hostname`（包括模块合并进来的条目）中以完全相同写法出现的条目都会被删去，不再参与匹配；这里的“相同”同时比较 `-` 排除标记、主机写法与端口限定。
 
 ### 写法不同的条目 {#hostname-disabled-different}
 
@@ -120,7 +120,7 @@ hostname-disabled:
   - "*.example.com"
 ```
 
-仅被这里的条目覆盖、写法不同的 `hostname` 条目仍生效。
+如果某个 `hostname` 条目只是匹配范围被覆盖、书写形式并不一致，它不会被移除，仍然照常生效。
 
 ## skip-server-cert-verify {#skip-server-cert-verify}
 
@@ -128,7 +128,7 @@ hostname-disabled:
 skip-server-cert-verify: true
 ```
 
-布尔值，可选 `true/false`，默认 `false`。开启后不校验上游服务器证书。
+是否跳过上游服务器证书校验。布尔值，默认 `false`；开启后连接上游 TLS 时不再验证对端证书。
 
 ## skip-server-cert-verify-hostname {#skip-server-cert-verify-hostname}
 
@@ -137,11 +137,11 @@ skip-server-cert-verify-hostname:
   - "api.example.com"
 ```
 
-列表，默认为空。当 `skip-server-cert-verify` 关闭时，这里单独列出免校验的主机。
+按主机名单独豁免上游证书校验，默认为空，写法与 `hostname` 相同。只有当 `skip-server-cert-verify` 为 `false` 时，该列表才会决定哪些主机不校验证书。
 
 ## client-source-address {#client-source-address}
 
-列表，默认为空。
+允许解密的客户端来源列表，默认为空。
 
 ### 空列表 {#client-source-address-empty}
 
@@ -149,7 +149,7 @@ skip-server-cert-verify-hostname:
 client-source-address: []
 ```
 
-空列表表示全部客户端。
+留空时范围是全部客户端。
 
 ### 来源地址与 CIDR {#client-source-address-cidr}
 
@@ -159,11 +159,11 @@ client-source-address:
   - "-192.168.1.10"
 ```
 
-填了以后，只为这些来源地址或 CIDR 的客户端解密。
+写入后只对命中的来源 IP 或 CIDR 解密；地址前加 `-` 表示排除，且排除优先于包含。
 
 ### TUN 来源 {#client-source-address-tun}
 
-在 TUN 下，本机应用的来源是 TUN 地址。只列其他客户端时，本机流量不会被解密。
+使用 TUN 入站时，本机应用发出的连接会以 TUN 地址作为来源；若这里只列了其他客户端地址，本机自身流量就不会被解密。
 
 ## auto-quic-block {#auto-quic-block}
 
@@ -171,15 +171,15 @@ client-source-address:
 auto-quic-block: true
 ```
 
-布尔值，默认 `true`。
+布尔值，默认 `true`；用来阻止命中主机通过 UDP 上的 QUIC 绕过解密。
 
 ### true {#auto-quic-block-true}
 
-TLS 可以解密、且来源符合 `client-source-address` 时，发往 `hostname` 命中主机与端口的新 UDP 流都会被丢弃。无论载荷是否为 QUIC，客户端改用可解密的 TCP/TLS。
+当 TLS 解密可用且来源满足 `client-source-address` 时，目标主机与端口命中 `hostname` 的新 UDP 流会被丢弃，促使客户端回退到可解密的 TCP/TLS。这里的判断只看目标地址与端口，不检查 UDP 载荷是不是 QUIC。
 
 ### 无端口的 hostname 条目 {#auto-quic-block-no-port}
 
-按连接目标地址匹配时，无端口的 `hostname` 条目只覆盖 80 与 443 端口；当嗅探或 ClientHello SNI 命中时，裸条目可匹配任意端口。
+`auto-quic-block` 按普通 `hostname` 匹配判断，不采用嗅探名或 ClientHello SNI 的放宽规则；因此不带端口的包含条目只覆盖 80 和 443 端口。
 
 ## h2 {#h2}
 
@@ -187,4 +187,4 @@ TLS 可以解密、且来源符合 `client-source-address` 时，发往 `hostnam
 h2: true
 ```
 
-布尔值，可选 `true/false`，默认 `false`。开启后对客户端提供 HTTP/2；对服务器始终提供。
+是否向客户端提供 HTTP/2，布尔值，默认 `false`。开启后客户端侧 TLS 可协商 `h2`；连接上游服务器时通常也会提供 HTTP/2，只有需要 HTTP 升级的请求会使用 HTTP/1.1。

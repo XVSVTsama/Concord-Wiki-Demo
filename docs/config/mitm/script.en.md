@@ -23,15 +23,15 @@ if (!$response.body) {
 }
 ```
 
-Scripts handle requests and responses. `clean.js` sits in the resource directory (`mitm/resources/` under the home directory). With the HTTPS host name in the [`hostname`](hostname.md#hostname) list and the device trusting the CA, a script reads the decrypted content.
+Scripts can process HTTP requests and responses and also support rule, DNS, cron, and event types. The example's `clean.js` is read from the resource directory (`mitm/resources/` under the home directory). An HTTPS script can read the decrypted request or response content only when the target host appears in [`hostname`](hostname.md#hostname) and the device trusts the CA.
 
 ## requires-body=true {#intro-requires-body-true}
 
-The script runs after the complete response body has arrived.
+With `requires-body` enabled, the script runs only after the complete body has been read, and can read the body in `$response.body` or `$request.body`.
 
 ## requires-body=false {#intro-requires-body-false}
 
-The script runs when the response headers arrive. `$response.body` does not appear.
+With `requires-body` disabled (the default), the script runs as soon as the response headers arrive; `$response.body` (and `$request.body` in a request script) does not appear.
 
 ## $done {#intro-done}
 
@@ -39,7 +39,7 @@ The script runs when the response headers arrive. `$response.body` does not appe
 $done({})
 ```
 
-`$done(...)` gives the result of the run. `$done({})` means no change, and the response reaches the client.
+A script submits its result through `$done(...)`. Calling `$done({})` means no changes, and the response is passed directly to the client.
 
 ## `clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js` {#script-line-form}
 
@@ -50,15 +50,15 @@ daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 
 ### Name omitted {#script-line-name-omitted}
 
-The name may be omitted. The script file name is then used as the name.
+The name to the left of the equals sign may be omitted; the file name from the script path is then used as the name automatically.
 
 ### Parameter name case {#script-line-parameter-case}
 
-Parameter names are case-insensitive.
+Parameter names, like `type`, are case-insensitive.
 
 ### Quotes {#script-line-quotes}
 
-Values containing spaces are quoted.
+When a value contains spaces or needs to include a comma, enclose the whole value in quotes; commas inside quotes, character classes, or braces are not treated as separators.
 
 ### Comma separation {#script-line-commas}
 
@@ -69,7 +69,7 @@ clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean
 
 ### Same parameter several times {#script-line-duplicate-parameters}
 
-When the same parameter is written several times, the last one wins.
+When the same parameter appears repeatedly, a later value overrides an earlier one, and only the last written value takes effect.
 
 - [type](script-type.md)
 - [Script parameters](script-argument.md)

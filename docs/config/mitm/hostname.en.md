@@ -13,7 +13,7 @@ mitm:
     - "*.example.com"
 ```
 
-The list of hosts to decrypt, empty by default. HTTPS hosts not written here are not decrypted. The first matching entry wins in list order; an exclusion placed after a broader rule may not take effect.
+The list of server names to decrypt, empty by default; unlisted HTTPS connections are not decrypted. Matching proceeds in entry order, and the first matching entry wins, so an exclusion entry placed after a broader entry may not take effect in time. When matching by target address, bare include entries cover ports 80 and 443; when TCP/TLS interception matches a sniffed hostname or the ClientHello SNI, bare entries can match any port.
 
 ### `*.example.com, api.example.com` {#hostname-语法}
 
@@ -23,7 +23,7 @@ hostname:
   - "API.EXAMPLE.COM"
 ```
 
-Entries differing only in case are equivalent. Token entries carry no port.
+Hostnames are case-insensitive, and a line may also contain multiple entries separated by commas. A token entry beginning with `<` describes only a host category and cannot take a port.
 
 #### - {#hostname-exclude}
 
@@ -31,7 +31,7 @@ Entries differing only in case are equivalent. Token entries carry no port.
 - "-ads.example.com"
 ```
 
-Exclusion.
+A leading `-` on an entry excludes matching hosts from decryption.
 
 #### :8443 {#hostname-port}
 
@@ -40,7 +40,7 @@ Exclusion.
 - "[fd7a::1]:8443"
 ```
 
-Restricts the entry to that port.
+Append `:port` after the hostname to make the entry effective only for that port; IPv6 addresses must be wrapped in square brackets.
 
 #### &lt;ip-address&gt; {#hostname-ip-address}
 
@@ -49,7 +49,7 @@ Restricts the entry to that port.
 - "-<ip-address>"
 ```
 
-`<ip-address>` means servers connected to directly by IP address, with no SNI name.
+`<ip-address>` matches servers connected to directly by IP address whose TLS handshake carries no server name; adding `-` excludes such connections.
 
 #### &lt;ipv4-address&gt; {#hostname-ipv4-address}
 
@@ -58,7 +58,7 @@ Restricts the entry to that port.
 - "-<ipv4-address>"
 ```
 
-`<ipv4-address>` means servers connected to directly by IPv4 address, with no SNI name.
+`<ipv4-address>` matches only servers connected to directly by IPv4 address with no SNI name; adding `-` excludes them.
 
 #### &lt;ipv6-address&gt; {#hostname-ipv6-address}
 
@@ -67,7 +67,7 @@ Restricts the entry to that port.
 - "-<ipv6-address>"
 ```
 
-`<ipv6-address>` means servers connected to directly by IPv6 address, with no SNI name.
+`<ipv6-address>` matches only servers connected to directly by IPv6 address with no SNI name; adding `-` excludes them.
 
 #### &lt;simple-hostname&gt; {#hostname-simple-hostname}
 
@@ -76,7 +76,7 @@ Restricts the entry to that port.
 - "-<simple-hostname>"
 ```
 
-`<simple-hostname>` means a name without a dot.
+`<simple-hostname>` matches a simple hostname without a dot (not an IP address and not a hostname with a domain); adding `-` excludes it.
 
 #### api.example.com. {#hostname-trailing-dot}
 
@@ -85,7 +85,7 @@ Restricts the entry to that port.
 - "api.example.com"
 ```
 
-Equivalent to no trailing `.`.
+A trailing root dot is stripped when the entry is parsed, so the two spellings match identically.
 
 #### fd7a::1 {#hostname-bare-ipv6}
 
@@ -94,11 +94,11 @@ Equivalent to no trailing `.`.
 - "[fd7a::1]:8443"
 ```
 
-Does not restrict the port.
+A bare IPv6 address has no attached port restriction and applies to any port; to restrict the port, use the bracketed form above.
 
 ## hostname-disabled {#hostname-disabled}
 
-A list, empty by default.
+The list of entries to remove from `hostname`, empty by default.
 
 ### Entries identical to hostname {#hostname-disabled-identical}
 
@@ -109,7 +109,7 @@ hostname-disabled:
   - "*.example.com"
 ```
 
-Entries identical to an entry in `hostname` no longer take effect. Identity includes the `-` exclusion marker and port.
+Any entry written in exactly the same form in `hostname` (including entries merged in from modules) is removed and no longer participates in matching; “identical” here compares the `-` exclusion marker, the host spelling, and the port restriction together.
 
 ### Entries written differently {#hostname-disabled-different}
 
@@ -120,7 +120,7 @@ hostname-disabled:
   - "*.example.com"
 ```
 
-`hostname` entries that differ in writing and are only covered by an entry here still take effect.
+If a `hostname` entry is only covered in matching scope while its written form differs, it is not removed and continues to work as usual.
 
 ## skip-server-cert-verify {#skip-server-cert-verify}
 
@@ -128,7 +128,7 @@ hostname-disabled:
 skip-server-cert-verify: true
 ```
 
-A boolean, `true/false`, default `false`. When on, upstream server certificates are not verified.
+Whether to skip upstream server certificate verification. A boolean, default `false`; when enabled, the peer certificate is no longer verified when connecting to upstream over TLS.
 
 ## skip-server-cert-verify-hostname {#skip-server-cert-verify-hostname}
 
@@ -137,11 +137,11 @@ skip-server-cert-verify-hostname:
   - "api.example.com"
 ```
 
-A list, empty by default. When `skip-server-cert-verify` is off, this lists hosts individually exempted from verification.
+Hostnames individually exempted from upstream certificate verification, empty by default, written in the same syntax as `hostname`. Only when `skip-server-cert-verify` is `false` does this list decide which hosts are not verified.
 
 ## client-source-address {#client-source-address}
 
-A list, empty by default.
+The list of client sources allowed to decrypt, empty by default.
 
 ### Empty list {#client-source-address-empty}
 
@@ -149,7 +149,7 @@ A list, empty by default.
 client-source-address: []
 ```
 
-An empty list means all clients.
+When left empty, the scope is all clients.
 
 ### Source addresses and CIDRs {#client-source-address-cidr}
 
@@ -159,11 +159,11 @@ client-source-address:
   - "-192.168.1.10"
 ```
 
-Once filled in, only clients from these source addresses or CIDRs are decrypted for.
+Once specified, only matching source IPs or CIDRs are decrypted; adding `-` before an address excludes it, and exclusions take precedence over inclusions.
 
 ### TUN source {#client-source-address-tun}
 
-Under TUN, local applications have the TUN address as their source. When only other clients are listed, local traffic is not decrypted.
+With a TUN inbound, connections made by local applications have the TUN address as their source; if only other client addresses are listed here, local traffic itself is not decrypted.
 
 ## auto-quic-block {#auto-quic-block}
 
@@ -171,15 +171,15 @@ Under TUN, local applications have the TUN address as their source. When only ot
 auto-quic-block: true
 ```
 
-A boolean, default `true`.
+A boolean, default `true`; prevents matched hosts from bypassing decryption via QUIC over UDP.
 
 ### true {#auto-quic-block-true}
 
-When TLS can be decrypted and the source satisfies `client-source-address`, all new UDP flows to the hosts and ports matched by `hostname` are dropped. Whether or not the payload is QUIC, clients then use decryptable TCP/TLS.
+When TLS decryption is available and the source satisfies `client-source-address`, new UDP flows whose target host and port match `hostname` are dropped, prompting the client to fall back to decryptable TCP/TLS. This decision looks only at the target address and port and does not check whether the UDP payload is QUIC.
 
 ### hostname entries without a port {#auto-quic-block-no-port}
 
-When matched by the connection target address, `hostname` entries without a port cover only ports 80 and 443; when matched by sniffing or the ClientHello SNI, bare entries can match any port.
+The `auto-quic-block` check uses ordinary `hostname` matching and does not apply the sniffed-name or ClientHello SNI relaxation, so bare include entries cover only ports 80 and 443.
 
 ## h2 {#h2}
 
@@ -187,4 +187,4 @@ When matched by the connection target address, `hostname` entries without a port
 h2: true
 ```
 
-A boolean, `true/false`, default `false`. When on, HTTP/2 is offered to clients; it is always offered to servers.
+Whether to offer HTTP/2 to clients, a boolean, default `false`. When enabled, client-side TLS can negotiate `h2`; connections to upstream servers usually offer HTTP/2 as well, and only requests that need an HTTP upgrade use HTTP/1.1.

@@ -1,6 +1,5 @@
 # SSH
 
-TCP only.
 
 ```{.yaml linenums="1"}
 proxies:
@@ -21,28 +20,28 @@ proxies:
   # - ssh-ed25519
 ```
 
-[Common fields](./index.md)
+[Common Fields](./index.md)
 
 ## username
 
-Required. SSH username.
+Required; the SSH login username.
 
 ## password
 
-SSH password. Use either this or `private-key`, or both.
+SSH login password. You can provide only this or `private-key`, or provide both.
 
 ## private-key
 
-Private key content (PEM text) or a path to a private key file. RSA and other client keys are supported.
+Client private key; can be written directly as PEM text or given as a path to a private key file. Supports common client key types such as RSA.
 
 ## private-key-passphrase
 
-Passphrase for the private key.
+Passphrase needed to unlock the private key.
 
 ## host-key
 
-Expected server host public keys (array of strings, in `algorithm base64` form). If empty, any host key is accepted.
+Pre-agreed server host public keys, given as a string array with each entry in `algorithm base64` format. If left empty, host keys are not restricted.
 
 ## host-key-algorithms
 
-Allowed host key algorithms (array of strings), e.g. `ssh-ed25519`.
+List of allowed host key algorithms (string array), e.g. `ssh-ed25519`.

@@ -36,130 +36,129 @@ tun:
   # gso: false # Linux offload 始终启用，false 仅给出 info 提示
 ```
 
-TUN 需要平台要求的权限来创建设备和修改路由。
-ICMP echo 会被转发，只有 echo 应答返回。
+创建 TUN 设备并改写系统路由需要平台授予相应权限。
+进入 TUN 的 ICMP echo 请求会被转发出去，但只把收到的 echo 应答返回给发起方。
 
 ## enable
 
-启用 TUN，默认 `false`。
+是否打开 TUN，默认为 `false`。
 
 ## device
 
-TUN 网卡名称，默认由系统分配。macOS 只能使用 `utun` 加数字，如 `utun0`。
+TUN 网卡的名称；不指定时由系统命名。macOS 只接受 `utun` 后接数字的名称，例如 `utun0`。
 
 ## mtu
 
-最大传输单元，默认 `9000`。
+TUN 使用的最大传输单元；不设置或写 `0` 时取 `9000`。
 
 ## auto-route
 
-自动设置全局路由，将全局流量路由进入 TUN 网卡，默认 `true`。
-启用后，桌面平台上 TUN 同时成为系统 DNS 解析器。
+自动配置全局路由，让系统流量都进入 TUN 网卡，缺省为 `true`。
+开启后，桌面平台的系统 DNS 也会改由 TUN 处理。
 
 ## auto-detect-interface
 
-自动选择流量出口接口，默认 `true`。
+自动探测流量出站所用的接口，默认 `true`。
 
 ## strict-route
 
-启用 `auto-route` 时执行严格的路由规则，默认 `false`。
+在 `auto-route` 生效时启用更严格的路由规则，缺省为 `false`。
 
-*在 Linux 中*：让 TUN 未承载的地址族不可达，防止地址泄漏。
+*在 Linux 上*：对 TUN 没有地址的地址族设置不可达规则，避免流量从隧道之外的路径泄漏。
 
-*在 Windows 中*：添加防火墙规则，放行本进程与 TUN 接口流量，阻断其他接口的 53 端口；TUN 无 IPv6 地址时阻断 IPv6（邻居发现除外）。
+*在 Windows 上*：通过防火墙放行本进程和 TUN 接口的流量，阻断其他接口上的 53 端口；如果 TUN 没有 IPv6 地址，还会阻断 IPv6（邻居发现报文例外）。
 
-*在 macOS 中*：不生效。
+*在 macOS 上*：不产生任何效果。
 
 ## dns-hijack
 
-DNS 劫持列表，默认 `[0.0.0.0:53]`。
-匹配到的连接（UDP 与 TCP）导入内部 [DNS](../dns/index.md) 模块处理。
+需要劫持的 DNS 目标列表，默认值是 `[0.0.0.0:53]`。
+命中的连接无论是 UDP 还是 TCP，都会交给内部的 [DNS](../dns/index.md) 模块处理。
 
-每项为 `地址:端口`，`any:53` 表示任意地址的 53 端口。
-可带协议前缀，如 `tcp://any:53`。前缀不改变劫持范围，UDP 与 TCP 都会被劫持。
+每一项写作 `地址:端口`，其中 `any:53` 表示任意地址的 53 端口。
+条目可以带协议前缀，例如 `tcp://any:53`；前缀不缩小匹配范围，同一地址的 UDP 与 TCP 都会被劫持。
 
-* macOS / Windows 上发往局域网 DNS 服务器的请求经局域网接口直达，不进入 TUN，`dns-hijack` 不作用于它
-* Android 私人 DNS 使用 DNS-over-TLS（853 端口），不经 `dns-hijack` 的 53 端口匹配
+* 在 macOS 和 Windows 上，发往局域网 DNS 服务器的查询由局域网接口直接送出，不经过 TUN，所以 `dns-hijack` 匹配不到它
+* Android 的私人 DNS 运行在 853 端口的 DNS-over-TLS 上，不会被只匹配 53 端口的 `dns-hijack` 捕获
 
 ## route-address
 
-启用 `auto-route` 时路由自定义网段而非默认路由。CIDR 列表。
+`auto-route` 开启时，用这份 CIDR 列表指定要路由的自定义网段，替代默认路由。
 
 ## route-exclude-address
 
-启用 `auto-route` 时排除自定义网段。CIDR 列表。
+`auto-route` 开启时，列表中的 CIDR 网段不会进入 TUN 路由。
 
-旧写法 `inet4-route-address`、`inet6-route-address`、`inet4-route-exclude-address`、`inet6-route-exclude-address` 仍可使用。
-其条目会追加到对应的 `route-address` / `route-exclude-address` 列表中。
+旧的 `inet4-route-address`、`inet6-route-address`、`inet4-route-exclude-address` 与 `inet6-route-exclude-address` 仍然可用，它们的内容会合并进对应的 `route-address` / `route-exclude-address`，而不是覆盖新字段。
 
 ## auto-redirect
 
-仅桌面 Linux 生效，默认 `false`；需要同时启用 `auto-route`。启用后，内核把 TUN 本会捕获的 TCP 重定向到本核的监听端口，再按原目标地址路由，作为 TUN 入站的 `Redir` 流量；UDP 与 ICMP 仍走 TUN。
+只在桌面 Linux 上生效，默认关闭（`false`），且要求同时启用 `auto-route`。打开后，原本会被 TUN 捕获的 TCP 连接由内核重定向到核心的监听端口，再按原始目标地址路由，在 TUN 入站中表现为 `Redir` 流量；UDP 与 ICMP 依然走 TUN。
 
-优先使用 nftables，规则位于表 `inet concord`：内核支持拥有表（Linux 5.12 及以上）时随进程移除，否则由下一次在桌面 Linux 上启动且带 `auto-route` 的 TUN 清理。nftables 模式下，OpenWrt fw4 通过 `/etc/nftables.d/0-concord-auto-redirect.nft` 放行（并执行 `fw4 reload`），Docker 在 `DOCKER-USER` 链首加入放行规则（Docker 重建该链后重新加入）。
+规则优先用 nftables 实现，存放在 `inet concord` 表里：如果内核支持拥有表（Linux 5.12 及以上），进程退出时规则会自动删除；否则要等到下一次在桌面 Linux 上启动带 `auto-route` 的 TUN 时才清理。nftables 模式下，OpenWrt 的 fw4 通过 `/etc/nftables.d/0-concord-auto-redirect.nft` 放行该设备，随后执行 `fw4 reload` 生效；Docker 则把放行规则插到 `DOCKER-USER` 链首，链被重建后会重新插入。
 
-没有 nftables，或环境变量 `DISABLE_NFTABLES` 为真时，改用 `iptables-restore` 安装 `concord-*` 链；`iptables` 与 `iptables-restore` 须位于 `/usr/sbin`、`/usr/bin`、`/sbin` 或 `/bin`。`route-address-set` 与 `route-exclude-address-set` 仅支持 nftables。两种后端都不可用或 iptables 拒绝规则时，TUN 启动但不重定向，记录警告且不设置标记。
+系统没有 nftables，或者环境变量 `DISABLE_NFTABLES` 为真时，改用 `iptables-restore` 创建 `concord-*` 链；此时 `iptables` 与 `iptables-restore` 必须位于 `/usr/sbin`、`/usr/bin`、`/sbin` 或 `/bin`。`route-address-set` 和 `route-exclude-address-set` 只有 nftables 后端支持。若两个后端都不可用，或 iptables 拒绝了规则，TUN 仍会启动，只是不做重定向，并记录警告、不设置任何 mark。
 
-iptables 规则、fw4 文件与 Docker 放行项不随进程退出消失：TUN 停止时清理；核被杀死时，由下一个以 root 运行、初始化或启动带 `auto-route` 的 TUN 的核清理（若当时没有另一个核的 `auto-redirect` 在运行）。在此期间这些规则保持，iptables 模式下被重定向的 TCP 与被劫持的 DNS 在核再次运行前会失败。
+iptables 规则、fw4 文件与 Docker 放行项不会随进程退出自动消失。TUN 正常停止时它们会被清除；若核心被杀死，则等下一位以 root 运行、初始化或启动带 `auto-route` 的 TUN 的核心来清理，而且要求当时另一个核心的 `auto-redirect` 没有在运行。在清理之前规则会一直保留：使用 iptables 后端时，被重定向的 TCP 和被劫持的 DNS 在核心再次启动前都会失败。
 
-同一网络命名空间只运行一个 `auto-redirect`（无论后端）；一个核持有时，另一个核请求 `auto-redirect` 的 TUN 启动失败且不改变现有状态。
+同一个网络命名空间只能有一个 `auto-redirect`，无论使用哪个后端。已有一个核心持有时，其他核心请求 `auto-redirect` 的 TUN 会启动失败，且不会改变已有状态。
 
 ## auto-redirect-input-mark
 
-输入方向 mark，默认值 `0x2023`（8227）；写 `0` 使用默认值。仅在启用 `route-address-set` 或 `route-exclude-address-set` 的 nftables `auto-redirect` 中生效。输入与输出 mark 在取默认值后不能相同，否则配置被拒；使用地址集合时，顶层 `routing-mark` 须为 `0` 或等于输出 mark，否则配置被拒。
+输入方向的 mark，缺省为 `0x2023`（即 8227）；写 `0` 时采用缺省值。它仅在 nftables 的 `auto-redirect` 同时配置了 `route-address-set` 或 `route-exclude-address-set` 时才会使用。补上默认值后，输入 mark 与输出 mark 不能相同，否则配置会被拒绝；在这种地址集合模式下，顶层 `routing-mark` 还必须是 `0` 或等于输出 mark，其他值同样会被拒绝。
 
 ## auto-redirect-output-mark
 
-输出方向 mark，默认值 `0x2024`（8228）；写 `0` 使用默认值。该 mark 也设置在核自身的连接上。其余条件同 `auto-redirect-input-mark`。
+输出方向的 mark，缺省为 `0x2024`（即 8228）；写 `0` 时采用缺省值。核心自身发起的连接也会被打上这个 mark。其余约束与 `auto-redirect-input-mark` 相同。
 
 ## auto-redirect-iproute2-fallback-rule-index
 
-iproute2 回退规则序号，默认 `32768`；写 `0` 使用默认值。仅在 nftables 的 mark 模式中使用。
+iproute2 回退规则的序号，默认 `32768`；写 `0` 时沿用默认值。这个序号只在 nftables 的 mark 模式中使用。
 
 ## route-address-set
 
-`ipcidr` 规则提供者名称列表（按顺序合并）；仅在桌面 Linux 的 `auto-redirect` 与 nftables 下生效。与 `route-exclude-address-set` 任一非空时，改由 nftables 决定捕获并用 mark 标记入 TUN 的包，TUN 自身策略路由不再决定捕获范围。名称找不到规则提供者时配置被拒；提供者 `behavior` 不是 `ipcidr` 时不贡献网段；提供者更新会应用到运行中的 TUN。`route-address-set` 中某地址族没有任何网段时，该地址族的全部流量都进入重定向。
+这是 `ipcidr` 类型规则提供者的名称列表，按书写顺序合并；只在桌面 Linux、开启 `auto-redirect` 且使用 nftables 时生效。只要它与 `route-exclude-address-set` 有一个非空，捕获范围就改由 nftables 决定，并用 mark 标记进入 TUN 的包，TUN 自身的策略路由不再决定范围。列表里的名字找不到对应提供者时配置会被拒绝；`behavior` 不是 `ipcidr` 的提供者不会贡献网段；提供者内容更新后会立即作用于运行中的 TUN。如果某个地址族在 `route-address-set` 中没有任何网段，该地址族的全部流量都会进入重定向。
 
 ## route-exclude-address-set
 
-`ipcidr` 规则提供者名称列表，排除不重定向的网段；条件与 `route-address-set` 相同，任一非空时同样进入 mark 模式。
+另一个 `ipcidr` 规则提供者名称列表，这里给出的网段不会被重定向；生效条件以及进入 mark 模式的规则都与 `route-address-set` 相同。
 
 ## congestion-controller
 
-TUN 内部 TCP 拥塞控制算法，可选值 `cubic/reno/bbr`，默认 `cubic`。
+TUN 内部 TCP 栈的拥塞控制算法，可填 `cubic`、`reno` 或 `bbr`，缺省为 `cubic`。
 
 ## udp-timeout
 
-UDP NAT 过期时间，单位秒，默认 `300`。
+UDP NAT 条目的过期时间，单位为秒，默认 `300`。
 
 ## disable-icmp-forwarding
 
-禁用 ICMP 转发，默认 `false`。
+设为 `true` 时禁用 ICMP 转发；默认 `false`。
 
 ## gso
 
-Linux 上只要设备支持就始终使用 offload，与 `gso` 无关；写 `gso: false` 只会记录一条 `info` 提示说明 offload 仍开启。其他平台没有 offload。
+在 Linux 上，只要设备支持 offload，核心就会一直启用，与 `gso` 无关。因此写 `gso: false` 只会产生一条 `info` 提示，说明 offload 仍然是开启的；其他平台没有 offload。
 
 ## include-interface
 
-限制被路由的接口。默认不限制；仅 Linux 生效，并需要 `auto-route`。
+只路由从给定接口进入的流量。默认不做限制；该设置仅 Linux 生效，并且要求开启 `auto-route`。
 
 ## exclude-interface
 
-排除路由的接口。默认不限制；`include-interface` 非空时本项被忽略；仅 Linux 生效，并需要 `auto-route`。
+让给定接口的流量不进入 TUN 路由。默认不排除任何接口；如果 `include-interface` 非空，本字段会被忽略。仅在 Linux 生效，并要求 `auto-route`。
 
 ## include-uid
 
-只路由所列用户的流量。默认不限制；仅 Linux 下被支持，并且需要 `auto-route`。
+只路由属于指定 UID 的进程流量。默认不限制；只有 Linux 支持，并需要开启 `auto-route`。
 
 ## exclude-uid
 
-排除所列用户。默认不限制；仅 Linux 下被支持，并且需要 `auto-route`。
+把指定 UID 的进程流量排除在路由之外。默认不限制；仅 Linux 支持，且需要 `auto-route`。
 
 ## exclude-src-port
 
-按来源端口排除被 TUN 路由的流量。端口号列表，默认不限制；仅 Linux 生效，并需要 `auto-route`。
+列表中的来源端口不交给 TUN 路由。默认不限制；仅 Linux 生效，并且需要 `auto-route`。
 
 ## exclude-dst-port
 
-按目标端口排除被 TUN 路由的流量。端口号列表，默认不限制；仅 Linux 生效，并需要 `auto-route`。
+列表中的目标端口不交给 TUN 路由。默认不限制；仅 Linux 生效，并且需要 `auto-route`。

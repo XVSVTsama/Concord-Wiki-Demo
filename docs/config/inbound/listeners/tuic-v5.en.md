@@ -6,7 +6,7 @@ listeners:
     type: tuic
     port: 10004
     listen: 0.0.0.0
-    # routing-mark: 0 # set routing-mark on the listening socket (Linux / Android only)
+    # routing-mark: 0 # sets routing-mark on the listening socket (Linux / Android only)
     users:
       00000000-0000-0000-0000-000000000000: PASSWORD-0
       00000000-0000-0000-0000-000000000001: PASSWORD-1
@@ -30,42 +30,42 @@ listeners:
 
 ## [Common Fields](./index.md)
 
-See [Common Fields](./index.md#tls) for the TLS fields. When `certificate` and `private-key` are omitted, a self-signed certificate is generated automatically and kept across reloads.
+See [Common Fields](./index.md#tls) for the TLS fields. When `certificate` and `private-key` are not filled in, a self-signed certificate is issued automatically and kept after reloads.
 
-The same `tuic` inbound can configure both `users` (v5) and `token` (v4), so both kinds of clients can connect. For the top-level shortcut, see [Inbound Configuration](../index.md#shortcuts).
+The same `tuic` inbound supports both `users` (v5) and `token` (v4); both can appear in the configuration at the same time, and clients of both kinds can connect. See [Inbound Configuration](../index.md#shortcuts) for the top-level shortcut.
 
 ## Protocol Settings
 
 ### users
 
-TUIC v5 user settings in `UUID: password` format; keys must be valid UUIDs.
-The matched UUID can be used in `IN-USER` rules.
+User table for TUIC v5, written as `UUID: password` key-value pairs; every key must be a valid UUID.
+During authentication, `IN-USER` receives the normalized UUID text.
 
 ### congestion-controller
 
-Congestion control algorithm; one of `cubic`/`new_reno`/`bbr`, default `cubic`.
+Congestion control algorithm; supports `cubic`, `new_reno` and `bbr`, default `cubic`.
 `bbr_meta_v1` and `bbr_meta_v2` are equivalent to `bbr`.
 
 ### cwnd
 
-Initial BBR congestion window (packets); `0` uses the default `32`.
+Initial BBR congestion window (in packets); `0` means using the default value `32`.
 
 ### bbr-profile
 
-One of `standard`/`conservative`/`aggressive`, default `standard`.
+BBR tuning profile; can be `standard`, `conservative` or `aggressive`, default `standard`.
 
 ### max-idle-time
 
-Maximum idle time in milliseconds; default `15000`.
+Maximum idle time, in milliseconds, default `15000`.
 
 ### authentication-timeout
 
-Authentication timeout in milliseconds; default `1000`.
+Authentication timeout, in milliseconds, default `1000`.
 
 ### alpn
 
-TLS ALPN list; default `h3`.
+TLS Application-Layer Protocol Negotiation list, default `h3`.
 
 ### max-udp-relay-packet-size
 
-Maximum UDP relay packet size in bytes; default `1500`. The datagram frame including protocol overhead is capped at `1400` bytes, and anything beyond counts as `1400`.
+Maximum size of a UDP relay packet, in bytes, default `1500`; the total length of a datagram frame including protocol overhead is capped at `1400` bytes, and anything beyond is counted as `1400`.

@@ -12,16 +12,16 @@ modules:
     path: example.sgmodule
 ```
 
-A list, empty by default. For module declaration, parameters, and policy mapping, see the [module overview](modules/index.md). Surge, Loon, Quantumult X, Stash
+A list of module declarations, empty by default. For the fields of each entry, the parameters it accepts, and policy mapping, see the [module overview](modules/index.md). Modules in Surge, Loon, Quantumult X, and Stash formats are all supported.
 
 ## module-policy {#module-policy}
 
 ```yaml
 module-policy:
-  Proxy: NodeGroupName
+  Proxy: 节点组名
 ```
 
-A mapping, empty by default. It maps policy names written in modules to outbound names in the configuration.
+A policy mapping table, empty by default. It translates policy names written in modules into outbound names already present in the configuration file.
 
 ## decrypt-tls {#decrypt-tls}
 
@@ -29,7 +29,7 @@ A mapping, empty by default. It maps policy names written in modules to outbound
 decrypt-tls: true
 ```
 
-A boolean, unset by default. When off, HTTPS is forwarded as-is and only plaintext HTTP is handled. The host application writes this field according to the CA trust state.
+A boolean, enabled by default when omitted; when disabled, HTTPS is forwarded as-is and only plaintext HTTP is handled. The host application writes this field according to the CA trust state.
 
 ## ca-fingerprint {#ca-fingerprint}
 
@@ -37,7 +37,7 @@ A boolean, unset by default. When off, HTTPS is forwarded as-is and only plainte
 ca-fingerprint: "<fingerprint>"
 ```
 
-A string, empty by default. It records the CA fingerprint the host has verified; TLS is decrypted only with this CA. The host application writes this field.
+A string, empty by default. Records the fingerprint of a CA verified by the host; once set, TLS is decrypted only with a CA whose fingerprint matches. The host application writes this field.
 
 ## module-language {#module-language}
 
@@ -45,4 +45,4 @@ A string, empty by default. It records the CA fingerprint the host has verified;
 module-language: zh-Hans
 ```
 
-A string, empty by default. Module requirements are evaluated in this language, such as `zh-Hans`.
+A string, empty by default. The `LANGUAGE` requirement variable in modules reads this value, for example `zh-Hans`.

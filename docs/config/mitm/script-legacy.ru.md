@@ -10,23 +10,23 @@ cron 0 9 * * * script-path=daily.js,tag=daily
 network-changed script-path=net.js,tag=net
 ```
 
-`tag` даёт имя, а параметры те же, что в именованных строках.
+В этой устаревшей форме имя скрипта задаётся через `tag`, а остальные параметры совпадают с именованными строками с `type=`.
 
 ### Значение HTTP-типа {#legacy-http-value}
 
-Значение HTTP-типов — `pattern`.
+Для `http-request` и `http-response` первое поле после имени типа является `pattern`.
 
 ### Значение cron {#legacy-cron-value}
 
-Несколько полей значения `cron` вместе образуют `cronexp`.
+Несколько разделённых пробелами полей после `cron` объединяются в `cronexp`.
 
 ### Значение event {#legacy-event-value}
 
-Значение `event` — имя события.
+Поле после `event` используется как имя события.
 
 ### network-changed {#legacy-network-changed}
 
-`network-changed` в начале строки равен событию `network-changed` типа `event`.
+Устаревшая строка, начинающаяся с `network-changed`, эквивалентна скрипту `event`, прослушивающему событие `network-changed`.
 
 ### Регистр шаблона URL {#legacy-pattern-case}
 
@@ -34,4 +34,4 @@ network-changed script-path=net.js,tag=net
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean
 ```
 
-В старых HTTP-строках в модулях шаблон URL нечувствителен к регистру. В собственных старых строках конфигурации шаблон URL чувствителен к регистру.
+Устаревшие строки HTTP-скриптов в модулях при компиляции автоматически получают нечувствительную к регистру обработку шаблона URL; устаревшие строки, записанные напрямую в `mitm.script` конфигурации, остаются чувствительными к регистру.

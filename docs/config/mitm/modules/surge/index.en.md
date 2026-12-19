@@ -4,7 +4,7 @@ description: "Concord's Surge module syntax and common section reference."
 
 # Surge modules {#surge}
 
-Surge modules use INI-style sections and keys, and module contents merge into the configuration's same-named sections. Sections that have order, such as rules, rewrites and scripts, are processed in file order.
+Surge modules write sections and keys in INI style; once loaded, their contents merge into the same-named sections of the configuration. Sections that depend on ordering, such as rules, rewrites and scripts, execute in the order they appear in the module file.
 
 ```text
 #!name=Example
@@ -21,25 +21,25 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 
 ## Module header {#module-header}
 
-`#!name` sets the module name. Concord supports declaring module parameters with `#!arguments` and referencing them in the body with `{{{name}}}`; when no value is provided, the declared default is used.
+`#!name` is used to name the module. To declare substitutable parameters, write `#!arguments`, then insert values in the module body through `{{{name}}}`; if a parameter is not passed in, the default from its declaration is used.
 
 ## Supported sections {#sections}
 
 | Section | Purpose |
 | --- | --- |
-| `[General]` | Global settings such as DNS, proxy bypass and virtual interface |
-| `[Host]` | Local DNS mapping |
-| `[Rule]` | Routing rules |
-| `[Ruleset <name>]` | Inline rule set |
-| `[IP Rewrite]` | Rules mapped to `IP-CIDR`/`IP-CIDR6` with `REJECT` or `REJECT-DROP` |
-| `[URL Rewrite]` | URL rewriting, redirect and reject |
-| `[Header Rewrite]` | HTTP request or response header rewriting |
-| `[Body Rewrite]` | HTTP request or response body rewriting |
-| `[Map Local]` | Return a locally simulated response |
-| `[MITM]` | HTTPS decryption |
-| `[Script]` | JavaScript script triggers |
+| `[General]` | Global settings such as DNS, proxy bypass and virtual interfaces |
+| `[Host]` | DNS mappings maintained locally |
+| `[Rule]` | Traffic routing rules |
+| `[Ruleset <name>]` | Rule sets defined within the section |
+| `[IP Rewrite]` | Mapped to `IP-CIDR`/`IP-CIDR6` rules with `REJECT` or `REJECT-DROP` |
+| `[URL Rewrite]` | Rewrite URLs, return redirects or reject requests |
+| `[Header Rewrite]` | Rewrite HTTP request or response headers |
+| `[Body Rewrite]` | Rewrite HTTP request or response bodies |
+| `[Map Local]` | Return a locally simulated response directly |
+| `[MITM]` | Provide HTTPS decryption |
+| `[Script]` | Declare JavaScript scripts and their trigger methods |
 
-Unrecognized sections are recorded as unrecognized items for display and do not enter the effective configuration or change behavior. `#!tag` is written to the module view for the host to categorize; it does not change matching behavior. HTTP-related features process only traffic handled by the HTTP engine; HTTPS requires enabling the corresponding host in `[MITM]` first.
+Unrecognized sections are only recorded as unrecognized items for display; they do not enter the effective configuration and do not change behavior. In Surge modules, `#!tag` is not written to metadata; classification is provided by display fields such as `#!category`, and neither participates in matching. HTTP-related processing covers only traffic passing through the HTTP engine; to process HTTPS, decryption must first be enabled for that host in `[MITM]`.
 
 ## Directory {#directory}
 

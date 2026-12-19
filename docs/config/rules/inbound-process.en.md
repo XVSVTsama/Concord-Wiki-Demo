@@ -2,66 +2,66 @@
 
 ### DST-PORT
 
-Matches the request's target port: a single port, a `start-end` range, or multiple ports and ranges separated by `/`, such as `80/443` and `1000-2000`.
+Matches the target port that the request is going to access. It can be written as a single port, a `start-end` range, or multiple ports or ranges joined with `/`, for example `80/443` and `1000-2000`.
 
 ### SRC-PORT
 
-Matches the request's source port.
+Matches the client port that initiates the request.
 
 ### IN-PORT
 
-Matches the [inbound port](../inbound/listeners/index.md#port).
+Matches the [inbound port](../inbound/listeners/index.md#port) listened on when the request enters.
 
 ### IN-TYPE
 
-Matches the [inbound type](../inbound/listeners/index.md#type); multiple types can be separated by `/`.
+Matches which [inbound type](../inbound/listeners/index.md#type) the request comes from. Multiple types can be separated with `/`.
 
 Allowed values: `HTTP`, `HTTPS`, `SOCKS`, `SOCKS4`, `SOCKS5`, `SHADOWSOCKS`, `SNELL`, `VMESS`, `VLESS`, `REDIR`, `TPROXY`, `TROJAN`, `TUNNEL`, `TUN`, `TUIC`, `HYSTERIA2`, `ANYTLS`, `MIERU`, `SUDOKU`, `TRUSTTUNNEL`, `SHADOWQUIC`, `INNER`. `SOCKS` matches both `SOCKS4` and `SOCKS5`.
 
 ### IN-USER
 
-Matches the [inbound](../inbound/listeners/index.md) username; multiple names can be separated by `/`.
+Matches the username used for authentication of the [inbound](../inbound/listeners/index.md); multiple names can be separated with `/`.
 
 ### IN-NAME
 
-Matches the [inbound name](../inbound/listeners/index.md#name); multiple names can be separated by `/`.
+Matches the [inbound name](../inbound/listeners/index.md#name); multiple names can be separated with `/`.
 
 ### REMATCH-NAME
 
-Matches the name written by the [`rematch`](../proxies/rematch.md) outbound; case-sensitive, and multiple names can be separated by `/`.
+Matches the name written by the [`rematch`](../proxies/rematch.md) outbound; case-sensitive, and multiple values can be separated with `/`.
 
 ### PROCESS-PATH
 
-Matches by full process path; case-insensitive.
+Compares by complete process path, case-insensitively.
 
 ### PROCESS-PATH-WILDCARD
 
-Matches by process path wildcard; case-insensitive. For `PROCESS-PATH-WILDCARD`, only the `*` and `?` wildcards are supported: `*` matches zero or more characters, `?` matches one character.
+Compares by wildcard pattern of the process path, case-insensitively: `*` matches zero or more characters and `?` matches one character.
 
 ### PROCESS-PATH-REGEX
 
-Matches by process path regular expression; case-insensitive by default. For `PROCESS-PATH-REGEX`, the regex may contain commas; the target is taken from after the last comma.
+Matches the process path with a regular expression, case-insensitive by default. The regular expression itself may contain commas; when parsing, the content after the last comma is taken as the target.
 
 ### PROCESS-NAME
 
-Matches by process name; case-insensitive. For `PROCESS-NAME`, on Android it can match package names.
+Compares by process name, case-insensitively. On the Android platform it can match application package names.
 
 ### PROCESS-NAME-WILDCARD
 
-Matches by process name wildcard; case-insensitive. For `PROCESS-NAME-WILDCARD`, on Android it can match package names. For `PROCESS-NAME-WILDCARD`, only the `*` and `?` wildcards are supported: `*` matches zero or more characters, `?` matches one character.
+Compares by wildcard pattern of the process name, case-insensitively; on Android it can likewise match package names. `*` matches zero or more characters and `?` matches one character.
 
 ### PROCESS-NAME-REGEX
 
-Matches by process name regular expression; case-insensitive by default; on Android it can match package names. For `PROCESS-NAME-REGEX`, the regex may contain commas; the target is taken from after the last comma.
+Matches the process name with a regular expression, case-insensitive by default; on Android it can likewise be used for package names. Commas may appear in the regular expression, and the target is taken from the field after the last comma.
 
 ### UID
 
-Matches a Linux USER ID: a single ID, a `start-end` range, or multiple IDs and ranges separated by `/`, such as `1000-1999`. A UID of 0 does not match.
+Matches a Linux user ID. A single ID, a `start-end` range, or multiple IDs and ranges separated by `/` can be written, for example `1000-1999`. When UID is `0`, this rule does not match.
 
 ### NETWORK
 
-Matches `tcp` or `udp`.
+Matches the network type; the value is `tcp` or `udp`.
 
 ### DSCP
 
-Matches the DSCP mark, with values 0–63: a single value, a `start-end` range, or multiple values and ranges separated by `/`. DSCP is read only on TProxy UDP inbounds.
+Matches the DSCP mark of IP packets, with values 0–63; a single value, a `start-end` range, or multiple values and ranges separated by `/` can be written. Only the TProxy UDP inbound reads DSCP from raw packets; for other inbounds the value is 0.

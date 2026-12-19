@@ -10,7 +10,7 @@ description: "Concord MITM 运行时 API：$script、$environment、$argument、
 $script.name
 ```
 
-`{name, type, startTime, sessionID, binaryBodyMode}`；`startTime` 为开始时刻的 Unix 秒
+提供 `{name, type, startTime, sessionID, binaryBodyMode}` 这些字段：`name` 是脚本名称，`type` 是脚本类型，`startTime` 为开始执行时的 Unix 时间戳秒数，`sessionID` 是本次运行的会话标识，`binaryBodyMode` 表示正文是否按二进制传入。
 
 ## $environment {#environment}
 
@@ -18,7 +18,7 @@ $script.name
 $environment.system
 ```
 
-`{system, 'surge-version', 'surge-build', language, 'device-model'}`
+包含 `system`、`'surge-version'`、`'surge-build'`、`language` 和 `'device-model'`。其中 `system` 是当前系统名，其余字段为固定展示值：`'surge-version'` 为 `5.10.0`，`'surge-build'` 为 `3000`，`language` 为 `en`，`'device-model'` 为空字符串。
 
 ## $argument {#runtime-argument}
 
@@ -26,7 +26,7 @@ $environment.system
 $argument
 ```
 
-该行 `argument` 或 `argument-json` 的值；`argument-json=null` 时不出现
+保存该行通过 `argument` 或 `argument-json` 传入的值；若写的是 `argument-json=null`，则不定义 `$argument`。
 
 ## console {#console}
 
@@ -34,7 +34,7 @@ $argument
 console.log($script.name)
 ```
 
-`log/info/debug/warn/error`；手动运行时保留至多 200 行
+提供 `log`、`info`、`debug`、`warn`、`error` 五个输出方法；手动运行时最多保留 200 行输出。
 
 ## setTimeout {#settimeout}
 
@@ -42,7 +42,7 @@ console.log($script.name)
 setTimeout(() => {}, 1000)
 ```
 
-定时回调
+在指定毫秒数后执行回调，返回值可传给 `clearTimeout`。
 
 ## clearTimeout {#cleartimeout}
 
@@ -52,7 +52,7 @@ clearTimeout(timer)
 
 ## $persistentStore {#persistentstore}
 
-持久键值。
+提供跨次运行保存字符串的键值存储。
 
 ### $persistentStore.read(key) {#persistentstore-read}
 
@@ -60,7 +60,7 @@ clearTimeout(timer)
 $persistentStore.read("key")
 ```
 
-读字符串。没有时返回 `null`。
+读取指定键对应的字符串；键不存在时返回 `null`。
 
 ### $persistentStore.write(value, key) {#persistentstore-write}
 
@@ -68,15 +68,15 @@ $persistentStore.read("key")
 $persistentStore.write("value", "key")
 ```
 
-写字符串。`value` 为 `null` 时删除。
+把值以字符串形式写入指定键；当 `value` 为 `null`（或 `undefined`）时删除该键。
 
 ### 不给 key {#persistentstore-no-key}
 
-不给 `key` 时以脚本名作键。
+省略 `key` 时，使用当前脚本的名称作为键。
 
 ### 上限 {#persistentstore-limits}
 
-总量上限 8 MiB。单值上限 4 MiB。
+所有键值的总占用上限为 8 MiB，单个值不能超过 4 MiB。
 
 ## $notification.post {#notification-post}
 
@@ -84,15 +84,15 @@ $persistentStore.write("value", "key")
 $notification.post("title", "subtitle", "body")
 ```
 
-发通知。
+发送一条系统通知，参数依次是标题、副标题和正文。
 
 ### options 为 URL 字符串 {#notification-options-url}
 
-`options` 可给 URL 字符串。
+第四个参数可以直接传 URL 字符串，作为通知附带的链接。
 
 ### options 为对象 {#notification-options-object}
 
-`options` 可给含以下键的对象：`url`、`open-url`、`openUrl`
+第四个参数也可以传对象，从 `url`、`open-url`、`openUrl` 中读取要打开的链接。
 
 ## $httpClient {#apis}
 
@@ -100,39 +100,39 @@ $notification.post("title", "subtitle", "body")
 $httpClient.get("https://api.example.com/", (error, response, body) => {})
 ```
 
-脚本自己发 HTTP 请求。
+让脚本自行发起 HTTP 请求。
 
 ### 方法 {#httpclient-methods}
 
-`$httpClient.get`、`$httpClient.post`、`$httpClient.put`、`$httpClient.delete`、`$httpClient.head`、`$httpClient.options`、`$httpClient.patch`。以上方法形式均为 `(options, callback)`。
+提供 `$httpClient.get`、`post`、`put`、`delete`、`head`、`options`、`patch` 七个方法，调用形式都是 `(options, callback)`。
 
 ### options 为 URL 字符串 {#httpclient-options-url}
 
-`options` 是 URL 字符串。
+第一个参数可以直接是表示目标地址的 URL 字符串。
 
 ### options 为对象 {#httpclient-options-object}
 
-`options` 是含以下键的对象：`url`、`headers`、`body`、`timeout`、`'auto-redirect'`、`'binary-mode'`、`insecure`
+第一个参数也可以是对象，支持 `url`、`headers`、`body`、`timeout`、`'auto-redirect'`、`'binary-mode'` 与 `insecure` 这些键；`'auto-redirect'` 默认开启，设为 `false` 可禁止自动跟随重定向，`insecure` 为真时忽略 TLS 证书校验。
 
 ### body 为对象 {#httpclient-body-object}
 
-`body` 给对象时以 JSON 形式发送。
+如果 `body` 是对象，会先序列化为 JSON 再发送，并在缺少 `Content-Type` 时自动补上 `application/json`。
 
 ### callback {#httpclient-callback}
 
-回调为 `callback(error, response, body)`。`response` 含 `status`、`statusCode` 与 `headers`。
+回调签名为 `callback(error, response, body)`；请求成功时 `error` 为 `null`，`response` 提供 `status`、`statusCode` 和 `headers` 三个字段。
 
 ### binary-mode {#httpclient-binary-mode}
 
-`'binary-mode'` 为真时 `body` 是 `Uint8Array`。否则是字符串。
+`'binary-mode'` 为真时回调里的 `body` 是 `Uint8Array`，否则是字符串。
 
 ### 重定向 {#httpclient-redirects}
 
-至多跟随 20 次重定向。
+自动跟随重定向时最多跟 20 次。
 
 ### timeout {#httpclient-timeout}
 
-`timeout` 缺省 5 秒。小于 300 按秒计，300 及以上按毫秒计。
+`timeout` 默认 5 秒，约束整个请求过程（包括上游 TLS 握手）；数值小于 300 时按秒计算，达到 300 及以上按毫秒计算。
 
 ## $utils.ungzip {#utils-ungzip}
 
@@ -140,7 +140,7 @@ $httpClient.get("https://api.example.com/", (error, response, body) => {})
 $utils.ungzip(data)
 ```
 
-解 gzip 字节
+把 gzip 数据解压为字节；输入可以是 `ArrayBuffer` 或其视图，解压失败或超过大小限制时返回 `null`。
 
 ## URL {#url-object}
 
@@ -148,7 +148,7 @@ $utils.ungzip(data)
 new URL("https://api.example.com/")
 ```
 
-网址解析与查询参数
+提供标准的网址解析与查询参数处理能力。
 
 ## URLSearchParams {#urlsearchparams}
 
@@ -162,7 +162,7 @@ new URLSearchParams("a=1")
 new TextEncoder()
 ```
 
-UTF-8 编解码
+只支持 UTF-8 的文本编码器。
 
 ## TextDecoder {#textdecoder}
 
@@ -176,7 +176,7 @@ new TextDecoder()
 btoa("text")
 ```
 
-Base64 编解码
+把字符串按 Latin1 字节编码为 Base64 字符串。
 
 ## atob {#atob}
 

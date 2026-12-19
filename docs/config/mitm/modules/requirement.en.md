@@ -1,5 +1,5 @@
 ---
-description: "Concord MITM modules: the #!requirement expression."
+description: "Concord MITM: the #!requirement expression."
 ---
 
 # `#!requirement` {#requirement}
@@ -10,11 +10,11 @@ description: "Concord MITM modules: the #!requirement expression."
 
 ### Condition holds {#requirement-true}
 
-When the condition holds, the module is kept.
+When the `#!requirement` condition of the whole module is true, the module takes effect normally.
 
 ### Condition does not hold {#requirement-false}
 
-When the condition does not hold, the whole module is skipped.
+When the condition is false, the whole module is skipped and its content is not merged; when the expression cannot be parsed, it likewise does not take effect.
 
 ### && {#requirement-op-0}
 
@@ -142,7 +142,7 @@ LANGUAGE ENDSWITH 'Hans'
 LANGUAGE LIKE 'zh*'
 ```
 
-`*` and `?` are wildcards.
+In the pattern, `*` matches any number of characters and `?` matches a single character; the match covers the whole string.
 
 ### MATCHES {#requirement-op-21}
 
@@ -150,7 +150,7 @@ LANGUAGE LIKE 'zh*'
 LANGUAGE MATCHES 'zh.*'
 ```
 
-A regular expression, matching the whole string.
+The right-hand side is interpreted as a regular expression, and must match the entire string from beginning to end.
 
 ### SYSTEM {#system}
 
@@ -158,7 +158,7 @@ A regular expression, matching the whole string.
 SYSTEM == 'iOS'
 ```
 
-On these systems it is the corresponding system name: macOS, iOS, tvOS On other systems, equality comparisons against these three system names never hold.
+On macOS, iOS, and tvOS, this is the corresponding system name; on other platforms the variable is an empty string, so equality comparisons with any of the three names never hold.
 
 ### LANGUAGE {#language}
 
@@ -166,7 +166,7 @@ On these systems it is the corresponding system name: macOS, iOS, tvOS On other 
 LANGUAGE == 'zh-Hans'
 ```
 
-The value of `module-language`
+Reads the value of the `module-language` configuration option; an empty string when not configured.
 
 ### CORE_VERSION {#core-version}
 
@@ -174,7 +174,7 @@ The value of `module-language`
 CORE_VERSION >= 20
 ```
 
-Takes part in numeric comparisons; the comparison result takes part in deciding whether the module or line is kept
+Provides a version number usable in numeric comparisons; it is currently fixed at `6010000` (corresponding to the version encoding of Surge Mac 6.10.0), and the comparison result determines whether the module or a single line is kept.
 
 ### SYSTEM_VERSION {#system-version}
 
@@ -182,7 +182,7 @@ Takes part in numeric comparisons; the comparison result takes part in deciding 
 SYSTEM_VERSION == '17'
 ```
 
-Equality comparisons against non-empty strings do not hold
+Currently always an empty string, so equality comparisons with any non-empty string never hold.
 
 ### DEVICE_MODEL {#device-model}
 
@@ -190,7 +190,7 @@ Equality comparisons against non-empty strings do not hold
 DEVICE_MODEL == 'example'
 ```
 
-`DEVICE_MODEL`: the current value is empty, so comparison with a non-empty string does not hold.
+The current value is fixed at an empty string, so it is never equal to any non-empty string.
 
 ### DEVICE_NAME {#device-name}
 
@@ -198,11 +198,11 @@ DEVICE_MODEL == 'example'
 DEVICE_NAME == 'example'
 ```
 
-`DEVICE_NAME`: the current value is empty, so comparison with a non-empty string does not hold.
+Likewise fixed at an empty string, so equality comparisons with any non-empty string never hold.
 
 ### Line requirements {#line-requirement}
 
-A line requirement decides whether that line is kept: kept when the condition holds, skipped when it does not.
+A requirement written at the start or end of a line controls only that line: the line is kept if the condition holds and skipped if it does not.
 
 #### #!REQUIREMENT SYSTEM == 'iOS' hostname = %APPEND% *.example.com {#line-requirement-0}
 
@@ -216,7 +216,7 @@ A line requirement decides whether that line is kept: kept when the condition ho
 hostname = %APPEND% *.example.com #!REQUIREMENT SYSTEM == 'iOS'
 ```
 
-` //!REQUIREMENT SYSTEM == 'iOS'` is also a form
+The end-of-line form also supports writing the marker as `//!REQUIREMENT ...`.
 
 #### hostname = %APPEND% *.example.com #!IOS-ONLY {#line-requirement-2}
 
@@ -226,4 +226,4 @@ hostname = %APPEND% *.example.com #!MACOS-ONLY
 hostname = %APPEND% *.example.com #!TVOS-ONLY
 ```
 
-Kept on iOS only; `#!MACOS-ONLY` and `#!TVOS-ONLY` likewise, and system markers can also start with `//!`
+Lines with `#!IOS-ONLY` are kept only on iOS; `#!MACOS-ONLY` and `#!TVOS-ONLY` are kept only on macOS and tvOS respectively. These system markers can likewise be written with a `//!` prefix.

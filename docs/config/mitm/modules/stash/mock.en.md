@@ -1,6 +1,6 @@
 # mock {#http-mock}
 
-Mock returns a static response directly and the request is not sent upstream; only the first matching item in list order runs. Use a JavaScript script when a dynamic response is needed:
+`http.mock` returns a static response directly without sending the request upstream; items match in list order, and only the first matching item executes. Use a JavaScript script when a dynamic response is needed:
 
 ```yaml
 http:
@@ -18,7 +18,7 @@ http:
     - match: ^https://api\.example\.com/ping
 ```
 
-Type: URL regex, required. The regex search-matches the full URL, case-sensitively.
+Type: URL regex, required. The regex search-matches against the full URL and is case-sensitive.
 
 ## text {#mock-text}
 
@@ -26,7 +26,7 @@ Type: URL regex, required. The regex search-matches the full URL, case-sensitive
       text: '{"ok":true}'
 ```
 
-Type: string. The response body in text form; the default `Content-Type` is `text/plain; charset=utf-8`. When omitted and the item has no `base64`, the body is empty.
+Type: string, returned as the text body; when `Content-Type` is not specified through `headers`, it defaults to `text/plain; charset=utf-8`. When omitted and the item has no `base64`, the body is empty.
 
 ## base64 {#mock-base64}
 
@@ -34,7 +34,7 @@ Type: string. The response body in text form; the default `Content-Type` is `tex
       base64: 'CgVUZXJyeQ=='
 ```
 
-Type: string, encoded with standard base64. Decoded with standard base64 it is the response body, with default `Content-Type` `application/octet-stream`; when both `text` and `base64` are given, `base64` wins.
+Type: string, whose content uses standard base64 encoding. The decoded bytes form the response body, with a default `Content-Type` of `application/octet-stream`; when both `text` and `base64` are given in one item, `base64` wins, and invalid encoding causes the item to be ignored.
 
 ## status-code {#mock-status-code}
 
@@ -42,7 +42,7 @@ Type: string, encoded with standard base64. Decoded with standard base64 it is t
       status-code: 201
 ```
 
-Type: integer. When omitted: `200`.
+Type: integer; when omitted it is `200`. A value that is not a valid HTTP status code causes the item to be ignored.
 
 ## headers {#mock-headers}
 
@@ -51,4 +51,4 @@ Type: integer. When omitted: `200`.
         X-Tag: [a, b]
 ```
 
-Type: mapping from header name to a value or list of values; when omitted only the default `Content-Type` applies. When the value is a list, several headers of the same name are emitted and all are kept; when `Content-Type` is included, its value replaces the default from `text` / `base64`.
+Type: mapping, with header names as keys and a single header value or a list of header values as values; when omitted, only the default `Content-Type` is present. When the value is a list, multiple headers of the same name appear in order and all are kept; when `Content-Type` is given explicitly, its value overrides the default produced by `text` / `base64`.

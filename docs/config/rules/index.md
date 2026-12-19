@@ -4,9 +4,9 @@ description: "Concord 路由规则：规则、匹配顺序、全部规则类型�
 
 # 路由规则
 
-规则写在 `rules` 列表中，每条格式为 `类型,条件,目标[,附加参数]`。
+所有规则放在 `rules` 列表里，每一行的基本结构为 `类型,条件,目标[,附加参数]`。
 
-目标为节点、代理组或[内置策略](#内置策略)名。类型名不区分大小写。`MATCH` 无条件，格式为 `MATCH,目标`。
+目标可以是节点名、代理组名或[内置策略](#内置策略)名；规则类型不区分大小写。`MATCH` 不需要条件，写法是 `MATCH,目标`。
 
 ```{.yaml linenums="1"}
 rules:
@@ -70,11 +70,11 @@ rules:
 
 ## 优先级
 
-规则按从上到下的顺序匹配，靠前的优先。
+规则严格按列表顺序从上往下尝试，先命中的优先。
 
-如请求为 UDP，而命中的出站不支持 UDP，则会继续向下匹配。
+如果命中的目标无法承载当前请求（例如 UDP 请求选中了一个不支持 UDP 的出站），匹配会跳过这条规则，继续尝试后面的规则。
 
-没有规则命中时，默认使用 `DIRECT`。
+所有规则都未命中时，默认走 `DIRECT`。
 
 
 - [域名与 IP 规则](./domain-ip.md)
@@ -83,77 +83,75 @@ rules:
 
 ### RULE-SET
 
-引用规则集合，需配置 [rule-providers](../rule-providers/index.md)。
+用 `RULE-SET` 引用命名规则集合，集合本身要在 [rule-providers](../rule-providers/index.md) 中声明。
 
 
 ## 内置策略 {#内置策略}
 
-以下名称无需定义即可作规则目标，见[预置出站](../proxies/built-in.md)：`DIRECT`、`REJECT`、`REJECT-DROP`、`PASS`、`PASS-RULE`、`COMPATIBLE`、`GLOBAL`，以及 REJECT 变体。启用 `mesh.tailscale` 后还有 `TAILSCALE`。
+下面这些名称不必在配置里定义，就能直接写成规则目标，行为见[预置出站](../proxies/built-in.md)：`DIRECT`、`REJECT`、`REJECT-DROP`、`PASS`、`PASS-RULE`、`COMPATIBLE`、`GLOBAL`，以及 `REJECT` 变体 `REJECT-NO-DROP`、`REJECT-TINYGIF`、`REJECT-IMG`、`REJECT-DICT`、`REJECT-ARRAY`、`REJECT-200`、`REJECT-VIDEO`。开启 `mesh.tailscale` 后还可以使用 `TAILSCALE`。
 
-`PASS` 命中后跳过本条规则，继续向下匹配；在子规则中命中则跳出子规则。`PASS-RULE` 在子规则中命中时只跳过本条，继续匹配子规则内的后续规则；在主规则中命中时按 `REJECT` 处理。
+`PASS` 会让当前这条规则不生效，直接继续匹配下一条；若它出现在子规则中，则退出子规则。`PASS-RULE` 在子规则里只跳过当前这一条，接着尝试子规则中的后续条目；在主规则里遇到时，最终按 `REJECT` 处理。
 
-REJECT 变体按 `REJECT` 拒绝连接，链中保留各自名称；下述应答只在 MITM 逐请求路由时给出，普通连接直接 EOF。`REJECT-DROP` 不属于上述变体：普通 TCP 连接静默挂起 60 秒后才结束，MITM 逐请求路由时直接 Drop，链中同样保留其名称。
+各个 `REJECT` 变体都像 `REJECT` 一样拒绝连接，并在连接链中保留自己的名称。下面列出的具体应答只在 MITM 引擎按请求逐个路由时才会返回；普通连接不发送应答，读取会立即得到 EOF。`REJECT-DROP` 不属于这组变体：普通 TCP 连接会静默保持 60 秒才结束，MITM 逐请求路由时直接丢弃，连接链中同样保留它自己的名称。
 
 #### REJECT
 
-MITM 逐请求路由时，`REJECT` 回答 404 空响应。
+MITM 逐请求路由时返回状态码 404 的空响应。
 
 #### REJECT-NO-DROP
 
-MITM 逐请求路由时，`REJECT-NO-DROP` 回答 404 空响应。
+和 `REJECT` 一样，在 MITM 逐请求路由时返回 404 空响应。
 
 #### REJECT-TINYGIF
 
-MITM 逐请求路由时，`REJECT-TINYGIF` 回答一张 GIF。
+在 MITM 逐请求路由时返回状态码 200、类型为 `image/gif` 的 GIF 内容。
 
 #### REJECT-IMG
 
-MITM 逐请求路由时，`REJECT-IMG` 回答一张 GIF。
+与 `REJECT-TINYGIF` 等价，在 MITM 逐请求路由时返回 200 与 `image/gif` 的 GIF。
 
 #### REJECT-DICT
 
-MITM 逐请求路由时，`REJECT-DICT` 回答 `{}`。
+在 MITM 逐请求路由时返回状态码 200、类型 `application/json`，正文为 `{}`。
 
 #### REJECT-ARRAY
 
-MITM 逐请求路由时，`REJECT-ARRAY` 回答 `[]`。
+在 MITM 逐请求路由时返回状态码 200、类型 `application/json`，正文为 `[]`。
 
 #### REJECT-200
 
-MITM 逐请求路由时，`REJECT-200` 回答 200 空响应。
+在 MITM 逐请求路由时返回状态码 200 的空响应。
 
 #### REJECT-VIDEO
 
-MITM 逐请求路由时，`REJECT-VIDEO` 回答 200 空响应。
+与 `REJECT-200` 一样，在 MITM 逐请求路由时返回 200 空响应。
 
 #### REJECT-DROP
 
-`REJECT-DROP` 不作回答：普通 TCP 连接静默挂起 60 秒，MITM 逐请求路由时直接 Drop。
+不返回任何应答：普通 TCP 连接静默挂起 60 秒后结束，MITM 逐请求路由时直接 Drop。
 
 ## 附加参数
 
-附加参数写在目标之后，以逗号分隔。
+附加参数跟在目标后面，同样用逗号分隔。
 
 ### no-resolve
 
-适用于目标 IP 规则（如 `IP-CIDR`、`GEOIP`、`IP-ASN`、`RULE-SET`）。
+用于目标 IP 相关的规则（例如 `IP-CIDR`、`GEOIP`、`IP-ASN`、`RULE-SET`）。
 
-匹配目标 IP 类规则时将触发 DNS 解析，检查域名目标 IP 是否匹配；`no-resolve` 跳过解析。
+默认情况下，这类规则会先解析域名以取得目标 IP；加上 `no-resolve` 后，不会为了本条规则发起解析。
 
-更早的匹配已触发解析时，仍会匹配带 `no-resolve` 的目标 IP 类规则。
+如果前面的规则已经触发过解析并拿到了地址，带 `no-resolve` 的规则仍然会使用这个已知地址参与匹配。
 
 ### src
 
-适用于目标 IP 规则。
-
-将目标 IP 匹配转为来源 IP 匹配。
+同样面向目标 IP 类规则。加上后改为比较来源 IP，而不是目标 IP，并且不会为了匹配去解析目标域名。
 
 ### extended-matching
 
-适用于 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`DOMAIN-WILDCARD` 规则。
+可用于 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`DOMAIN-WILDCARD` 四种规则。
 
-除目标域名外，同时匹配拨号所用名称与嗅探到的名称（SNI 需开启嗅探）。MITM 引擎逐个路由请求时，还匹配请求的 `Host` 头。任一命中即匹配。
+匹配范围除了目标域名，还包括实际拨号时使用的名称以及从流量中嗅探出的名称；嗅探出 SNI 需要先开启嗅探功能。当 MITM 引擎逐个路由请求时，请求头里的 `Host` 也会参与匹配。只要其中任意一个名称命中即可。
 
 ### requires-resolve
 
-适用于 `SCRIPT` 规则，见 [SCRIPT](./http-logic.md#script)。
+用于 `SCRIPT` 规则：会先解析主机名，再把得到的全部地址交给脚本，详见 [SCRIPT](./http-logic.md#script)。

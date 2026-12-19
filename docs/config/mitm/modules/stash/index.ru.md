@@ -1,10 +1,10 @@
 ---
-description: "Переопределения Stash MITM в Concord (.stoverride): ключи верхнего уровня, arguments, http, cron, rules, dns и hosts."
+description: "Переопределения Stash MITM в Concord (.stoverride): ключи верхнего уровня и описание arguments, http, cron, rules, dns и hosts."
 ---
 
-# Перезаписи Stash {#stash}
+# Переопределения Stash {#stash}
 
-Один документ YAML может содержать перечисленные ниже ключи верхнего уровня; необъявленные ключи не переопределяют существующую конфигурацию, а `arguments` используется только для построения формы параметров текущего переопределения:
+Файл переопределения Stash — это документ YAML, который может объединять несколько ключей верхнего уровня. Необъявленные ключи не переопределяют целевую конфигурацию; `arguments` объявляет заполняемые параметры текущего переопределения и строит форму параметров, а в теле на эти параметры можно ссылаться через `${args.*}`:
 
 ```yaml
 name: Example
@@ -30,7 +30,7 @@ rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
 ```
 
-Файл без строк заголовков разделов вступает в силу как переопределение Stash, когда его верхний уровень содержит один из `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts`; `tiles` предназначен только для интерфейса приложения и модулем игнорируется.
+Для файла без строк-разделов вида `[имя раздела]` достаточно любого из ключей `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts` на верхнем уровне YAML, чтобы он был разобран как переопределение Stash. `tiles` предназначен только для интерфейса приложения и игнорируется модулем.
 
 ## Ключи верхнего уровня {#top-level}
 
@@ -47,12 +47,12 @@ rules:
 tiles: [] # только для интерфейса приложения; модуль игнорирует
 ```
 
-`rules` — список; необъявленные ключи не переопределяют существующую конфигурацию.
+`rules` задаётся списком; не указанные ключи не переопределяют существующую конфигурацию.
 
-- [Параметры переопределения](arguments.md): объявления `arguments`, якоря YAML и ключи слияния
-- HTTP-движок: `http` содержит хосты, перезаписи, mock и скрипты, см. [mitm](mitm.md), [force-http-engine](force-http-engine.md), [url-rewrite](url-rewrite.md), [header-rewrite](header-rewrite.md), [body-rewrite](body-rewrite.md), [mock](mock.md), [script](script.md)
+- [Параметры переопределения](arguments.md): объявления параметров `arguments`, якоря YAML и ключи слияния
+- HTTP-движок: `http` охватывает хосты MITM, перезапись URL/заголовков/тела, mock и скрипты, см. [mitm](mitm.md), [force-http-engine](force-http-engine.md), [url-rewrite](url-rewrite.md), [header-rewrite](header-rewrite.md), [body-rewrite](body-rewrite.md), [mock](mock.md), [script](script.md)
 - [Задачи по расписанию](cron.md): скрипты по расписанию `cron`
-- [Управление скриптами](script-providers.md): источники скриптов [`script-providers`](script-providers.md#script-providers)
+- [Управляемые скрипты](script-providers.md): источники скриптов [`script-providers`](script-providers.md#script-providers)
 - [Правила](rules.md): строки правил `rules`
 - [Наборы правил](rule-providers.md): объявления наборов правил [`rule-providers`](rule-providers.md#rule-providers)
 - [Служба DNS](dns.md): списки DNS `dns`

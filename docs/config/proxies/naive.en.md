@@ -1,6 +1,6 @@
 # NaiveProxy {#naiveproxy}
 
-Based on HTTP/2 CONNECT. With `quic: true` it uses HTTP/3 instead; TLS is always enabled.
+NaiveProxy establishes a tunnel through HTTP/2 CONNECT; setting `quic` to `true` switches to HTTP/3, and TLS is always enabled.
 
 ```{.yaml linenums="1"}
 proxies:
@@ -28,52 +28,52 @@ proxies:
   #   enable: true
 ```
 
-[Common fields](./index.md)
+[Common Fields](./index.md)
 
 ## username
 
-Username for NaiveProxy authentication.
+Username used for NaiveProxy authentication.
 
 ## password
 
-Password for NaiveProxy authentication.
+Password used for NaiveProxy authentication.
 
 ## quic
 
-When enabled, uses HTTP/3 (QUIC); otherwise HTTP/2. Disabled by default.
+Whether to use HTTP/3 (QUIC). When enabled, QUIC is used; otherwise HTTP/2 is used. Disabled by default.
 
 ## udp
 
-UDP is supported only when this common field is set to `true` together with `udp-over-tcp: true`.
+The node supports UDP only when the common `udp` field is set to `true` and `udp-over-tcp: true` is also set.
 
 ## udp-over-tcp
 
-UDP is supported only when this field is set to `true` together with `udp: true`; it is carried over UDP-over-TCP.
+Likewise needs to be paired with `udp: true`; once both are enabled, UDP traffic is carried over UDP-over-TCP.
 
 ## udp-over-tcp-version
 
-UDP-over-TCP protocol version: `1` or `2`. Default: `2`.
+Protocol version used by UDP-over-TCP; can be `1` or `2`, default `2`.
 
 ## insecure-concurrency
 
-Number of connections maintained in parallel. Default: `1`. New tunnels are distributed across these connections in turn; values below `1` are treated as `1`.
+Number of parallel connections maintained simultaneously; default `1`. New tunnels are assigned to these connections in turn, and values less than `1` are treated as `1`.
 
 ## headers
 
-Additional headers for the CONNECT request; keys are header names and values are strings.
+Extra headers added when sending the CONNECT request, with header names as keys and strings as values.
 
 ## stream-receive-window
 
-Receive window per HTTP/2 stream, in bytes. `0` or unset uses the default (128 MiB).
+Receive window size per stream under HTTP/2, in bytes. When set to `0` or omitted, the default value of 128 MiB is used.
 
 ## quic-session-receive-window
 
-QUIC session receive window, in bytes. `0` or unset uses the default. For `quic-session-receive-window`, effective only with `quic: true`.
+Receive window size of the QUIC session, in bytes. The default is used when `0` or not configured; effective only when `quic: true`.
 
 ## quic-congestion-control
 
-QUIC congestion control algorithm: `bbr`, `cubic`, or `reno`. If unset, the default algorithm is used. For `quic-congestion-control`, effective only with `quic: true`.
+Congestion control algorithm used by QUIC; can be `bbr`, `cubic`, or `reno`. The default algorithm is used when left empty; effective only when `quic: true`.
 
-## TLS fields
+## TLS Fields
 
-See [TLS configuration](./tls.md) for `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint`, and `ech-opts`.
+See [TLS Configuration](./tls.md) for the meaning of TLS options such as `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint`, and `ech-opts`.

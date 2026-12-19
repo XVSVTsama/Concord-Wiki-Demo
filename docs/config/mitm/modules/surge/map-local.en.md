@@ -1,6 +1,6 @@
 # Map Local {#map-local}
 
-`[Map Local]` generates an HTTP response directly when the URL matches, without sending a request upstream.
+Once a rule defined in the `[Map Local]` section matches the request URL, it directly constructs an HTTP response locally and returns it, no longer forwarding the request upstream.
 
 ```text
 [Map Local]
@@ -10,15 +10,15 @@
 ^http://surgetest\.com/base64 data="dGVzdA==" data-type=base64
 ```
 
-The first parameter of each line is a regex matching the full URL; the rest are space-separated parameters. Only requests handled by the HTTP engine apply; HTTPS requires enabling MITM for the host.
+Each line begins with a regex matching the full URL, followed by several whitespace-separated parameters. Only requests passing through the HTTP engine are subject to these rules; for HTTPS, MITM decryption must first be enabled for the corresponding host.
 
 ## Parameters {#parameters}
 
 | Parameter | Description |
 | --- | --- |
-| `data-type` | `file` (default), `text`, `json`, `tiny-gif` or `base64` |
-| `data` | File path/URL, text content or Base64 data; ignored for `tiny-gif` |
-| `header` | Response headers, multiple `field:value` items separated by `| ` |
-| `status-code` | Response status code, default 200, range 200–999 |
+| `data-type` | Type of the response body; available values are `file` (default), `text`, `json`, `tiny-gif` or `base64` |
+| `data` | File path/URL, text to return or Base64 content; ignored for `tiny-gif` |
+| `header` | Additional response headers, with multiple `field:value` items separated by `|` |
+| `status-code` | HTTP status code to return, default `200`, allowed range 200–999 |
 
-`data-type=json` answers as JSON text (`Content-Type: application/json`). For `data-type=file`, a URL `data` is downloaded and cached, and any other value must be an attachment key in this module's `attachments`; a missing attachment makes the line ignored. `update-interval` is not read and writing it has no effect. When `header` is not given, `Content-Type` is inferred from the data type or file extension.
+When `data-type=json`, the response body is sent as JSON text, with `Content-Type` set to `application/json`. If `data` of type `file` is written as a URL, the file is downloaded and cached; other forms must correspond to an attachment key present in this module's `attachments`, and a missing attachment causes the entire line to be ignored. The `update-interval` parameter is not parsed and has no effect even if supplied. If the content type is not specified through `header`, `Content-Type` is inferred from the data type or file extension.

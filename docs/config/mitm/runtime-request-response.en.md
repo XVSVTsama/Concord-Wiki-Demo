@@ -6,7 +6,7 @@ description: "Concord MITM runtime API: the $request and $response objects."
 
 ### $request {#request-object}
 
-The `$request` of an HTTP script.
+In HTTP scripts, `$request` represents the current HTTP request.
 
 #### url {#request-url}
 
@@ -14,7 +14,7 @@ The `$request` of an HTTP script.
 $request.url
 ```
 
-The complete URL
+The complete URL string of the request.
 
 #### method {#request-method}
 
@@ -22,7 +22,7 @@ The complete URL
 $request.method
 ```
 
-The request method
+The HTTP method name, such as `GET` or `POST`.
 
 #### headers {#request-headers}
 
@@ -30,7 +30,7 @@ The request method
 $request.headers
 ```
 
-Request headers, in the `full-header-mode` form
+Request headers as an object or an array of entries; the form is determined by `full-header-mode`.
 
 #### id {#request-id}
 
@@ -38,7 +38,7 @@ Request headers, in the `full-header-mode` form
 $request.id
 ```
 
-The identifier of this request
+A string identifying this request.
 
 #### scheme {#request-scheme}
 
@@ -46,7 +46,7 @@ The identifier of this request
 $request.scheme
 ```
 
-The scheme.
+The scheme part of the URL, such as `http` or `https`.
 
 #### path {#request-path}
 
@@ -54,7 +54,7 @@ The scheme.
 $request.path
 ```
 
-The path with query string.
+The path part of the URL, with any query parameters appended after a question mark.
 
 #### body {#request-body}
 
@@ -62,11 +62,11 @@ The path with query string.
 $request.body
 ```
 
-The request body, appearing only for `http-request` with `requires-body=true` and a non-empty body
+The request body, provided only for an `http-request` script with `requires-body=true` and a non-empty body.
 
 ### $response {#response-object}
 
-The `$response` of an `http-response` script.
+In an `http-response` script, `$response` represents the response returned by the upstream server.
 
 #### status {#response-status}
 
@@ -74,7 +74,7 @@ The `$response` of an `http-response` script.
 $response.status
 ```
 
-The status code.
+The numeric HTTP status code.
 
 #### statusCode {#response-statuscode}
 
@@ -82,7 +82,7 @@ The status code.
 $response.statusCode
 ```
 
-The status code, the same as `status`.
+The same status code value as `status`, for compatibility with different script styles.
 
 #### headers {#response-headers}
 
@@ -90,7 +90,7 @@ The status code, the same as `status`.
 $response.headers
 ```
 
-Response headers, in the `full-header-mode` form
+Response headers with the same structure as request headers, also controlled by `full-header-mode`.
 
 #### body {#response-body}
 
@@ -98,7 +98,7 @@ Response headers, in the `full-header-mode` form
 $response.body
 ```
 
-The response body, appearing only with `requires-body=true` and a non-empty body
+The response body, appearing only with `requires-body=true` and a non-empty body.
 
 #### trailers {#response-trailers}
 
@@ -106,11 +106,11 @@ The response body, appearing only with `requires-body=true` and a non-empty body
 $response.trailers
 ```
 
-Response trailers, appearing only when the complete body was read and they exist
+Response trailers, appearing only when the complete body has been read and the upstream server actually sent trailers.
 
 ### $request {#rule-request}
 
-A `rule` script's `$request` is connection information. Unavailable items are `null`.
+In a `rule` script, `$request` is not an HTTP request but a connection information object; fields that cannot be obtained are `null`.
 
 #### hostname {#rule-hostname}
 

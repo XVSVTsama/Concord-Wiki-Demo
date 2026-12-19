@@ -2,42 +2,42 @@
 
 ### URL-REGEX {#url-regex}
 
-Runs a regex match against the full URL of an HTTP request; a match anywhere counts; case-sensitive by default. Only case-control escapes in the `\cX` form are normalized.
+Checks the full URL of an HTTP request with a regular expression; a successful match anywhere counts; case-sensitive by default. When parsing, only control-character escapes in the form `\cX` are normalized.
 
-When the condition contains a comma, wrap the whole condition in double quotes, as in `URL-REGEX,"^https://a\.com/(x|y),?z",REJECT`.
+When the condition contains a comma, wrap the whole condition in double quotes, for example `URL-REGEX,"^https://a\.com/(x|y),?z",REJECT`.
 
-Judged from the request read by the MITM engine. While the request has not been read yet, the state is undetermined: it does not match, and matching continues downward; wrapped in `NOT`, it does not become a match either.
+The match is based on the request read by the MITM engine. When the request has not yet been read, this rule is in an undetermined state: it does not match, but the matching flow continues onward; even when wrapped in `NOT`, the undetermined state is not treated as a match.
 
 ### USER-AGENT {#user-agent}
 
-Runs a wildcard match against the `User-Agent` header of an HTTP request; only `*` and `?` are supported, and matching is case-sensitive.
+Matches the `User-Agent` request header of an HTTP request with wildcards, supporting `*` and `?`, case-sensitive.
 
-When the condition contains a comma, wrap the whole condition in double quotes.
+If the condition contains a comma, likewise wrap the whole condition in double quotes.
 
-While the request has not been read by the MITM engine yet, the state is undetermined, as with `URL-REGEX`. For connections established through an HTTP proxy `CONNECT`, before the request is read, the `User-Agent` of the `CONNECT` request is used.
+While the request has not yet been read by the MITM engine, it is in an undetermined state, like `URL-REGEX`. For connections established through the `CONNECT` method of an HTTP proxy, before the real request is read, the `User-Agent` of the `CONNECT` request itself is used for the decision.
 
 ### SCRIPT {#script}
 
-`SCRIPT,script-name,target`: the `rule` script of the same name decides whether it matches.
+`SCRIPT,script-name,target` delegates the decision of whether it matches to the `rule` script with the same name.
 
-Scripts are declared in `mitm.script`, or by a module's `[Script]` as `<name> = type=rule,script-path=…`. The script reads `$request` and answers with `$done({matched})`.
+Scripts can be declared in `mitm.script`, or in a module's `[Script]` section in the form `<name> = type=rule,script-path=…`. At runtime the script reads `$request` and returns its result via `$done({matched})`.
 
-Within one connection, the same script runs at most once; when the MITM engine routes requests one by one, it runs at most once per request. Inside a logic rule, write `SCRIPT,script-name` without a target.
+Within the same connection, the same script runs at most once; when the MITM engine routes requests one by one, it runs at most once per request. When written inside a logic rule, use `SCRIPT,script-name` without a target.
 
-Scripts run only while `mitm` is enabled. With no corresponding declaration, the rule never matches. It likewise does not match if the script is missing, throws, times out, or does not answer a boolean.
+Scripts run only when `mitm` is enabled; if no corresponding declaration is found, the rule never matches. If the script does not exist, throws an exception, times out, or returns something other than a boolean, it is likewise treated as not matching.
 
-The additional parameter `requires-resolve` means the hostname is resolved first and all addresses are passed to the script as `dnsResult`, as in `SCRIPT,ad-check,REJECT,requires-resolve`.
+With `requires-resolve`, the hostname is resolved first, and all discovered addresses are passed to the script via `dnsResult`, for example `SCRIPT,ad-check,REJECT,requires-resolve`.
 
 ### Logic rules
 
 `LOGIC_TYPE,((payload1),(payload2)),Proxy`
 
-*payload1* and *payload2* are a rule type and other payload, such as `DOMAIN,google.com`. Logic rules can nest; `NOT` can contain only one. `MATCH` and `SUB-RULE` cannot appear inside a logic rule.
+Here *payload1* and *payload2* are complete rule conditions, including the rule type and parameters, for example `DOMAIN,google.com`. Logic rules can nest inside each other; `NOT` accepts only one sub-rule, and `MATCH` and `SUB-RULE` cannot be written inside a logic rule.
 
 ### SUB-RULE
 
-Matches into a [sub-rule](../sub-rule.md); inside the parentheses is one condition.
+Transfers to the corresponding [sub-rule](../sub-rule.md) to continue matching; only one condition can be written inside the parentheses.
 
 ### MATCH
 
-Matches all requests; no condition needed.
+Matches all requests unconditionally.

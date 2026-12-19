@@ -12,15 +12,15 @@ mitm:
     max-sessions: 0
 ```
 
-A mapping, empty by default; its fields are MITM resource limits. The defaults are the same on all platforms.
+This field is a mapping, omitted by default; it adjusts the resource usage limits for MITM. All platforms use the same set of defaults.
 
 ### Positive values {#limits-positive}
 
-Positive fields override the defaults.
+When a positive number is given, it overrides the corresponding default limit.
 
 ### Zero or negative values {#limits-non-positive}
 
-Zero or negative values keep the defaults.
+A value of `0` or a negative number has no effect; the default limit is still used.
 
 ### Fixed script limits {#limits-script-fixed}
 
@@ -30,7 +30,7 @@ Zero or negative values keep the defaults.
 $persistentStore.write(value, key)
 ```
 
-Total limit 8 MiB. Single-value limit 4 MiB.
+All keys and values together occupy at most 8 MiB, and a single value is at most 4 MiB.
 
 #### console.log {#limits-console-log}
 
@@ -38,7 +38,7 @@ Total limit 8 MiB. Single-value limit 4 MiB.
 console.log(message)
 ```
 
-At most 200 lines are kept for manual runs.
+When a script is run manually, at most 200 lines of console output are kept.
 
 #### $httpClient {#limits-http-client}
 
@@ -46,7 +46,7 @@ At most 200 lines are kept for manual runs.
 $httpClient.get(url, callback)
 ```
 
-At most 20 redirects are followed. `timeout` defaults to 5 seconds; below 300 it is in seconds, at 300 and above in milliseconds.
+A single request follows at most 20 redirects. `timeout` defaults to 5 seconds; values below 300 are in seconds, and values of 300 or more are in milliseconds.
 
 ### script-concurrency {#script-concurrency}
 
@@ -54,7 +54,7 @@ At most 20 redirects are followed. `timeout` defaults to 5 seconds; below 300 it
 script-concurrency: 4
 ```
 
-Upper limit of scripts running at once, counted across HTTP, task, and hook scripts. Default `4`.
+The number of scripts allowed to run concurrently within the engine, default `4`. HTTP scripts, task-type scripts, and hook scripts such as rule and DNS scripts all share these slots.
 
 ### max-body-size {#max-body-size}
 
@@ -62,7 +62,7 @@ Upper limit of scripts running at once, counted across HTTP, task, and hook scri
 max-body-size: 10485760
 ```
 
-Body processing limit (bytes). Default `10 MiB`.
+By default, the read limit for a single body (in bytes) is `10 MiB`; scripts that do not set their own `max-size` also use this value.
 
 ### body-buffer {#body-buffer}
 
@@ -70,11 +70,11 @@ Body processing limit (bytes). Default `10 MiB`.
 body-buffer: 83886080
 ```
 
-The combined buffering limit for request and response bodies. A positive value below `max-body-size` is clamped to `max-body-size`. Default `80 MiB`. A body a script returns and the message goes on with (including a direct answer) also counts against this buffer until sent; when there is no room the run counts as failed, the message goes on as it came, and a request the script was to answer directly goes to the upstream server instead.
+The buffer quota shared by request bodies and response bodies. Default `80 MiB`; if a positive value is smaller than `max-body-size`, it is effectively treated as `max-body-size`. A body returned by a script via `$done` and sent with the message (including a directly constructed response) also occupies this quota before it is sent. If there is not enough quota, that script run is considered failed, the message is sent with its original content, and a request that was originally to be answered directly by the request script instead continues to the upstream server.
 
-#### body-buffer unset {#body-buffer-unset}
+#### body-buffer not set {#body-buffer-unset}
 
-The limit is `2 × script-concurrency × max-body-size`. It is also at least `max-body-size`.
+When not explicitly configured, the quota is `2 × script-concurrency × max-body-size`, and the result is never lower than `max-body-size`.
 
 ### script-memory {#script-memory}
 
@@ -82,15 +82,15 @@ The limit is `2 × script-concurrency × max-body-size`. It is also at least `ma
 script-memory: 503316480
 ```
 
-The total script memory limit. Default `480 MiB`. The configured value must be at least `script-concurrency`; otherwise the configuration is refused.
+The QuickJS heap memory limit shared by all concurrent scripts, default `480 MiB`. If the configured value is less than `script-concurrency`, the configuration is rejected.
 
 #### Per concurrent script {#script-memory-per-script}
 
-Each concurrent script's limit is the total divided by `script-concurrency`.
+The limit available to each concurrency slot equals the total divided by `script-concurrency`.
 
-#### script-memory unset {#script-memory-unset}
+#### script-memory not set {#script-memory-unset}
 
-The limit is `12 × script-concurrency × max-body-size`.
+When not explicitly configured, the total is `12 × script-concurrency × max-body-size`.
 
 ### capture-entries {#capture-entries}
 
@@ -98,7 +98,7 @@ The limit is `12 × script-concurrency × max-body-size`.
 capture-entries: 2000
 ```
 
-Upper limit of retained HTTP capture records. Default `2000`.
+Upper limit on the number of retained HTTP capture entries, default `2000`.
 
 ### capture-bytes {#capture-bytes}
 
@@ -106,7 +106,7 @@ Upper limit of retained HTTP capture records. Default `2000`.
 capture-bytes: 67108864
 ```
 
-Upper limit of captured body bytes. Default `64 MiB`.
+Upper limit on the total body bytes in captured content, default `64 MiB`.
 
 ### certificate-cache {#certificate-cache}
 
@@ -114,7 +114,7 @@ Upper limit of captured body bytes. Default `64 MiB`.
 certificate-cache: 1024
 ```
 
-Upper limit of cached leaf certificates. Default `1024`.
+Upper limit on the number of cached issued leaf certificates, default `1024`.
 
 ### max-sessions {#max-sessions}
 
@@ -122,4 +122,4 @@ Upper limit of cached leaf certificates. Default `1024`.
 max-sessions: 0
 ```
 
-Upper limit of concurrent decrypted TLS sessions. Default `0` (unlimited).
+Upper limit on TLS sessions kept decrypted at the same time, default `0`, meaning unlimited.

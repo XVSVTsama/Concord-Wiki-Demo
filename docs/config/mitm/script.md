@@ -23,15 +23,15 @@ if (!$response.body) {
 }
 ```
 
-脚本处理请求和响应。`clean.js` 位于资源目录（主目录下 `mitm/resources/`）。HTTPS 主机名位于 [`hostname`](hostname.md#hostname) 列表中、设备信任 CA 时，脚本读取解密后的内容。
+脚本既可用于处理 HTTP 请求与响应，也支持规则、DNS、定时和事件等类型。示例中的 `clean.js` 从资源目录（主目录下的 `mitm/resources/`）读取。只有当目标主机出现在 [`hostname`](hostname.md#hostname) 中且设备信任 CA 时，HTTPS 脚本才能读到解密后的请求或响应内容。
 
 ## requires-body=true {#intro-requires-body-true}
 
-脚本在完整响应体到达后运行。
+打开 `requires-body` 时，脚本要等完整的正文读取完毕后才执行，并可在 `$response.body` 或 `$request.body` 中读取正文。
 
 ## requires-body=false {#intro-requires-body-false}
 
-脚本在响应头到达时运行。`$response.body` 不出现。
+关闭 `requires-body`（默认值）时，响应头一到就运行脚本，此时 `$response.body`（以及请求脚本中的 `$request.body`）不会出现。
 
 ## $done {#intro-done}
 
@@ -39,7 +39,7 @@ if (!$response.body) {
 $done({})
 ```
 
-`$done(...)` 给出运行结果。`$done({})` 表示不改动，响应交给客户端。
+脚本通过 `$done(...)` 提交处理结果。调用 `$done({})` 表示不修改内容，响应直接交给客户端。
 
 ## `clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js` {#script-line-form}
 
@@ -50,15 +50,15 @@ daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 
 ### 名称省略 {#script-line-name-omitted}
 
-名称可以省略。此时以脚本文件名作名称。
+等号左边的名称可以不写，此时自动取脚本路径中的文件名作为名称。
 
 ### 参数名大小写 {#script-line-parameter-case}
 
-参数名不区分大小写。
+参数名与 `type` 一样都不区分大小写。
 
 ### 引号 {#script-line-quotes}
 
-含空格的值以引号括起。
+值中带空格或需要把逗号包含在同一个值里时，用引号括住整个值；引号、字符类或花括号内部的逗号不会被当作分隔符。
 
 ### 逗号分隔 {#script-line-commas}
 
@@ -69,7 +69,7 @@ clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean
 
 ### 同名参数 {#script-line-duplicate-parameters}
 
-同名参数写多次时，以最后一个为准。
+同一个参数重复出现时，后面的值覆盖前面的值，只有最后一次写入的值生效。
 
 - [type](script-type.md)
 - [脚本参数](script-argument.md)

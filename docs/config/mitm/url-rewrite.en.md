@@ -15,7 +15,7 @@ description: "Concord MITM rewrite line url-rewrite: URL replacement, redirects,
 ^https://api\.example\.com/ "(?i)^User-Agent: .*OldApp" url-and-header reject-200
 ```
 
-Only the first matching line runs. Action names are lowercase only. The default action `header`: rewrite the URL and keep sending. `_` stands in for the replacement URL; same effect. Runs when both the URL and the request header text match.
+`url-rewrite` runs only the first matching rule. Action names are case-sensitive and must be lowercase; when the action is omitted, it defaults to `header`, which rewrites the request target to the replacement URL and continues sending. Reject actions do not need a replacement URL; `_` may be used as a placeholder. With `url-and-header`, the rule runs only when both the URL and the request header text match.
 
 ## Replacement scope {#url-rewrite-replacement-scope}
 
@@ -23,23 +23,23 @@ Only the first matching line runs. Action names are lowercase only. The default 
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ header
 ```
 
-The replacement URL replaces only the matched part; the unmatched text before and after is kept. Capture group references may be used.
+A URL rewrite replaces only the first matched segment; unmatched content before and after it is kept as-is. Capture groups may be referenced in the replacement text.
 
 ## Actions with a replacement URL {#url-rewrite-with-replacement}
 
-`header`, `302`, `307`. The replacement URL is required and is not `_`.
+`header`, `302`, and `307` all require a valid replacement URL, and `_` cannot be used.
 
 ## Actions without a replacement URL {#url-rewrite-reject-actions}
 
-These actions carry no replacement URL.
+`reject`, `reject-200`, `reject-img`, `reject-tinygif`, `reject-dict`, and `reject-array` do not use a replacement URL; they generate a response directly.
 
 ## After header {#after-header-action}
 
-After a `header` rewrite, Map Local matching is judged against the new URL. `url-rewrite` does not run again.
+After the `header` action rewrites the target, subsequent Map Local matching is evaluated against the new URL; the `url-rewrite` list itself is not run again.
 
 ## After a reject or redirect {#after-reject-or-redirect}
 
-Rejects and redirects answer directly. Map Local and the later stages no longer run.
+Reject and redirect actions generate a response immediately; Map Local, request body processing, and subsequent stages no longer run.
 
 ## header {#header}
 
@@ -47,7 +47,7 @@ Rejects and redirects answer directly. Map Local and the later stages no longer 
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
 ```
 
-Rewrite the request URL and keep sending, without telling the client
+Only rewrites the request target to the replacement URL and continues sending; the client receives no redirect or any other indication.
 
 ## 302 {#302}
 
@@ -55,7 +55,7 @@ Rewrite the request URL and keep sending, without telling the client
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 302
 ```
 
-Answer 302, with `Location` set to the replacement URL and an empty body
+Returns status code 302 directly, with `Location` set to the replacement URL and an empty body.
 
 ## 307 {#307}
 
@@ -63,7 +63,7 @@ Answer 302, with `Location` set to the replacement URL and an empty body
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
 ```
 
-Answer 307; otherwise the same as `302`
+Returns status code 307 directly, with `Location` also set to the replacement URL and an empty body.
 
 ## reject {#reject}
 
@@ -71,7 +71,7 @@ Answer 307; otherwise the same as `302`
 ^https://tracker\.example\.com/ _ reject
 ```
 
-Answer with a 404 empty response; nothing goes upstream
+Returns an empty response with status code 404; the request is not sent upstream.
 
 ## reject-200 {#reject-200}
 
@@ -79,7 +79,7 @@ Answer with a 404 empty response; nothing goes upstream
 ^https://api\.example\.com/ _ reject-200
 ```
 
-Answer with a 200 empty response
+Returns an empty response with status code 200.
 
 ## reject-img {#reject-img}
 
@@ -87,7 +87,7 @@ Answer with a 200 empty response
 ^https://ads\.example\.com/banner reject-img
 ```
 
-For `reject-img`, answer 200 with a 1×1 GIF, `Content-Type: image/gif`
+Returns 200 with a 1×1 GIF image as the body and `Content-Type: image/gif`.
 
 ## reject-tinygif {#reject-tinygif}
 
@@ -95,7 +95,7 @@ For `reject-img`, answer 200 with a 1×1 GIF, `Content-Type: image/gif`
 ^https://ads\.example\.com/banner reject-tinygif
 ```
 
-For `reject-tinygif`, answer 200 with a 1×1 GIF, `Content-Type: image/gif`
+`reject-tinygif` is the same as `reject-img`: it returns 200 with a 1×1 GIF and `Content-Type: image/gif`.
 
 ## reject-dict {#reject-dict}
 
@@ -103,7 +103,7 @@ For `reject-tinygif`, answer 200 with a 1×1 GIF, `Content-Type: image/gif`
 ^https://ads\.example\.com/ reject-dict
 ```
 
-Answer 200 with `{}`, `Content-Type: application/json`
+Returns 200 with `{}` as the body and `Content-Type: application/json`.
 
 ## reject-array {#reject-array}
 
@@ -111,4 +111,4 @@ Answer 200 with `{}`, `Content-Type: application/json`
 ^https://ads\.example\.com/list reject-array
 ```
 
-Answer 200 with `[]`, `Content-Type: application/json`
+Returns 200 with `[]` as the body and `Content-Type: application/json`.

@@ -1,7 +1,7 @@
 <span id="general-settings" class="anchor-alias"></span>
 <section class="field-block">
   <h2 id="inbound-ports">Inbound ports</h2>
-  <p class="lead">The listening ports of the proxy inbounds; all default to <code>0</code> (that listener is disabled). For port details, see <a href="inbound/port.md" data-doc="config/inbound/port.md">proxy ports</a>.</p>
+  <p class="lead">The fields below open the proxy inbound listeners; unset, each is <code>0</code> — meaning that protocol listener stays off. For details on individual ports, see <a href="inbound/port.md" data-doc="config/inbound/port.md">proxy ports</a>.</p>
   <div class="codebox">
   <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
 <pre><code class="language-yaml"><span id="__codelineno-0-1"></span>mixed-port: 7890   # HTTP and SOCKS mixed port
@@ -13,8 +13,8 @@
 </section>
 <section class="field-block">
   <h2 id="allow-lan">allow-lan</h2>
-  <p>Allows other devices to access the internet through Concord's <a href="inbound/port.md" data-doc="config/inbound/port.md">proxy ports</a>. Default <code>false</code>.</p>
-  <p class="field-note">Allowed values: <code>true/false</code></p>
+  <p>When enabled, other devices can browse through Concord's <a href="inbound/port.md" data-doc="config/inbound/port.md">proxy ports</a>. By default it is <code>false</code>.</p>
+  <p class="field-note">Takes <code>true/false</code></p>
   <div class="codebox">
   <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
 <pre><code class="language-yaml"><span id="__codelineno-1-1"></span>allow-lan: true</code></pre>
@@ -22,8 +22,8 @@
 </section>
 <section class="field-block">
   <h3 id="bind-address">bind-address</h3>
-  <p>Bind address: other devices may connect only through this address. Default <code>"*"</code>.</p>
-  <ul><li><strong><code>"*"</code></strong> binds all IP addresses</li><li><strong><code>192.168.31.31</code></strong> binds a single IPv4 address</li><li><strong><code>[aaaa::a8aa:ff:fe09:57d8]</code></strong> binds a single IPv6 address</li></ul>
+  <p>Address listeners bind to for LAN clients; it is ignored while LAN access is off. Default is <code>"*"</code>.</p>
+  <ul><li><strong><code>"*"</code></strong> listen on all available IP addresses</li><li><strong><code>192.168.31.31</code></strong> listen on one specific IPv4 address</li><li><strong><code>[aaaa::a8aa:ff:fe09:57d8]</code></strong> listen on one specific IPv6 address (in brackets)</li></ul>
   <div class="codebox">
   <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
 <pre><code class="language-yaml"><span id="__codelineno-2-1"></span>bind-address: "*"</code></pre>
@@ -31,8 +31,8 @@
 </section>
 <section class="field-block">
   <h3 id="lan-allowed-ips">lan-allowed-ips</h3>
-  <p>Source IP ranges allowed to connect; always checked for proxy-port connections, and loopback connections are equally restricted when <code>allow-lan: false</code>.</p>
-  <p>The defaults are <code>0.0.0.0/0</code> and <code>::/0</code>. If written as an empty list, no address, loopback included, may connect.</p>
+  <p>Whitelist of source IP ranges permitted to connect. Every proxy-port connection is checked, and with <code>allow-lan: false</code> loopback sources face the same restriction.</p>
+  <p>Unset, the list defaults to <code>0.0.0.0/0</code> and <code>::/0</code>. If the key is explicitly set to an empty list, every source — loopback included — is denied.</p>
   <div class="codebox">
   <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
 <pre><code class="language-yaml"><span id="__codelineno-3-1"></span>lan-allowed-ips:
@@ -42,7 +42,7 @@
 </section>
 <section class="field-block">
   <h3 id="lan-disallowed-ips">lan-disallowed-ips</h3>
-  <p>IP ranges forbidden to connect; the blacklist takes priority over the whitelist. Default empty.</p>
+  <p>Deny list of source IP ranges. It is empty by default and takes precedence over the allow list when an address appears in both.</p>
   <div class="codebox">
   <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
 <pre><code class="language-yaml"><span id="__codelineno-4-1"></span>lan-disallowed-ips:
@@ -51,8 +51,8 @@
 </section>
 <section class="field-block">
   <h3 id="authentication">authentication</h3>
-  <p>User authentication for the <code>http(s)</code>/<code>socks</code>/<code>mixed</code> proxies. Default empty.</p>
-  <p>Each entry is <code>username:password</code>; the password may contain colons. Entries without a colon are ignored.</p>
+  <p>Credentials checked by the <code>http(s)</code>/<code>socks</code>/<code>mixed</code> proxies. Empty by default.</p>
+  <p>Each item is written as <code>username:password</code> — the password may contain further colons; items lacking a colon are discarded.</p>
   <div class="codebox">
   <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
 <pre><code class="language-yaml"><span id="__codelineno-5-1"></span>authentication:
@@ -62,8 +62,8 @@
 </section>
 <section class="field-block">
   <h3 id="skip-auth-prefixes">skip-auth-prefixes</h3>
-  <p>Sets the IP ranges allowed to skip authentication. Default empty.</p>
-  <p>Each entry must include a prefix length.</p>
+  <p>Source IP ranges whose clients skip authentication; empty by default.</p>
+  <p>Every entry requires an explicit prefix length.</p>
   <div class="codebox">
   <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
 <pre><code class="language-yaml"><span id="__codelineno-6-1"></span>skip-auth-prefixes:
@@ -73,8 +73,8 @@
 </section>
 <section class="field-block">
   <h2 id="mode">mode</h2>
-  <ul><li><strong><code>rule</code></strong> rule matching</li><li><strong><code>global</code></strong> global proxy (select the proxy/policy in the GLOBAL proxy group)</li><li><strong><code>direct</code></strong> global direct</li></ul>
-  <p>This option has a default value: rule mode.</p>
+  <ul><li><strong><code>rule</code></strong> route traffic by the rule list</li><li><strong><code>global</code></strong> send everything through whatever the GLOBAL proxy group currently selects</li><li><strong><code>direct</code></strong> connect all traffic without any proxy</li></ul>
+  <p>When omitted, rule mode is used.</p>
   <div class="codebox">
   <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
 <pre data-code-label="rule"><code class="language-yaml"><span id="__codelineno-7-1"></span>mode: rule</code></pre>
@@ -84,8 +84,8 @@
 </section>
 <section class="field-block">
   <h2 id="log-level">log-level</h2>
-  <p>The level of logs Concord outputs, shown only on the console and the control page. Default <code>info</code>.</p>
-  <ul><li><strong><code>silent</code></strong> silent, no output</li><li><strong><code>error</code></strong> only logs errors severe enough to make it unusable</li><li><strong><code>warning</code></strong> logs errors that do not affect operation, plus error-level content</li><li><strong><code>info</code></strong> logs general operation, plus error- and warning-level logs</li><li><strong><code>debug</code></strong> logs as much runtime information as possible</li></ul>
+  <p>How verbose Concord's log output is; messages appear in the console and control page. The default level is <code>info</code>.</p>
+  <ul><li><strong><code>silent</code></strong> produce no log output</li><li><strong><code>error</code></strong> record only failures that prevent the core from functioning</li><li><strong><code>warning</code></strong> record non-blocking errors together with error-level logs</li><li><strong><code>info</code></strong> record normal operation as well as warnings and errors</li><li><strong><code>debug</code></strong> include as much runtime detail as available</li></ul>
   <div class="codebox">
   <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
 <pre><code class="language-yaml"><span id="__codelineno-8-1"></span>log-level: info</code></pre>
@@ -93,8 +93,8 @@
 </section>
 <section class="field-block">
   <h2 id="ipv6">ipv6</h2>
-  <p>Whether the kernel accepts IPv6 traffic.</p>
-  <p class="field-note">Allowed values: <code>true/false</code>. Default <code>true</code>.</p>
+  <p>Controls whether the core handles IPv6 traffic.</p>
+  <p class="field-note">Accepts <code>true/false</code>; the default is <code>true</code>.</p>
   <div class="codebox">
   <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
 <pre><code class="language-yaml"><span id="__codelineno-9-1"></span>ipv6: true</code></pre>
@@ -102,12 +102,12 @@
 </section>
 <section class="field-block">
   <h2 id="tcp-keep-alive-settings">TCP Keep Alive settings</h2>
-  <p>Applies to dialed and accepted TCP connections.</p>
-  <p><code>keep-alive-idle</code> and <code>keep-alive-interval</code> default to <code>0</code>; <code>0</code> is treated as 15 seconds. <code>disable-keep-alive</code> defaults to <code>false</code>. On Android, keep-alive is fixed off.</p>
+  <p>Covers both outbound dials and accepted inbound TCP connections.</p>
+  <p><code>keep-alive-idle</code> and <code>keep-alive-interval</code> start at <code>0</code>; <code>0</code> is interpreted as a 15-second value. <code>disable-keep-alive</code> has a default of <code>false</code>. Android always keeps keep-alive turned off.</p>
 </section>
 <section class="field-block">
   <h3 id="keep-alive-idle">keep-alive-idle</h3>
-  <p>Maximum TCP Keep Alive idle time, in seconds:</p>
+  <p>How long a TCP connection may remain idle before probing starts, in seconds:</p>
   <div class="codebox">
   <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
 <pre><code class="language-yaml"><span id="__codelineno-10-1"></span>keep-alive-idle: 15</code></pre>
@@ -115,7 +115,7 @@
 </section>
 <section class="field-block">
   <h3 id="keep-alive-interval">keep-alive-interval</h3>
-  <p>Interval between TCP Keep Alive packets, in seconds:</p>
+  <p>Time between successive keep-alive probes, in seconds:</p>
   <div class="codebox">
   <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
 <pre><code class="language-yaml"><span id="__codelineno-11-1"></span>keep-alive-interval: 15</code></pre>
@@ -123,7 +123,7 @@
 </section>
 <section class="field-block">
   <h3 id="disable-keep-alive">disable-keep-alive</h3>
-  <p>Disable TCP Keep Alive:</p>
+  <p>Turn TCP Keep Alive off:</p>
   <div class="codebox">
   <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
 <pre><code class="language-yaml"><span id="__codelineno-12-1"></span>disable-keep-alive: false</code></pre>
@@ -131,8 +131,8 @@
 </section>
 <section class="field-block">
   <h2 id="find-process-mode">find-process-mode</h2>
-  <p>Controls whether Concord matches processes.</p>
-  <ul><li><strong><code>always</code></strong> on; forcibly match all processes</li><li><strong><code>strict</code></strong> default; Concord decides whether to enable it</li><li><strong><code>off</code></strong> do not match processes</li></ul>
+  <p>Determines whether Concord looks up the process owning a connection.</p>
+  <ul><li><strong><code>always</code></strong> query the process for every connection</li><li><strong><code>strict</code></strong> the default; query only when a rule requires process data</li><li><strong><code>off</code></strong> never query processes</li></ul>
   <div class="codebox">
   <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
 <pre><code class="language-yaml"><span id="__codelineno-13-1"></span>find-process-mode: strict</code></pre>

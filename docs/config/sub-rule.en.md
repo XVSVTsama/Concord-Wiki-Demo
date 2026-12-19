@@ -1,8 +1,8 @@
 # Sub-rules
 
-`sub-rules` defines named rule lists that can be referenced from the main rules with `SUB-RULE`.
+`sub-rules` defines named rule sets that the main rules can reference through `SUB-RULE`.
 
-Keys are sub-rule names; values are lists of rule strings. The rules use the same syntax as the main rules; see [routing rules](rules/index.md).
+Each entry's key is the sub-rule name and its value is a list of rule strings; see [routing rules](rules/index.md) for rule syntax.
 
 ```{.yaml linenums="1"}
 sub-rules:
@@ -21,18 +21,20 @@ rules:
 
 ## Referencing
 
-In the main rules, write `SUB-RULE,(condition),sub-rule-name`.
+A reference in the main rules is written `SUB-RULE,(condition),sub-rule-name`.
 
-When a connection satisfies the condition in parentheses, matching proceeds through the corresponding sub-rule list one by one. The matched rule decides the outbound.
+When a connection satisfies the condition in parentheses, matching enters the corresponding sub-rule list and evaluates it rule by rule; the matched rule ultimately decides the outbound.
 
-When no rule in the sub-rule list matches, matching returns to the parent rule list and continues.
+If no rule in the sub-rule list matches, matching returns to the parent rule list and continues.
 
 Multiple conditions can be combined inside the parentheses.
 
-A sub-rule can itself reference other sub-rules with `SUB-RULE`. Sub-rules must not reference each other cyclically; a cycle causes an error when the configuration is loaded.
+A sub-rule can also reference other sub-rules with `SUB-RULE`, but the references must not form a cycle; a cyclic reference reports an error when loading the configuration.
 
-Referencing a non-existent sub-rule name from the main rules reports an error. If the target name is already occupied by a proxy or proxy group, that rule may be accepted but never matches; nested sub-rules and the `rule` field of `listeners` referencing a non-existent name report an error.
 
-The `rule` field of `listeners` takes a sub-rule name. The `target-sub-rule` field of the rematch outbound falls back to matching the main rules when it cannot find the corresponding sub-rule.
 
-Connections from the corresponding inbound or outbound start matching from that sub-list.
+A main rule referencing a non-existent sub-rule name fails to load. If the reference target is actually the name of a proxy or proxy group, the rule is accepted, but check output records that it never matches and the rule will not match. References nested in sub-rules, as well as the `rule` field of `listeners`, report an error on load when they point to a non-existent name.
+
+The `rule` field of `listeners` takes the name of the starting sub-rule. When the `target-sub-rule` of the `rematch` outbound cannot find the corresponding sub-rule, it falls back to the main rule list to continue matching.
+
+Connections using these entry points start matching from the specified sub-rule list.

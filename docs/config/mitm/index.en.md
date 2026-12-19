@@ -1,5 +1,5 @@
 ---
-description: "Concord MITM: HTTPS interception and decryption, rewrite lines, Map Local, scripts and Surge/Loon/Stash/Quantumult X module formats."
+description: "Concord MITM: HTTPS interception and decryption, rewrite lines, Map Local, scripts, and Surge/Loon/Stash/Quantumult X module formats."
 ---
 
 # MITM {#mitm}
@@ -11,7 +11,7 @@ mitm:
     - "api.example.com"
 ```
 
-MITM inspects and modifies HTTP requests and responses.
+MITM lets Concord inspect and modify HTTP/HTTPS traffic passing through the proxy, covering both requests and responses.
 
 ## `hostname` {#scope-https}
 
@@ -20,7 +20,7 @@ hostname:
   - "api.example.com"
 ```
 
-HTTPS hosts written into `hostname` are decrypted.
+HTTPS connections listed in `hostname` have their TLS terminated and take part in subsequent rewrites.
 
 ## `http://api.example.com/` {#scope-http}
 
@@ -28,7 +28,7 @@ HTTPS hosts written into `hostname` are decrypted.
 http://api.example.com/
 ```
 
-Plaintext HTTP is handled too. When the CA is not trusted, HTTPS is forwarded as-is and only plaintext HTTP is handled (see [`decrypt-tls`](module-keys.md#decrypt-tls)).
+Plaintext HTTP is also read and rewritten. When the device does not trust the CA or TLS decryption is disabled, HTTPS connections are passed through as-is, and only plaintext requests are handled (see [`decrypt-tls`](module-keys.md#decrypt-tls)).
 
 ## `https://other.example.com/` {#scope-other}
 
@@ -36,17 +36,17 @@ Plaintext HTTP is handled too. When the CA is not trusted, HTTPS is forwarded as
 https://other.example.com/
 ```
 
-Other connections are forwarded as-is, without decryption.
+Connections that do not match are not decrypted with TLS and are forwarded directly.
 
 **Request header rewrite → URL rewrite and Map Local → request body mock → request body rewrite → request scripts**
 
 **Response header rewrite → response body rewrite → response scripts**
 
-Later steps see what earlier steps already changed. For each kind of line, see [Rewrite lines](rewrite.md) and [Scripts](script.md).
+Within the same stage, each subsequent step continues from the result modified by the previous step. For the kinds of rule lines, see [Rewrite lines](rewrite.md) and [Scripts](script.md).
 
 ## enable {#enable}
 
-The switch that turns MITM on. A boolean, `true/false`, default `false`.
+Whether to enable MITM. Boolean, default `false`; only when set to `true` are the capabilities listed in this section loaded and executed.
 
 - [hostname](hostname.md)
 - [modules](module-keys.md)
@@ -59,7 +59,7 @@ url-rewrite:
   - '^https://ads\.example\.com/ _ reject'
 ```
 
-A list, empty by default. URL rewriting, redirection, and request rejection. For `url-rewrite`, for the syntax, see [Rewrite lines](url-rewrite.md#url-rewrite).
+A list of rewrite lines, empty by default; used to replace the request URL, return a redirect, or generate a rejection response directly. For the field syntax, see [Rewrite lines](url-rewrite.md#url-rewrite).
 
 ## header-rewrite {#header-rewrite}
 
@@ -68,7 +68,7 @@ header-rewrite:
   - 'http-request ^https://api\.example\.com/ header-add X-Client concord'
 ```
 
-A list, empty by default. Addition, removal, and modification of request or response headers. For `header-rewrite`, for the syntax, see [Rewrite lines](header-rewrite.md#header-rewrite).
+A list of rewrite lines, empty by default; used to add, delete, or replace request and response headers. For the field syntax, see [Rewrite lines](header-rewrite.md#header-rewrite).
 
 ## body-rewrite {#body-rewrite}
 
@@ -77,7 +77,7 @@ body-rewrite:
   - 'http-response-jq ^https://api\.example\.com/ .data |= map(select(.ad != true))'
 ```
 
-A list, empty by default. Request or response body rewriting with regexes or jq. For `body-rewrite`, for the syntax, see [Rewrite lines](body-rewrite.md#body-rewrite).
+A list of rewrite lines, empty by default; modifies request bodies and response bodies with regular-expression replacements or jq expressions. For the field syntax, see [Rewrite lines](body-rewrite.md#body-rewrite).
 
 ## map-local {#map-local}
 
@@ -86,7 +86,7 @@ map-local:
   - '^https://api\.example\.com/ping data-type=json data={"ok":true}'
 ```
 
-A list, empty by default. Requests are answered directly with local data, without going upstream. For `map-local`, for the syntax, see [Rewrite lines](map-local.md#map-local).
+A list of rewrite lines, empty by default; a matching request is answered directly with local data and is not sent upstream. For the field syntax, see [Rewrite lines](map-local.md#map-local).
 
 ## request-body-mock {#request-body-mock}
 
@@ -95,7 +95,7 @@ request-body-mock:
   - '^https://api\.example\.com/ping data-type=json data={"ping":1}'
 ```
 
-A list, empty by default. The request body is replaced with local data, then sent upstream. Same parameters as `map-local`, but without `status-code`. For `request-body-mock`, for the syntax, see [Rewrite lines](request-body-mock.md#request-body-mock).
+A list of rewrite lines, empty by default; replaces the request body with local data and then sends the request upstream. The parameters are the same as `map-local`, except there is no `status-code`. For the field syntax, see [Rewrite lines](request-body-mock.md#request-body-mock).
 
 ## script {#script}
 
@@ -104,8 +104,8 @@ script:
   - 'clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js'
 ```
 
-A list, empty by default. QuickJS script lines. For the syntax and runtime API, see [Scripts](script.md).
+A list of script lines, empty by default; each line declares a script executed by QuickJS. For the script line syntax and runtime API, see [Scripts](script.md).
 
 ## Example {#example}
 
-See the field examples above.
+Examples of usable configurations for the fields in this section are listed above.

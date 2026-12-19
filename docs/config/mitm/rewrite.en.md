@@ -8,7 +8,7 @@ description: "Concord MITM rewrite lines: url-rewrite, header-rewrite, body-rewr
 ^https://ads\.example\.com/ reject-dict
 ```
 
-The HTTPS host is in [`hostname`](hostname.md#hostname) and the device trusts the CA. Plaintext HTTP is not decrypted.
+Only HTTPS connections whose host is listed in [`hostname`](hostname.md#hostname) and for which the device trusts the CA are decrypted; plaintext HTTP needs no decryption and enters the rewrite flow directly.
 
 ## Five lists {#five-lists}
 
@@ -27,11 +27,11 @@ The HTTPS host is in [`hostname`](hostname.md#hostname) and the device trusts th
 
 ### First match {#first-match}
 
-`url-rewrite`, `map-local`, `request-body-mock`. The three kinds above run only the first matching line.
+The three lists `url-rewrite`, `map-local`, and `request-body-mock` execute only the first matching line.
 
 ### All matches {#all-matches}
 
-`header-rewrite`, `body-rewrite`. The two kinds above run all lines in list order. Later lines see what earlier lines changed.
+`header-rewrite` and `body-rewrite` execute all matching lines in list order, so later lines see the changes already made by earlier lines.
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
@@ -41,7 +41,7 @@ http-request ^https://api\.example\.com/\d+ header-add X-Id "a\"b"
 ^(?i)https://ads\.example\.com/ reject-dict
 ```
 
-A line matches when its URL regex matches any part of the whole URL; `^` limits the match to the start. Regexes are case-sensitive by default. `(?i)` means case-insensitive.
+URL regular-expression matching uses search semantics: a match anywhere in the full URL counts as a hit; only `^` anchors the match to the start of the URL. Regular expressions are case-sensitive by default; `(?i)` inside the expression enables case-insensitive matching.
 
 ## $1 {#ref-1}
 
@@ -49,7 +49,7 @@ A line matches when its URL regex matches any part of the whole URL; `^` limits 
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
 ```
 
-Capture group 1; empty when the group did not participate in the match.
+`$1` in the replacement text expands to the contents of capture group 1; when that group did not participate in the match, it expands to an empty string.
 
 ## $2 {#ref-2}
 
@@ -57,7 +57,7 @@ Capture group 1; empty when the group did not participate in the match.
 ^https://old\.example\.com/([^/]+)/(.*)$ https://new.example.com/$2 header
 ```
 
-Capture group 2; empty when the group did not participate in the match.
+`$2` refers to capture group 2 and likewise expands to an empty string when that group did not participate in the match.
 
 ## ${host} {#ref-name}
 
@@ -65,7 +65,7 @@ Capture group 2; empty when the group did not participate in the match.
 ^https://(?<host>[^.]+)\.example\.com/ https://example.com/${host} header
 ```
 
-The content of the named capture group `(?<host>…)`
+`${name}` expands to the text captured by the named capture group `(?<name>…)`; here the example uses `host`.
 
 ## $& {#ref-amp}
 
@@ -73,7 +73,7 @@ The content of the named capture group `(?<host>…)`
 ^https://api\.example\.com/.*$ https://new.example.com/$& header
 ```
 
-For `$&`, the whole matched text.
+`$&` represents the complete text matched by this regular expression match.
 
 ## $0 {#ref-0}
 
@@ -81,7 +81,7 @@ For `$&`, the whole matched text.
 ^https://api\.example\.com/.*$ https://new.example.com/$0 header
 ```
 
-For `$0`, the whole matched text.
+`$0`, like `$&`, denotes the entire matched substring.
 
 ## $` {#ref-backtick}
 
@@ -89,7 +89,7 @@ For `$0`, the whole matched text.
 ^https://api\.example\.com/.*$ https://new.example.com/$` header
 ```
 
-The text before the match
+Expands to the part of the original text before this match.
 
 ## $' {#ref-quote}
 
@@ -97,7 +97,7 @@ The text before the match
 ^https://api\.example\.com/.*$ https://new.example.com/$' header
 ```
 
-The text after the match
+Expands to the part of the original text after this match.
 
 ## $_ {#ref-underscore}
 
@@ -105,7 +105,7 @@ The text after the match
 ^https://api\.example\.com/.*$ https://new.example.com/$_ header
 ```
 
-The whole text being replaced
+`$_` expands to the entire input text on which the replacement is being performed, not just the matched substring.
 
 ## $$ {#ref-dollar}
 
@@ -113,9 +113,9 @@ The whole text being replaced
 ^https://api\.example\.com/ https://new.example.com/$$ header
 ```
 
-A literal `$`
+`$$` outputs a literal dollar sign without triggering variable expansion.
 
-`header-rewrite`, `body-rewrite`, `map-local`, `request-body-mock`, HTTP scripts The corresponding form in `url-rewrite` is `url-and-header`.
+`header-rewrite`, `body-rewrite`, `map-local`, `request-body-mock`, and HTTP scripts support adding a `request-head` condition to a rule; response-side rules can also add `response-head`. `url-rewrite` instead uses the `url-and-header` form, giving a request-header regular expression after the URL.
 
 ## request-head {#request-head}
 
@@ -123,7 +123,7 @@ A literal `$`
 http-request ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." header-add X-Seen yes
 ```
 
-Both request and response rules may carry it; judged against the request head text.
+Both request-side and response-side rules can carry this condition; it checks the request header text against a regular expression.
 
 ## response-head {#response-head}
 
@@ -131,7 +131,7 @@ Both request and response rules may carry it; judged against the request head te
 http-response ^https://api\.example\.com/ response-head "^HTTP/1\.1 200" header-add X-Seen yes
 ```
 
-Response rules may carry it; judged against the response head text.
+Only response-side rules can use this condition; it is evaluated against the response header text.
 
 ## Both conditions together {#both-head-conditions}
 
@@ -139,7 +139,7 @@ Response rules may carry it; judged against the response head text.
 http-response ^https://api\.example\.com/ request-head "(?i)^X-App-Version: 2\." response-head "^HTTP/1\.1 200" header-add X-Seen yes
 ```
 
-The two conditions may appear together, and the line runs when both match. Each kind appears at most once, and condition names are case-insensitive.
+`request-head` and `response-head` can appear together; in that case the line runs only when both conditions match. Each condition may be written at most once, and condition keywords are case-insensitive.
 
 ## Head text {#head-text}
 
@@ -150,7 +150,7 @@ Content-Type: application/json
 
 ```
 
-Lines end with CRLF, and a blank line ends the text.
+When the header text is generated, each line ends with CRLF, and one more blank line is appended at the end.
 
 ### Request line {#head-text-request-line}
 
@@ -159,7 +159,7 @@ GET /api/list?page=1 HTTP/1.1
 Host: api.example.com
 ```
 
-The request line holds only the method, path, and version, without the host. The host is in the `Host:` line right after it.
+The first request line contains only the method, request target, and HTTP version; the target does not include the hostname. The hostname is placed separately on the next `Host:` line.
 
 ### Status line {#head-text-status-line}
 
@@ -173,8 +173,8 @@ HTTP/1.1 404 Not Found
 Content-Type: application/json
 ```
 
-Header names take capitalized form.
+Header names are normalized to hyphen-separated words with the first letter of each part capitalized, for example `Content-Type`.
 
-## When judged {#head-condition-timing}
+## Evaluation timing {#head-condition-timing}
 
-Within a stage, every line's header conditions are judged against the head as it was at the start of the stage. Rewrites run earlier in the stage do not change the head later lines are judged against.
+At the start of each stage, the rules to run in that stage are selected first. Therefore, header conditions for all lines in the same stage are evaluated against the headers as they were at the start of the stage; rewrites performed earlier within the stage do not change the headers seen by conditions of later lines.

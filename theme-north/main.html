@@ -35,7 +35,7 @@
 <button class="tools-trigger" data-open-tools aria-label="{{ ui.tools }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="var(--bg)"/><circle cx="15" cy="17" r="2.5" fill="var(--bg)"/></svg><span>{{ ui.tools }}</span></button>
 <button class="icon-button mobile-menu-toggle" data-menu-toggle aria-label="{{ ui.menu }}" aria-controls="site-navigation" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></div></div>
 </header>
-{% if not north.is_home %}<div class="edition-bar wrap"><span><i aria-hidden="true"></i>{{ ui.edition }}</span><span class="edition-right">RUST CORE <span aria-hidden="true">/</span> CLASH FORMAT</span></div>{% endif %}
+{% if not north.is_home %}<div class="edition-bar wrap"><span><i aria-hidden="true"></i>{{ ui.edition }}</span><span class="edition-right">RUST CORE <span aria-hidden="true">/</span> REFERENCE</span></div>{% endif %}
 <noscript><p class="wrap nojs-note">{{ ui.nojs }}</p></noscript>
 <main id="content" class="wrap main-wrap" tabindex="-1">
 {% if not north.is_home %}

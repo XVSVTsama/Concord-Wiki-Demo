@@ -2,42 +2,42 @@
 
 ### URL-REGEX {#url-regex}
 
-对 HTTP 请求的完整 URL 做正则匹配，任意位置命中即匹配，默认区分大小写。仅对 `\cX` 形式的大小写控制转义进行规范化。
+用正则表达式检查 HTTP 请求的完整 URL，只要在任意位置匹配成功就算命中；默认区分大小写，解析时只对 `\cX` 形式的控制字符转义做规范化。
 
-条件含逗号时用双引号括起整个条件，如 `URL-REGEX,"^https://a\.com/(x|y),?z",REJECT`。
+条件里出现逗号时，需要用双引号把整个条件括起来，例如 `URL-REGEX,"^https://a\.com/(x|y),?z",REJECT`。
 
-依据 MITM 引擎读到的请求判断。请求尚未读到时为未定状态：不命中，继续向下匹配；套在 `NOT` 内也不会变成命中。
+匹配依据来自 MITM 引擎读取到的请求。请求还没被读到时，这条规则处于未定状态：它不命中，但匹配流程会继续往后走；即使把它包在 `NOT` 里，未定也不会被当作命中。
 
 ### USER-AGENT {#user-agent}
 
-对 HTTP 请求的 `User-Agent` 头做通配符匹配，通配符为 `*` 和 `?`，区分大小写。
+对 HTTP 请求的 `User-Agent` 请求头使用通配符匹配，支持 `*` 和 `?`，区分大小写。
 
-条件含逗号时用双引号括起整个条件。
+如果条件包含逗号，同样要用双引号把整个条件括起。
 
-请求尚未被 MITM 引擎读到时同 `URL-REGEX` 为未定状态。经 HTTP 代理 `CONNECT` 建立的连接，在请求读到前按 `CONNECT` 请求的 `User-Agent` 判断。
+请求还未被 MITM 引擎读到时，它与 `URL-REGEX` 一样处于未定状态。通过 HTTP 代理的 `CONNECT` 方法建立的连接，在真正的请求被读到之前，会先用 `CONNECT` 请求自身的 `User-Agent` 来判断。
 
 ### SCRIPT {#script}
 
-`SCRIPT,脚本名,目标`，由同名 `rule` 脚本决定是否命中。
+`SCRIPT,脚本名,目标` 会把是否命中的判断交给同名的 `rule` 脚本。
 
-脚本在 `mitm.script` 中声明，或由模块的 `[Script]` 以 `<name> = type=rule,script-path=…` 声明。脚本读取 `$request`，以 `$done({matched})` 回答。
+脚本可以声明在 `mitm.script` 中，也可以在模块的 `[Script]` 段里按 `<name> = type=rule,script-path=…` 的格式声明。运行时脚本读取 `$request`，并通过 `$done({matched})` 返回结果。
 
-同一连接内同一脚本最多运行一次；MITM 引擎逐个路由请求时，每个请求内最多运行一次。逻辑规则内写 `SCRIPT,脚本名`，不带目标。
+在同一条连接里，同一个脚本最多执行一次；当 MITM 引擎逐个路由请求时，则是每个请求最多执行一次。写在逻辑规则内部时应使用 `SCRIPT,脚本名`，不写目标。
 
-脚本只在 `mitm` 启用时运行。无对应声明时永不命中。脚本缺失、抛错、超时或未回答布尔值时同样不命中。
+只有启用 `mitm` 时脚本才会运行；如果找不到对应声明，规则永远不命中。脚本不存在、抛出异常、执行超时或者返回的不是布尔值，同样视为不命中。
 
-附加参数 `requires-resolve` 表示先解析主机名，并把全部地址作为 `dnsResult` 传给脚本，如 `SCRIPT,ad-check,REJECT,requires-resolve`。
+加上 `requires-resolve` 后，会先解析主机名，并把发现的全部地址通过 `dnsResult` 传给脚本，例如 `SCRIPT,ad-check,REJECT,requires-resolve`。
 
 ### 逻辑规则
 
 `LOGIC_TYPE,((payload1),(payload2)),Proxy`
 
-*payload1*、*payload2* 为规则类型和其他 payload，如 `DOMAIN,google.com`。逻辑规则可嵌套，`NOT` 内只能有一条；`MATCH` 与 `SUB-RULE` 不能出现在逻辑规则内。
+其中 *payload1*、*payload2* 是完整的规则条件，包含规则类型与参数，例如 `DOMAIN,google.com`。逻辑规则可以彼此嵌套；`NOT` 只接受一条子规则，`MATCH` 与 `SUB-RULE` 则不能写进逻辑规则内部。
 
 ### SUB-RULE
 
-匹配至[子规则](../sub-rule.md)，括号内是一条条件。
+转入对应的[子规则](../sub-rule.md)继续匹配；括号里只能写一个条件。
 
 ### MATCH
 
-匹配所有请求，无需条件。
+无条件命中所有请求。

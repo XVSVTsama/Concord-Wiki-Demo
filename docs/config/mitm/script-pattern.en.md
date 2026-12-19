@@ -10,19 +10,19 @@ description: "Concord MITM script parameters: pattern, request-head, and respons
 clean = type=http-response,pattern=^https://api\.example\.com/v1/,script-path=clean.js
 ```
 
-The URL pattern of HTTP scripts, required.
+HTTP scripts must provide `pattern`, a regular expression matched against the request URL.
 
 ### Search matching {#pattern-search}
 
-It search-matches the complete URL. `^` and `$` are the pattern's own anchors.
+Matching is performed against the complete URL using an unanchored search; `^` and `$` anchor the start and end of the string respectively according to regular-expression semantics.
 
 ### Case {#pattern-case}
 
-Matching is case-sensitive. `(?i)` makes it case-insensitive.
+Matching is case-sensitive by default; add `(?i)` to the expression to make matching case-insensitive.
 
 ### Legacy lines {#pattern-legacy}
 
-Legacy lines in modules are the exception; see [Legacy lines](script-legacy.md#legacy).
+Legacy script lines parsed from modules are the exception; see [legacy lines](script-legacy.md#legacy).
 
 ## request-head {#request-head}
 
@@ -30,19 +30,19 @@ Legacy lines in modules are the exception; see [Legacy lines](script-legacy.md#l
 clean = type=http-request,pattern=^https://api\.example\.com/,request-head="^POST ",script-path=clean.js
 ```
 
-A condition pattern for the request head, optional.
+An optional regular expression condition for request headers, used to filter requests further beyond the URL pattern.
 
 ### Match condition {#request-head-match}
 
-For `request-head`, the line runs when both `pattern` and it match. It matches the request head text.
+The script runs only when both `pattern` and `request-head` match; here the match is against the request head text written in a fixed format.
 
 ### No match {#request-head-no-match}
 
-When it does not match, the next script continues matching.
+If this rule's conditions are not satisfied, matching continues with the next script instead of stopping there.
 
 ### Both HTTP types {#request-head-http-types}
 
-Both HTTP types may write it. In `http-response` it matches the original request's head.
+Both `http-request` and `http-response` can carry this condition; in a response script it matches the original request headers of this exchange.
 
 ### Request head text {#request-head-text}
 
@@ -53,7 +53,7 @@ Content-Type: application/json
 
 ```
 
-For `request-head`, CRLF line endings, and a final blank line.
+The text seen by `request-head` is arranged as the request line, `Host:`, and the header lines, each line ending with CRLF, and ends with one final blank line.
 
 ## response-head {#response-head}
 
@@ -61,11 +61,11 @@ For `request-head`, CRLF line endings, and a final blank line.
 clean = type=http-response,pattern=^https://api\.example\.com/,response-head=" 200\r\n",script-path=clean.js
 ```
 
-A condition pattern for the response head, optional, used by `http-response`.
+An optional regular expression condition for response headers, used only in `http-response` scripts.
 
 ### Match condition {#response-head-match}
 
-For `response-head`, the line runs when both `pattern` and it match.
+A response script runs only when both the URL pattern and this condition match.
 
 ### Response head text {#response-head-text}
 
@@ -75,4 +75,4 @@ Content-Type: application/json
 
 ```
 
-For `response-head`, CRLF line endings, and a final blank line.
+The text matched by `response-head` consists of the status line and the response headers, each line likewise ending with CRLF, followed by one final blank line.

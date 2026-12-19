@@ -1,6 +1,6 @@
 # script {#http-script}
 
-HTTP scripts run JavaScript in the request or response phase. Each item is a mapping whose `name` refers to the script of the same name in `script-providers`:
+`http.script` runs JavaScript in the request phase or response phase. Each item is a mapping that associates, through `name`, the same-named script in `script-providers`:
 
 ```yaml
 http:
@@ -18,7 +18,7 @@ http:
       name: clean
 ```
 
-Type: string, required; the script name, also the key in `script-providers`. The body comes from the same-named item's `url`, `path` or `payload`, and one `name` may appear in several items attached to different `match` and `type` values. An undeclared script name makes the item rejected and ignored.
+Type: string, required. It is the script name and the key in `script-providers`; the script body comes from the same-named provider's `url`, `path`, or `payload`. The same `name` may appear in several items, bound to different `match` and `type` values. When an undeclared script name is referenced, that script item is ignored.
 
 ## type {#script-type}
 
@@ -26,7 +26,7 @@ Type: string, required; the script name, also the key in `script-providers`. The
       type: response
 ```
 
-Values: `request` or `response`, required. `request` runs before the request is sent; `response` runs after the response returns and before it is handed to the client; within one stage only the first matching script in list order runs.
+Values: `request` or `response`, required. `request` runs before the request is sent, and `response` runs after the response is received and before it is handed to the client; within one phase, only the first matching script in rule order runs.
 
 ## match {#script-match}
 
@@ -34,7 +34,7 @@ Values: `request` or `response`, required. `request` runs before the request is 
       match: ^https://api\.example\.com/
 ```
 
-Type: URL regex, required; search-matches the full URL, case-sensitively. Under `type: response` it matches the final upstream URL after the request script and URL rewrite.
+Type: URL regex, required. The regex search-matches the full URL case-sensitively; for `type: response`, it matches the final upstream URL after request-phase processing has completed.
 
 ## require-body {#script-require-body}
 
@@ -42,7 +42,7 @@ Type: URL regex, required; search-matches the full URL, case-sensitively. Under 
       require-body: true
 ```
 
-Type: boolean, omitted meaning `false`; `true` waits for the complete body before running, with the body in `$request.body` or `$response.body`; `false` runs as soon as headers arrive and `body` does not appear. `binary-mode` and `max-size` take effect only when the body is read. The script is skipped when the body exceeds the limit, has an unsuitable encoding or is not text; a lower-level read failure preserves the failing stream and does not guarantee continued passthrough.
+Type: boolean; when omitted it is `false`. When `true`, the script waits for the complete body to arrive before running, and the body is provided through `$request.body` or `$response.body`; when `false`, the body is not read and there is no `body` in the script. `binary-mode` and `max-size` take effect only when the body needs to be read. When the body exceeds the limit, its encoding cannot be handled, or in text mode the content cannot be read as text (such as gRPC or non-UTF-8), the script is skipped and the message continues as is; when the lower-level flow that reads the body fails, the failing stream is retained, and subsequent passthrough cannot be guaranteed.
 
 ## binary-mode {#script-binary-mode}
 
@@ -50,7 +50,7 @@ Type: boolean, omitted meaning `false`; `true` waits for the complete body befor
       binary-mode: true
 ```
 
-Type: boolean, omitted meaning `false`; decides the form of `body`: a string when `false`, a `Uint8Array` when `true`.
+Type: boolean; when omitted it is `false`. It determines the form of the body in the script: a string when `false`, a `Uint8Array` when `true`.
 
 ## max-size {#script-max-size}
 
@@ -58,7 +58,7 @@ Type: boolean, omitted meaning `false`; decides the form of `body`: a string whe
       max-size: 1048576
 ```
 
-Type: integer (bytes); the cap on body the script can read, acting under `require-body: true`. Omitted or `0` means the profile's `limits.max-body-size`, a positive value caps at that value and no more than `limits.body-buffer`, and `-1` takes the full `limits.body-buffer`.
+Type: integer, in bytes. It caps the body size the script can read and takes effect only with `require-body: true`: when omitted or set to `0`, the configuration item `limits.max-body-size` is used; a positive value sets the cap, never above `limits.body-buffer`; `-1` uses the full `limits.body-buffer`.
 
 ## timeout {#script-timeout}
 
@@ -66,7 +66,7 @@ Type: integer (bytes); the cap on body the script can read, acting under `requir
       timeout: 10
 ```
 
-Type: number (seconds), decimals allowed; omitted meaning the script default timeout of `5` seconds; the per-run timeout including waiting before the run. HTTP scripts are capped at `60` seconds, larger values counting as `60`; for the scheduled script cap see [`cron` `timeout`](cron.md#cron-timeout).
+Type: number, in seconds, decimals allowed. When omitted, the default of 5 seconds is used; it limits the duration of one script run, including the time spent waiting for an available script execution slot. HTTP scripts have a cap of 60 seconds, and larger values are treated as 60; for the scheduled script cap, see [`cron`'s `timeout`](cron.md#cron-timeout).
 
 ## argument {#script-argument}
 
@@ -74,8 +74,8 @@ Type: number (seconds), decimals allowed; omitted meaning the script default tim
       argument: "region=${args.region}"
 ```
 
-Type: string, omitted meaning `undefined`; the argument passed to the script, read as `$argument`, with `${args.<name>}` first substituted per the [fill rules](arguments.md#args-fill); the example ends as `region=` plus the chosen `region` value.
+Type: string; when omitted, `$argument` is not defined in the script. This is the argument passed to the script, read by the script through `$argument`; if it contains `${args.<name>}`, it is first expanded according to the [fill rules](arguments.md#args-fill). For example, after the user selects a region, the sample yields `region=` followed by the corresponding region value.
 
 ## $done {#script-done}
 
-The `$done` return forms of request and response scripts differ by phase: a request may modify the URL, request headers and request body, or answer directly or abort; a response may modify the status code, response headers, response body and trailers, or abort. See [`$done` return results](../../runtime-done.md#done-http-request). Under `require-body: false`, returning `body` aborts the script.
+The `$done` return forms of request scripts and response scripts differ by phase: a request script may modify the URL, request headers, and request body, or directly provide a response or abort the flow; a response script may modify the status code, response headers, response body, and trailers, or abort. For the full description, see [`$done` return results](../../runtime-done.md#done-http-request). When a response script's `require-body` is `false`, if `$done` returns a `body`, the exchange is aborted.

@@ -1,6 +1,6 @@
 # Общая конфигурация: псевдонимы и отличия {#general-aliases}
 
-Ключи в `[General]` — как в Surge, с псевдонимами ниже; каждый псевдоним означает то же, что и ключ, на который он указывает, а пропущенный ключ оставляет соответствующий список конфигурации неизменным.
+`[General]` обрабатывает только перечисленные на этой странице сетевые ключи, преобразуя их в настройки DNS, маршрутизации или fake-ip конфигурации; отсутствующие ключи сохраняют исходные значения конфигурации. При объединении со списками конфигурации `%INSERT%` и `%APPEND%` определяют, помещаются ли записи в начало или в конец; в Loon список без маркера по умолчанию добавляется после собственных записей конфигурации.
 
 ### %INSERT% {#insert}
 
@@ -8,7 +8,7 @@
 real-ip = %INSERT% *.example.com
 ```
 
-Записи `%INSERT%` находятся перед соответствующим списком конфигурации.
+После удаления маркера `%INSERT%` запись вставляется в начало соответствующего списка конфигурации, перед исходными записями конфигурации.
 
 ### %APPEND% {#append}
 
@@ -16,7 +16,7 @@ real-ip = %INSERT% *.example.com
 real-ip = %APPEND% *.example.com
 ```
 
-Записи `%APPEND%` находятся после соответствующего списка конфигурации.
+Записи с `%APPEND%` помещаются в конец соответствующего списка конфигурации.
 
 ### Без маркера {#no-marker}
 
@@ -24,7 +24,7 @@ real-ip = %APPEND% *.example.com
 real-ip = *.example.com
 ```
 
-Список без маркера находится после соответствующего списка конфигурации.
+Список Loon без маркера также обрабатывается как добавляемый, и его записи находятся после собственных записей конфигурации.
 
 ### doh-server {#doh-server}
 
@@ -33,7 +33,7 @@ doh-server = https://dns.example.com/dns-query
 doh-server = h3://dns.example.com/dns-query
 ```
 
-`doh-server` — то же, что `encrypted-dns-server`, записи входят в `dns.nameserver`; `h3://…` — форма сервера DoH по HTTP/3 и входит как запись `https` с `h3=true`.
+`doh-server` равнозначен `encrypted-dns-server`, записи попадают в `dns.nameserver`. `h3://` обозначает DoH-сервер с использованием HTTP/3 и при записи в конфигурацию преобразуется в запись `https://` с параметром `h3=true`.
 
 ### doh3-server {#doh3-server}
 
@@ -41,7 +41,7 @@ doh-server = h3://dns.example.com/dns-query
 doh3-server = h3://dns.example.com/dns-query
 ```
 
-`doh3-server` — то же, что `doh-server`, записи входят в `dns.nameserver`.
+`doh3-server` также относится к зашифрованному DNS и действует так же, как `doh-server`; записи попадают в `dns.nameserver`.
 
 ### doq-server {#doq-server}
 
@@ -49,7 +49,7 @@ doh3-server = h3://dns.example.com/dns-query
 doq-server = quic://dns.example.com
 ```
 
-`doq-server` — то же, что `encrypted-dns-server`, записи входят в `dns.nameserver`; `quic://…` — сервер DNS over QUIC.
+`doq-server` равнозначен `encrypted-dns-server`, принимает адреса DNS over QUIC в форме `quic://…` и записывается в `dns.nameserver`.
 
 ### bypass-tun {#bypass-tun}
 
@@ -57,7 +57,7 @@ doq-server = quic://dns.example.com
 bypass-tun = 192.168.0.0/16
 ```
 
-`bypass-tun` — то же, что `tun-excluded-routes`, записи входят в `tun.route-exclude-address`; отдельный IP считается одним маршрутом для этого хоста.
+`bypass-tun` — псевдоним `tun-excluded-routes`, записи записываются в `tun.route-exclude-address`; при указании одного адреса он дополняется до маршрута /32 или /128 для этого хоста.
 
 ### include-tun {#include-tun}
 
@@ -65,7 +65,7 @@ bypass-tun = 192.168.0.0/16
 include-tun = 10.0.0.0/8
 ```
 
-`include-tun` — то же, что `tun-included-routes`, записи входят в `tun.route-address`; отдельный IP считается одним маршрутом для этого хоста, а записи находятся после соответствующего списка конфигурации независимо от маркера.
+`include-tun` соответствует `tun-included-routes`, записи добавляются в `tun.route-address`, отдельный IP так же дополняется до /32 или /128. Записи этого ключа всегда идут после списка конфигурации, маркер не влияет на позицию.
 
 ### real-ip {#real-ip}
 
@@ -73,7 +73,7 @@ include-tun = 10.0.0.0/8
 real-ip = *.example.com
 ```
 
-`real-ip` — то же, что `always-real-ip`, записи входят в `dns.fake-ip-filter`; совпавший домен возвращает настоящий IP.
+`real-ip` то же, что `always-real-ip`; записи записываются в `dns.fake-ip-filter`; для совпавшего домена возвращается настоящий IP, а не fake-ip-адрес.
 
 ### dns-server {#dns-server}
 
@@ -82,4 +82,6 @@ dns-server = 223.5.5.5, system
 doh-server = https://dns.example.com/dns-query
 ```
 
-Значение `dns-server` — список обычных серверов DNS; вместе с зашифрованным DNS (`encrypted-dns-server` или его псевдонимом) оба находятся в `dns.nameserver`, без маркера записи `dns-server` находятся перед записями зашифрованного DNS и оба — после собственных записей конфигурации, а при указанном только одном из них в `dns.nameserver` находятся серверы этого ключа.
+Значение `dns-server` — список DNS-серверов через запятую; элементом может быть IP-адрес, `system`/`syslib` или адрес с префиксом протокола `udp://`, `tls://`, `https://` и т. п.; `h3://` так же преобразуется в запись `https://` с `h3=true`.
+
+При одновременном наличии зашифрованного DNS (`encrypted-dns-server` и его псевдонимов `doh-server`, `doh3-server`, `doq-server`) оба объединяются в `dns.nameserver`: без маркеров сначала помещаются записи этого ключа, затем записи зашифрованного DNS, и все они идут после исходных записей конфигурации; если указан только один из них, в `dns.nameserver` добавляются только серверы этого ключа.

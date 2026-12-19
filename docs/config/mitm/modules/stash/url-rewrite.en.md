@@ -1,6 +1,6 @@
 # url-rewrite {#http-url-rewrite}
 
-The alias `rewrite` is the same as `url-rewrite`, entries under both keys sharing one list semantics; the type is a list of one string per item, and omitted there are no URL-rewrite entries:
+`http.url-rewrite` matches the full URL with a regex and can transparently rewrite, redirect, or directly reject requests. `rewrite` is an alias of `url-rewrite`. The configuration is a list of strings, each item one rule:
 
 ```yaml
 http:
@@ -12,42 +12,42 @@ http:
 
 ## `^http://example\.com/ https://example.com/ 302` {#url-rewrite-form}
 
-The three parts are space-separated and contain no spaces themselves; the regex search-matches the full URL, only the first matching item runs, and the replacement changes only the matched part and supports `$1`, `${1}`, `$0` and `$`.
+Each item usually consists of three parts: a URL regex, replacement text, and an action; the three are separated by whitespace and none may contain whitespace. For actions that do not need replacement text, only two parts — the regex and the action — may be written; action names are case-insensitive. The regex search-matches the full URL, and rules are checked in order, executing only the first matching rule. On replacement, only the first fragment of the URL matched by the regex is replaced, and syntax such as `$1`, `${1}`, `$0`, and `$$` is supported.
 
-Refusals and redirects answer directly and later stages do not run; after a `transparent` / `header` rewrite, `mock` matches against the new URL.
+Rejections and redirects produce the response directly without entering later processing; `transparent` / `header` rewrite the URL and continue processing, and `mock` also matches against the new, rewritten URL.
 
 ## reject {#reject}
 
-The replacement may be omitted or written `-`; the request is rejected with the same effect as a rule matching `REJECT`.
+The replacement text may be omitted or written as `-`. The request is rejected, returning an empty-body 404 response just like a rule matching `REJECT`.
 
 ## reject-200 {#reject-200}
 
-The replacement may be omitted or written `-`; answered with an empty 200 response.
+The replacement text may be omitted or written as `-`; it answers with status 200 and an empty body.
 
 ## reject-img {#reject-img}
 
-The replacement may be omitted or written `-`; answered with a 1×1 GIF at 200.
+The replacement text may be omitted or written as `-`; it returns a 1×1 GIF with status 200.
 
 ## reject-dict {#reject-dict}
 
-The replacement may be omitted or written `-`; answered with `{}` at 200.
+The replacement text may be omitted or written as `-`; it returns `{}` with status 200 (`application/json`).
 
 ## reject-array {#reject-array}
 
-The replacement may be omitted or written `-`; answered with `[]` at 200.
+The replacement text may be omitted or written as `-`; it returns `[]` with status 200 (`application/json`).
 
 ## 302 {#302}
 
-The replacement is required; a 302 redirect with `Location` set to the replacement target and an empty body.
+The replacement text is required; it returns a 302 redirect with `Location` set to the replacement result and an empty body.
 
 ## 307 {#307}
 
-The replacement is required; a 307 redirect with `Location` set to the replacement target and an empty body.
+The replacement text is required; it returns a 307 redirect with `Location` set to the replacement result and an empty body.
 
 ## transparent {#transparent}
 
-For `transparent`, the replacement is required; the URL is rewritten with the replacement and forwarded without notifying the client.
+The replacement text is required. The request URL is rewritten and forwarding continues without returning a redirect to the client.
 
 ## header {#header}
 
-For `header`, the replacement is required; the URL is rewritten with the replacement and forwarded without notifying the client.
+The replacement text is required. Like `transparent`, it rewrites the request URL and continues forwarding without returning a redirect.

@@ -6,41 +6,41 @@ description: "Concord configuration overview: top-level fields of the Clash prof
 
 The configuration file is a Clash profile in YAML format.
 
-Top-level fields consist of global scalars and configuration sections. Global scalars include ports, mode, and logging. Configuration sections include `dns`, `tun`, `proxies`, and `rules`.
+Top-level options fall into two groups: global scalars and configuration sections. The former includes scalar fields such as ports, running mode, and log level; the latter includes sections such as `dns`, `tun`, `proxies`, and `rules`.
 
 <div class="grid cards" markdown>
 
 - :material-cog-outline: &nbsp; __[General settings][general]__
 
-    Top-level scalar fields, external control, Geo data
+    Top-level options, external control, Geo data, and the memory watchdog
 
 - :material-login: &nbsp; __[Inbound traffic][inbound]__
 
-    Proxy ports, TUN, `listeners` servers
+    Proxy ports, TUN, and protocol servers
 
 - :material-logout: &nbsp; __[Outbound proxies][proxie]__
 
-    Node protocols and common fields
+    Node protocols and common outbound fields
 
 - :material-format-list-group: &nbsp; __[Proxy groups][proxy-group]__
 
-    Routing groups such as select, url-test, and smart
+    Routing methods such as select, url-test, and smart
 
 - :material-shuffle-variant: &nbsp; __[Routing rules][rule]__
 
-    Rule syntax and matching order
+    Rule syntax, matching order, and sub-rules
 
 - :material-dns-outline: &nbsp; __[DNS][dns]__
 
-    Upstreams, fake-ip, hosts
+    Upstream servers, fake-ip, and hosts
 
 - :material-shield-lock: &nbsp; __[MITM][mitm]__
 
-    HTTPS interception, rewrites, scripts and modules
+    Intercept HTTPS traffic with rewrites, scripts, and modules
 
 - :material-lan: &nbsp; __[Mesh][mesh]__
 
-    Join a tailnet and take over routing
+    Join a tailnet and take over names and routes
 
 </div>
 
@@ -73,15 +73,15 @@ rules:
 - MATCH,DIRECT
 ```
 
-For a complete configuration with subscriptions, a smart group, and commented switches, see the [complete example](../handbook/example.md).
+For a complete configuration including subscriptions, a `smart` proxy group, and commented switches, see the [complete example](../handbook/example.md).
 
-Nodes that fail to parse are set aside and listed in the JSON warnings in the output; the rest loads as usual. A node that fails later during outbound construction is also set aside with a warning; `-t` only checks configuration parsing and does not run outbound construction.
+Unsupported nodes or nodes that cannot be built are set aside with a warning, and the rest loads as usual; malformed rules, invalid fields, or references to non-existent objects reject the entire configuration. `concord -t -c <file>` only loads the configuration and outputs warnings, without starting listeners or building outbounds.
 
 ## Top-level structure
 
 ### `mixed-port`
 
-HTTP and SOCKS mixed proxy inbound port; `0` disables it. [Inbound](inbound/index.md)
+Mixed proxy inbound port shared by HTTP and SOCKS; `0` disables it. [Inbound](inbound/index.md)
 
 ### `port`
 
@@ -101,199 +101,199 @@ TProxy inbound port; `0` disables it. [Inbound](inbound/index.md)
 
 ### `allow-lan`
 
-Allow LAN devices to access the proxy; default `false`. [General settings](general.md)
+Whether to allow LAN devices to use the proxy ports; default `false`. [General settings](general.md)
 
 ### `bind-address`
 
-Bind address for proxy ports; default `"*"`. [General settings](general.md)
+Bind address for the proxy listeners; default `"*"`. [General settings](general.md)
 
 ### `lan-allowed-ips`
 
-Source IP ranges allowed to connect. [General settings](general.md)
+Source address ranges allowed to connect to the proxy ports. [General settings](general.md)
 
 ### `lan-disallowed-ips`
 
-Source IP ranges denied connection. [General settings](general.md)
+Source address ranges forbidden to connect to the proxy ports. [General settings](general.md)
 
 ### `authentication`
 
-Username and password for proxy inbound authentication. [General settings](general.md)
+Username and password list for the proxy inbounds. [General settings](general.md)
 
 ### `skip-auth-prefixes`
 
-IP ranges that skip authentication. [General settings](general.md)
+Source address ranges that can use the proxy without authentication. [General settings](general.md)
 
 ### `mode`
 
-Running mode: `rule`, `global`, `direct`; default `rule`. [General settings](general.md)
+Running mode: `rule`, `global`, or `direct`; default `rule`. [General settings](general.md)
 
 ### `log-level`
 
-Log level; default `info`. [General settings](general.md)
+Log output level; default `info`. [General settings](general.md)
 
 ### `ipv6`
 
-Whether the kernel accepts IPv6 traffic; default `true`. [General settings](general.md)
+Whether to enable IPv6 traffic handling; default `true`. [General settings](general.md)
 
 ### `find-process-mode`
 
-Process matching mode; default `strict`. [General settings](general.md)
+Process lookup mode; default `strict`. [General settings](general.md)
 
 ### `unified-delay`
 
-Unified-delay testing; default `false`. [General settings](general.md)
+Whether to enable unified delay calculation; default `false`. [General settings](general.md)
 
 ### `tcp-concurrent`
 
-Concurrent TCP connections; default `false`. [General settings](general.md)
+Whether to connect to the multiple resolved addresses concurrently; default `false`. [General settings](general.md)
 
 ### `keep-alive-idle`
 
-Maximum TCP Keep Alive idle time, in seconds. [General settings](general.md)
+TCP Keep Alive idle time, in seconds. [General settings](general.md)
 
 ### `keep-alive-interval`
 
-TCP Keep Alive packet interval, in seconds. [General settings](general.md)
+TCP Keep Alive probe interval, in seconds. [General settings](general.md)
 
 ### `disable-keep-alive`
 
-Disable TCP Keep Alive; default `false`. [General settings](general.md)
+Whether to disable TCP Keep Alive; default `false`. [General settings](general.md)
 
 ### `interface-name`
 
-Outbound interface. [General settings](general.md)
+Network interface bound by outbound connections. [General settings](general.md)
 
 ### `routing-mark`
 
-Default traffic mark for outbound connections on Linux. [General settings](general.md)
+Default routing mark used by outbound connections on Linux. [General settings](general.md)
 
 ### `global-ua`
 
-User agent used for downloading external resources. [General settings](general.md)
+User-Agent used when downloading external resources. [General settings](general.md)
 
 ### `external-controller`
 
-Clash REST API listen address. [General settings](general.md)
+Listen address of the control API. [General settings](general.md)
 
 ### `secret`
 
-API access secret. [General settings](general.md)
+Access secret for the control API. [General settings](general.md)
 
 ### `external-controller-cors`
 
-API CORS header settings. [General settings](general.md)
+Cross-origin configuration for the control API. [General settings](general.md)
 
 ### `dns`
 
-DNS resolution settings. [DNS](dns/index.md)
+DNS resolution options. [DNS](dns/index.md)
 
 ### `hosts`
 
-Static host mapping. [hosts](dns/hosts.md)
+Static hostname and address mappings. [hosts](dns/hosts.md)
 
 ### `tun`
 
-TUN inbound。[Tun](inbound/tun.md)
+TUN virtual network adapter inbound. [Tun](inbound/tun.md)
 
 ### `sniffer`
 
-[Domain sniffing](sniff/index.md)
+Identify domains from traffic content. [Domain sniffing](sniff/index.md)
 
 ### `listeners`
 
-Protocol server inbound list. [Inbound](inbound/index.md)
+Declaratively define protocol server inbounds. [Inbound](inbound/index.md)
 
 ### `ss-config`
 
-Shadowsocks server shortcut. [Inbound](inbound/index.md)
+Shadowsocks server configuration entry point. [Inbound](inbound/index.md)
 
 ### `vmess-config`
 
-VMess server shortcut. [Inbound](inbound/index.md)
+VMess server configuration entry point. [Inbound](inbound/index.md)
 
 ### `tuic-server`
 
-TUIC server configuration. [Inbound](inbound/index.md)
+TUIC server listener configuration. [Inbound](inbound/index.md)
 
 ### `tunnels`
 
-Traffic forwarding tunnels。[Tunnels](tunnels.md)
+Traffic forwarding from a local address to a fixed target. [Tunnels](tunnels.md)
 
 ### `proxies`
 
-Outbound nodes。[Outbound proxies](proxies/index.md)
+List of outbound nodes. [Outbound proxies](proxies/index.md)
 
 ### `proxy-providers`
 
-[Proxy providers](proxy-providers/index.md)
+Sources of node sets. [Proxy providers](proxy-providers/index.md)
 
 ### `proxy-groups`
 
-Proxy groups。[Proxy groups](proxy-groups/index.md)
+Proxy group configuration. [Proxy groups](proxy-groups/index.md)
 
 ### `rules`
 
-Routing rules. [Routing rules](rules/index.md)
+List of routing rules. [Routing rules](rules/index.md)
 
 ### `sub-rules`
 
-Sub-rules. [Sub-rules](sub-rule.md)
+Reusable named sub-rule sets. [Sub-rules](sub-rule.md)
 
 ### `rule-providers`
 
-[Rule providers](rule-providers/index.md)
+Sources of rule sets. [Rule providers](rule-providers/index.md)
 
 ### `geox-url`
 
-Geo data download URLs. [General settings](general.md)
+Download URLs for Geo databases. [General settings](general.md)
 
 ### `geo-auto-update`
 
-Automatically update Geo data; default `false`. [General settings](general.md)
+Whether to automatically update Geo databases; default `false`. [General settings](general.md)
 
 ### `geo-update-interval`
 
-Geo data update interval in hours; default `24`. [General settings](general.md)
+Interval for automatic Geo data updates, in hours; default `24`. [General settings](general.md)
 
 ### `profile`
 
-Persistence of proxy group selections and fake-ip mappings。[General settings](general.md)
+Persistence options for proxy group selections and fake-ip mappings. [General settings](general.md)
 
 ### `tls`
 
-Custom CA certificates。[General settings](general.md)
+Configure custom CA certificates. [General settings](general.md)
 
 ### `mitm`
 
-HTTPS interception and modules。[MITM](mitm/index.md)
+HTTPS interception, rewrites, scripts, and modules. [MITM](mitm/index.md)
 
 ### `mesh`
 
-Tailscale networking。[Mesh](mesh/index.md)
+Declare the mesh networks this machine joins. [Mesh](mesh/index.md)
 
 ### `ntp`
 
-NTP time synchronization。[NTP](ntp/index.md)
+NTP time synchronization service. [NTP](ntp/index.md)
 
 ### `experimental`
 
-Experimental options。[Experimental settings](experimental.md)
+Experimental feature switches. [Experimental settings](experimental.md)
 
 ### `memory-watchdog`
 
-Process memory watchdog; disabled by default. [General settings](general.md)
+Whether to enable the process memory watchdog; disabled by default. [General settings](general.md)
 
 ### `memory-limit`
 
-Fixed memory limit in bytes; default `0` (no fixed limit). [General settings](general.md)
+Fixed memory limit, in bytes; default `0` means no fixed limit. [General settings](general.md)
 
 ### `memory-safety-margin`
 
-Safety margin in bytes; default `0`. [General settings](general.md)
+Safety margin for the watchdog, in bytes; default `0`. [General settings](general.md)
 
 ### `memory-report-only`
 
-Report-only mode; default `false`. [General settings](general.md)
+The watchdog only reports and does not close connections or perform resets; default `false`. [General settings](general.md)
 
 
 [general]: ./general.md

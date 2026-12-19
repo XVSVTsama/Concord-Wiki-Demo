@@ -1,6 +1,6 @@
-# Rule providers {#rule-providers}
+# Rule sets {#rule-providers}
 
-Rule providers efficiently reference large numbers of rules and support background updates. `rule-providers` declares rule sets by name, referenced afterwards with `RULE-SET` in `rules`:
+Rule sets reference large numbers of rules in bulk and support updates from a remote source. `rule-providers` declares rule sets keyed by name, which are then referenced in `rules` through `RULE-SET`:
 
 ```yaml
 rule-providers:
@@ -23,9 +23,9 @@ rule-providers:
     behavior: domain
 ```
 
-Values: `domain`, `ipcidr`, `classical`, required; declares the content shape, deciding how each item in [`payload`](#payload) and in remote content is read, alongside the file format [`format`](#format).
+Values: `domain`, `ipcidr`, or `classical`, required. It specifies the shape of the rule-set content and determines how each [`payload`](#payload) item and each remote item is read; it is independent of [`format`](#format), which describes the file format.
 
-Each `classical` item is one policy-less rule, written like a line of `rules` without a policy; the outbound after a match is decided by the policy of the `RULE-SET` line referencing it.
+Each `classical` item is a rule without a policy, written like a line in `rules` but with the policy column omitted; the outbound after a match is decided by the `RULE-SET` line that references this rule set.
 
 ## format {#format}
 
@@ -33,7 +33,7 @@ Each `classical` item is one policy-less rule, written like a line of `rules` wi
     format: mrs
 ```
 
-Values: `yaml`, `text`, `mrs`, omitted meaning `yaml`; remote content is read according to `format`, while inline content is interpreted directly by `behavior`; with `behavior: classical` the format is `yaml` or `text`.
+Values: `yaml`, `text`, or `mrs`; when omitted it is `yaml`. Remote content is read according to `format`, while inline content is not parsed as a file format and is interpreted directly according to `behavior`; however, the declaration itself must still satisfy the value restriction above, and `mrs` cannot be used with `behavior: classical`.
 
 ## type {#type}
 
@@ -41,7 +41,7 @@ Values: `yaml`, `text`, `mrs`, omitted meaning `yaml`; remote content is read ac
     type: inline
 ```
 
-Values: `inline`, `http`, omitted meaning `http`; `inline` content is written in the item's `payload`, and `http` content is given by its `url`.
+Values: `inline` or `http`; when omitted it is `http`. `inline` content is written in the same item's `payload`, and `http` content is given by the same item's `url`; an invalid `type`, as well as a declaration missing the required `url` or `payload`, causes the rule set to be ignored.
 
 ## payload {#payload}
 
@@ -51,7 +51,7 @@ Values: `inline`, `http`, omitted meaning `http`; `inline` content is written in
       - tracker.example.net
 ```
 
-Type: list; required rule-set content for `type: inline`, each item in the shape of `behavior`. A missing `payload` rejects the whole rule set; an empty list is allowed.
+Type: list. With `type: inline`, the rule-set content is required and each item is written in the shape given by `behavior`; a missing `payload` causes the entire rule set to be ignored, but an empty list is accepted.
 
 ## url {#url}
 
@@ -59,7 +59,7 @@ Type: list; required rule-set content for `type: inline`, each item in the shape
     url: https://cdn.test/remote.mrs
 ```
 
-Type: string; content is read according to `format` and interpreted according to `behavior`, with the update interval given by the item's [`interval`](#interval); required when `type: http` or `type` is omitted; when omitted the rule set has no remote content.
+Type: string. The content is read according to this item's `format` and interpreted according to `behavior`, with the update interval specified by the same item's [`interval`](#interval). `url` is required when `type` is `http` or omitted; without it the rule set is ignored. `type: inline` does not use `url`.
 
 ## interval {#interval}
 
@@ -67,4 +67,4 @@ Type: string; content is read according to `format` and interpreted according to
     interval: 86400
 ```
 
-Type: integer (seconds), effective only for remote content; when omitted the update interval is the host default; writing `0` disables updates.
+Type: integer, in seconds. It is meaningful only for remote rule sets; when omitted, the host's default update interval is used, and `0` means no automatic updates.

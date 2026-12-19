@@ -21,18 +21,18 @@ proxies:
 
 ## username
 
-The username for SOCKS5 authentication.
+Username used for SOCKS5 authentication.
 
 ## password
 
-The password for SOCKS5 authentication.
+Password used for SOCKS5 authentication.
 
 ## tls
 
-Enables TLS on the outside of the SOCKS5 connection. Disabled by default.
+Whether to additionally enable TLS on top of the SOCKS5 connection; disabled by default.
 
-For TLS fields, see [TLS Configuration](./tls.md): `skip-cert-verify`, `name-cert-verify`, `fingerprint`, `certificate`, `private-key`.
+The TLS fields involved are `skip-cert-verify`, `name-cert-verify`, `fingerprint`, `certificate`, and `private-key`; see [TLS Configuration](./tls.md) for details.
 
 ## udp
 
-Transports UDP via UDP ASSOCIATE. Disabled by default.
+Carries UDP through UDP ASSOCIATE; disabled by default.

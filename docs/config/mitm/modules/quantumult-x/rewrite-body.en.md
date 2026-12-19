@@ -4,6 +4,8 @@ description: "Concord MITM Quantumult X rewrite: the request-body, response-body
 
 # Body rewrite
 
+Body rewrite has two groups: `request-body` and `response-body` for regex replacement, and `jsonjq-request-body` and `jsonjq-response-body` for rewriting JSON with jq. They enter `mitm.body-rewrite` on the request or response side respectively.
+
 ## `request-body` {#request-body}
 
 ```text
@@ -12,29 +14,35 @@ description: "Concord MITM Quantumult X rewrite: the request-body, response-body
 
 ### Spaces {#request-body-spaces}
 
+The regex and replacement string may both contain spaces. A later `request-body ` in the line is the separator: before it is the regex, after it is the replacement string.
+
 ### When omitted {#request-body-omitted}
+
+The regex is required; the replacement string may be left empty, in which case matched text is deleted.
 
 ### Request direction of `mitm.body-rewrite` {#request-body-target}
 
-It lands in the request direction of `mitm.body-rewrite`; it runs at the request-body rewrite stage; the regex and replacement may contain spaces, and the replacement may be empty.
+It enters the request side of `mitm.body-rewrite`, running at the request-body rewrite stage; the regex and replacement may contain spaces, and the replacement may be empty.
 
 ### Stage position {#request-body-stage}
 
-It sits after URL rewrite and Map Local; it sits before request scripts.
+Request-body rewrite sits after URL rewrite and Map Local, and before request scripts.
 
 ### Replacement scope {#request-body-scope}
 
-The regex replaces over the request body; every match is replaced, and the replacement may reference capture groups.
+The regex applies to the entire request body; every match is replaced, and the replacement string may reference capture groups such as `$1`.
 
 ### `^`, `$`, and `.` {#request-body-anchors}
 
-`^` and `$` match at line starts and ends; `.` does not cross lines.
+The regex runs in multiline mode: `^` and `$` match the start and end of each line respectively, and `.` does not match across lines.
 
 ### Compressed body {#request-body-compressed}
 
-A compressed body takes part decoded; the rewritten body is UTF-8 text without `Content-Encoding`.
+A gzip- or deflate-compressed body is first decoded to text before rewriting; once a rewrite occurs, the body is sent as UTF-8 and `Content-Encoding` is removed. A body that is not valid UTF-8 is not rewritten.
 
 ### Run order {#request-body-order}
+
+All request-direction body rewrites run in list order; a body changed by an earlier line becomes the input to later lines, and the final result is sent.
 
 ## `response-body` {#response-body}
 
@@ -44,19 +52,23 @@ A compressed body takes part decoded; the rewritten body is UTF-8 text without `
 
 ### Spaces {#response-body-spaces}
 
+The regex and replacement string may both contain spaces, split by a later `response-body ` into two parts, by the same rule as `request-body`.
+
 ### When omitted {#response-body-omitted}
+
+The regex is required and the replacement may be empty; an empty replacement deletes matched text.
 
 ### Response direction of `mitm.body-rewrite` {#response-body-target}
 
-It lands in the response direction of `mitm.body-rewrite`; it runs at the response-body rewrite stage.
+It enters the response side of `mitm.body-rewrite`, running at the response-body rewrite stage.
 
 ### Stage position {#response-body-stage}
 
-It sits after response-header rewrite; it sits before response scripts.
+Response-body rewrite comes after response-header rewrite and before response scripts.
 
 ### Replacement scope {#response-body-scope}
 
-The regex replaces over the response body; otherwise as `request-body`.
+The regex applies to the entire response body; all other behavior (multiline, capture groups, compression handling, and sequential execution) is the same as for `request-body`.
 
 ## `jsonjq-request-body` {#jsonjq-request-body}
 
@@ -66,25 +78,27 @@ The regex replaces over the response body; otherwise as `request-body`.
 
 ### jq expression {#jsonjq-request-body-expr}
 
-The value is one jq expression, all the text after the type, which may contain spaces; when the whole expression is wrapped in a pair of single or double quotes, the quotes come off.
+The jq expression is all the text after the type name, spaces allowed; if the whole expression is wrapped in a matching pair of single or double quotes, the outermost quotes are stripped before use.
 
 ### When omitted {#jsonjq-request-body-omitted}
 
-The expression is required; there is no default expression.
+The expression is required, with no default; if it is left empty the line is unreadable.
 
 ### Request-direction jq form of `mitm.body-rewrite` {#jsonjq-request-body-target}
 
-It lands in the request-direction jq form of `mitm.body-rewrite`; it runs at the request-body rewrite stage.
+It enters the request side of `mitm.body-rewrite` in jq form, running at the request-body rewrite stage.
 
 ### Body {#jsonjq-request-body-body}
 
-The request body is a single JSON value; the first value the expression produces becomes the new body.
+The request body must be a single JSON value; the first value output by the jq expression becomes the new body. If the body is not valid JSON it stays unchanged.
 
 ### With no output {#jsonjq-request-body-no-output}
 
-With no output, the body stays as it was.
+When the expression produces no output at all, the body stays as it was.
 
 ### Run order {#jsonjq-request-body-order}
+
+It runs in list order with the other request-direction body rewrites: the jq line uses the body produced by earlier lines, and its output is passed to later lines.
 
 ## `jsonjq-response-body` {#jsonjq-response-body}
 
@@ -94,16 +108,24 @@ With no output, the body stays as it was.
 
 ### jq expression {#jsonjq-response-body-expr}
 
+The expression is written as for `jsonjq-request-body`: all text after the type, spaces allowed, and a matching pair of outer quotes around the whole expression is stripped.
+
 ### When omitted {#jsonjq-response-body-omitted}
+
+The expression is required; if it is left empty the line is unreadable.
 
 ### Response-direction jq form of `mitm.body-rewrite` {#jsonjq-response-body-target}
 
-It lands in the response-direction jq form of `mitm.body-rewrite`; it runs at the response-body rewrite stage.
+It enters the response side of `mitm.body-rewrite` in jq form, running at the response-body rewrite stage.
 
 ### Body {#jsonjq-response-body-body}
 
-The response body is a single JSON value; the first value the expression produces becomes the new body; the expression, omission, and no-output cases work as in `jsonjq-request-body`.
+The response body must be a single JSON value, and the first value output by the expression becomes the new body; if it is not JSON the body stays unchanged; the expression is read as in the request direction.
 
 ### With no output {#jsonjq-response-body-no-output}
 
+When the expression produces no output, the response body stays as it was.
+
 ### Run order {#jsonjq-response-body-order}
+
+It runs in list order with the other response-direction body rewrites, with later lines processing the body rewritten by earlier ones.

@@ -2,17 +2,17 @@
 
 ## Geo data
 
-`GEOIP` reads `Country.mmdb` in the home directory; `geoip.db`, `geoip.metadb`, and `GEOIP.metadb` can also be used.
+`GEOIP` reads an mmdb-format database in the home directory; the recognized file names are `Country.mmdb`, `geoip.db`, `geoip.metadb`, and `GEOIP.metadb`.
 
-`IP-ASN` reads `ASN.mmdb`. `GEOSITE` reads `GeoSite.dat`; `GEOSITE.dat` can also be used.
+`IP-ASN` reads `ASN.mmdb`; `GEOSITE` reads `GeoSite.dat`, and also accepts `GEOSITE.dat`.
 
-Files required by rules but missing from the home directory are downloaded according to `geox-url`. Files placed in the home directory beforehand are used directly.
+Databases needed by rules but missing from the home directory are downloaded according to `geox-url`; files already placed in the home directory are used directly.
 
 ### geo-auto-update
 
-Automatically update Geo data. Default `false`.
+Whether to automatically update Geo databases; default `false`.
 
-Allowed values: `true/false`
+Can be set to `true` or `false`.
 
 ```{.yaml linenums="1"}
 geo-auto-update: false
@@ -20,7 +20,7 @@ geo-auto-update: false
 
 ### geo-update-interval
 
-Update interval in hours. Default `24`. With `0`, there is no automatic update.
+Automatic update period, in hours; default `24`; setting it to `0` disables automatic updates.
 
 ```{.yaml linenums="1"}
 geo-update-interval: 24
@@ -28,7 +28,7 @@ geo-update-interval: 24
 
 ### geox-url
 
-Custom Geo download URLs. The defaults are:
+Custom download URLs for Geo databases. `mmdb` corresponds to the GeoIP database, `asn` to the ASN database, and `geosite` to GeoSite data. The following are the built-in defaults, provided only as default download examples; you may replace them with other addresses or mirrors as needed—they are not fixed sources that must be used:
 
 ```{.yaml linenums="1"}
 geox-url:

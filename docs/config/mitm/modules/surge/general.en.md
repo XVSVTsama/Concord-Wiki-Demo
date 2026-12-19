@@ -1,6 +1,6 @@
 # General settings {#general}
 
-`[General]` holds global settings such as DNS, proxy bypass and Surge VIF. Key names are case-insensitive; keys not written keep the configuration's existing values.
+The `[General]` section carries global items such as DNS, system proxy bypass and Surge VIF. Key names are recognized regardless of case; keys that do not appear in the module keep the configuration's existing values.
 
 ```text
 [General]
@@ -12,39 +12,39 @@ tun-excluded-routes = 192.168.0.0/16
 tun-included-routes = 10.0.0.0/8
 ```
 
-In a module, list values may use `%INSERT%` to go before the configuration list and `%APPEND%` to go after it; without a marker they replace that list. `force-http-engine-hosts` and `tun-included-routes` are exceptions: markers do not change their position and entries accumulate in line order.
+List values in a module may be prefixed with `%INSERT%` to be inserted before the configuration list, or with `%APPEND%` to be attached after the configuration list; when neither is written, the list is replaced as a whole by the module's contents. `force-http-engine-hosts` and `tun-included-routes` do not follow this placement rule: the prefix does not change their position, and values simply accumulate in written order.
 
 ## DNS {#dns}
 
 ### `dns-server`
 
-A comma-separated list of ordinary DNS servers, written as in `encrypted-dns-server`: IPs, `IP:port`, bare `system`/`syslib`, `udp://`, `tcp://`, `tls://`, `https://`, `http://`, `quic://`, `dhcp://`, `rcode://` or `h3://` forms. Addresses with a scheme must have a non-empty part after `://`; for system DNS write bare `system`/`syslib` (converted internally to `system://`).
+A comma-separated group of ordinary DNS servers; entry syntax matches `encrypted-dns-server`. You may enter IP addresses, `IP:port`, or directly write `system`/`syslib` or protocol addresses such as `udp://`, `tcp://`, `tls://`, `https://`, `http://`, `quic://`, `dhcp://`, `rcode://` and `h3://`; a protocol address must have content after `://`. System DNS is written only as bare `system` or `syslib` and is converted to `system://` when read.
 
 ```text
 dns-server = 223.5.5.5, 223.5.5.5:5353, system, https://dns.example/dns-query
 ```
 
-When only this key is configured, entries enter the configuration `dns.nameserver` by their marker. When `encrypted-dns-server` is also configured, `dns.nameserver` takes only the latter's entries; this key's plain-IP and `system`/`syslib` entries enter the configuration `dns.default-nameserver`, URL forms do not enter that list, and lists not written remain unchanged.
+If the module declares only this key, these servers merge into the configuration `dns.nameserver` according to their `%INSERT%`/`%APPEND%` markers. When both keys are present, the contents of `dns.nameserver` come entirely from `encrypted-dns-server`, while the plain-IP and `system`/`syslib` entries of `dns-server` go to the configuration's `dns.default-nameserver`, and URL forms are excluded. Lists that are not written remain as they are.
 
 ### `encrypted-dns-server`
 
-A list of encrypted DNS URLs, written as `dns-server`, supporting `https://`, `h3://`, `quic://`, `tls://`, `tcp://` and similar forms.
+A group of encrypted DNS addresses, still with the same syntax as `dns-server`; common protocols include `https://`, `h3://`, `quic://`, `tls://` and `tcp://`.
 
 ```text
 encrypted-dns-server = https://dns.example/dns-query
 ```
 
-When `dns-server` is also configured, `dns.nameserver` takes only this key's entries.
+When `dns-server` is also written in the module, the final `dns.nameserver` uses only the servers listed under this key.
 
 ## Common network keys {#network}
 
 | Key | Effect |
 | --- | --- |
-| `skip-proxy` | Bypass domains, addresses or CIDRs for the system proxy, written to `bypass-domain` |
-| `always-real-ip` | Returns the real IP for matched hosts instead of a fake IP, written to `dns.fake-ip-filter` |
-| `tun-excluded-routes` | Excludes IPv4/IPv6 CIDRs from routes, written to `route-exclude-address` |
-| `tun-included-routes` | Adds IPv4/IPv6 CIDRs to routes, written to `route-address` |
-| `force-http-engine-hosts` | Parsed into the module view's `force-http-hostname` list for the host to inspect and decide; the core does not apply it at runtime |
+| `skip-proxy` | Declares domains, addresses or CIDRs that bypass the system proxy; the result is written to `bypass-domain` |
+| `always-real-ip` | Returns the real address rather than a fake IP for matched hosts; the result is written to `dns.fake-ip-filter` |
+| `tun-excluded-routes` | Excludes IPv4/IPv6 CIDRs from routes; the result is written to `route-exclude-address` |
+| `tun-included-routes` | Includes the specified IPv4/IPv6 CIDRs in routes; the result is written to `route-address` |
+| `force-http-engine-hosts` | Parsed hosts are written to the module view's `force-http-hostname` for the host to inspect and decide; the core runtime does not use it directly |
 
 ```text
 [General]
@@ -53,4 +53,4 @@ always-real-ip = %APPEND% *.example.com
 force-http-engine-hosts = api.example.com:8080
 ```
 
-`skip-proxy` is a system proxy bypass setting and is not equivalent to making rules connect directly. `tun-included-routes` and `tun-excluded-routes` affect only VIF traffic.
+`skip-proxy` only configures the system proxy's bypass list and does not mean handing traffic to a direct policy. The scope of `tun-included-routes` and `tun-excluded-routes` is likewise limited to VIF traffic.

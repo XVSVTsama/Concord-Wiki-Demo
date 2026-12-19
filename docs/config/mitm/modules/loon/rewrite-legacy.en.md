@@ -1,10 +1,10 @@
 # Rewrite (legacy syntax) {#rewrite-legacy}
 
 ```text
-<URL regex> [-|_] <action> <values…>
+<URL 正则> [-|_] <动作> <值…>
 ```
 
-Legacy rewrites handle only HTTP or already-decrypted HTTPS, and run before rule matching. A URL-type rewrite continues by sending the modified request; 302, 307 and the `reject` family generate a response directly.
+Legacy `[Rewrite]` lines start with a URL regex, optionally followed by a separator and actions. They can act on plaintext HTTP as well as already-decrypted HTTPS, and rewrite the request or answer directly before rule matching: URL-rewriting actions continue the request with the new address, while redirect and reject actions end the request directly without contacting upstream.
 
 ## "hello world" {#double-quotes}
 
@@ -12,11 +12,15 @@ Legacy rewrites handle only HTTP or already-decrypted HTTPS, and run before rule
 ^https://api\.example\.com/config mock-response-body data="hello world"
 ```
 
+Double quotes wrap a value containing whitespace into a single whole, and the quotes themselves do not enter the value; inside double quotes, `\"` represents a literal double quote.
+
 ## 'hello world' {#single-quotes}
 
 ```text
 ^https://api\.example\.com/config mock-response-body data='hello world'
 ```
+
+Single quotes act as wrappers only at the start of a field or after `=`, likewise joining a value containing whitespace into one argument, which is convenient for mixing with JSON text that contains double quotes.
 
 ## - {#separator}
 
@@ -24,15 +28,15 @@ Legacy rewrites handle only HTTP or already-decrypted HTTPS, and run before rule
 ^https://api\.example\.com/ - reject
 ```
 
+When `-` is written between the regex and the action, it acts only as a separator and is not passed to the action; there must still be a real action after it.
+
 ## _ {#separator-underscore}
 
 ```text
 ^https://api\.example\.com/ _ REJECT
 ```
 
-Action names are case-insensitive.
-
-On a match the request is answered at once and no longer sent upstream.
+`_` is a separator just like `-`. Action names are case-insensitive, for example `REJECT` and `reject` are equivalent; once a reject action matches, it answers directly and no longer sends the request upstream.
 
 ## reject {#reject}
 
@@ -40,7 +44,7 @@ On a match the request is answered at once and no longer sent upstream.
 ^https://ads\.example\.com/ reject
 ```
 
-Rejects the request, without producing an HTTP response body either.
+On a match, ends the request with a 404 status code and an empty body, without sending anything upstream.
 
 ## reject-drop {#reject-drop}
 
@@ -48,7 +52,7 @@ Rejects the request, without producing an HTTP response body either.
 ^https://ads\.example\.com/ reject-drop
 ```
 
-For `reject-drop`, the response is the same as `reject`.
+In a rewrite line, it produces the same 404 empty response as `reject`, not the silent connection-drop handling found in filter rules.
 
 ## reject-no-drop {#reject-no-drop}
 
@@ -56,7 +60,7 @@ For `reject-drop`, the response is the same as `reject`.
 ^https://ads\.example\.com/ reject-no-drop
 ```
 
-For `reject-no-drop`, the response is the same as `reject`.
+It is likewise handled as `reject`'s 404 empty response, and has no behavioral difference from `reject-drop` in rewrites.
 
 ## reject-200 {#reject-200}
 
@@ -64,7 +68,7 @@ For `reject-no-drop`, the response is the same as `reject`.
 ^https://ads\.example\.com/ reject-200
 ```
 
-Answers with 200 and an empty body.
+Answers with a 200 status code and an empty body.
 
 ## reject-img {#reject-img}
 
@@ -72,7 +76,7 @@ Answers with 200 and an empty body.
 ^https://ads\.example\.com/.*\.png reject-img
 ```
 
-Answers with a 1×1 GIF.
+Returns a 1×1 GIF with the 200 status code, with `Content-Type: image/gif`.
 
 ## reject-tinygif {#reject-tinygif}
 
@@ -80,7 +84,7 @@ Answers with a 1×1 GIF.
 ^https://ads\.example\.com/.*\.png reject-tinygif
 ```
 
-The response is the same as `reject-img`.
+Same as `reject-img`, returning a 200 status code and a 1×1 GIF.
 
 ## reject-dict {#reject-dict}
 
@@ -88,7 +92,7 @@ The response is the same as `reject-img`.
 ^https://api\.example\.com/ads reject-dict
 ```
 
-Answers with `{}`.
+Returns a 200 with the body `{}` and content type `application/json`.
 
 ## reject-array {#reject-array}
 
@@ -96,7 +100,7 @@ Answers with `{}`.
 ^https://api\.example\.com/list reject-array
 ```
 
-Answers with `[]`.
+Returns a 200 with the body `[]` and content type `application/json`.
 
 ## reject-video {#reject-video}
 
@@ -104,9 +108,9 @@ Answers with `[]`.
 ^https://ads\.example\.com/.*\.mp4 reject-video
 ```
 
-Answers with 200, an empty body, and content type `video/mp4`.
+Returns a 200 with an empty body and sets the content type to `video/mp4`.
 
-`$1` and the like in the target string are capture groups of the URL regex.
+In redirects and rewrite targets, constructs such as `$1` reference capture groups of the URL regex.
 
 ## ^https://old\.example\.com/(.*) https://new.example.com/$1 302 {#action-after-target}
 
@@ -114,7 +118,7 @@ Answers with 200, an empty body, and content type `video/mp4`.
 ^https://old\.example\.com/(.*) https://new.example.com/$1 302
 ```
 
-The action can be written after the target.
+The action name may be placed after the target string, for example writing the regex and target first and the status code last.
 
 ## ^https://old\.example\.com/(.*) https://new.example.com/$1 {#target-only}
 
@@ -122,7 +126,7 @@ The action can be written after the target.
 ^https://old\.example\.com/(.*) https://new.example.com/$1
 ```
 
-With only the target written, the effect is the same as `header`.
+When only the regex and target are written without an action, it is handled as the `header` action, that is, rewriting the request address and continuing to send.
 
 ## 302 {#status-302}
 
@@ -131,7 +135,7 @@ With only the target written, the effect is the same as `header`.
 ^https://old\.example\.com/(.*) https://new.example.com/$1 302
 ```
 
-On a match it answers with 302, `Location` is the target string, and the request is not sent upstream under the original URL.
+On a match, it directly returns 302 with `Location` set to the address after target string substitution; the request is not sent upstream under the original URL.
 
 ## 307 {#status-307}
 
@@ -139,7 +143,7 @@ On a match it answers with 302, `Location` is the target string, and the request
 ^https://old\.example\.com/(.*) 307 https://new.example.com/$1
 ```
 
-The meaning is the same as `302`, with status code 307.
+The behavior is the same as `302`, except the status code is 307.
 
 ## header {#header}
 
@@ -149,7 +153,7 @@ The meaning is the same as `302`, with status code 307.
 ^https://old\.example\.com/(.*) https://new.example.com/$1
 ```
 
-On a match the request URL becomes the target string and the request continues under the new URL; the action can be written after the target, and with only the target and no action the effect is the same.
+This action replaces the request URL with the target string and then requests upstream using the new URL. The action name may be written after the target, and writing only the target has the same effect.
 
 ## url {#url}
 
@@ -157,9 +161,9 @@ On a match the request URL becomes the target string and the request continues u
 ^https://old\.example\.com/(.*) url header https://new.example.com/$1
 ```
 
-The form and effect are the same as the `url` form of [Rewrite lines](../../url-rewrite.md#url-rewrite).
+This is another way of writing it, with the same meaning as the `url` form in [Rewrite lines](../../url-rewrite.md#url-rewrite).
 
-The `request-` prefix changes request headers, the `response-` prefix changes response headers, and no prefix changes request headers; each group acts on the same message headers in written order.
+Header and body actions may carry a `request-` or `response-` prefix, restricting them to the request direction or response direction respectively; without a prefix they act on the request by default. When several groups of actions are written in one line, they process the same message in the order they appear.
 
 ## request- {#request-prefix}
 
@@ -167,11 +171,15 @@ The `request-` prefix changes request headers, the `response-` prefix changes re
 ^https://api\.example\.com/ request-header-add X-Env prod
 ```
 
+The `request-` prefix restricts the following header action to the request.
+
 ## response- {#response-prefix}
 
 ```text
 ^https://api\.example\.com/ response-header-add X-Env prod
 ```
+
+The `response-` prefix restricts the following header action to the response.
 
 ## No prefix {#no-prefix}
 
@@ -179,13 +187,15 @@ The `request-` prefix changes request headers, the `response-` prefix changes re
 ^https://api\.example\.com/ header-add X-Env prod
 ```
 
+A header action without a prefix applies to request headers.
+
 ## header-add {#header-add}
 
 ```text
 ^https://api\.example\.com/ header-add X-Env prod X-Trace on
 ```
 
-On a match these headers are added to the message headers, and where a header of the same name already exists the new value coexists with the old.
+On a match, appends the listed header name-value pairs to the message headers; if a header with the same name already exists, the old value is kept and the new value is sent together as an additional value.
 
 ## header-replace {#header-replace}
 
@@ -193,7 +203,7 @@ On a match these headers are added to the message headers, and where a header of
 ^https://api\.example\.com/ response-header-replace Server concord
 ```
 
-On a match the value of that header is replaced by the given value.
+On a match, replaces the value of an already existing header with that name with the given value; if the message has no such header, it is not added.
 
 ## header-del {#header-del}
 
@@ -201,7 +211,7 @@ On a match the value of that header is replaced by the given value.
 ^https://api\.example\.com/ response-header-del Server
 ```
 
-On a match these headers are deleted.
+On a match, deletes the listed headers; headers that did not exist are unaffected.
 
 ## header-replace-regex {#header-replace-regex}
 
@@ -209,9 +219,9 @@ On a match these headers are deleted.
 ^https://api\.example\.com/ response-header-replace-regex Server nginx concord
 ```
 
-On a match a regex replacement is applied to that header's value, and `$1` and the like in the replacement string are capture groups of that regex.
+On a match, performs a regex replacement on the value of the header with that name, and `$1` and the like in the replacement string reference capture groups of that regex; if the header does not exist, nothing is done.
 
-Multiple pairs and paths of a body action in one line act on the same body in written order.
+Multiple pairs of regex replacements or groups of JSON edits may be written on the same line; they act on the same body in the order written.
 
 ## request- {#request-body-prefix}
 
@@ -219,17 +229,23 @@ Multiple pairs and paths of a body action in one line act on the same body in wr
 ^https://api\.example\.com/ request-body-json-del data.ads
 ```
 
+The `request-` body prefix restricts the action to the request body.
+
 ## response- {#response-body-prefix}
 
 ```text
 ^https://api\.example\.com/ response-body-json-del data.ads
 ```
 
+The `response-` body prefix restricts the action to the response body.
+
 ## No prefix {#no-body-prefix}
 
 ```text
 ^https://api\.example\.com/ body-json-del data.ads
 ```
+
+A body action without a prefix rewrites the request body by default.
 
 ## data.ads[0] {#key-path}
 
@@ -240,7 +256,9 @@ Multiple pairs and paths of a body action in one line act on the same body in wr
 ^https://api\.example\.com/ response-body-json-add data.note hello\x20world
 ```
 
-Values are JSON values (number, boolean, `null`, object, array, quoted string), and non-JSON text is a string value; `\x20` in a string stands for a space.
+The value after a key path is first tried as JSON, so numbers, booleans, `null`, objects, arrays and quoted strings keep their corresponding JSON types; content that cannot be parsed as JSON is treated as a string. `\xNN` in a string represents the corresponding byte, for example `\x20` is a space.
+
+Key paths separate keys with dots and select array elements with `[n]`; a `$.` at the start of the path means starting from the body root, and that prefix is stripped during parsing.
 
 ## body-replace-regex {#body-replace-regex}
 
@@ -248,7 +266,7 @@ Values are JSON values (number, boolean, `null`, object, array, quoted string), 
 ^https://api\.example\.com/ response-body-replace-regex "ad":true "ad":false
 ```
 
-On a match each pair of regex replacement is applied to the body in turn, and `$1` and the like in the replacement string are capture groups of that pair's regex.
+On a match, performs each pair of regex replacements on the body in the order written; the replacement string of each pair may use `$1` and the like to reference capture groups of that pair's regex.
 
 ## body-json-jq {#body-json-jq}
 
@@ -256,7 +274,7 @@ On a match each pair of regex replacement is applied to the body in turn, and `$
 ^https://api\.example\.com/ response-body-json-jq del(.data.ads)
 ```
 
-On a match the JSON body is transformed by that expression.
+On a match, transforms the JSON data in the body with the given jq expression. If the expression is wrapped in a matching pair of quotes on both sides, they are stripped first before parsing with jq.
 
 ## body-json-add {#body-json-add}
 
@@ -264,7 +282,7 @@ On a match the JSON body is transformed by that expression.
 ^https://api\.example\.com/ response-body-json-add data.vip true data.level 3
 ```
 
-On a match values are written to each key path, written even where the path does not exist, and an existing value is overwritten by the new value.
+On a match, writes each value to the corresponding key path: the path is created if it does not exist, and an existing value is overwritten by the new value.
 
 ## body-json-replace {#body-json-replace}
 
@@ -272,7 +290,7 @@ On a match values are written to each key path, written even where the path does
 ^https://api\.example\.com/ response-body-json-replace data.vip true
 ```
 
-On a match values are written to each key path; where the path does not exist or the current value is `null` that pair is not written, and the other pairs proceed as usual.
+On a match, writes a new value only for key paths that already exist and whose current value is not `null`; pairs whose path does not exist or whose value is `null` are left as they are, while the other pairs continue to be processed.
 
 ## body-json-del {#body-json-del}
 
@@ -280,9 +298,9 @@ On a match values are written to each key path; where the path does not exist or
 ^https://api\.example\.com/ response-body-json-del data.ads data.banner
 ```
 
-On a match these paths are deleted.
+On a match, deletes all listed key paths.
 
-`mock-request-body` sends the data upstream as the request body and `mock-response-body` answers directly with the data; parameter names are case-insensitive, and where repeated the later one takes effect.
+The two mock actions use `key=value` arguments; argument names are case-insensitive, and when a name repeats the last value wins. `mock-request-body` replaces the request body sent upstream with the given data, while `mock-response-body` answers directly with the data.
 
 ## mock-request-body {#mock-request-body}
 
@@ -290,7 +308,7 @@ On a match these paths are deleted.
 ^https://api\.example\.com/submit mock-request-body data-type=json data={"ok":true}
 ```
 
-On a match the body given by the parameters is sent upstream as the request body, and the content type is decided by `data-type`.
+On a match, the request body is replaced with the data specified by the arguments and sent upstream after setting the content type according to `data-type`; this action does not use a status code argument.
 
 ## mock-response-body {#mock-response-body}
 
@@ -298,7 +316,7 @@ On a match the body given by the parameters is sent upstream as the request body
 ^https://api\.example\.com/config mock-response-body data-type=json data={"ads":false}
 ```
 
-On a match it answers directly with the body given by the parameters and does not send upstream; the status code is decided by `status-code` and the content type by `data-type`.
+On a match, it directly constructs a response from the data given by the arguments without contacting upstream; `status-code` determines the status code (default 200), and `data-type` determines the content type.
 
 ## data-type {#data-type}
 
@@ -306,11 +324,9 @@ On a match it answers directly with the body given by the parameters and does no
 ^https://api\.example\.com/config mock-response-body data-type=json data={"ads":false}
 ```
 
-`data-type` is the body's content type, case-insensitive, defaulting to `text`.
+`data-type` specifies the content type of the body, compared case-insensitively, defaulting to `text`. Allowed values are `json`, `text`, `text/event-stream`, `css`, `html`, `javascript`, `plain`, `png`, `gif`, `jpeg`, `tiff`, `svg`, `mp4` and `form-data`.
 
-Allowed values: `json`, `text`, `text/event-stream`, `css`, `html`, `javascript`, `plain`, `png`, `gif`, `jpeg`, `tiff`, `svg`, `mp4`, `form-data`.
-
-Each allowed value corresponds to a `Content-Type`: `json` to `application/json`, `text` and `plain` to `text/plain; charset=utf-8`.
+Each value corresponds to a fixed `Content-Type`: for example `json` corresponds to `application/json`, `text` and `plain` correspond to `text/plain; charset=utf-8`; `css`, `html` and `javascript` also carry the UTF-8 charset parameter, while the remaining media types map to standard types by extension.
 
 ## data {#data}
 
@@ -319,7 +335,7 @@ Each allowed value corresponds to a `Content-Type`: `json` to `application/json`
 ^https://api\.example\.com/config mock-response-body data-type=text data="hello world"
 ```
 
-`data` is the body data, empty by default.
+`data` is the inline body content, empty by default; when the content contains whitespace, wrap it in quotes as a single value.
 
 ## data-path {#data-path}
 
@@ -328,7 +344,7 @@ Each allowed value corresponds to a `Content-Type`: `json` to `application/json`
 ^https://api\.example\.com/logo mock-response-body data-type=png data-path=logo.txt mock-data-is-base64=true
 ```
 
-`data-path` is a file path, absent by default; given, the body is that file's content and takes precedence over `data`, and written together with `mock-data-is-base64=true` the file content is the base64-encoded body.
+`data-path` specifies the file path carrying the body. When given, the file's content is used directly and `data` is ignored. If `mock-data-is-base64=true` is also written, the file text is decoded as base64 and the decoded result is the actual body.
 
 ## mock-data-is-base64 {#mock-data-is-base64}
 
@@ -336,7 +352,7 @@ Each allowed value corresponds to a `Content-Type`: `json` to `application/json`
 ^https://api\.example\.com/logo mock-response-body data-type=png data=iVBORw0KGgo= mock-data-is-base64=true
 ```
 
-When `mock-data-is-base64` is `true`, `data` (or the file content of `data-path`) is the base64-encoded body and the decoded form is the actual body; other values correspond to no, and omitted it is no.
+`mock-data-is-base64` only recognizes `true` (case-insensitive); in that case the content of `data` or `data-path` is first decoded as base64 before becoming the actual body. When omitted or set to any other value, the data is used as is.
 
 ## status-code {#status-code}
 
@@ -344,4 +360,4 @@ When `mock-data-is-base64` is `true`, `data` (or the file content of `data-path`
 ^https://api\.example\.com/config mock-response-body status-code=201 data=created
 ```
 
-`status-code` is the response status code of `mock-response-body`, from 200 to 599, defaulting to 200; in `mock-request-body` that parameter does not take part.
+`status-code` specifies the response status code of `mock-response-body`, with a valid range of 200–599 and default 200; `mock-request-body` ignores this argument.

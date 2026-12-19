@@ -1,6 +1,6 @@
 # 本地 DNS 映射 {#host}
 
-`[Host]` 把域名映射到 IP、别名、指定 DNS 服务器或 DNS 脚本。IP、别名与 `script:` 条目并入配置 `hosts`；`server:` 条目并入配置 `dns.nameserver-policy`，两类目标各自保存，互不覆盖。匹配按精确域名优先于通配域名进行；同一目标重复声明时后写条目覆盖先写条目，模块条目优先于配置自身条目，不按模块行顺序逐条匹配。
+`[Host]` 段用于把域名指向 IP、别名、指定 DNS 服务器或 DNS 脚本。IP、别名和 `script:` 三种目标会合并进配置的 `hosts`；以 `server:` 开头的目标则独立写入 `dns.nameserver-policy`，两类结果分表保存，不会互相覆盖。查询时精确域名排在通配域名之前；同一个域名被重复声明时，后写的行替换先前的行，且模块提供的条目优先于配置自身的条目，而不是按模块内各行的顺序逐条尝试。
 
 ```text
 [Host]
@@ -13,19 +13,19 @@ dynamic.example.com = script:resolve
 
 ## IP 映射 {#ip}
 
-值可以是一个或多个 IPv4/IPv6 地址，多个地址用逗号分隔；多元素列表不能与别名混写。`lan` 也可作为单值目标，表示本机局域网地址。
+目标可写一个或几个 IPv4/IPv6 地址，多个地址之间用逗号分隔。列表里不能混入域名别名；`lan` 是特殊的单值目标，表示本机所在的局域网地址。
 
 ## 通配符 {#wildcard}
 
-支持 `*.example.com`（只匹配一级子域，不含 `example.com` 自身）与 `+.example.com`（匹配 `example.com` 自身及任意层子域）等通配域名。`*` 与 `+` 必须占整个标签，不支持 `?`，`*example.com` 这类写法非法。
+域名条目可使用 `*.example.com` 和 `+.example.com` 两种通配。前者只覆盖再下一层子域，不包含 `example.com` 本身；后者既覆盖 `example.com` 本身，也覆盖任意深度的子域。`*` 或 `+` 需要独占一个标签，不能嵌在其他字符中；`?` 不受支持，`*example.com` 属于非法写法。
 
 ## 别名 {#alias}
 
-值为另一个主机名时按别名解析；目标名会继续通过 `hosts` 表解析直到得到 IP，循环引用会在加载时报错。别名只能单独作为整个值，不能与 IP 或 `server:` 在同一行混写。
+如果值本身是另一个主机名，就作为别名处理：该名字还会继续在当前 `hosts` 表中查找，直到解析出地址。若别名链形成环，加载配置时会直接报错。别名必须独占整个值，不能和 IP 地址或 `server:` 写在同一行。
 
 ## 指定 DNS 服务器 {#server}
 
-值以 `server:` 开头时，`server:` 后是一个 DNS 服务器（写法同 `[General]` 的 `dns-server`，支持 IP、`IP:端口`、`system`/`syslib`、加密 DNS URL 等）；该条目写入配置的 `dns.nameserver-policy`，不写入 `hosts`。`server:` 只能单独作为整个值，不能与其他目标组合。
+当值以 `server:` 开头时，冒号后面跟一个 DNS 服务器，其语法与 `[General]` 的 `dns-server` 相同，可用 IP、`IP:端口`、`system`/`syslib`、加密 DNS URL 等写法。这条记录会进入配置的 `dns.nameserver-policy`，不会进入 `hosts`。`server:` 同样只能作为唯一值，不能再与其他目标拼接。
 
 ```text
 example.com = server:8.8.8.8
@@ -34,7 +34,7 @@ local-device = server:system
 
 ## DNS 脚本 {#script}
 
-`script:<name>` 引用已声明的 `dns` 脚本（可在本模块 `[Script]` 或配置中声明），条目写入配置 `hosts`，由同名脚本应答。脚本名未声明时，该条目会被移除并记录警告。
+`script:<name>` 指向一个已声明的 `dns` 类型脚本；脚本既可写在本模块的 `[Script]` 段，也可来自配置本身。此条目写入配置 `hosts`，查询时由同名脚本给出答案。若找不到对应的脚本声明，该条目会被剔除，同时留下一条警告记录。
 
 ```text
 [Host]

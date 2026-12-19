@@ -19,11 +19,11 @@ daily = type=cron,cronexp="0 9 1 * mon",script-path=daily.js
 daily = type=cron,cronexp="0 9 * * mon-fri",script-path=daily.js
 ```
 
-The run-time expression for `cron` scripts, required. Five fields: minute hour day month weekday. With six fields, the first is seconds. `*`, `?`, a single value, a comma list, an `a-b` range, a `/step`. Months may be `jan` to `dec`, weekdays `sun` to `sat`; weekday `0` and `7` are both Sunday. When both day and weekday are restricted, either one matching fires. Run times follow the device's local time.
+The trigger schedule expression for `cron` scripts, required. The standard form has five fields: minute, hour, day, month, weekday; with six fields, the first field represents seconds. Each field supports `*`, `?`, a single value, a comma-separated list, an `a-b` range, and `/step`. Months may use the English abbreviations `jan` through `dec`, and weekdays `sun` through `sat`, with both `0` and `7` representing Sunday. When both day and weekday are restricted to non-wildcard conditions, matching either one triggers the script. All times are calculated in the device's local time zone.
 
 ## event-name {#event-name}
 
-The event name an `event` script runs on, required. `network-changed`, `engine-started`, `profile-reloaded`
+An `event` script must specify `event-name`; available events include `network-changed`, `engine-started`, and `profile-reloaded`.
 
 ## tag {#tag}
 
@@ -31,7 +31,7 @@ The event name an `event` script runs on, required. `network-changed`, `engine-s
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true
 ```
 
-The name of a legacy line.
+A legacy script line uses `tag` to specify the script name.
 
 ### Named lines {#tag-named-line}
 
@@ -39,9 +39,9 @@ The name of a legacy line.
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js
 ```
 
-### Legacy line without tag {#tag-legacy-omitted}
+### Legacy lines without tag {#tag-legacy-omitted}
 
-When omitted, the name is the script file name or the value after the type, as below. HTTP types, `cron` and `event` use the script file name; `generic`, `rule` and `dns` use the value after the type, or the file name when there is no value.
+When `tag` is omitted, the name depends on the script type: HTTP types, `cron`, and `event` take the script file name directly; `generic`, `rule`, and `dns` take the value after the type keyword, or fall back to the script file name when there is no such value.
 
 #### http-request {#tag-legacy-http-request}
 

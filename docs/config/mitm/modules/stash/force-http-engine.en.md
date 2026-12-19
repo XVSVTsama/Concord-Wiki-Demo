@@ -1,6 +1,6 @@
 # force-http-engine {#http-force-http-engine}
 
-`force-http-engine` is parsed into the separate `force-http-hostname` list in the module view, for the host to decide whether to apply; the core does not apply it directly at runtime. Each item is a host and may carry a port, supporting `*` and `?` wildcards; when omitted no host is added:
+Entries of `http.force-http-engine` are parsed into the separate list `force-http-hostname` in the module view, leaving it to the host to decide whether to apply it; the core does not apply this list directly at runtime. Each item is a host pattern that may include a port and supports `*` and `?` wildcards; when the key is omitted, no hosts are added:
 
 ```yaml
 http:
@@ -9,4 +9,4 @@ http:
     - "*:4480"
 ```
 
-List entries mean the host requests matching plaintext HTTP to be handled by the HTTP engine (TLS is not decrypted); the core only parses and presents the list.
+These entries mean that the host requests matching plaintext HTTP to be handled by the HTTP engine, while TLS is not decrypted; the core is only responsible here for parsing and displaying the list.

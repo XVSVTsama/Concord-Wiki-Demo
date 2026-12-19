@@ -6,7 +6,7 @@ description: "API среды выполнения MITM в Concord: объект�
 
 ### $request {#request-object}
 
-`$request` HTTP-скрипта.
+В HTTP-скриптах `$request` представляет текущий HTTP-запрос.
 
 #### url {#request-url}
 
@@ -14,7 +14,7 @@ description: "API среды выполнения MITM в Concord: объект�
 $request.url
 ```
 
-Полный URL
+Полный URL-адрес запроса в виде строки.
 
 #### method {#request-method}
 
@@ -22,7 +22,7 @@ $request.url
 $request.method
 ```
 
-Метод запроса
+Имя HTTP-метода, например `GET` или `POST`.
 
 #### headers {#request-headers}
 
@@ -30,7 +30,7 @@ $request.method
 $request.headers
 ```
 
-Заголовки запроса, форма — см. `full-header-mode`
+Заголовки запроса в виде объекта или массива записей; формат определяется `full-header-mode`.
 
 #### id {#request-id}
 
@@ -38,7 +38,7 @@ $request.headers
 $request.id
 ```
 
-Идентификатор этого запроса
+Строка, идентифицирующая этот запрос.
 
 #### scheme {#request-scheme}
 
@@ -46,7 +46,7 @@ $request.id
 $request.scheme
 ```
 
-Схема.
+Схема URL-адреса, например `http` или `https`.
 
 #### path {#request-path}
 
@@ -54,7 +54,7 @@ $request.scheme
 $request.path
 ```
 
-Путь со строкой запроса.
+Путь URL-адреса; параметры запроса, если они есть, дописываются после знака вопроса.
 
 #### body {#request-body}
 
@@ -62,11 +62,11 @@ $request.path
 $request.body
 ```
 
-Тело запроса, появляется только для `http-request` при `requires-body=true` и непустом теле
+Тело запроса; предоставляется только для скрипта `http-request` с `requires-body=true` и непустым телом.
 
 ### $response {#response-object}
 
-`$response` скрипта `http-response`.
+В скрипте `http-response` `$response` представляет ответ, возвращённый вышестоящим сервером.
 
 #### status {#response-status}
 
@@ -74,7 +74,7 @@ $request.body
 $response.status
 ```
 
-Код статуса.
+Числовое значение HTTP-кода состояния.
 
 #### statusCode {#response-statuscode}
 
@@ -82,7 +82,7 @@ $response.status
 $response.statusCode
 ```
 
-Код статуса, одинаковый со `status`.
+То же числовое значение кода состояния, что и `status`, для совместимости с разными вариантами написания скриптов.
 
 #### headers {#response-headers}
 
@@ -90,7 +90,7 @@ $response.statusCode
 $response.headers
 ```
 
-Заголовки ответа, форма — см. `full-header-mode`
+Заголовки ответа с той же структурой, что и заголовки запроса; их форму также определяет `full-header-mode`.
 
 #### body {#response-body}
 
@@ -98,7 +98,7 @@ $response.headers
 $response.body
 ```
 
-Тело ответа, появляется только при `requires-body=true` и непустом теле
+Тело ответа; появляется только при `requires-body=true` и непустом теле.
 
 #### trailers {#response-trailers}
 
@@ -106,11 +106,11 @@ $response.body
 $response.trailers
 ```
 
-Хвосты ответа, появляются только когда полное тело прочитано и они есть
+Трейлеры ответа; появляются только после полного чтения тела и при условии, что вышестоящий сервер действительно отправил трейлеры.
 
 ### $request {#rule-request}
 
-`$request` типа `rule` — сведения о соединении. Недоступные пункты — `null`.
+В скрипте `rule` `$request` — не HTTP-запрос, а объект сведений о соединении; недоступные поля равны `null`.
 
 #### hostname {#rule-hostname}
 

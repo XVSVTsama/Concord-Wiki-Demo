@@ -4,29 +4,33 @@ description: "Concord MITM Quantumult X rewrite: the reject, reject-200, reject-
 
 # Reject actions
 
+The `reject` types end the request in the URL rewrite stage with a locally generated response; the request never goes upstream; each type's arguments, status code, and body are as follows.
+
 ## `reject` {#reject}
 
 ```text
 ^https://ads\.example\.com/ url reject
 ```
 
-### Parameters {#reject-params}
+### Arguments {#reject-params}
 
-No parameters, and the type is required; the same holds for `reject-200`, `reject-img`, `reject-dict`, and `reject-array`.
+No arguments are accepted after the type name; extra text makes the line unreadable; the type name itself is required. `reject-200`, `reject-img`, `reject-dict`, and `reject-array` likewise take no arguments.
 
 ### `mitm.url-rewrite` {#reject-target}
 
-It lands in `mitm.url-rewrite`.
+It enters `mitm.url-rewrite`.
 
 ### Response {#reject-response}
 
-On a match it answers directly with an empty 404 response; it does not go upstream.
+On a match it responds directly with status 404 and an empty body, and sends nothing upstream.
 
 ### Later stages {#reject-later}
 
-Map Local and the later stages do not run.
+Map Local and the later request stages do not run.
 
 ### First match {#reject-first}
+
+It matches in order with the other URL rewrites, and only the first matching rule runs; if an earlier URL rewrite has already matched, this line has no effect.
 
 ## `reject-200` {#reject-200}
 
@@ -34,13 +38,17 @@ Map Local and the later stages do not run.
 ^https://ads\.example\.com/ url reject-200
 ```
 
-### Parameters {#reject-200-params}
+### Arguments {#reject-200-params}
+
+It takes no arguments; extra text makes the line unreadable.
 
 ### `mitm.url-rewrite` {#reject-200-target}
 
+It enters `mitm.url-rewrite`.
+
 ### Response {#reject-200-response}
 
-On a match it answers directly with an empty 200 response and does not go upstream; otherwise as `reject`.
+On a match it returns 200 with an empty body directly, without contacting upstream; otherwise as `reject`.
 
 ## `reject-img` {#reject-img}
 
@@ -48,13 +56,17 @@ On a match it answers directly with an empty 200 response and does not go upstre
 ^https://ads\.example\.com/banner url reject-img
 ```
 
-### Parameters {#reject-img-params}
+### Arguments {#reject-img-params}
+
+It takes no arguments; extra text makes the line unreadable.
 
 ### `mitm.url-rewrite` {#reject-img-target}
 
+It enters `mitm.url-rewrite`.
+
 ### Response {#reject-img-response}
 
-On a match it answers 200 with a 1×1 GIF, `Content-Type: image/gif`; it does not go upstream; otherwise as `reject`.
+On a match it returns 200 with a 1×1 GIF, `Content-Type` is `image/gif`, without contacting upstream; otherwise as `reject`.
 
 ## `reject-dict` {#reject-dict}
 
@@ -62,13 +74,17 @@ On a match it answers 200 with a 1×1 GIF, `Content-Type: image/gif`; it does no
 ^https://ads\.example\.com/ url reject-dict
 ```
 
-### Parameters {#reject-dict-params}
+### Arguments {#reject-dict-params}
+
+It takes no arguments; extra text makes the line unreadable.
 
 ### `mitm.url-rewrite` {#reject-dict-target}
 
+It enters `mitm.url-rewrite`.
+
 ### Response {#reject-dict-response}
 
-On a match it answers 200 with `{}`, `Content-Type: application/json`; it does not go upstream; otherwise as `reject`.
+On a match it returns 200 with body `{}`, `Content-Type` is `application/json`, without contacting upstream; otherwise as `reject`.
 
 ## `reject-array` {#reject-array}
 
@@ -76,10 +92,14 @@ On a match it answers 200 with `{}`, `Content-Type: application/json`; it does n
 ^https://ads\.example\.com/list url reject-array
 ```
 
-### Parameters {#reject-array-params}
+### Arguments {#reject-array-params}
+
+It takes no arguments; extra text makes the line unreadable.
 
 ### `mitm.url-rewrite` {#reject-array-target}
 
+It enters `mitm.url-rewrite`.
+
 ### Response {#reject-array-response}
 
-On a match it answers 200 with `[]`, `Content-Type: application/json`; it does not go upstream; otherwise as `reject`.
+On a match it returns 200 with body `[]`, `Content-Type` is `application/json`, without contacting upstream; otherwise as `reject`.

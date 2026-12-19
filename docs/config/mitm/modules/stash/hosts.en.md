@@ -1,6 +1,6 @@
 # Hosts {#hosts-page}
 
-`hosts` is a top-level domain mapping, mapping domains to IP addresses or another domain. Wildcard domains are supported: `*` matches only one domain label, `*.example.com` matches only one level of subdomain, and `+.example.com` matches `example.com` itself and subdomains at any depth. Exact domains take priority over wildcard domains:
+`hosts` is a top-level domain mapping in the override that can point a domain to an IP address or another domain, or hand it to a specified DNS server or script. Keys support wildcard forms: `*` occupies only one domain label, `*.example.com` matches only one level of subdomain, and `+.example.com` matches both `example.com` itself and subdomains at any depth. When looking up, an exact domain takes precedence over wildcard entries:
 
 ```yaml
 hosts:
@@ -13,7 +13,7 @@ hosts:
 
 ## hosts {#hosts}
 
-The value is an IP, an alias domain, `lan`, or a list of these; `lan` means using LAN addresses. List order is the target order, and when one domain maps to several IPs, Stash randomly selects one for a connection. A domain alias is equivalent to a CNAME and is converted to an IP during resolution.
+The value may be a single IP, another domain as an alias, `lan`, or a list consisting only of IPs; an alias and `lan` may appear only as single values and cannot be mixed with other addresses in a list. `lan` means the machine's own LAN addresses. When one domain corresponds to several IPs, one of those addresses is chosen at random when establishing a connection; an alias domain is expanded to its actual addresses during resolution.
 
 ### `server:1.1.1.1` {#hosts-server}
 
@@ -22,7 +22,7 @@ hosts:
   internal.example.com: server:1.1.1.1
 ```
 
-The `nameserver-policy` for that domain, with server syntax as in `dns`; `server:` is written only as a single value and cannot be mixed with a target list.
+This value sets the `nameserver-policy` for this domain, with server syntax the same as in the `dns` section; `server:` can only be used as the entire value and cannot be mixed with a target address list.
 
 ### `script:clean` {#hosts-script}
 
@@ -31,4 +31,4 @@ hosts:
   internal.example.com: script:clean
 ```
 
-Resolved by the declared `dns` script named after `script:`; likewise written only as a single value. When the script name is not declared, that entry is rejected and removed from the final Hosts configuration.
+It hands the domain to a declared `dns` script, with the script name written after `script:`; it likewise can only be used as a single value. When the script name does not appear among any declared DNS scripts, this mapping is removed and does not enter the final Hosts configuration.

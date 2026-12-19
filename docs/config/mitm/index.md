@@ -11,7 +11,7 @@ mitm:
     - "api.example.com"
 ```
 
-MITM 查看和修改 HTTP 请求与响应。
+MITM 让 Concord 检查并改写经过代理的 HTTP/HTTPS 流量，覆盖请求与响应。
 
 ## `hostname` {#scope-https}
 
@@ -20,7 +20,7 @@ hostname:
   - "api.example.com"
 ```
 
-写进 `hostname` 的 HTTPS 主机会被解密。
+列入 `hostname` 的 HTTPS 连接会终止 TLS 并参与后续改写。
 
 ## `http://api.example.com/` {#scope-http}
 
@@ -28,7 +28,7 @@ hostname:
 http://api.example.com/
 ```
 
-明文 HTTP 也会处理。CA 不受信任时，HTTPS 原样转发，只处理明文 HTTP（见 [`decrypt-tls`](module-keys.md#decrypt-tls)）。
+明文 HTTP 同样会被读取和改写。当设备不信任 CA 或关闭 TLS 解密时，HTTPS 连接按原样透传，此时只处理明文请求（见 [`decrypt-tls`](module-keys.md#decrypt-tls)）。
 
 ## `https://other.example.com/` {#scope-other}
 
@@ -36,17 +36,17 @@ http://api.example.com/
 https://other.example.com/
 ```
 
-其他连接原样转发，不解密。
+未命中的连接不进行 TLS 解密，直接转发。
 
 **请求头重写 → URL 重写与 Map Local → 请求体 mock → 请求体重写 → 请求脚本**
 
 **响应头重写 → 响应体重写 → 响应脚本**
 
-后面的步骤看到前面已经改过的内容。各行类型见[重写行](rewrite.md)与[脚本](script.md)。
+同一阶段中，每个后续步骤都基于前一步修改后的结果继续处理；各类规则行见[重写行](rewrite.md)和[脚本](script.md)。
 
 ## enable {#enable}
 
-开启 MITM 的开关。布尔值，可选 `true/false`，默认 `false`。
+是否启用 MITM。布尔值，默认 `false`；设为 `true` 后才会加载并执行本节列出的能力。
 
 - [hostname](hostname.md)
 - [modules](module-keys.md)
@@ -59,7 +59,7 @@ url-rewrite:
   - '^https://ads\.example\.com/ _ reject'
 ```
 
-列表，默认为空。改写 URL、重定向或拒绝请求。`url-rewrite`：语法见[重写行](url-rewrite.md#url-rewrite)。
+重写行列表，默认为空；可用于替换请求 URL、返回重定向或直接生成拒绝应答。字段语法见[重写行](url-rewrite.md#url-rewrite)。
 
 ## header-rewrite {#header-rewrite}
 
@@ -68,7 +68,7 @@ header-rewrite:
   - 'http-request ^https://api\.example\.com/ header-add X-Client concord'
 ```
 
-列表，默认为空。增删改请求头或响应头。`header-rewrite`：语法见[重写行](header-rewrite.md#header-rewrite)。
+重写行列表，默认为空；用于增加、删除或替换请求头与响应头。字段语法见[重写行](header-rewrite.md#header-rewrite)。
 
 ## body-rewrite {#body-rewrite}
 
@@ -77,7 +77,7 @@ body-rewrite:
   - 'http-response-jq ^https://api\.example\.com/ .data |= map(select(.ad != true))'
 ```
 
-列表，默认为空。用正则或 jq 改写请求体或响应体。`body-rewrite`：语法见[重写行](body-rewrite.md#body-rewrite)。
+重写行列表，默认为空；使用正则替换或 jq 表达式修改请求正文与响应正文。字段语法见[重写行](body-rewrite.md#body-rewrite)。
 
 ## map-local {#map-local}
 
@@ -86,7 +86,7 @@ map-local:
   - '^https://api\.example\.com/ping data-type=json data={"ok":true}'
 ```
 
-列表，默认为空。用本地数据直接应答请求，不访问上游。`map-local`：语法见[重写行](map-local.md#map-local)。
+重写行列表，默认为空；命中的请求由本地数据直接应答，不再连接上游。字段语法见[重写行](map-local.md#map-local)。
 
 ## request-body-mock {#request-body-mock}
 
@@ -95,7 +95,7 @@ request-body-mock:
   - '^https://api\.example\.com/ping data-type=json data={"ping":1}'
 ```
 
-列表，默认为空。用本地数据替换请求体，再发往上游。参数同 `map-local`，但不带 `status-code`。`request-body-mock`：语法见[重写行](request-body-mock.md#request-body-mock)。
+重写行列表，默认为空；先用本地数据替换请求正文，再继续发往上游。参数与 `map-local` 相同，但不包含 `status-code`。字段语法见[重写行](request-body-mock.md#request-body-mock)。
 
 ## script {#script}
 
@@ -104,8 +104,8 @@ script:
   - 'clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js'
 ```
 
-列表，默认为空。QuickJS 脚本行。语法与运行时 API 见[脚本](script.md)。
+脚本行列表，默认为空，每行声明一个由 QuickJS 执行的脚本。脚本行写法和运行时接口见[脚本](script.md)。
 
 ## 示例 {#example}
 
-各字段示例见上。
+本节各字段的可用配置示例已分别列在上方。

@@ -10,11 +10,11 @@ description: "Concord MITM script parameters: script-path, timeout, argument, an
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js
 ```
 
-The path of the script file that runs when the line runs, required, relative to the resource directory (`mitm/resources/` under the home directory). In module lines a remote URL may stand here; see [modules](modules/index.md).
+Required parameter specifying the location of the script file read when the line runs; the path is relative to the resource directory (`mitm/resources/` under the home directory). In a module line, a remote URL may be given here directly; see [modules](modules/index.md) for how it is handled.
 
 ## timeout {#timeout}
 
-The timeout of one run, in seconds, decimals allowed, a positive value, default `5` seconds. Runs of every type are limited by this value. HTTP types, `rule` and `dns` allow at most `60` seconds; `cron`, `event` and `generic` at most `3600` seconds; larger values count as the cap, and waiting before the run counts toward the timeout.
+The timeout for a single script run, in seconds; positive decimals are allowed and the default is `5` seconds. All script types are subject to this limit: HTTP types, `rule`, and `dns` allow at most `60` seconds, while `cron`, `event`, and `generic` allow at most `3600` seconds; larger values are clamped to the corresponding cap. Time spent waiting for a concurrency slot before the run also counts toward the timeout.
 
 #### http-request {#timeout-http-request}
 
@@ -64,7 +64,7 @@ a = type=generic,timeout=3600,script-path=a.js
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js,argument="region=CN,level=2"
 ```
 
-A string argument passed to the script, read as `$argument`.
+Passes a string argument to the script; the script obtains the value through `$argument`.
 
 ## argument-json {#argument-json}
 
@@ -72,16 +72,16 @@ A string argument passed to the script, read as `$argument`.
 clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean.js,argument-json="{\"region\":\"CN\"}"
 ```
 
-A JSON parameter passed to the script, read as `$argument`.
+Passes an argument to the script as JSON; the parsed value is placed in `$argument`.
 
 ### Type {#argument-json-types}
 
-The type of `$argument` matches the JSON: object, array, number, boolean, string
+`$argument` preserves the corresponding JSON data type and can be an object, array, number, boolean, or string.
 
 ### Written together with argument {#argument-json-with-argument}
 
-When written together with `argument`, `$argument` takes the `argument-json` value.
+When both `argument` and `argument-json` are written, the value parsed from `argument-json` takes precedence.
 
 ### argument-json=null {#argument-json-null}
 
-With `argument-json=null`, `$argument` does not appear.
+With `argument-json=null`, `$argument` is not defined in the script.
