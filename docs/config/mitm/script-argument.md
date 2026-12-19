@@ -2,7 +2,7 @@
 description: "Concord MITM 脚本参数：script-path、timeout、argument 与 argument-json。"
 ---
 
-# script-path / timeout / argument / argument-json
+# 脚本参数
 
 ## script-path {#script-path}
 

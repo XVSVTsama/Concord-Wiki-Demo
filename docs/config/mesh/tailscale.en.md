@@ -183,12 +183,19 @@ After logout (`mesh.logout`), or after a login URL successfully joins the networ
 This persists across reloads and restarts until the configuration switches to a different key.
 With `ephemeral: true`, this state is forgotten along with the memory.
 
-### mesh.status / mesh.watch
+### mesh.status {#mesh-status}
 
 Through JSON-RPC, the host observes node state, login state
 (`login.state`: `idle`, `fetching`, `ready` with `url`, `failed` with `error`),
-peer nodes, and traffic counters via `mesh.status` and `mesh.watch`, and controls the running node with `mesh.setExitNode`, `mesh.login`, `mesh.logout`, and
-`mesh.ping`. When not enabled, the state is reported as `stopped`.
+peer nodes, and traffic counters via `mesh.status`. When not enabled, the state is reported as `stopped`.
+
+### mesh.watch {#mesh-watch}
+
+Through JSON-RPC, the host continuously observes node state, login state, and peer nodes via `mesh.watch`. When not enabled, the state is reported as `stopped`.
+
+### Control methods {#mesh-control}
+
+The running node is controlled with `mesh.setExitNode`, `mesh.login`, `mesh.logout`, and `mesh.ping`.
 
 ## Runtime behavior
 

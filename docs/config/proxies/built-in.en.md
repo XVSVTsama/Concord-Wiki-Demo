@@ -20,7 +20,11 @@ The following seven REJECT variants come from Surge and Loon policy names. On or
 
 Reject; behaves the same as `REJECT`.
 
-## REJECT-TINYGIF / REJECT-IMG {#reject-tinygif-reject-img}
+## REJECT-TINYGIF {#reject-tinygif-reject-img}
+
+Reject; MITM HTTP requests return a tiny GIF image.
+
+## REJECT-IMG
 
 Reject; MITM HTTP requests return a tiny GIF image.
 
@@ -32,7 +36,11 @@ Reject; MITM HTTP requests return an empty JSON object `{}`.
 
 Reject; MITM HTTP requests return an empty JSON array `[]`.
 
-## REJECT-200 / REJECT-VIDEO {#reject-200-reject-video}
+## REJECT-200 {#reject-200-reject-video}
+
+Reject; MITM HTTP requests return an empty response with status code 200.
+
+## REJECT-VIDEO
 
 Reject; MITM HTTP requests return an empty response with status code 200.
 

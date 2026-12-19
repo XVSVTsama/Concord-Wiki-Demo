@@ -80,20 +80,25 @@ The server serves QUIC v1 only. `quic-versions` takes `v1` or `[v1, v2]`; QUIC v
 Congestion control algorithm; one of `cubic`/`new_reno`/`bbr`, default `cubic`.
 `bbr_meta_v1` and `bbr_meta_v2` are equivalent to `bbr`.
 
-### up / down
+### up
 
-Brutal bandwidth negotiation.
-`up` is the server-side upload (client download) speed limit; `down` is the server-side download (client upload) speed.
-Bare numbers are in Mbps; forms such as `100 Mbps` are also accepted.
+The server-side upload (client download) speed limit in Brutal bandwidth negotiation. Bare numbers are in Mbps; forms such as `100 Mbps` are also accepted.
+
+### down
+
+The server-side download (client upload) speed in Brutal bandwidth negotiation. Bare numbers are in Mbps; forms such as `100 Mbps` are also accepted.
 
 ### ignore-client-bandwidth
 
 `down` only gates the negotiation and does not set the Brutal rate; default `false`. With the client's declared receive rate as `rx`: when `down` is non-zero, `ignore-client-bandwidth: true` and `rx` is `0`, no Brutal negotiation response is returned; when `down` is `0` with `ignore-client-bandwidth: true`, or `rx` is `0`, BBR is used; otherwise the Brutal rate is `min(rx, up)`, or `rx` when `up` is `0`.
 
-### cwnd / bbr-profile
+### cwnd
 
-`cwnd` is the initial BBR congestion window (packets); `0` uses the default `32`.
-`bbr-profile` is one of `standard`/`conservative`/`aggressive`, default `standard`.
+Initial BBR congestion window (packets); `0` uses the default `32`.
+
+### bbr-profile
+
+One of `standard`/`conservative`/`aggressive`, default `standard`.
 
 ### max-idle-time
 
@@ -103,9 +108,13 @@ Maximum idle time in milliseconds; default `30000`.
 
 Maximum UDP datagram frame size in bytes; default `1400`.
 
-### recv-window-conn / recv-window
+### recv-window-conn
 
-`recv-window-conn` is the stream-level receive window and `recv-window` the connection-level receive window, in bytes; `0` uses the internal defaults.
+Stream-level receive window, in bytes; `0` uses the internal defaults.
+
+### recv-window
+
+Connection-level receive window, in bytes; `0` uses the internal defaults.
 
 ### disable-mtu-discovery
 

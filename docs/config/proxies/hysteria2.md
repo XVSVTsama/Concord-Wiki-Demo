@@ -64,9 +64,13 @@ proxies:
 
 认证密码。
 
-## up/down
+## up
 
-`down` 作为期望接收速率告知服务端，`up` 为本地 Brutal 上行速率上限。服务端未回复 `auto` 且 `up` 非零时启用 Brutal，实际速率取服务端回复速率与 `up` 的较小者，回复为 `0` 或缺失时取 `up`；服务端回复 `auto` 或 `up` 为 `0` 时使用 BBR。不写单位时为 Mbps。
+本地 Brutal 上行速率上限。服务端未回复 `auto` 且 `up` 非零时启用 Brutal，实际速率取服务端回复速率与 `up` 的较小者，回复为 `0` 或缺失时取 `up`；服务端回复 `auto` 或 `up` 为 `0` 时使用 BBR。不写单位时为 Mbps。
+
+## down
+
+作为期望接收速率告知服务端。不写单位时为 Mbps。
 
 ## obfs
 
@@ -86,7 +90,7 @@ QUIC 流量混淆器密码。
 
 ## bbr-profile
 
-BBR 激进程度，可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。Brutal 启用条件见 `up`/`down`。
+BBR 激进程度，可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。Brutal 启用条件见上文 `up` 与 `down`。
 
 ## cwnd
 
@@ -128,13 +132,21 @@ STUN 服务器列表（字符串数组），如 `stun.nextcloud.com:3478`。
 
 忽略，ALPN 固定为 `http/1.1`。
 
-## initial-stream-receive-window / max-stream-receive-window
+## initial-stream-receive-window
 
-单条流接收窗口的初始值与最大值，单位为字节。`initial-stream-receive-window / max-stream-receive-window`：实际窗口取两者较大者，`0` 或不填时使用默认值。
+单条流接收窗口的初始值，单位为字节。实际窗口取本项与 `max-stream-receive-window` 中较大者，`0` 或不填时使用默认值。
 
-## initial-connection-receive-window / max-connection-receive-window
+## max-stream-receive-window
 
-连接级接收窗口的初始值与最大值，单位为字节。`initial-connection-receive-window / max-connection-receive-window`：实际窗口取两者较大者，`0` 或不填时使用默认值。
+单条流接收窗口的最大值，单位为字节。实际窗口取 `initial-stream-receive-window` 与本项中较大者，`0` 或不填时使用默认值。
+
+## initial-connection-receive-window
+
+连接级接收窗口的初始值，单位为字节。实际窗口取本项与 `max-connection-receive-window` 中较大者，`0` 或不填时使用默认值。
+
+## max-connection-receive-window
+
+连接级接收窗口的最大值，单位为字节。实际窗口取 `initial-connection-receive-window` 与本项中较大者，`0` 或不填时使用默认值。
 
 ## handshake-timeout
 

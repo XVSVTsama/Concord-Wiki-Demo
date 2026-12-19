@@ -108,6 +108,22 @@ The handshake ALPN (an array of strings). Default: `[h2, http/1.1]`. Set only wh
 
 The JLS username; set only when `mode: jls`. The password goes in `obfs-opts.password`.
 
-### obfs-opts.fingerprint / skip-cert-verify / name-cert-verify / certificate / private-key
+### obfs-opts.fingerprint
 
-Certificate verification and the client certificate for the ShadowTLS handshake; set only when `mode: shadow-tls`. For their meanings, see [TLS Configuration](./tls.md).
+Certificate fingerprint verification for the ShadowTLS handshake; set only when `mode: shadow-tls`. For the meaning, see [TLS Configuration](./tls.md).
+
+### skip-cert-verify
+
+Whether the ShadowTLS handshake skips certificate verification; set only when `mode: shadow-tls`. For the meaning, see [TLS Configuration](./tls.md).
+
+### name-cert-verify
+
+Certificate name verification for the ShadowTLS handshake; set only when `mode: shadow-tls`. For the meaning, see [TLS Configuration](./tls.md).
+
+### certificate
+
+The client certificate for the ShadowTLS handshake; set only when `mode: shadow-tls`. For the meaning, see [TLS Configuration](./tls.md).
+
+### private-key
+
+The client private key for the ShadowTLS handshake; set only when `mode: shadow-tls`. For the meaning, see [TLS Configuration](./tls.md).

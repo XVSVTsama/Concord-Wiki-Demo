@@ -12,7 +12,7 @@ dns:
 
 Undeclared keys leave the existing configuration unchanged.
 
-## `1.1.1.1` / `system` / `tls://dns.example.com` {#server-forms}
+## Server addresses {#server-forms}
 
 Server addresses support system DNS, UDP, TCP, TLS, HTTPS, HTTP/3, QUIC, DHCP, and local response codes:
 
@@ -37,7 +37,7 @@ dns:
 
 `system` uses the system DNS; DoH3 uses an HTTPS address with `#h3=true` appended (quote it in YAML). `rcode://<code>` returns a DNS response code directly and can intercept domains in `nameserver-policy`.
 
-## `#!append` / `#!replace` {#list-order}
+## List order {#list-order}
 
 For the three list keys (`nameserver`, `default-nameserver`, `fake-ip-filter`), order against the profile's corresponding list is decided by a trailing comment marker on the key line, and order within the list is the written order:
 

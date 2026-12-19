@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X rewrite: the reject, reject-200, reject-img, reject-dict, and reject-array types."
 ---
 
-# `reject` / `reject-200` / `reject-img` / `reject-dict` / `reject-array`
+# Reject actions
 
 ## `reject` {#reject}
 

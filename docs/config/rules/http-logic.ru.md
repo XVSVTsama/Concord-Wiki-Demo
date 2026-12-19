@@ -28,7 +28,7 @@
 
 Дополнительный параметр `requires-resolve` означает, что имя хоста сначала разрешается, а все адреса передаются скрипту как `dnsResult`, например `SCRIPT,ad-check,REJECT,requires-resolve`.
 
-### AND & OR & NOT
+### Логические правила
 
 `LOGIC_TYPE,((payload1),(payload2)),Proxy`
 

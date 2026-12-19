@@ -2,7 +2,7 @@
 description: "Concord MITM script parameters: requires-body, binary-body-mode, full-header-mode, and max-size."
 ---
 
-# requires-body / binary-body-mode / full-header-mode / max-size
+# Runtime options
 
 ## requires-body {#requires-body}
 

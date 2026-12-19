@@ -49,9 +49,13 @@ sniffer:
 
 协议下可以为空，此时使用默认端口与全局 `override-destination`。
 
-## sniffing / port-whitelist
+## sniffing
 
-另一种协议与端口写法，仅在 `sniff` 为空时生效。`sniffing` 列出协议，`port-whitelist` 为各协议共用的端口列表（支持单端口与端口范围），不填写或为空时使用各协议默认端口。各协议的 `override-destination` 均取全局值。
+另一种协议写法，仅在 `sniff` 为空时生效。`sniffing` 列出协议。各协议的 `override-destination` 均取全局值。
+
+## port-whitelist
+
+`port-whitelist` 为各协议共用的端口列表（支持单端口与端口范围），不填写或为空时使用各协议默认端口。仅在 `sniff` 为空时生效。
 
 ```{.yaml linenums="1"}
 sniffer:

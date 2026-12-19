@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X 重写：302 与 307 类型。"
 ---
 
-# `302` / `307`
+# 重定向
 
 ## `302` {#302}
 

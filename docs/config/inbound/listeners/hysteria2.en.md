@@ -57,18 +57,25 @@ See [Common Fields](./index.md#tls) for the TLS fields. When `certificate` and `
 Users and their authentication passwords, in `username: password` format.
 The username takes no part in authentication; it is only used for [inbound rule](../../rules/inbound-process.md#in-user) matching.
 
-### up / down
+### up
 
-Rate settings; bare numbers are in Mbps, and forms such as `100 Mbps` or `10 MBps` are also accepted. `up` is the server's send rate and `down` its receive rate.
+The server's send rate. Bare numbers are in Mbps, and forms such as `100 Mbps` or `10 MBps` are also accepted.
+
+### down
+
+The server's receive rate. Bare numbers are in Mbps, and forms such as `100 Mbps` or `10 MBps` are also accepted.
 
 ### ignore-client-bandwidth
 
 Default `false`. With the client's declared receive rate as `rx`: when `down` is non-zero, `ignore-client-bandwidth: true` and `rx` is `0`, no successful authentication response is returned; when `down` is `0` with `ignore-client-bandwidth: true`, BBR is used; otherwise a non-zero `rx` gives a Brutal rate of `min(rx, up)` (or `rx` when `up` is `0`), and `rx` of `0` gives BBR.
 
-### obfs / obfs-password
+### obfs
 
-QUIC traffic obfuscation; one of `salamander`/`gecko`, empty disables.
-`obfs-password` is required when enabled. `gecko` can also set `obfs-min-packet-size` and `obfs-max-packet-size`.
+QUIC traffic obfuscation; one of `salamander`/`gecko`, empty disables. Enabling obfuscation makes the server incompatible with standard QUIC connections and loses the ability to masquerade as HTTP/3.
+
+### obfs-password
+
+Required when obfuscation is enabled. `gecko` can also set `obfs-min-packet-size` and `obfs-max-packet-size`.
 
 Enabling obfuscation makes the server incompatible with standard QUIC connections and loses the ability to masquerade as HTTP/3.
 
@@ -82,7 +89,7 @@ Masquerade as HTTP/3 traffic. Unauthenticated requests are handled this way; whe
 
 Serve as a file server (the directory must be inside the home directory)
 
-#### `http/https`
+#### Reverse proxy
 
 ``http://127.0.0.1:8080``
 
@@ -92,10 +99,13 @@ Act as a reverse proxy; connections go out according to the rules
 
 NAT traversal settings, used together with [Hysteria2 Realm](./hysteria2-realm.md).
 Enabled with `enable: true`; `server-url`, `realm-id` and at least one `stun-servers` entry are required.
-#### realm-opts.token / proxy
+#### realm-opts.token
 
-`token` is the Realm service token; `proxy` names the outbound used to connect to `server-url`.
-The remaining fields are TLS settings for `server-url`.
+The Realm service token.
+
+#### proxy
+
+Names the outbound used to connect to `server-url`. The remaining fields are TLS settings for `server-url`.
 
 ### alpn
 
@@ -105,11 +115,26 @@ TLS ALPN list; default `h3`.The client must send one of the list entries, otherw
 
 UDP MTU; `0` uses the default `1197`.
 
-### cwnd / bbr-profile
+### cwnd
 
-`cwnd` is the initial BBR congestion window (packets); `0` uses the default `32`.
-`bbr-profile` is one of `standard`/`conservative`/`aggressive`, default `standard`.
+Initial BBR congestion window (packets); `0` uses the default `32`.
 
-### initial-stream-receive-window / max-stream-receive-window / initial-connection-receive-window / max-connection-receive-window
+### bbr-profile
 
-The stream and connection receive windows are fixed and do not grow with the connection: each is the larger of `initial-*-receive-window` and `max-*-receive-window`, with `0` counting as the internal default (stream `8 MiB`, connection `20 MiB`), in bytes.
+One of `standard`/`conservative`/`aggressive`, default `standard`.
+
+### initial-stream-receive-window
+
+Initial value of the per-stream receive window, in bytes. The actual window is the larger of this field and `max-stream-receive-window`; `0` counts as the internal default `8 MiB`.
+
+### max-stream-receive-window
+
+Maximum value of the per-stream receive window, in bytes. The actual window is the larger of `initial-stream-receive-window` and this field; `0` counts as the internal default `8 MiB`.
+
+### initial-connection-receive-window
+
+Initial value of the connection-level receive window, in bytes. The actual window is the larger of this field and `max-connection-receive-window`; `0` counts as the internal default `20 MiB`.
+
+### max-connection-receive-window
+
+Maximum value of the connection-level receive window, in bytes. The actual window is the larger of `initial-connection-receive-window` and this field; `0` counts as the internal default `20 MiB`.

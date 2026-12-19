@@ -79,33 +79,117 @@ rules:
 
 ## Структура верхнего уровня
 
-### `mixed-port`, `port`, `socks-port`, `redir-port`, `tproxy-port`
+### `mixed-port`
 
-Входящие прокси-порты; `0` отключает。[Входящие](inbound/index.md)
+Смешанный входящий порт HTTP и SOCKS; `0` отключает. [Входящие](inbound/index.md)
 
-### `allow-lan`, `bind-address`, `lan-allowed-ips`, `lan-disallowed-ips`, `authentication`, `skip-auth-prefixes`
+### `port`
 
-Доступ из локальной сети и аутентификация входящих подключений。[Общие настройки](general.md)
+Входящий порт HTTP-прокси; `0` отключает. [Входящие](inbound/index.md)
 
-### `mode`, `log-level`, `ipv6`, `find-process-mode`
+### `socks-port`
 
-Режим работы, журналирование и сопоставление процессов。[Общие настройки](general.md)
+Входящий порт SOCKS-прокси; `0` отключает. [Входящие](inbound/index.md)
 
-### `unified-delay`, `tcp-concurrent`, `keep-alive-idle`, `keep-alive-interval`, `disable-keep-alive`
+### `redir-port`
 
-Замер задержки, параллельные TCP-подключения и Keep Alive。[Общие настройки](general.md)
+Входящий порт redirect; `0` отключает. [Входящие](inbound/index.md)
 
-### `interface-name`, `routing-mark`, `global-ua`
+### `tproxy-port`
 
-Исходящий интерфейс, метка маршрутизации и UA для загрузок。[Общие настройки](general.md)
+Входящий порт TProxy; `0` отключает. [Входящие](inbound/index.md)
 
-### `external-controller`, `secret`, `external-controller-cors`
+### `allow-lan`
 
-Прослушивание Clash REST API и контроль доступа。[Общие настройки](general.md)
+Разрешить устройствам локальной сети доступ к прокси; по умолчанию `false`. [Общие настройки](general.md)
 
-### `dns`, `hosts`
+### `bind-address`
 
-Разрешение DNS и статическое сопоставление хостов。[DNS](dns/index.md), [hosts](dns/hosts.md)
+Адрес привязки портов прокси; по умолчанию `"*"`. [Общие настройки](general.md)
+
+### `lan-allowed-ips`
+
+Диапазоны IP источника, которым разрешено подключение. [Общие настройки](general.md)
+
+### `lan-disallowed-ips`
+
+Диапазоны IP источника, которым подключение запрещено. [Общие настройки](general.md)
+
+### `authentication`
+
+Имя пользователя и пароль для аутентификации входящих прокси. [Общие настройки](general.md)
+
+### `skip-auth-prefixes`
+
+Диапазоны IP, для которых пропускается аутентификация. [Общие настройки](general.md)
+
+### `mode`
+
+Режим работы: `rule`, `global`, `direct`; по умолчанию `rule`. [Общие настройки](general.md)
+
+### `log-level`
+
+Уровень журналирования; по умолчанию `info`. [Общие настройки](general.md)
+
+### `ipv6`
+
+Разрешить ядру принимать трафик IPv6; по умолчанию `true`. [Общие настройки](general.md)
+
+### `find-process-mode`
+
+Режим сопоставления процессов; по умолчанию `strict`. [Общие настройки](general.md)
+
+### `unified-delay`
+
+Единый замер задержки; по умолчанию `false`. [Общие настройки](general.md)
+
+### `tcp-concurrent`
+
+Параллельные TCP-подключения; по умолчанию `false`. [Общие настройки](general.md)
+
+### `keep-alive-idle`
+
+Максимальное время простоя TCP Keep Alive в секундах. [Общие настройки](general.md)
+
+### `keep-alive-interval`
+
+Интервал пакетов TCP Keep Alive в секундах. [Общие настройки](general.md)
+
+### `disable-keep-alive`
+
+Отключить TCP Keep Alive; по умолчанию `false`. [Общие настройки](general.md)
+
+### `interface-name`
+
+Исходящий интерфейс. [Общие настройки](general.md)
+
+### `routing-mark`
+
+Метка трафика по умолчанию для исходящих подключений в Linux. [Общие настройки](general.md)
+
+### `global-ua`
+
+UA для загрузки внешних ресурсов. [Общие настройки](general.md)
+
+### `external-controller`
+
+Адрес прослушивания Clash REST API. [Общие настройки](general.md)
+
+### `secret`
+
+Секрет доступа к API. [Общие настройки](general.md)
+
+### `external-controller-cors`
+
+Настройки заголовков CORS для API. [Общие настройки](general.md)
+
+### `dns`
+
+Настройки разрешения DNS. [DNS](dns/index.md)
+
+### `hosts`
+
+Статическое сопоставление хостов. [hosts](dns/hosts.md)
 
 ### `tun`
 
@@ -115,9 +199,21 @@ rules:
 
 [Сниффинг доменов](sniff/index.md)
 
-### `listeners`, `ss-config`, `vmess-config`, `tuic-server`
+### `listeners`
 
-Серверные входящие подключения протоколов。[Входящие](inbound/index.md)
+Серверные входящие подключения протоколов. [Входящие](inbound/index.md)
+
+### `ss-config`
+
+Быстрая запись сервера Shadowsocks. [Входящие](inbound/index.md)
+
+### `vmess-config`
+
+Быстрая запись сервера VMess. [Входящие](inbound/index.md)
+
+### `tuic-server`
+
+Настройки сервера TUIC. [Входящие](inbound/index.md)
 
 ### `tunnels`
 
@@ -135,17 +231,29 @@ rules:
 
 Группы прокси。[Группы прокси](proxy-groups/index.md)
 
-### `rules`, `sub-rules`
+### `rules`
 
-Правила маршрутизации и подправила。[Правила маршрутизации](rules/index.md), [Подправила](sub-rule.md)
+Правила маршрутизации. [Правила маршрутизации](rules/index.md)
+
+### `sub-rules`
+
+Подправила. [Подправила](sub-rule.md)
 
 ### `rule-providers`
 
 [Провайдеры правил](rule-providers/index.md)
 
-### `geox-url`, `geo-auto-update`, `geo-update-interval`
+### `geox-url`
 
-Загрузка и обновление данных Geo。[Общие настройки](general.md)
+Адреса загрузки данных Geo. [Общие настройки](general.md)
+
+### `geo-auto-update`
+
+Автоматически обновлять данные Geo; по умолчанию `false`. [Общие настройки](general.md)
+
+### `geo-update-interval`
+
+Интервал обновления данных Geo в часах; по умолчанию `24`. [Общие настройки](general.md)
 
 ### `profile`
 
@@ -171,9 +279,21 @@ rules:
 
 Экспериментальные параметры。[Экспериментальные настройки](experimental.md)
 
-### `memory-watchdog`, `memory-limit`, `memory-safety-margin`, `memory-report-only`
+### `memory-watchdog`
 
-Сторожевой таймер памяти процесса。[Общие настройки](general.md)
+Сторожевой таймер памяти процесса; по умолчанию отключён. [Общие настройки](general.md)
+
+### `memory-limit`
+
+Фиксированный лимит памяти в байтах; по умолчанию `0` (без фиксированного лимита). [Общие настройки](general.md)
+
+### `memory-safety-margin`
+
+Запас безопасности в байтах; по умолчанию `0`. [Общие настройки](general.md)
+
+### `memory-report-only`
+
+Режим только отчётности; по умолчанию `false`. [Общие настройки](general.md)
 
 
 [general]: ./general.md

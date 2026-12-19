@@ -111,7 +111,11 @@ XHTTP transport settings; not enabled when `path`, `host` and `mode` are all emp
 `mode` is one of `auto`/`stream-one`/`stream-up`/`packet-up`; HTTP/1.1 and HTTP/2 are supported.
 The remaining fields are padding and session placement options; see the example comments for their values.
 
-### ws-path / grpc-service-name
+### ws-path
+
+Transport fields; see [Common Fields](./index.md#carriers).
+
+### grpc-service-name
 
 Transport fields; see [Common Fields](./index.md#carriers).
 

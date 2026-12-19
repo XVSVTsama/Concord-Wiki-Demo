@@ -176,9 +176,13 @@ See [udp](../proxies/index.md#udp).
 
 See [udp-over-tcp](../proxies/ss.md#udp-over-tcp) (Shadowsocks).
 
-### override.up/down
+### override.up
 
-See [up / down](../proxies/hysteria2.md#updown) (Hysteria / Hysteria2).
+See [up](../proxies/hysteria2.md#up) (Hysteria / Hysteria2).
+
+### override.down
+
+See [down](../proxies/hysteria2.md#down) (Hysteria / Hysteria2).
 
 ### override.skip-cert-verify
 

@@ -2,7 +2,7 @@
 description: "Concord MITM script parameters: script-path, timeout, argument, and argument-json."
 ---
 
-# script-path / timeout / argument / argument-json
+# Script parameters
 
 ## script-path {#script-path}
 

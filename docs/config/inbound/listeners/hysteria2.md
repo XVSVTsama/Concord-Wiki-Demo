@@ -57,18 +57,25 @@ TLS 字段见[通用字段](./index.md#tls)。未填写 `certificate` 和 `priva
 用户及认证密码，格式为 `用户名: 密码`。
 用户名不参与认证，仅用于[入站规则](../../rules/inbound-process.md#in-user)匹配。
 
-### up / down
+### up
 
-速率设置，裸数字单位为 Mbps，也可写 `100 Mbps`、`10 MBps` 等。`up` 为服务端发送速率，`down` 为服务端接收速率。
+服务端发送速率。裸数字单位为 Mbps，也可写 `100 Mbps`、`10 MBps` 等。
+
+### down
+
+服务端接收速率。裸数字单位为 Mbps，也可写 `100 Mbps`、`10 MBps` 等。
 
 ### ignore-client-bandwidth
 
 默认 `false`。客户端申报接收速率为 `rx` 时：`down` 非零、`ignore-client-bandwidth: true` 且 `rx` 为 `0` 时不返回认证成功响应；`down` 为 `0` 且 `ignore-client-bandwidth: true` 时使用 BBR；其余 `rx` 非零时 Brutal 速率为 `min(rx, up)`（`up` 为 `0` 时为 `rx`），`rx` 为 `0` 时使用 BBR。
 
-### obfs / obfs-password
+### obfs
 
-QUIC 流量混淆，可选值 `salamander`/`gecko`，留空禁用。
-启用时 `obfs-password` 必填。`gecko` 还可设置 `obfs-min-packet-size` 和 `obfs-max-packet-size`。
+QUIC 流量混淆，可选值 `salamander`/`gecko`，留空禁用。启用混淆将使服务器与标准的 QUIC 连接不兼容，失去 HTTP/3 伪装的能力。
+
+### obfs-password
+
+启用混淆时必填。`gecko` 还可设置 `obfs-min-packet-size` 和 `obfs-max-packet-size`。
 
 启用混淆将使服务器与标准的 QUIC 连接不兼容，失去 HTTP/3 伪装的能力。
 
@@ -82,7 +89,7 @@ QUIC 流量混淆，可选值 `salamander`/`gecko`，留空禁用。
 
 作为文件服务器（目录须在主目录内）
 
-#### `http/https`
+#### 反向代理
 
 ``http://127.0.0.1:8080``
 
@@ -92,10 +99,13 @@ QUIC 流量混淆，可选值 `salamander`/`gecko`，留空禁用。
 
 NAT 打洞配置，配合 [Hysteria2 Realm](./hysteria2-realm.md) 使用。
 `enable: true` 时开启，`server-url`、`realm-id` 和至少一个 `stun-servers` 必填。
-#### realm-opts.token / proxy
+#### realm-opts.token
 
-`token` 为 Realm 服务令牌，`proxy` 指定连接 `server-url` 的出站。
-其余字段为针对 `server-url` 的 TLS 配置。
+Realm 服务令牌。
+
+#### proxy
+
+指定连接 `server-url` 的出站。其余字段为针对 `server-url` 的 TLS 配置。
 
 ### alpn
 
@@ -105,11 +115,26 @@ TLS 应用层协议协商列表，默认 `h3`。客户端需写入列表中的�
 
 UDP MTU，`0` 表示使用默认值 `1197`。
 
-### cwnd / bbr-profile
+### cwnd
 
-`cwnd` 为 BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。
-`bbr-profile` 可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。
+BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。
 
-### initial-stream-receive-window / max-stream-receive-window / initial-connection-receive-window / max-connection-receive-window
+### bbr-profile
 
-流与连接的接收窗口为固定值，不随连接增长：取 `initial-*-receive-window` 与 `max-*-receive-window` 中较大者，`0` 按内部默认值计（流 `8 MiB`、连接 `20 MiB`），单位字节。
+可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。
+
+### initial-stream-receive-window
+
+单条流接收窗口的初始值，单位字节。实际窗口取本项与 `max-stream-receive-window` 中较大者，`0` 按内部默认值 `8 MiB` 计。
+
+### max-stream-receive-window
+
+单条流接收窗口的最大值，单位字节。实际窗口取 `initial-stream-receive-window` 与本项中较大者，`0` 按内部默认值 `8 MiB` 计。
+
+### initial-connection-receive-window
+
+连接级接收窗口的初始值，单位字节。实际窗口取本项与 `max-connection-receive-window` 中较大者，`0` 按内部默认值 `20 MiB` 计。
+
+### max-connection-receive-window
+
+连接级接收窗口的最大值，单位字节。实际窗口取 `initial-connection-receive-window` 与本项中较大者，`0` 按内部默认值 `20 MiB` 计。

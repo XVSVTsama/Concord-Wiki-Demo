@@ -2,7 +2,7 @@
 description: "Concord MITM 模块：Surge、Loon、Quantumult X 与 Stash 格式的识别。"
 ---
 
-# `.sgmodule` / `[Rewrite]` / `[rewrite_local]` / `.stoverride` {#recognition}
+# 格式识别 {#recognition}
 
 ### Stash {#recognition-stash}
 

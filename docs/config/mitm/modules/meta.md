@@ -2,7 +2,7 @@
 description: "Concord MITM 模块：注释行与 #!name、#!desc、#!author、#!icon、#!homepage、#!category、#!system、#!tag 键。"
 ---
 
-# `#!name` / `#!desc` / `#!author` / `#!icon` / `#!homepage` / `#!category` / `#!arguments-desc` / `#!system` / `#!tag`
+# 注释与 #! 键
 
 ## 注释行 {#meta-comments}
 

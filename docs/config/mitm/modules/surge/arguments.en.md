@@ -29,7 +29,7 @@ DOMAIN-SUFFIX,{{{host}}},Proxy
 
 A text parameter whose default is the part after the first colon (later colons belong to the default, spaces around it are not part of it); when the configuration `arguments` does not give it, the reference is the default, and when given, it is the given value without changing the text type.
 
-## `#!arguments=on:true`, `#!arguments=on:false` {#name-true-false}
+## Switch parameters {#name-true-false}
 
 ```text
 #!arguments=on:true

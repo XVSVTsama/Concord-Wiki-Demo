@@ -2,7 +2,7 @@
 description: "Concord MITM runtime API: $script, $environment, $argument, console, $persistentStore, $notification.post, $httpClient, and utility objects."
 ---
 
-# $script / $environment / $argument / console / $persistentStore / $notification.post / $httpClient / $utils.ungzip / URL / TextEncoder / btoa / atob
+# Global Objects
 
 ## $script {#runtime-script}
 

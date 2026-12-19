@@ -2,7 +2,7 @@
 description: "Параметры скриптов MITM в Concord: requires-body, binary-body-mode, full-header-mode и max-size."
 ---
 
-# requires-body / binary-body-mode / full-header-mode / max-size
+# Параметры выполнения
 
 ## requires-body {#requires-body}
 

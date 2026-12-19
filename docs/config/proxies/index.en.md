@@ -239,6 +239,10 @@ TCP Brutal settings.
 
 Enables TCP Brutal congestion-control negotiation; the server controls the sending rate accordingly. Disabled by default.
 
-#### smux.brutal-opts.up/down
+#### smux.brutal-opts.up
 
-Upload and download bandwidth, in Mbps by default.
+Upload bandwidth, in Mbps by default.
+
+#### smux.brutal-opts.down
+
+Download bandwidth, in Mbps by default.

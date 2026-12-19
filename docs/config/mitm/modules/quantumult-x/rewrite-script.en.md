@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X rewrite: the script-request-header, script-request-body, script-response-header, script-response-body, script-echo-response, and script-analyze-echo-response types."
 ---
 
-# `script-request-header` / `script-request-body` / `script-response-header` / `script-response-body` / `script-echo-response` / `script-analyze-echo-response`
+# Script types
 
 ## Script path {#rewrite-script-path}
 
@@ -20,9 +20,13 @@ Scripts land in `mitm.script`.
 
 Within one stage, the first line whose pattern and header condition both match runs; the rest do not.
 
-## `body` and `bodyBytes` {#rewrite-script-body}
+## body {#rewrite-script-body}
 
-In the script, `body` is a string, bytes when not UTF-8; `bodyBytes` stands beside it.
+In the script, `body` is a string, bytes when not UTF-8.
+
+## bodyBytes {#rewrite-script-bodybytes}
+
+`bodyBytes` in the script is an `ArrayBuffer`.
 
 ## Run timeout {#rewrite-script-timeout}
 
@@ -72,7 +76,7 @@ The `$done` result can change the URL, request headers, and request body; it can
 
 It runs after the response returns, when the response headers arrive; `$response.body` does not appear.
 
-### `$request` and `$response` {#script-response-header-vars}
+### Context objects {#script-response-header-vars}
 
 The script has both `$request` and `$response`; `$request` is the original request, without body.
 
@@ -92,7 +96,7 @@ The `$done` result can change the status code and response headers; it can also 
 
 It runs after the response returns and before it reaches the client; the full response body is in `$response.body`; the property does not appear when the body is empty; `$request` works as in `script-response-header`.
 
-### `$request` and `$response` {#script-response-body-vars}
+### Context objects {#script-response-body-vars}
 
 ### `$done` result {#script-response-body-done}
 

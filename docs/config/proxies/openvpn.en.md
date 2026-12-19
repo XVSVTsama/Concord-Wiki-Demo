@@ -73,9 +73,13 @@ Required. OpenVPN server port.
 
 Transport protocol: `udp`, `udp4`, `tcp`, `tcp-client`, `tcp4`, or `tcp4-client`. Default: `udp`.
 
-## username / password
+## username
 
-Username and password required for the `auth-user-pass` authentication mode.
+Username required for the `auth-user-pass` authentication mode.
+
+## password
+
+Password required for the `auth-user-pass` authentication mode.
 
 !!! note
     `cert` and `key` must be set together or omitted together; when omitted, `username` must be set. `username`/`password` can also be set together with a certificate.

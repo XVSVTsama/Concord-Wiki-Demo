@@ -2,7 +2,7 @@
 description: "API среды выполнения MITM в Concord: $script, $environment, $argument, console, $persistentStore, $notification.post, $httpClient и служебные объекты."
 ---
 
-# $script / $environment / $argument / console / $persistentStore / $notification.post / $httpClient / $utils.ungzip / URL / TextEncoder / btoa / atob
+# Глобальные объекты
 
 ## $script {#runtime-script}
 

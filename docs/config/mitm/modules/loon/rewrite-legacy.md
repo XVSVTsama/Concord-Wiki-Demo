@@ -18,10 +18,15 @@
 ^https://api\.example\.com/config mock-response-body data='hello world'
 ```
 
-## - / _ {#separator}
+## - {#separator}
 
 ```text
 ^https://api\.example\.com/ - reject
+```
+
+## _ {#separator-underscore}
+
+```text
 ^https://api\.example\.com/ _ REJECT
 ```
 

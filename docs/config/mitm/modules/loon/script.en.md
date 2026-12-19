@@ -139,10 +139,15 @@ response if ${url} ~= /api/ then script("clean.js") with requires_body=true, bin
 
 Legacy script lines are as in the Loon legacy lines of [Scripts](../../script.md).
 
-### argument=[{host},{enabled}] / argument={host,enabled}
+### argument=[{host},{enabled}] {#legacy-argument-array}
 
 ```text
 argument=[{host},{enabled}]
+```
+
+### argument={host,enabled} {#legacy-argument-object}
+
+```text
 argument={host,enabled}
 ```
 

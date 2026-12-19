@@ -82,7 +82,11 @@ listeners:
 
 `method` — одно из `aes-128-gcm`, `aes-256-gcm`, `aes-128-ccm`, `aes-256-ccm`, `chacha20-ietf-poly1305`, `xchacha20-ietf-poly1305` и т. д.; также принимаются имена вида `AEAD_AES_128_GCM`. Пустое значение означает `aes-128-gcm`.
 
-### ws-path / grpc-service-name
+### ws-path
+
+Поля транспорта; см. [общие поля](./index.md#carriers).
+
+### grpc-service-name
 
 Поля транспорта; см. [общие поля](./index.md#carriers).
 

@@ -61,14 +61,23 @@ ech-key: | # ECH 密钥，PEM 文本或主目录内的路径
   -----END ECH KEYS-----
 ```
 
-### certificate / private-key
+### certificate
 
-`certificate` 与 `private-key` 同时填写才启用 TLS；只填一项时 TCP 类 Listener 按无 TLS 服务（`client-auth-type` 或 `ech-key` 非空时该入站被跳过），Hysteria2、TUIC 不生成自签证书、该入站无法启动。
-路径须在主目录内，文件变化时自动重载。
+证书 PEM 文本，或主目录内的证书路径。路径须在主目录内，文件变化时自动重载。
+与 `private-key` 同时填写才启用 TLS；只填一项时 TCP 类 Listener 按无 TLS 服务（`client-auth-type` 或 `ech-key` 非空时该入站被跳过），Hysteria2、TUIC 不生成自签证书、该入站无法启动。
 
-### client-auth-type / client-auth-cert
+### private-key
 
-`client-auth-type` 与 `client-auth-cert` 为 mTLS 配置。
+私钥 PEM 文本，或主目录内的私钥路径。路径须在主目录内，文件变化时自动重载。
+与 `certificate` 同时填写才启用 TLS；其余行为同 `certificate`。
+
+### client-auth-type
+
+mTLS 客户端证书校验方式。可选值 `""` / `request` / `require-any` / `verify-if-given` / `require-and-verify`。
+
+### client-auth-cert
+
+客户端 CA 证书 PEM 文本，或主目录内的路径。
 `client-auth-cert` 不为空且 `client-auth-type` 为空、`none` 或无法识别时，按 `require-and-verify` 处理（要求并验证客户端证书）。
 
 ### ech-key
@@ -76,7 +85,7 @@ ech-key: | # ECH 密钥，PEM 文本或主目录内的路径
 `ech-key` 适用于 VMess、VLESS、Trojan、AnyTLS、Hysteria2 Realm。
 启用时须同时填写 `certificate` 和 `private-key`，证书需覆盖 ECH 配置中的 `public_name`。密钥使用 X25519 HPKE KEM。
 
-### Hysteria2 / TUIC
+### 自签证书
 
 Hysteria2 和 TUIC 始终使用 TLS；`certificate` 与 `private-key` 均未填写时自动生成自签证书，跨重载保留。
 

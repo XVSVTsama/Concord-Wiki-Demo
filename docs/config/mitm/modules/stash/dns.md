@@ -12,7 +12,7 @@ dns:
 
 未声明的键不覆盖现有配置。
 
-## `1.1.1.1` / `system` / `tls://dns.example.com` {#server-forms}
+## 服务器地址 {#server-forms}
 
 服务器地址支持系统 DNS、UDP、TCP、TLS、HTTPS、HTTP/3、QUIC、DHCP 与本地响应码：
 
@@ -37,7 +37,7 @@ dns:
 
 `system` 使用系统 DNS；DoH3 使用 HTTPS 地址并在末尾加 `#h3=true`（YAML 中请加引号）。`rcode://<code>` 直接返回 DNS 响应码，可用于 `nameserver-policy` 拦截域名。
 
-## `#!append` / `#!replace` {#list-order}
+## 列表顺序 {#list-order}
 
 三个列表键（`nameserver`、`default-nameserver`、`fake-ip-filter`）与配置对应列表的前后顺序由键行尾注释标记决定，列表内顺序即写出的顺序：
 

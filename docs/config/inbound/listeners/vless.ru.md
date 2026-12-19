@@ -111,7 +111,11 @@ listeners:
 `mode` — одно из `auto`/`stream-one`/`stream-up`/`packet-up`; поддерживаются HTTP/1.1 и HTTP/2.
 Остальные поля — параметры заполнения и размещения сессии; значения см. в комментариях примера.
 
-### ws-path / grpc-service-name
+### ws-path
+
+Поля транспорта; см. [общие поля](./index.md#carriers).
+
+### grpc-service-name
 
 Поля транспорта; см. [общие поля](./index.md#carriers).
 

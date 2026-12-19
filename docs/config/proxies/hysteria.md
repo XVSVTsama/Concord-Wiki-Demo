@@ -38,9 +38,13 @@ proxies:
 
 [TLS 字段](./tls.md)
 
-## port / ports
+## port
 
-`port` 为整数端口，`ports` 为端口跳跃范围字符串，如 `1000,2000-3000,4000`。两者至少填写一项。
+整数端口。与 `ports` 至少填写一项。
+
+## ports
+
+端口跳跃范围字符串，如 `1000,2000-3000,4000`。与 `port` 至少填写一项。
 
 填写 `ports` 后按间隔在范围内跳跃端口。`protocol: wechat-video` 时 `ports` 忽略，只填 `ports` 而无 `port` 时无可用端口。
 
@@ -68,19 +72,29 @@ base64 编码的认证令牌；填写后优先于 `auth-str`。
 
 与 `protocol` 同义，填写时优先于 `protocol`。
 
-## up / down
+## up
 
-必须，上传/下载带宽，如 `"30 Mbps"`。不写单位时为 Mbps。
+上传带宽，必须，如 `"30 Mbps"`。不写单位时为 Mbps。即使填写 `up-speed`，`up` 仍须填写。
 
-即使填写 `up-speed`/`down-speed`，对应方向的 `up`/`down` 仍须填写。
+## down
 
-## up-speed / down-speed
+下载带宽，必须，如 `"30 Mbps"`。不写单位时为 Mbps。即使填写 `down-speed`，`down` 仍须填写。
 
-填写非零值后覆盖 `up`/`down` 对应方向的带宽，单位为 Mbps。不填或为 `0` 时使用 `up`/`down`。
+## up-speed
 
-## recv-window-conn / recv-window
+非零值覆盖 `up` 的上传带宽，单位为 Mbps。不填或为 `0` 时使用 `up`。
 
-`recv-window-conn` 为单条流的接收窗口，`recv-window` 为连接级接收窗口，单位为字节。组合语义：`recv-window` 为 `0` 或不填时两者都用默认值（单流 `15728640`、连接 `67108864`），单填 `recv-window-conn` 无效；只填 `recv-window` 时单流窗口为 `6291456`；两者都填时各按填写值。
+## down-speed
+
+非零值覆盖 `down` 的下载带宽，单位为 Mbps。不填或为 `0` 时使用 `down`。
+
+## recv-window-conn
+
+单条流的接收窗口，单位为字节。`recv-window` 为 `0` 或不填时两者都用默认值（单流 `15728640`、连接 `67108864`），单填本项无效；两者都填时各按填写值。
+
+## recv-window
+
+连接级接收窗口，单位为字节。为 `0` 或不填时两者都用默认值（单流 `15728640`、连接 `67108864`）；只填本项时单流窗口为 `6291456`；两者都填时各按填写值。
 
 ## disable-mtu-discovery
 

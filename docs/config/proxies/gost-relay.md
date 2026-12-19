@@ -29,9 +29,13 @@ proxies:
 
 启用 `mux` 时，服务端需设置 `mux.version: 1`。
 
-## username / password
+## username
 
-relay 认证的用户名与密码。
+relay 认证的用户名。
+
+## password
+
+relay 认证的密码。
 
 ## forward
 

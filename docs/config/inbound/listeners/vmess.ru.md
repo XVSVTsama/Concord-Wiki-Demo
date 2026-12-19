@@ -71,6 +71,10 @@ listeners:
 
 Серверная сторона проверяет запросы способом AEAD.
 
-### ws-path / grpc-service-name
+### ws-path
+
+Поля транспорта; см. [общие поля](./index.md#carriers).
+
+### grpc-service-name
 
 Поля транспорта; см. [общие поля](./index.md#carriers).

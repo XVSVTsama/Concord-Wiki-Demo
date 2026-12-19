@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X 重写：script-request-header、script-request-body、script-response-header、script-response-body、script-echo-response 与 script-analyze-echo-response 类型。"
 ---
 
-# `script-request-header` / `script-request-body` / `script-response-header` / `script-response-body` / `script-echo-response` / `script-analyze-echo-response`
+# 脚本类型
 
 ## 脚本路径 {#rewrite-script-path}
 
@@ -20,9 +20,13 @@ description: "Concord MITM Quantumult X 重写：script-request-header、script-
 
 同一阶段内 `pattern` 与头部条件都命中的第一条运行，其余不运行。
 
-## `body` 与 `bodyBytes` {#rewrite-script-body}
+## body {#rewrite-script-body}
 
-脚本中 `body` 是字符串，非 UTF-8 时为字节，另有 `bodyBytes`。
+脚本中 `body` 是字符串，非 UTF-8 时为字节。
+
+## bodyBytes {#rewrite-script-bodybytes}
+
+脚本中的 `bodyBytes` 是 `ArrayBuffer`。
 
 ## 运行超时 {#rewrite-script-timeout}
 
@@ -72,7 +76,7 @@ description: "Concord MITM Quantumult X 重写：script-request-header、script-
 
 响应返回后、响应头到达时运行，`$response.body` 不出现。
 
-### `$request` 与 `$response` {#script-response-header-vars}
+### 上下文对象 {#script-response-header-vars}
 
 脚本中同时有 `$request` 与 `$response`，`$request` 是原请求，无正文。
 
@@ -92,7 +96,7 @@ description: "Concord MITM Quantumult X 重写：script-request-header、script-
 
 响应返回后、交给客户端前运行，完整响应体在 `$response.body`，正文为空时该属性不出现；`$request` 同 `script-response-header`。
 
-### `$request` 与 `$response` {#script-response-body-vars}
+### 上下文对象 {#script-response-body-vars}
 
 ### `$done` 结果 {#script-response-body-done}
 

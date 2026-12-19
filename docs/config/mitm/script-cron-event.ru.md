@@ -2,7 +2,7 @@
 description: "Параметры скриптов MITM в Concord: cronexp, event-name и tag."
 ---
 
-# cronexp / event-name / tag
+# Расписание и идентификаторы
 
 ## cronexp {#cronexp}
 

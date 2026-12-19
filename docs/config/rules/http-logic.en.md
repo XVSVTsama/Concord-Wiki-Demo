@@ -28,7 +28,7 @@ Scripts run only while `mitm` is enabled. With no corresponding declaration, the
 
 The additional parameter `requires-resolve` means the hostname is resolved first and all addresses are passed to the script as `dnsResult`, as in `SCRIPT,ad-check,REJECT,requires-resolve`.
 
-### AND & OR & NOT
+### Logic rules
 
 `LOGIC_TYPE,((payload1),(payload2)),Proxy`
 

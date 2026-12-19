@@ -38,9 +38,13 @@ proxies:
 
 [TLS fields](./tls.md)
 
-## port / ports
+## port
 
-`port` is an integer port; `ports` is a port hopping range string, e.g. `1000,2000-3000,4000`. At least one of the two must be set.
+An integer port. At least one of `port` and `ports` must be set.
+
+## ports
+
+A port hopping range string, e.g. `1000,2000-3000,4000`. At least one of `port` and `ports` must be set.
 
 When `ports` is set, the port hops within the range at the given interval. With `protocol: wechat-video`, `ports` is ignored, and setting only `ports` without `port` leaves no usable port.
 
@@ -68,19 +72,29 @@ Obfuscation key. With `protocol: udp` it enables XPlus obfuscation; with `wechat
 
 Synonymous with `protocol`; when set, it takes precedence over `protocol`.
 
-## up / down
+## up
 
-Required. Upload/download bandwidth, e.g. `"30 Mbps"`. Without a unit, the value is in Mbps.
+Required upload bandwidth, e.g. `"30 Mbps"`. Without a unit, the value is in Mbps. Even when `up-speed` is set, `up` must still be set.
 
-Even when `up-speed`/`down-speed` are set, `up`/`down` for the corresponding direction must still be set.
+## down
 
-## up-speed / down-speed
+Required download bandwidth, e.g. `"30 Mbps"`. Without a unit, the value is in Mbps. Even when `down-speed` is set, `down` must still be set.
 
-A non-zero value overrides the bandwidth of the corresponding `up`/`down` direction, in Mbps. If unset or `0`, `up`/`down` are used.
+## up-speed
 
-## recv-window-conn / recv-window
+A non-zero value overrides the upload bandwidth of `up`, in Mbps. If unset or `0`, `up` is used.
 
-`recv-window-conn` is the per-stream receive window and `recv-window` the connection-level receive window, in bytes. Combined semantics: when `recv-window` is `0` or unset, both use the defaults (stream `15728640`, connection `67108864`) and setting `recv-window-conn` alone has no effect; when only `recv-window` is set, the stream window is `6291456`; when both are set, each uses its given value.
+## down-speed
+
+A non-zero value overrides the download bandwidth of `down`, in Mbps. If unset or `0`, `down` is used.
+
+## recv-window-conn
+
+The per-stream receive window, in bytes. When `recv-window` is `0` or unset, both use the defaults (stream `15728640`, connection `67108864`), and setting only this field has no effect; when both are set, each uses its given value.
+
+## recv-window
+
+The connection-level receive window, in bytes. When it is `0` or unset, both use the defaults (stream `15728640`, connection `67108864`); when only this field is set, the stream window is `6291456`; when both are set, each uses its given value.
 
 ## disable-mtu-discovery
 

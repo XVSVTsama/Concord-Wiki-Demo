@@ -2,7 +2,7 @@
 description: "Concord MITM runtime API: the $request and $response objects."
 ---
 
-# $request and $response {#request-response}
+# Request and response objects {#request-response}
 
 ### $request {#request-object}
 

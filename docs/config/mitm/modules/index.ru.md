@@ -177,6 +177,6 @@ mitm:
 `module-language` пишется под `mitm` и действует на все модули. Строка, по умолчанию пусто. Переменная `LANGUAGE` выражений требования принимает это значение; см. [Выражения требования](requirement.md#requirement).
 
 - [`.sgmodule` / `[Rewrite]` / `[rewrite_local]` / `.stoverride`](recognition.md)
-- [`#!name` / `#!desc` / `#!author` / `#!icon` / `#!homepage` / `#!category` / `#!arguments-desc` / `#!system` / `#!tag`](meta.md)
+- [Комментарии и ключи #!](meta.md)
 - [`#!requirement`](requirement.md)
 - [`modules`](merge-order.md)

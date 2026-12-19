@@ -2,7 +2,7 @@
 description: "Перезапись Quantumult X в MITM Concord: типы request-body, response-body, jsonjq-request-body и jsonjq-response-body."
 ---
 
-# `request-body` / `response-body` / `jsonjq-request-body` / `jsonjq-response-body`
+# Перезапись тела
 
 ## `request-body` {#request-body}
 

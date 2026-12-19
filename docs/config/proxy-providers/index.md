@@ -176,9 +176,13 @@ proxy-providers:
 
 含义见 [udp-over-tcp](../proxies/ss.md#udp-over-tcp)（Shadowsocks）。
 
-### override.up/down
+### override.up
 
-含义见 [up / down](../proxies/hysteria2.md#updown)（Hysteria / Hysteria2）。
+含义见 [up](../proxies/hysteria2.md#up)（Hysteria / Hysteria2）。
+
+### override.down
+
+含义见 [down](../proxies/hysteria2.md#down)（Hysteria / Hysteria2）。
 
 ### override.skip-cert-verify
 

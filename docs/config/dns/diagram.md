@@ -114,11 +114,15 @@ SVCB/HTTPS 查询返回空应答，不转发上游。
 
 被 `fake-ip-filter` 过滤的域名真实查询；SVCB/HTTPS 应答剥除全部 IP hints。
 
-### redir-host / normal
+### redir-host
 
-`redir-host` 与 fake-ip 模式的真实查询记录 IP 与域名映射，`normal` 不记录。
+`redir-host` 模式与 fake-ip 模式的真实查询记录 IP 与域名映射。
 
 映射只记录全局单播 IP；`hosts` 应答的 IP 不限于全局单播。
+
+### normal
+
+`normal` 不记录 IP 与域名映射。
 
 ### ipv6
 

@@ -32,7 +32,7 @@ rules:
 
 无段头行的文件，顶层含有 `http`、`script-providers`、`cron`、`rules`、`tiles`、`dns`、`hosts` 之一时，生效为 Stash 覆写；`tiles` 仅供应用界面使用，模块忽略。
 
-## `arguments` / `http` / `cron` / `rule-providers` / `script-providers` / `dns` / `hosts` / `rules` / `tiles` {#top-level}
+## 顶层键 {#top-level}
 
 ```yaml
 arguments:

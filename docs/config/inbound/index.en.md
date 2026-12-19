@@ -85,11 +85,13 @@ The top-level `tunnels` is port forwarding; see [Tunnel](../tunnels.md).
 
 `ss-config`, `vmess-config` and `tuic-server` quickly create the corresponding inbounds; incoming traffic is handled by the configured `mode`, as with other inbounds.
 
-### ss-config / vmess-config
+### ss-config
 
-`ss-config` and `vmess-config` use the format `scheme://user:key@listen-address:port`. Multiple listen addresses can be given, separated by commas.
+`ss-config` uses the format `scheme://user:key@listen-address:port`. Multiple listen addresses can be given, separated by commas. The user is the cipher and the key is the password.
 
-For `ss-config`, the user is the cipher and the key is the password. For `vmess-config`, the user is the username and the key is the UUID.
+### vmess-config
+
+`vmess-config` uses the format `scheme://user:key@listen-address:port`. Multiple listen addresses can be given, separated by commas. The user is the username and the key is the UUID.
 
 ```{.yaml linenums="1"}
 ss-config: ss://2022-blake3-aes-256-gcm:vlmpIPSyHH6f4S8WVPdRIHIlzmB+GIRfoH3aNJ/t9Gg=@:23456

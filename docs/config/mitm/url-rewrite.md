@@ -25,11 +25,11 @@ description: "Concord MITM 重写行 url-rewrite：URL 替换、重定向与拒�
 
 替换 URL 只替换命中的那一段，未命中的前后部分保留。替换可引用捕获组。
 
-## `header` / `302` / `307` {#url-rewrite-with-replacement}
+## 带替换 URL 的动作 {#url-rewrite-with-replacement}
 
 `header`、`302`、`307`。替换 URL 必填且不为 `_`。
 
-## `reject` / `reject-200` / `reject-img` / `reject-tinygif` / `reject-dict` / `reject-array` {#url-rewrite-reject-actions}
+## 不带替换 URL 的动作 {#url-rewrite-reject-actions}
 
 以上动作不带替换 URL。
 

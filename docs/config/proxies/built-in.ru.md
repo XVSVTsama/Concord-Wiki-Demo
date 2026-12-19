@@ -20,7 +20,11 @@
 
 Отклонение; поведение то же, что у `REJECT`.
 
-## REJECT-TINYGIF / REJECT-IMG {#reject-tinygif-reject-img}
+## REJECT-TINYGIF {#reject-tinygif-reject-img}
+
+Отклонение; HTTP-запросы MITM возвращают крошечное изображение GIF.
+
+## REJECT-IMG
 
 Отклонение; HTTP-запросы MITM возвращают крошечное изображение GIF.
 
@@ -32,7 +36,11 @@
 
 Отклонение; HTTP-запросы MITM возвращают пустой массив JSON `[]`.
 
-## REJECT-200 / REJECT-VIDEO {#reject-200-reject-video}
+## REJECT-200 {#reject-200-reject-video}
+
+Отклонение; HTTP-запросы MITM возвращают пустой ответ с кодом состояния 200.
+
+## REJECT-VIDEO
 
 Отклонение; HTTP-запросы MITM возвращают пустой ответ с кодом состояния 200.
 

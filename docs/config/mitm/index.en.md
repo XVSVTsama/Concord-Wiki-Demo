@@ -48,8 +48,8 @@ Later steps see what earlier steps already changed. For each kind of line, see [
 
 The switch that turns MITM on. A boolean, `true/false`, default `false`.
 
-- [hostname / hostname-disabled / skip-server-cert-verify / skip-server-cert-verify-hostname / client-source-address / auto-quic-block / h2](hostname.md)
-- [modules / module-policy / decrypt-tls / ca-fingerprint / module-language](module-keys.md)
+- [hostname](hostname.md)
+- [modules](module-keys.md)
 - [limits](limits.md)
 
 ## url-rewrite {#url-rewrite}

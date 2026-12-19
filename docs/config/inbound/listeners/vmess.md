@@ -71,6 +71,10 @@ TLS 字段见[通用字段](./index.md#tls)。
 
 服务端按 AEAD 方式验证请求。
 
-### ws-path / grpc-service-name
+### ws-path
+
+传输层字段，见[通用字段](./index.md#carriers)。
+
+### grpc-service-name
 
 传输层字段，见[通用字段](./index.md#carriers)。

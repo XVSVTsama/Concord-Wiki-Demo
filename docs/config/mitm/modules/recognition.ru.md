@@ -2,7 +2,7 @@
 description: "Модули MITM в Concord: распознавание форматов Surge, Loon, Quantumult X и Stash."
 ---
 
-# `.sgmodule` / `[Rewrite]` / `[rewrite_local]` / `.stoverride` {#recognition}
+# Распознавание формата {#recognition}
 
 ### Stash {#recognition-stash}
 

@@ -115,10 +115,15 @@ response if ${url} ~= /api/ then response.header.set("X-Env", "prod") | response
 
 Выполняются в порядке записи; действия `request.…` действуют в строках `request`, а `response.…` — в строках `response`.
 
-## request.… / response.…
+## request.…
 
 ```text
 request if ${url} ~= /api/ then request.header.set("X-Env", "prod")
+```
+
+## response.…
+
+```text
 response if ${url} ~= /api/ then response.header.set("X-Env", "prod")
 ```
 
@@ -202,16 +207,34 @@ request if ${url} ~= /ads/ then reject_video(200)
 
 Отвечает пустым телом `video/mp4` этим кодом состояния, код состояния — от 200 до 599, а объекты условия не включают ответ.
 
-## request.header.add / response.header.add {#header-add}
+## request.header.add {#header-add}
 
 ```text
 request if ${url} ~= /api/ then request.header.add("X-Env", "prod")
 request if ${url} ~= /api/ then request.header.add(["X-A", "X-B"], ["1", "2"])
 ```
 
-Добавляет заголовок к заголовкам запроса или ответа, а при уже существующем заголовке с тем же именем новое значение сосуществует со старым.
+Добавляет заголовок к заголовкам запроса, а при уже существующем заголовке с тем же именем новое значение сосуществует со старым.
 
-## request.header.set / response.header.set {#header-set}
+## response.header.add {#response-header-add}
+
+```text
+response if ${url} ~= /api/ then response.header.add("X-Env", "prod")
+response if ${url} ~= /api/ then response.header.add(["X-A", "X-B"], ["1", "2"])
+```
+
+Добавляет заголовок к заголовкам ответа, а при уже существующем заголовке с тем же именем новое значение сосуществует со старым.
+
+## request.header.set {#header-set}
+
+```text
+request if ${url} ~= /api/ then request.header.set("X-Env", "prod")
+request if ${url} ~= /api/ then request.header.set(["X-A", "X-B"], ["1", "2"])
+```
+
+Удаляет заголовки с тем же именем и затем добавляет, так что у этого заголовка остаётся одно заданное значение.
+
+## response.header.set {#response-header-set}
 
 ```text
 response if ${url} ~= /api/ then response.header.set("X-Env", "prod")
@@ -220,88 +243,171 @@ response if ${url} ~= /api/ then response.header.set(["X-A", "X-B"], ["1", "2"])
 
 Удаляет заголовки с тем же именем и затем добавляет, так что у этого заголовка остаётся одно заданное значение.
 
-## request.header.del / response.header.del {#header-del}
+## request.header.del {#header-del}
+
+```text
+request if ${url} ~= /api/ then request.header.del("Server")
+```
+
+Удаляет этот заголовок запроса.
+
+## response.header.del {#response-header-del}
 
 ```text
 response if ${url} ~= /api/ then response.header.del("Server")
 ```
 
-Удаляет этот заголовок запроса или ответа.
+Удаляет этот заголовок ответа.
 
-## request.header.replace / response.header.replace {#header-replace}
+## request.header.replace {#header-replace}
+
+```text
+request if ${url} ~= /api/ then request.header.replace("Server", /nginx/, "concord")
+request if ${url} ~= /api/ then request.header.replace(["Server", "X-Env"], [/nginx/, /prod/], ["concord", "dev"])
+```
+
+Применяет замену по регулярному выражению к значению заголовка запроса, а `$1` и подобные в строке замены — группы захвата этого регулярного выражения.
+
+## response.header.replace {#response-header-replace}
 
 ```text
 response if ${url} ~= /api/ then response.header.replace("Server", /nginx/, "concord")
 response if ${url} ~= /api/ then response.header.replace(["Server", "X-Env"], [/nginx/, /prod/], ["concord", "dev"])
 ```
 
-Применяет замену по регулярному выражению к значению заголовка запроса или ответа, а `$1` и подобные в строке замены — группы захвата этого регулярного выражения.
+Применяет замену по регулярному выражению к значению заголовка ответа, а `$1` и подобные в строке замены — группы захвата этого регулярного выражения.
 
-## request.body.replace / response.body.replace {#body-replace}
+## request.body.replace {#body-replace}
+
+```text
+request if ${url} ~= /api/ then request.body.replace(/"ad":true/, "\"ad\":false")
+request if ${url} ~= /api/ then request.body.replace([/"ad":true/, /"banner":true/], ["\"ad\":false", "\"banner\":false"])
+```
+
+Применяет замену по регулярному выражению к телу запроса, а `$1` и подобные в строке замены — группы захвата этого регулярного выражения; несколько пар действуют на одно и то же тело по очереди.
+
+## response.body.replace {#response-body-replace}
 
 ```text
 response if ${url} ~= /api/ then response.body.replace(/"ad":true/, "\"ad\":false")
 response if ${url} ~= /api/ then response.body.replace([/"ad":true/, /"banner":true/], ["\"ad\":false", "\"banner\":false"])
 ```
 
-Применяет замену по регулярному выражению к телу запроса или ответа, а `$1` и подобные в строке замены — группы захвата этого регулярного выражения; несколько пар действуют на одно и то же тело по очереди.
+Применяет замену по регулярному выражению к телу ответа, а `$1` и подобные в строке замены — группы захвата этого регулярного выражения; несколько пар действуют на одно и то же тело по очереди.
 
-## request.json.add / response.json.add {#json-add}
+## request.json.add {#json-add}
+
+```text
+request if ${url} ~= /api/ then request.json.add("data.vip", true)
+request if ${url} ~= /api/ then request.json.add(["data.vip", "data.level"], [true, 3])
+```
+
+Записывает значение по пути ключа JSON запроса, записывает и при отсутствующем пути и перезаписывает существующее значение; форма массива действует на одно и то же тело по очереди.
+
+## response.json.add {#response-json-add}
 
 ```text
 response if ${url} ~= /api/ then response.json.add("data.vip", true)
 response if ${url} ~= /api/ then response.json.add(["data.vip", "data.level"], [true, 3])
 ```
 
-Записывает значение по пути ключа JSON запроса или ответа, записывает и при отсутствующем пути и перезаписывает существующее значение; форма массива действует на одно и то же тело по очереди.
+Записывает значение по пути ключа JSON ответа, записывает и при отсутствующем пути и перезаписывает существующее значение; форма массива действует на одно и то же тело по очереди.
 
-## request.json.replace / response.json.replace {#json-replace}
+## request.json.replace {#json-replace}
+
+```text
+request if ${url} ~= /api/ then request.json.replace("data.vip", true)
+request if ${url} ~= /api/ then request.json.replace(["data.vip", "data.level"], [true, 3])
+```
+
+Записывает значение по пути ключа JSON запроса; при отсутствующем пути или текущем значении `null` оно не записывается.
+
+## response.json.replace {#response-json-replace}
 
 ```text
 response if ${url} ~= /api/ then response.json.replace("data.vip", true)
 response if ${url} ~= /api/ then response.json.replace(["data.vip", "data.level"], [true, 3])
 ```
 
-Записывает значение по пути ключа JSON запроса или ответа; при отсутствующем пути или текущем значении `null` оно не записывается.
+Записывает значение по пути ключа JSON ответа; при отсутствующем пути или текущем значении `null` оно не записывается.
 
-## request.json.delete / response.json.delete {#json-delete}
+## request.json.delete {#json-delete}
+
+```text
+request if ${url} ~= /api/ then request.json.delete("data.ads")
+```
+
+Удаляет этот путь JSON запроса.
+
+## response.json.delete {#response-json-delete}
 
 ```text
 response if ${url} ~= /api/ then response.json.delete("data.ads")
 ```
 
-Удаляет этот путь JSON запроса или ответа.
+Удаляет этот путь JSON ответа.
 
-## request.json.jq / response.json.jq {#json-jq}
+## request.json.jq {#json-jq}
+
+```text
+request if ${url} ~= /api/ then request.json.jq("del(.data.ads)")
+```
+
+Преобразует тело JSON запроса выражением jq, где `${имя-аргумента}` — текст значения аргумента.
+
+## response.json.jq {#response-json-jq}
 
 ```text
 response if ${url} ~= /api/ then response.json.jq("del(.data.ads)")
 ```
 
-Преобразует тело JSON запроса или ответа выражением jq, где `${имя-аргумента}` — текст значения аргумента.
+Преобразует тело JSON ответа выражением jq, где `${имя-аргумента}` — текст значения аргумента.
 
-## request.json.jq_file / response.json.jq_file {#json-jq-file}
+## request.json.jq_file {#json-jq-file}
+
+```text
+request if ${url} ~= /api/ then request.json.jq_file("clean.jq")
+```
+
+Выражение — содержимое этого файла, действует на тело JSON запроса.
+
+## response.json.jq_file {#response-json-jq-file}
 
 ```text
 response if ${url} ~= /api/ then response.json.jq_file("clean.jq")
 ```
 
-Выражение — содержимое этого файла, действует на тело JSON запроса или ответа.
+Выражение — содержимое этого файла, действует на тело JSON ответа.
 
-## request.body.mock / response.body.mock {#body-mock}
+## request.body.mock {#body-mock}
 
 ```text
 request if ${url} ~= /api\/submit/ then request.body.mock("json", "{\"ok\":true}")
+```
+
+`request.body.mock` отправляет данные выше вместо тела запроса.
+
+Тип содержимого принимает те же допустимые значения, что и устаревший `data-type`.
+
+Подмена запроса не несёт кода состояния.
+
+Последнее булево значение — флаг base64; при `true` данные закодированы в base64.
+
+Объекты условия не включают ответ.
+
+## response.body.mock {#response-body-mock}
+
+```text
 response if ${url} ~= /api\/config/ then response.body.mock("json", "{\"ads\":false}", 200)
 response if ${url} ~= /logo/ then response.body.mock("png", "iVBORw0KGgo=", 200, true)
 response if ${url} ~= /api\/config/ then response.header.set("X-Env", "prod") | response.body.mock("json", "{\"ads\":false}", 200)
 ```
 
-`request.body.mock` отправляет данные выше вместо тела запроса, а `response.body.mock` отвечает напрямую данными.
+`response.body.mock` отвечает напрямую данными.
 
 Тип содержимого принимает те же допустимые значения, что и устаревший `data-type`.
 
-Код состояния подмены ответа по умолчанию 200 и составляет от 200 до 599; подмена запроса не несёт кода состояния.
+Код состояния подмены ответа по умолчанию 200 и составляет от 200 до 599.
 
 Последнее булево значение — флаг base64; при `true` данные закодированы в base64.
 
@@ -309,7 +415,16 @@ response if ${url} ~= /api\/config/ then response.header.set("X-Env", "prod") | 
 
 Объекты условия не включают ответ.
 
-## request.body.mock_file / response.body.mock_file {#body-mock-file}
+## request.body.mock_file {#body-mock-file}
+
+```text
+request if ${url} ~= /api\/config/ then request.body.mock_file("json", "config.json")
+request if ${url} ~= /logo/ then request.body.mock_file("png", "logo.txt", 200, true)
+```
+
+Данные — содержимое этого файла; когда флаг base64 равен `true`, содержимое файла — данные, закодированные в base64.
+
+## response.body.mock_file {#response-body-mock-file}
 
 ```text
 response if ${url} ~= /api\/config/ then response.body.mock_file("json", "config.json")

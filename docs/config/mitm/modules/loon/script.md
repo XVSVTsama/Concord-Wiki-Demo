@@ -141,10 +141,15 @@ response if ${url} ~= /api/ then script("clean.js") with requires_body=true, bin
 
 旧式脚本行同[脚本](../../script.md)的 Loon 旧式行。
 
-### argument=[{host},{enabled}] / argument={host,enabled}
+### argument=[{host},{enabled}] {#legacy-argument-array}
 
 ```text
 argument=[{host},{enabled}]
+```
+
+### argument={host,enabled} {#legacy-argument-object}
+
+```text
 argument={host,enabled}
 ```
 

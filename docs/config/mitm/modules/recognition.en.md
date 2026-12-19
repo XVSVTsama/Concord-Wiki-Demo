@@ -2,7 +2,7 @@
 description: "Concord MITM modules: recognizing Surge, Loon, Quantumult X, and Stash formats."
 ---
 
-# `.sgmodule` / `[Rewrite]` / `[rewrite_local]` / `.stoverride` {#recognition}
+# Format Recognition {#recognition}
 
 ### Stash {#recognition-stash}
 

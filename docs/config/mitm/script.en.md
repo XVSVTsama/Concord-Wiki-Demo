@@ -72,8 +72,8 @@ clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean
 When the same parameter is written several times, the last one wins.
 
 - [type](script-type.md)
-- [script-path / timeout / argument / argument-json](script-argument.md)
-- [pattern / request-head / response-head](script-pattern.md)
-- [requires-body / binary-body-mode / full-header-mode / max-size](script-body.md)
-- [cronexp / event-name / tag](script-cron-event.md)
+- [Script parameters](script-argument.md)
+- [Match conditions](script-pattern.md)
+- [Runtime options](script-body.md)
+- [Scheduling and identifiers](script-cron-event.md)
 - [`http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true`](script-legacy.md)

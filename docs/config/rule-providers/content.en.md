@@ -90,7 +90,7 @@ An `ipcidr` entry is an IP network with a prefix length, IPv4 or IPv6, such as `
     10.0.0.1/32
     ```
 
-## When behavior and format are omitted
+## When omitted
 
 Both `behavior` and `format` can be omitted and inferred from the content:
 

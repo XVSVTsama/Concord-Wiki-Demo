@@ -47,9 +47,13 @@ proxies:
 
 TUIC v4 的用户标识。填写 `token` 即按 v4 连接。
 
-## uuid / password
+## uuid
 
-TUIC v5 的用户 ID 与密码。未填写 `token` 时两者必须同时填写，按 v5 连接。
+TUIC v5 的用户 ID。未填写 `token` 时与 `password` 必须同时填写，按 v5 连接。
+
+## password
+
+TUIC v5 的密码。未填写 `token` 时与 `uuid` 必须同时填写，按 v5 连接。
 
 ## ip
 
@@ -99,9 +103,13 @@ UDP 中继包的最大大小，`0` 或不填时使用默认值，单位为字节
 
 QUIC 数据报帧的最大大小，单位为字节。`0` 或不填时按 `max-udp-relay-packet-size` 推导。
 
-## recv-window-conn / recv-window
+## recv-window-conn
 
-单条流/连接级接收窗口，`0` 或不填时使用默认值，单位为字节。
+单条流接收窗口，单位为字节，`0` 或不填时使用默认值。
+
+## recv-window
+
+连接级接收窗口，单位为字节，`0` 或不填时使用默认值。
 
 ## disable-mtu-discovery
 

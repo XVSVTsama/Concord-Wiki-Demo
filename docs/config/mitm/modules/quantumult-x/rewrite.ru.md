@@ -35,10 +35,10 @@
 
 `header-rewrite` и `body-rewrite` выполняют все совпавшие строки в порядке списка; поздние строки видят то, что изменили ранние.
 
-- [`url` / `url-and-header`](rewrite-url.md)
-- [`reject` / `reject-200` / `reject-img` / `reject-dict` / `reject-array`](rewrite-reject.md)
-- [`302` / `307`](rewrite-redirect.md)
-- [`request-header` / `response-header`](rewrite-header.md)
-- [`request-body` / `response-body` / `jsonjq-request-body` / `jsonjq-response-body`](rewrite-body.md)
+- [Условия URL](rewrite-url.md)
+- [Действия reject](rewrite-reject.md)
+- [Перенаправления](rewrite-redirect.md)
+- [Перезапись заголовков](rewrite-header.md)
+- [Перезапись тела](rewrite-body.md)
 - [`echo-response`](rewrite-echo-response.md)
-- [`script-request-header` / `script-request-body` / `script-response-header` / `script-response-body` / `script-echo-response` / `script-analyze-echo-response`](rewrite-script.md)
+- [Типы скриптов](rewrite-script.md)

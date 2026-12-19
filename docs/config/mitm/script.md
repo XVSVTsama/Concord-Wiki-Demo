@@ -72,8 +72,8 @@ clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean
 同名参数写多次时，以最后一个为准。
 
 - [type](script-type.md)
-- [script-path / timeout / argument / argument-json](script-argument.md)
-- [pattern / request-head / response-head](script-pattern.md)
-- [requires-body / binary-body-mode / full-header-mode / max-size](script-body.md)
-- [cronexp / event-name / tag](script-cron-event.md)
+- [脚本参数](script-argument.md)
+- [匹配条件](script-pattern.md)
+- [运行选项](script-body.md)
+- [定时与标识](script-cron-event.md)
 - [`http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true`](script-legacy.md)

@@ -46,10 +46,13 @@ TUIC v5 用户配置，格式为 `UUID: 密码`，键须为合法 UUID。
 拥塞控制算法，可选值 `cubic`/`new_reno`/`bbr`，默认 `cubic`。
 `bbr_meta_v1`、`bbr_meta_v2` 同 `bbr`。
 
-### cwnd / bbr-profile
+### cwnd
 
-`cwnd` 为 BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。
-`bbr-profile` 可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。
+BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。
+
+### bbr-profile
+
+可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。
 
 ### max-idle-time
 

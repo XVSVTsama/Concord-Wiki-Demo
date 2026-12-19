@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X rewrite: the request-body, response-body, jsonjq-request-body, and jsonjq-response-body types."
 ---
 
-# `request-body` / `response-body` / `jsonjq-request-body` / `jsonjq-response-body`
+# Body rewrite
 
 ## `request-body` {#request-body}
 

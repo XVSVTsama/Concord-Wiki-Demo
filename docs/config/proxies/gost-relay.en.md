@@ -29,9 +29,13 @@ The server must have `nodelay: true` enabled so that CONNECT is answered before 
 
 When `mux` is enabled, the server must set `mux.version: 1`.
 
-## username / password
+## username
 
-Username and password for relay authentication.
+Username for relay authentication.
+
+## password
+
+Password for relay authentication.
 
 ## forward
 

@@ -94,21 +94,37 @@ rules:
 
 REJECT 变体按 `REJECT` 拒绝连接，链中保留各自名称；下述应答只在 MITM 逐请求路由时给出，普通连接直接 EOF。`REJECT-DROP` 不属于上述变体：普通 TCP 连接静默挂起 60 秒后才结束，MITM 逐请求路由时直接 Drop，链中同样保留其名称。
 
-#### REJECT / REJECT-NO-DROP
+#### REJECT
 
-MITM 逐请求路由时，`REJECT` 与 `REJECT-NO-DROP` 回答 404 空响应。
+MITM 逐请求路由时，`REJECT` 回答 404 空响应。
 
-#### REJECT-TINYGIF / REJECT-IMG
+#### REJECT-NO-DROP
 
-MITM 逐请求路由时，`REJECT-TINYGIF` / `REJECT-IMG` 回答一张 GIF。
+MITM 逐请求路由时，`REJECT-NO-DROP` 回答 404 空响应。
 
-#### REJECT-DICT / REJECT-ARRAY
+#### REJECT-TINYGIF
 
-MITM 逐请求路由时，`REJECT-DICT` 回答 `{}`，`REJECT-ARRAY` 回答 `[]`。
+MITM 逐请求路由时，`REJECT-TINYGIF` 回答一张 GIF。
 
-#### REJECT-200 / REJECT-VIDEO
+#### REJECT-IMG
 
-MITM 逐请求路由时，`REJECT-200` / `REJECT-VIDEO` 回答 200 空响应。
+MITM 逐请求路由时，`REJECT-IMG` 回答一张 GIF。
+
+#### REJECT-DICT
+
+MITM 逐请求路由时，`REJECT-DICT` 回答 `{}`。
+
+#### REJECT-ARRAY
+
+MITM 逐请求路由时，`REJECT-ARRAY` 回答 `[]`。
+
+#### REJECT-200
+
+MITM 逐请求路由时，`REJECT-200` 回答 200 空响应。
+
+#### REJECT-VIDEO
+
+MITM 逐请求路由时，`REJECT-VIDEO` 回答 200 空响应。
 
 #### REJECT-DROP
 

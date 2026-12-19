@@ -2,7 +2,7 @@
 description: "Перезапись Quantumult X в MITM Concord: типы reject, reject-200, reject-img, reject-dict и reject-array."
 ---
 
-# `reject` / `reject-200` / `reject-img` / `reject-dict` / `reject-array`
+# Действия reject
 
 ## `reject` {#reject}
 

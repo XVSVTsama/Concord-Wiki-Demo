@@ -30,17 +30,25 @@ proxies:
 
 [Общие поля](./index.md)
 
-## username / password
+## username
 
-Имя пользователя и пароль для аутентификации NaiveProxy.
+Имя пользователя для аутентификации NaiveProxy.
+
+## password
+
+Пароль для аутентификации NaiveProxy.
 
 ## quic
 
 Когда включено, используется HTTP/3 (QUIC), иначе — HTTP/2. По умолчанию отключено.
 
-## udp / udp-over-tcp
+## udp
 
-UDP поддерживается только при одновременной установке общего поля `udp: true` и `udp-over-tcp: true`; трафик передаётся через UDP-over-TCP.
+UDP поддерживается только при одновременной установке этого общего поля в `true` и `udp-over-tcp: true`.
+
+## udp-over-tcp
+
+UDP поддерживается только при одновременной установке этого поля в `true` и `udp: true`; трафик передаётся через UDP-over-TCP.
 
 ## udp-over-tcp-version
 

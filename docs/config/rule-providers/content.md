@@ -90,7 +90,7 @@
     10.0.0.1/32
     ```
 
-## 省略 behavior 与 format 时
+## 省略时
 
 `behavior` 与 `format` 都可以省略，由内容推断：
 

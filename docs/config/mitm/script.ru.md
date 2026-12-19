@@ -72,8 +72,8 @@ clean = type=http-response,pattern=^https://api\.example\.com/,script-path=clean
 Когда один параметр записан несколько раз, действует последний.
 
 - [type](script-type.md)
-- [script-path / timeout / argument / argument-json](script-argument.md)
-- [pattern / request-head / response-head](script-pattern.md)
-- [requires-body / binary-body-mode / full-header-mode / max-size](script-body.md)
-- [cronexp / event-name / tag](script-cron-event.md)
+- [Параметры скрипта](script-argument.md)
+- [Условия сопоставления](script-pattern.md)
+- [Параметры выполнения](script-body.md)
+- [Расписание и идентификаторы](script-cron-event.md)
 - [`http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true`](script-legacy.md)

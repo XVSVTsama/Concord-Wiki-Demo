@@ -2,7 +2,7 @@
 description: "Перезапись Quantumult X в MITM Concord: типы request-header и response-header."
 ---
 
-# `request-header` / `response-header`
+# Перезапись заголовков
 
 ## `request-header` {#request-header}
 

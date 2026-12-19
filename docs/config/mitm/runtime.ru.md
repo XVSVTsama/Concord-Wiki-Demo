@@ -14,7 +14,7 @@ description: "API времени выполнения скриптов MITM в C
 
 `return` можно писать на верхнем уровне скрипта.
 
-- [$request и $response](runtime-request-response.md)
+- [Объекты запроса и ответа](runtime-request-response.md)
 - [$done](runtime-done.md)
-- [$script / $environment / $argument / console / $persistentStore / $notification.post / $httpClient / $utils.ungzip / URL / TextEncoder / btoa / atob](runtime-globals.md)
+- [Глобальные объекты](runtime-globals.md)
 - [Объекты совместимости Quantumult X](runtime-quantumult-x.md)

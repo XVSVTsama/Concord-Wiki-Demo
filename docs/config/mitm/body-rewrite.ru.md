@@ -20,7 +20,7 @@ http-response-jq ^https://api\.example\.com/user .vip = true | .level = 9
 
 Сжатые тела участвуют в проверке совпадения и перезаписи как декодированный текст. Переписанное тело — текст UTF-8 без `Content-Encoding`.
 
-## `http-request` / `http-response` {#正则形式}
+## Форма регулярных выражений {#正则形式}
 
 ```text
 http-response ^https://api\.example\.com/ "vip":false "vip":true "level":0 "level":9
@@ -49,7 +49,7 @@ http-request ^https://api\.example\.com/login "password":"[^"]*" "password":""
 http-response ^https://api\.example\.com/ "vip": false "vip": true
 ```
 
-## `http-request-jq` / `http-response-jq` {#jq-形式}
+## Форма jq {#jq-形式}
 
 ```text
 http-request-jq ^https://api\.example\.com/track del(.device_id)

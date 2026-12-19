@@ -61,14 +61,23 @@ ech-key: | # ECH key, PEM text or a path inside the home directory
   -----END ECH KEYS-----
 ```
 
-### certificate / private-key
+### certificate
 
+The certificate as PEM text, or a certificate path inside the home directory. Paths must be inside the home directory; files are reloaded automatically when they change.
 TLS is enabled only when both `certificate` and `private-key` are set; with only one of them, a TCP Listener serves without TLS (the inbound is skipped when `client-auth-type` or `ech-key` is non-empty), while Hysteria2 and TUIC generate no self-signed certificate and the inbound cannot start.
-Paths must be inside the home directory; files are reloaded automatically when they change.
 
-### client-auth-type / client-auth-cert
+### private-key
 
-`client-auth-type` and `client-auth-cert` are the mTLS settings.
+The private key as PEM text, or a private-key path inside the home directory. Paths must be inside the home directory; files are reloaded automatically when they change.
+TLS is enabled only when both `certificate` and `private-key` are set; other behavior is the same as `certificate`.
+
+### client-auth-type
+
+The mTLS client certificate verification mode. Possible values: `""` / `request` / `require-any` / `verify-if-given` / `require-and-verify`.
+
+### client-auth-cert
+
+The client CA certificate as PEM text, or a path inside the home directory.
 When `client-auth-cert` is non-empty and `client-auth-type` is empty, `none` or unrecognized, it is treated as `require-and-verify` (require and verify the client certificate).
 
 ### ech-key
@@ -76,7 +85,7 @@ When `client-auth-cert` is non-empty and `client-auth-type` is empty, `none` or 
 `ech-key` applies to VMess, VLESS, Trojan, AnyTLS and Hysteria2 Realm.
 Enabling it requires both `certificate` and `private-key`, and the certificate must cover the `public_name` in the ECH configuration. The key uses the X25519 HPKE KEM.
 
-### Hysteria2 / TUIC
+### Self-signed certificates
 
 Hysteria2 and TUIC always use TLS; when both `certificate` and `private-key` are omitted, a self-signed certificate is generated automatically and kept across reloads.
 

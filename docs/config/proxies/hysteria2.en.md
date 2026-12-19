@@ -64,9 +64,13 @@ You can set `"15-30"` to pick the switching interval randomly within the range e
 
 Authentication password.
 
-## up/down
+## up
 
-`down` is advertised to the server as the desired receive rate; `up` caps the local Brutal upload rate. Brutal is enabled when the server does not reply `auto` and `up` is non-zero, at the smaller of the server's reply rate and `up` (or `up` when the reply is `0` or absent); a server reply of `auto`, or `up` of `0`, leaves BBR in use. Without a unit, the value is in Mbps.
+Caps the local Brutal upload rate. Brutal is enabled when the server does not reply `auto` and `up` is non-zero, at the smaller of the server's reply rate and `up` (or `up` when the reply is `0` or absent); a server reply of `auto`, or `up` of `0`, leaves BBR in use. Without a unit, the value is in Mbps.
+
+## down
+
+Advertised to the server as the desired receive rate. Without a unit, the value is in Mbps.
 
 ## obfs
 
@@ -86,7 +90,7 @@ Maximum on-wire packet size, in bytes. For `obfs-max-packet-size`, set only for 
 
 ## bbr-profile
 
-BBR aggressiveness: `standard`, `conservative`, or `aggressive`. Default: `standard`. See `up`/`down` for when Brutal is enabled.
+BBR aggressiveness: `standard`, `conservative`, or `aggressive`. Default: `standard`. See `up` and `down` above for when Brutal is enabled.
 
 ## cwnd
 
@@ -128,13 +132,21 @@ TLS settings for `server-url`: `sni`, `skip-cert-verify`, `name-cert-verify`, `f
 
 Ignored; the ALPN is fixed to `http/1.1`.
 
-## initial-stream-receive-window / max-stream-receive-window
+## initial-stream-receive-window
 
-Initial and maximum values of the per-stream receive window, in bytes. For `initial-stream-receive-window / max-stream-receive-window`, the actual window is the larger of the two; `0` or unset uses the default.
+Initial value of the per-stream receive window, in bytes. The actual window is the larger of this field and `max-stream-receive-window`; `0` or unset uses the default.
 
-## initial-connection-receive-window / max-connection-receive-window
+## max-stream-receive-window
 
-Initial and maximum values of the connection-level receive window, in bytes. For `initial-connection-receive-window / max-connection-receive-window`, the actual window is the larger of the two; `0` or unset uses the default.
+Maximum value of the per-stream receive window, in bytes. The actual window is the larger of `initial-stream-receive-window` and this field; `0` or unset uses the default.
+
+## initial-connection-receive-window
+
+Initial value of the connection-level receive window, in bytes. The actual window is the larger of this field and `max-connection-receive-window`; `0` or unset uses the default.
+
+## max-connection-receive-window
+
+Maximum value of the connection-level receive window, in bytes. The actual window is the larger of `initial-connection-receive-window` and this field; `0` or unset uses the default.
 
 ## handshake-timeout
 

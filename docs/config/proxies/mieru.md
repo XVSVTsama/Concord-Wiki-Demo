@@ -17,9 +17,13 @@ proxies:
 
 [通用字段](./index.md)
 
-## username / password
+## username
 
-必须，认证用户名与密码。
+必须，认证用户名。
+
+## password
+
+必须，认证密码。
 
 ## port-range
 

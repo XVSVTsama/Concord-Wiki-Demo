@@ -20,7 +20,11 @@
 
 拒绝，行为与 `REJECT` 相同。
 
-## REJECT-TINYGIF / REJECT-IMG {#reject-tinygif-reject-img}
+## REJECT-TINYGIF {#reject-tinygif-reject-img}
+
+拒绝，MITM 的 HTTP 请求返回一张极小的 GIF 图片。
+
+## REJECT-IMG
 
 拒绝，MITM 的 HTTP 请求返回一张极小的 GIF 图片。
 
@@ -32,7 +36,11 @@
 
 拒绝，MITM 的 HTTP 请求返回空 JSON 数组 `[]`。
 
-## REJECT-200 / REJECT-VIDEO {#reject-200-reject-video}
+## REJECT-200 {#reject-200-reject-video}
+
+拒绝，MITM 的 HTTP 请求返回状态码 200 的空响应。
+
+## REJECT-VIDEO
 
 拒绝，MITM 的 HTTP 请求返回状态码 200 的空响应。
 

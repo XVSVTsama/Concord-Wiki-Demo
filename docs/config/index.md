@@ -79,33 +79,117 @@ rules:
 
 ## 顶层结构
 
-### `mixed-port`、`port`、`socks-port`、`redir-port`、`tproxy-port`
+### `mixed-port`
 
-代理入站端口，`0` 表示关闭。[入站](inbound/index.md)
+HTTP 与 SOCKS 混合代理入站端口，`0` 表示关闭。[入站](inbound/index.md)
 
-### `allow-lan`、`bind-address`、`lan-allowed-ips`、`lan-disallowed-ips`、`authentication`、`skip-auth-prefixes`
+### `port`
 
-局域网访问与入站认证。[全局配置](general.md)
+HTTP 代理入站端口，`0` 表示关闭。[入站](inbound/index.md)
 
-### `mode`、`log-level`、`ipv6`、`find-process-mode`
+### `socks-port`
 
-运行模式、日志与进程匹配。[全局配置](general.md)
+SOCKS 代理入站端口，`0` 表示关闭。[入站](inbound/index.md)
 
-### `unified-delay`、`tcp-concurrent`、`keep-alive-idle`、`keep-alive-interval`、`disable-keep-alive`
+### `redir-port`
 
-延迟测速、TCP 并发与 Keep Alive。[全局配置](general.md)
+redirect 入站端口，`0` 表示关闭。[入站](inbound/index.md)
 
-### `interface-name`、`routing-mark`、`global-ua`
+### `tproxy-port`
 
-出站接口、路由标记与下载 UA。[全局配置](general.md)
+TProxy 入站端口，`0` 表示关闭。[入站](inbound/index.md)
 
-### `external-controller`、`secret`、`external-controller-cors`
+### `allow-lan`
 
-Clash REST API 监听与访问控制。[全局配置](general.md)
+允许局域网设备访问代理，默认 `false`。[全局配置](general.md)
 
-### `dns`、`hosts`
+### `bind-address`
 
-DNS 解析与静态主机映射。[DNS](dns/index.md)、[hosts](dns/hosts.md)
+代理端口绑定地址，默认 `"*"`。[全局配置](general.md)
+
+### `lan-allowed-ips`
+
+允许连接的源 IP 地址段。[全局配置](general.md)
+
+### `lan-disallowed-ips`
+
+禁止连接的源 IP 地址段。[全局配置](general.md)
+
+### `authentication`
+
+代理入站认证用户名与密码。[全局配置](general.md)
+
+### `skip-auth-prefixes`
+
+跳过认证的 IP 段。[全局配置](general.md)
+
+### `mode`
+
+运行模式：`rule`、`global`、`direct`，默认 `rule`。[全局配置](general.md)
+
+### `log-level`
+
+日志等级，默认 `info`。[全局配置](general.md)
+
+### `ipv6`
+
+是否允许内核接受 IPv6 流量，默认 `true`。[全局配置](general.md)
+
+### `find-process-mode`
+
+进程匹配模式，默认 `strict`。[全局配置](general.md)
+
+### `unified-delay`
+
+统一延迟测速，默认 `false`。[全局配置](general.md)
+
+### `tcp-concurrent`
+
+TCP 并发连接，默认 `false`。[全局配置](general.md)
+
+### `keep-alive-idle`
+
+TCP Keep Alive 最大空闲时间，单位秒。[全局配置](general.md)
+
+### `keep-alive-interval`
+
+TCP Keep Alive 包间隔，单位秒。[全局配置](general.md)
+
+### `disable-keep-alive`
+
+禁用 TCP Keep Alive，默认 `false`。[全局配置](general.md)
+
+### `interface-name`
+
+出站接口。[全局配置](general.md)
+
+### `routing-mark`
+
+Linux 出站连接的默认流量标记。[全局配置](general.md)
+
+### `global-ua`
+
+外部资源下载使用的 UA。[全局配置](general.md)
+
+### `external-controller`
+
+Clash REST API 监听地址。[全局配置](general.md)
+
+### `secret`
+
+API 访问密钥。[全局配置](general.md)
+
+### `external-controller-cors`
+
+API CORS 标头配置。[全局配置](general.md)
+
+### `dns`
+
+DNS 解析配置。[DNS](dns/index.md)
+
+### `hosts`
+
+静态主机映射。[hosts](dns/hosts.md)
 
 ### `tun`
 
@@ -115,9 +199,21 @@ TUN 入站。[Tun](inbound/tun.md)
 
 [域名嗅探](sniff/index.md)
 
-### `listeners`、`ss-config`、`vmess-config`、`tuic-server`
+### `listeners`
 
-协议服务端入站。[入站](inbound/index.md)
+协议服务端入站列表。[入站](inbound/index.md)
+
+### `ss-config`
+
+Shadowsocks 服务端快捷入口。[入站](inbound/index.md)
+
+### `vmess-config`
+
+VMess 服务端快捷入口。[入站](inbound/index.md)
+
+### `tuic-server`
+
+TUIC 服务端配置。[入站](inbound/index.md)
 
 ### `tunnels`
 
@@ -135,17 +231,29 @@ TUN 入站。[Tun](inbound/tun.md)
 
 策略组。[代理组](proxy-groups/index.md)
 
-### `rules`、`sub-rules`
+### `rules`
 
-路由规则与子规则。[路由规则](rules/index.md)、[子规则](sub-rule.md)
+路由规则。[路由规则](rules/index.md)
+
+### `sub-rules`
+
+子规则。[子规则](sub-rule.md)
 
 ### `rule-providers`
 
 [规则集合](rule-providers/index.md)
 
-### `geox-url`、`geo-auto-update`、`geo-update-interval`
+### `geox-url`
 
-Geo 数据下载与更新。[全局配置](general.md)
+Geo 数据下载地址。[全局配置](general.md)
+
+### `geo-auto-update`
+
+自动更新 Geo 数据，默认 `false`。[全局配置](general.md)
+
+### `geo-update-interval`
+
+Geo 数据更新间隔，单位小时，默认 `24`。[全局配置](general.md)
 
 ### `profile`
 
@@ -171,9 +279,21 @@ NTP 时间同步。[NTP](ntp/index.md)
 
 实验性选项。[实验性配置](experimental.md)
 
-### `memory-watchdog`、`memory-limit`、`memory-safety-margin`、`memory-report-only`
+### `memory-watchdog`
 
-进程内存看门狗。[全局配置](general.md)
+进程内存看门狗，默认关闭。[全局配置](general.md)
+
+### `memory-limit`
+
+固定内存上限，单位字节，默认 `0`（不设固定上限）。[全局配置](general.md)
+
+### `memory-safety-margin`
+
+安全余量，单位字节，默认 `0`。[全局配置](general.md)
+
+### `memory-report-only`
+
+仅报告模式，默认 `false`。[全局配置](general.md)
 
 
 [general]: ./general.md

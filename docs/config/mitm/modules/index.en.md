@@ -177,6 +177,6 @@ mitm:
 `module-language` sits under `mitm` and applies to all modules. A string, empty by default. The `LANGUAGE` variable of requirement expressions takes this value; see [Requirement expressions](requirement.md#requirement).
 
 - [`.sgmodule` / `[Rewrite]` / `[rewrite_local]` / `.stoverride`](recognition.md)
-- [`#!name` / `#!desc` / `#!author` / `#!icon` / `#!homepage` / `#!category` / `#!arguments-desc` / `#!system` / `#!tag`](meta.md)
+- [Comments and #! Keys](meta.md)
 - [`#!requirement`](requirement.md)
 - [`modules`](merge-order.md)

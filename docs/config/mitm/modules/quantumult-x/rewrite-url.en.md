@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X rewrite: the url and url-and-header types."
 ---
 
-# `url` / `url-and-header`
+# URL conditions
 
 ## `url` {#url}
 

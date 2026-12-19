@@ -108,6 +108,22 @@ ShadowTLS 版本，可选值 `1`/`2`/`3`，默认 `2`。仅 `mode: shadow-tls` �
 
 JLS 用户名，仅 `mode: jls` 时填写。密码填在 `obfs-opts.password`。
 
-### obfs-opts.fingerprint / skip-cert-verify / name-cert-verify / certificate / private-key
+### obfs-opts.fingerprint
 
-ShadowTLS 握手的证书校验与客户端证书，仅 `mode: shadow-tls` 时填写。含义见 [TLS 配置](./tls.md)。
+ShadowTLS 握手的证书指纹校验，仅 `mode: shadow-tls` 时填写。含义见 [TLS 配置](./tls.md)。
+
+### skip-cert-verify
+
+ShadowTLS 握手是否跳过证书校验，仅 `mode: shadow-tls` 时填写。含义见 [TLS 配置](./tls.md)。
+
+### name-cert-verify
+
+ShadowTLS 握手的证书名称校验，仅 `mode: shadow-tls` 时填写。含义见 [TLS 配置](./tls.md)。
+
+### certificate
+
+ShadowTLS 握手的客户端证书，仅 `mode: shadow-tls` 时填写。含义见 [TLS 配置](./tls.md)。
+
+### private-key
+
+ShadowTLS 握手的客户端私钥，仅 `mode: shadow-tls` 时填写。含义见 [TLS 配置](./tls.md)。

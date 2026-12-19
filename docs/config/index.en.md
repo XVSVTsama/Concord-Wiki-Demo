@@ -81,33 +81,117 @@ Nodes that cannot be built are set aside and listed in the JSON warnings in the 
 
 ## Top-level structure
 
-### `mixed-port`, `port`, `socks-port`, `redir-port`, `tproxy-port`
+### `mixed-port`
 
-Proxy inbound ports; `0` disables。[Inbound](inbound/index.md)
+HTTP and SOCKS mixed proxy inbound port; `0` disables it. [Inbound](inbound/index.md)
 
-### `allow-lan`, `bind-address`, `lan-allowed-ips`, `lan-disallowed-ips`, `authentication`, `skip-auth-prefixes`
+### `port`
 
-LAN access and inbound authentication。[General settings](general.md)
+HTTP proxy inbound port; `0` disables it. [Inbound](inbound/index.md)
 
-### `mode`, `log-level`, `ipv6`, `find-process-mode`
+### `socks-port`
 
-Running mode, logging, and process matching。[General settings](general.md)
+SOCKS proxy inbound port; `0` disables it. [Inbound](inbound/index.md)
 
-### `unified-delay`, `tcp-concurrent`, `keep-alive-idle`, `keep-alive-interval`, `disable-keep-alive`
+### `redir-port`
 
-Delay testing, TCP concurrency, and Keep Alive。[General settings](general.md)
+redirect inbound port; `0` disables it. [Inbound](inbound/index.md)
 
-### `interface-name`, `routing-mark`, `global-ua`
+### `tproxy-port`
 
-Outbound interface, routing mark, and download UA。[General settings](general.md)
+TProxy inbound port; `0` disables it. [Inbound](inbound/index.md)
 
-### `external-controller`, `secret`, `external-controller-cors`
+### `allow-lan`
 
-Clash REST API listening and access control。[General settings](general.md)
+Allow LAN devices to access the proxy; default `false`. [General settings](general.md)
 
-### `dns`, `hosts`
+### `bind-address`
 
-DNS resolution and static host mapping。[DNS](dns/index.md), [hosts](dns/hosts.md)
+Bind address for proxy ports; default `"*"`. [General settings](general.md)
+
+### `lan-allowed-ips`
+
+Source IP ranges allowed to connect. [General settings](general.md)
+
+### `lan-disallowed-ips`
+
+Source IP ranges denied connection. [General settings](general.md)
+
+### `authentication`
+
+Username and password for proxy inbound authentication. [General settings](general.md)
+
+### `skip-auth-prefixes`
+
+IP ranges that skip authentication. [General settings](general.md)
+
+### `mode`
+
+Running mode: `rule`, `global`, `direct`; default `rule`. [General settings](general.md)
+
+### `log-level`
+
+Log level; default `info`. [General settings](general.md)
+
+### `ipv6`
+
+Whether the kernel accepts IPv6 traffic; default `true`. [General settings](general.md)
+
+### `find-process-mode`
+
+Process matching mode; default `strict`. [General settings](general.md)
+
+### `unified-delay`
+
+Unified-delay testing; default `false`. [General settings](general.md)
+
+### `tcp-concurrent`
+
+Concurrent TCP connections; default `false`. [General settings](general.md)
+
+### `keep-alive-idle`
+
+Maximum TCP Keep Alive idle time, in seconds. [General settings](general.md)
+
+### `keep-alive-interval`
+
+TCP Keep Alive packet interval, in seconds. [General settings](general.md)
+
+### `disable-keep-alive`
+
+Disable TCP Keep Alive; default `false`. [General settings](general.md)
+
+### `interface-name`
+
+Outbound interface. [General settings](general.md)
+
+### `routing-mark`
+
+Default traffic mark for outbound connections on Linux. [General settings](general.md)
+
+### `global-ua`
+
+User agent used for downloading external resources. [General settings](general.md)
+
+### `external-controller`
+
+Clash REST API listen address. [General settings](general.md)
+
+### `secret`
+
+API access secret. [General settings](general.md)
+
+### `external-controller-cors`
+
+API CORS header settings. [General settings](general.md)
+
+### `dns`
+
+DNS resolution settings. [DNS](dns/index.md)
+
+### `hosts`
+
+Static host mapping. [hosts](dns/hosts.md)
 
 ### `tun`
 
@@ -117,9 +201,21 @@ TUN inbound。[Tun](inbound/tun.md)
 
 [Domain sniffing](sniff/index.md)
 
-### `listeners`, `ss-config`, `vmess-config`, `tuic-server`
+### `listeners`
 
-Protocol server inbounds。[Inbound](inbound/index.md)
+Protocol server inbound list. [Inbound](inbound/index.md)
+
+### `ss-config`
+
+Shadowsocks server shortcut. [Inbound](inbound/index.md)
+
+### `vmess-config`
+
+VMess server shortcut. [Inbound](inbound/index.md)
+
+### `tuic-server`
+
+TUIC server configuration. [Inbound](inbound/index.md)
 
 ### `tunnels`
 
@@ -137,17 +233,29 @@ Outbound nodes。[Outbound proxies](proxies/index.md)
 
 Proxy groups。[Proxy groups](proxy-groups/index.md)
 
-### `rules`, `sub-rules`
+### `rules`
 
-Routing rules and sub-rules。[Routing rules](rules/index.md), [Sub-rules](sub-rule.md)
+Routing rules. [Routing rules](rules/index.md)
+
+### `sub-rules`
+
+Sub-rules. [Sub-rules](sub-rule.md)
 
 ### `rule-providers`
 
 [Rule providers](rule-providers/index.md)
 
-### `geox-url`, `geo-auto-update`, `geo-update-interval`
+### `geox-url`
 
-Geo data download and updates。[General settings](general.md)
+Geo data download URLs. [General settings](general.md)
+
+### `geo-auto-update`
+
+Automatically update Geo data; default `false`. [General settings](general.md)
+
+### `geo-update-interval`
+
+Geo data update interval in hours; default `24`. [General settings](general.md)
 
 ### `profile`
 
@@ -173,9 +281,21 @@ NTP time synchronization。[NTP](ntp/index.md)
 
 Experimental options。[Experimental settings](experimental.md)
 
-### `memory-watchdog`, `memory-limit`, `memory-safety-margin`, `memory-report-only`
+### `memory-watchdog`
 
-Process memory watchdog。[General settings](general.md)
+Process memory watchdog; disabled by default. [General settings](general.md)
+
+### `memory-limit`
+
+Fixed memory limit in bytes; default `0` (no fixed limit). [General settings](general.md)
+
+### `memory-safety-margin`
+
+Safety margin in bytes; default `0`. [General settings](general.md)
+
+### `memory-report-only`
+
+Report-only mode; default `false`. [General settings](general.md)
 
 
 [general]: ./general.md

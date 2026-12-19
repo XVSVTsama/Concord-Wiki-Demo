@@ -2,7 +2,7 @@
 description: "Concord MITM modules: comment lines and the #!name, #!desc, #!author, #!icon, #!homepage, #!category, #!system, and #!tag keys."
 ---
 
-# `#!name` / `#!desc` / `#!author` / `#!icon` / `#!homepage` / `#!category` / `#!arguments-desc` / `#!system` / `#!tag`
+# Comments and #! Keys
 
 ## Comment lines {#meta-comments}
 

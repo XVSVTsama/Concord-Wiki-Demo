@@ -139,10 +139,15 @@ response if ${url} ~= /api/ then script("clean.js") with requires_body=true, bin
 
 Устаревшие строки скриптов — как устаревшие строки Loon в разделе [Скрипты](../../script.md).
 
-### argument=[{host},{enabled}] / argument={host,enabled}
+### argument=[{host},{enabled}] {#legacy-argument-array}
 
 ```text
 argument=[{host},{enabled}]
+```
+
+### argument={host,enabled} {#legacy-argument-object}
+
+```text
 argument={host,enabled}
 ```
 

@@ -30,9 +30,13 @@
 
 类别前加 `!` 取反，如 `GEOSITE,!cn,PROXY`。类别后可加 `@属性`，只取带该属性的条目，如 `GEOSITE,google@ads,PROXY`；可连加多个属性。
 
-### IP-CIDR & IP-CIDR6
+### IP-CIDR
 
-匹配目标 IP 地址范围。`IP-CIDR6` 只是 `IP-CIDR` 的别名，两者都接受 IPv4 与 IPv6 网段。
+匹配目标 IP 地址范围，接受 IPv4 与 IPv6 网段。
+
+### IP-CIDR6
+
+匹配目标 IP 地址范围，接受 IPv4 与 IPv6 网段；`IP-CIDR6` 只是 `IP-CIDR` 的别名。
 
 ### IP-SUFFIX
 

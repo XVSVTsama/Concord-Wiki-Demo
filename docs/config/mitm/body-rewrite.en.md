@@ -20,7 +20,7 @@ All matching lines run in list order. Later lines see the body as earlier lines 
 
 Compressed bodies take part in matching and rewriting as decoded text. The rewritten body is UTF-8 text without `Content-Encoding`.
 
-## `http-request` / `http-response` {#正则形式}
+## Regex form {#正则形式}
 
 ```text
 http-response ^https://api\.example\.com/ "vip":false "vip":true "level":0 "level":9
@@ -49,7 +49,7 @@ All matches in the body are replaced. Replacements may reference capture groups.
 http-response ^https://api\.example\.com/ "vip": false "vip": true
 ```
 
-## `http-request-jq` / `http-response-jq` {#jq-形式}
+## jq form {#jq-形式}
 
 ```text
 http-request-jq ^https://api\.example\.com/track del(.device_id)

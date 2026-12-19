@@ -42,11 +42,17 @@ proxies:
 
 `trojan`, `anytls`, `hysteria`, `hysteria2`, `tuic`, `shadowquic` и `naive` принудительно включают TLS, заполнять не нужно. Для `vmess`, `vless`, `http`, `socks5` и `gost-relay` это поле включает и выключает TLS.
 
-## sni / servername
+## sni
 
-Индикация имени сервера (SNI). `vmess` и `vless` используют `servername`; `trojan`, `anytls`, `hysteria`, `hysteria2`, `tuic`, `http`, `gost-relay` и `naive` используют `sni`.
+Индикация имени сервера (SNI). `trojan`, `anytls`, `hysteria`, `hysteria2`, `tuic`, `http`, `gost-relay` и `naive` используют `sni`.
 
 Если пусто, используется адрес `server`. У `masque` и `shadowquic` для `sni` есть свои значения по умолчанию; см. страницы протоколов.
+
+## servername
+
+Индикация имени сервера (SNI). `vmess` и `vless` используют `servername`.
+
+Если пусто, используется адрес `server`.
 
 ## fingerprint
 

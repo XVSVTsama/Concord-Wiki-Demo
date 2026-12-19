@@ -25,11 +25,11 @@ Only the first matching line runs. Action names are lowercase only. The default 
 
 The replacement URL replaces only the matched part; the unmatched text before and after is kept. Capture group references may be used.
 
-## `header` / `302` / `307` {#url-rewrite-with-replacement}
+## Actions with a replacement URL {#url-rewrite-with-replacement}
 
 `header`, `302`, `307`. The replacement URL is required and is not `_`.
 
-## `reject` / `reject-200` / `reject-img` / `reject-tinygif` / `reject-dict` / `reject-array` {#url-rewrite-reject-actions}
+## Actions without a replacement URL {#url-rewrite-reject-actions}
 
 These actions carry no replacement URL.
 

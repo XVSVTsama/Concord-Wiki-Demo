@@ -176,9 +176,13 @@ proxy-providers:
 
 См. [udp-over-tcp](../proxies/ss.md#udp-over-tcp) (Shadowsocks).
 
-### override.up/down
+### override.up
 
-См. [up / down](../proxies/hysteria2.md#updown) (Hysteria / Hysteria2).
+См. [up](../proxies/hysteria2.md#up) (Hysteria / Hysteria2).
+
+### override.down
+
+См. [down](../proxies/hysteria2.md#down) (Hysteria / Hysteria2).
 
 ### override.skip-cert-verify
 

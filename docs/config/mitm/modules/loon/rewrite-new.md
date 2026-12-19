@@ -119,10 +119,15 @@ response if ${url} ~= /api/ then response.header.set("X-Env", "prod") | response
 
 按书写顺序依次执行；`request.…` 动作用于 `request` 行，`response.…` 用于 `response` 行。
 
-## request.… / response.…
+## request.…
 
 ```text
 request if ${url} ~= /api/ then request.header.set("X-Env", "prod")
+```
+
+## response.…
+
+```text
 response if ${url} ~= /api/ then response.header.set("X-Env", "prod")
 ```
 
@@ -206,16 +211,34 @@ request if ${url} ~= /ads/ then reject_video(200)
 
 以该状态码应答空的 `video/mp4` 正文，状态码取 100–599，条件对象不含响应。
 
-## request.header.add / response.header.add {#header-add}
+## request.header.add {#header-add}
 
 ```text
 request if ${url} ~= /api/ then request.header.add("X-Env", "prod")
 request if ${url} ~= /api/ then request.header.add(["X-A", "X-B"], ["1", "2"])
 ```
 
-向请求头或响应头添加头部，同名头部已存在时新值与原值并存。
+向请求头添加头部，同名头部已存在时新值与原值并存。
 
-## request.header.set / response.header.set {#header-set}
+## response.header.add {#response-header-add}
+
+```text
+response if ${url} ~= /api/ then response.header.add("X-Env", "prod")
+response if ${url} ~= /api/ then response.header.add(["X-A", "X-B"], ["1", "2"])
+```
+
+向响应头添加头部，同名头部已存在时新值与原值并存。
+
+## request.header.set {#header-set}
+
+```text
+request if ${url} ~= /api/ then request.header.set("X-Env", "prod")
+request if ${url} ~= /api/ then request.header.set(["X-A", "X-B"], ["1", "2"])
+```
+
+删除同名头部后添加，结果是该名头部只有一个给出的值。
+
+## response.header.set {#response-header-set}
 
 ```text
 response if ${url} ~= /api/ then response.header.set("X-Env", "prod")
@@ -224,88 +247,171 @@ response if ${url} ~= /api/ then response.header.set(["X-A", "X-B"], ["1", "2"])
 
 删除同名头部后添加，结果是该名头部只有一个给出的值。
 
-## request.header.del / response.header.del {#header-del}
+## request.header.del {#header-del}
+
+```text
+request if ${url} ~= /api/ then request.header.del("Server")
+```
+
+删除该名请求头。
+
+## response.header.del {#response-header-del}
 
 ```text
 response if ${url} ~= /api/ then response.header.del("Server")
 ```
 
-删除该名请求头或响应头。
+删除该名响应头。
 
-## request.header.replace / response.header.replace {#header-replace}
+## request.header.replace {#header-replace}
+
+```text
+request if ${url} ~= /api/ then request.header.replace("Server", /nginx/, "concord")
+request if ${url} ~= /api/ then request.header.replace(["Server", "X-Env"], [/nginx/, /prod/], ["concord", "dev"])
+```
+
+对请求头的值做正则替换，替换串中的 `$1` 等是该正则的捕获组。
+
+## response.header.replace {#response-header-replace}
 
 ```text
 response if ${url} ~= /api/ then response.header.replace("Server", /nginx/, "concord")
 response if ${url} ~= /api/ then response.header.replace(["Server", "X-Env"], [/nginx/, /prod/], ["concord", "dev"])
 ```
 
-对请求头或响应头的值做正则替换，替换串中的 `$1` 等是该正则的捕获组。
+对响应头的值做正则替换，替换串中的 `$1` 等是该正则的捕获组。
 
-## request.body.replace / response.body.replace {#body-replace}
+## request.body.replace {#body-replace}
+
+```text
+request if ${url} ~= /api/ then request.body.replace(/"ad":true/, "\"ad\":false")
+request if ${url} ~= /api/ then request.body.replace([/"ad":true/, /"banner":true/], ["\"ad\":false", "\"banner\":false"])
+```
+
+对请求正文做正则替换，替换串中的 `$1` 等是该正则的捕获组，多对依次作用于同一正文。
+
+## response.body.replace {#response-body-replace}
 
 ```text
 response if ${url} ~= /api/ then response.body.replace(/"ad":true/, "\"ad\":false")
 response if ${url} ~= /api/ then response.body.replace([/"ad":true/, /"banner":true/], ["\"ad\":false", "\"banner\":false"])
 ```
 
-对请求或响应正文做正则替换，替换串中的 `$1` 等是该正则的捕获组，多对依次作用于同一正文。
+对响应正文做正则替换，替换串中的 `$1` 等是该正则的捕获组，多对依次作用于同一正文。
 
-## request.json.add / response.json.add {#json-add}
+## request.json.add {#json-add}
+
+```text
+request if ${url} ~= /api/ then request.json.add("data.vip", true)
+request if ${url} ~= /api/ then request.json.add(["data.vip", "data.level"], [true, 3])
+```
+
+把值写入请求 JSON 的键路径，路径不存在也写入，已有值被新值覆盖，数组形式依次作用于同一正文。
+
+## response.json.add {#response-json-add}
 
 ```text
 response if ${url} ~= /api/ then response.json.add("data.vip", true)
 response if ${url} ~= /api/ then response.json.add(["data.vip", "data.level"], [true, 3])
 ```
 
-把值写入请求或响应 JSON 的键路径，路径不存在也写入，已有值被新值覆盖，数组形式依次作用于同一正文。
+把值写入响应 JSON 的键路径，路径不存在也写入，已有值被新值覆盖，数组形式依次作用于同一正文。
 
-## request.json.replace / response.json.replace {#json-replace}
+## request.json.replace {#json-replace}
+
+```text
+request if ${url} ~= /api/ then request.json.replace("data.vip", true)
+request if ${url} ~= /api/ then request.json.replace(["data.vip", "data.level"], [true, 3])
+```
+
+把值写入请求 JSON 的键路径；路径不存在或当前值为 `null` 时不写入。
+
+## response.json.replace {#response-json-replace}
 
 ```text
 response if ${url} ~= /api/ then response.json.replace("data.vip", true)
 response if ${url} ~= /api/ then response.json.replace(["data.vip", "data.level"], [true, 3])
 ```
 
-把值写入请求或响应 JSON 的键路径；路径不存在或当前值为 `null` 时不写入。
+把值写入响应 JSON 的键路径；路径不存在或当前值为 `null` 时不写入。
 
-## request.json.delete / response.json.delete {#json-delete}
+## request.json.delete {#json-delete}
+
+```text
+request if ${url} ~= /api/ then request.json.delete("data.ads")
+```
+
+删除请求 JSON 的该路径。
+
+## response.json.delete {#response-json-delete}
 
 ```text
 response if ${url} ~= /api/ then response.json.delete("data.ads")
 ```
 
-删除请求或响应 JSON 的该路径。
+删除响应 JSON 的该路径。
 
-## request.json.jq / response.json.jq {#json-jq}
+## request.json.jq {#json-jq}
+
+```text
+request if ${url} ~= /api/ then request.json.jq("del(.data.ads)")
+```
+
+以 jq 表达式变换请求 JSON 正文，`${参数名}` 在其中是参数值的文本。
+
+## response.json.jq {#response-json-jq}
 
 ```text
 response if ${url} ~= /api/ then response.json.jq("del(.data.ads)")
 ```
 
-以 jq 表达式变换请求或响应 JSON 正文，`${参数名}` 在其中是参数值的文本。
+以 jq 表达式变换响应 JSON 正文，`${参数名}` 在其中是参数值的文本。
 
-## request.json.jq_file / response.json.jq_file {#json-jq-file}
+## request.json.jq_file {#json-jq-file}
+
+```text
+request if ${url} ~= /api/ then request.json.jq_file("clean.jq")
+```
+
+表达式是该文件的内容，作用于请求 JSON 正文。
+
+## response.json.jq_file {#response-json-jq-file}
 
 ```text
 response if ${url} ~= /api/ then response.json.jq_file("clean.jq")
 ```
 
-表达式是该文件的内容，作用于请求或响应 JSON 正文。
+表达式是该文件的内容，作用于响应 JSON 正文。
 
-## request.body.mock / response.body.mock {#body-mock}
+## request.body.mock {#body-mock}
 
 ```text
 request if ${url} ~= /api\/submit/ then request.body.mock("json", "{\"ok\":true}")
+```
+
+`request.body.mock` 以数据代替请求体发往上游。
+
+内容类型同旧式 `data-type` 的可选值。
+
+请求 mock 不带状态码。
+
+最后的布尔是 base64 标记，`true` 时数据是 base64 编码的数据。
+
+条件对象不含响应。
+
+## response.body.mock {#response-body-mock}
+
+```text
 response if ${url} ~= /api\/config/ then response.body.mock("json", "{\"ads\":false}", 200)
 response if ${url} ~= /logo/ then response.body.mock("png", "iVBORw0KGgo=", 200, true)
 response if ${url} ~= /api\/config/ then response.header.set("X-Env", "prod") | response.body.mock("json", "{\"ads\":false}", 200)
 ```
 
-`request.body.mock` 以数据代替请求体发往上游，`response.body.mock` 直接以数据应答。
+`response.body.mock` 直接以数据应答。
 
 内容类型同旧式 `data-type` 的可选值。
 
-响应 mock 的状态码缺省 200，取 200–599；请求 mock 不带状态码。
+响应 mock 的状态码缺省 200，取 200–599。
 
 最后的布尔是 base64 标记，`true` 时数据是 base64 编码的数据。
 
@@ -313,7 +419,16 @@ response if ${url} ~= /api\/config/ then response.header.set("X-Env", "prod") | 
 
 条件对象不含响应。
 
-## request.body.mock_file / response.body.mock_file {#body-mock-file}
+## request.body.mock_file {#body-mock-file}
+
+```text
+request if ${url} ~= /api\/config/ then request.body.mock_file("json", "config.json")
+request if ${url} ~= /logo/ then request.body.mock_file("png", "logo.txt", 200, true)
+```
+
+数据是该文件的内容；base64 标记为 `true` 时，文件内容是 base64 编码的数据。
+
+## response.body.mock_file {#response-body-mock-file}
 
 ```text
 response if ${url} ~= /api\/config/ then response.body.mock_file("json", "config.json")

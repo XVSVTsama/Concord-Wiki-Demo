@@ -17,9 +17,13 @@ proxies:
 
 [Common fields](./index.md)
 
-## username / password
+## username
 
-Required. Authentication username and password.
+Required. Authentication username.
+
+## password
+
+Required. Authentication password.
 
 ## port-range
 

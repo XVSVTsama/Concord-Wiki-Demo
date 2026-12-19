@@ -46,10 +46,13 @@ The matched UUID can be used in `IN-USER` rules.
 Congestion control algorithm; one of `cubic`/`new_reno`/`bbr`, default `cubic`.
 `bbr_meta_v1` and `bbr_meta_v2` are equivalent to `bbr`.
 
-### cwnd / bbr-profile
+### cwnd
 
-`cwnd` is the initial BBR congestion window (packets); `0` uses the default `32`.
-`bbr-profile` is one of `standard`/`conservative`/`aggressive`, default `standard`.
+Initial BBR congestion window (packets); `0` uses the default `32`.
+
+### bbr-profile
+
+One of `standard`/`conservative`/`aggressive`, default `standard`.
 
 ### max-idle-time
 

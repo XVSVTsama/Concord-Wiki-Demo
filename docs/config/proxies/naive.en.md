@@ -30,17 +30,25 @@ proxies:
 
 [Common fields](./index.md)
 
-## username / password
+## username
 
-Username and password for NaiveProxy authentication.
+Username for NaiveProxy authentication.
+
+## password
+
+Password for NaiveProxy authentication.
 
 ## quic
 
 When enabled, uses HTTP/3 (QUIC); otherwise HTTP/2. Disabled by default.
 
-## udp / udp-over-tcp
+## udp
 
-UDP is supported only when both the common field `udp: true` and `udp-over-tcp: true` are set; it is carried over UDP-over-TCP.
+UDP is supported only when this common field is set to `true` together with `udp-over-tcp: true`.
+
+## udp-over-tcp
+
+UDP is supported only when this field is set to `true` together with `udp: true`; it is carried over UDP-over-TCP.
 
 ## udp-over-tcp-version
 

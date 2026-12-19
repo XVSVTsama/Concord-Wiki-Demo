@@ -35,10 +35,10 @@ The processing order is as for the profile's own lines.
 
 `header-rewrite` and `body-rewrite` run all matching lines in list order; later lines see what earlier ones changed.
 
-- [`url` / `url-and-header`](rewrite-url.md)
-- [`reject` / `reject-200` / `reject-img` / `reject-dict` / `reject-array`](rewrite-reject.md)
-- [`302` / `307`](rewrite-redirect.md)
-- [`request-header` / `response-header`](rewrite-header.md)
-- [`request-body` / `response-body` / `jsonjq-request-body` / `jsonjq-response-body`](rewrite-body.md)
+- [URL conditions](rewrite-url.md)
+- [Reject actions](rewrite-reject.md)
+- [Redirects](rewrite-redirect.md)
+- [Header rewrite](rewrite-header.md)
+- [Body rewrite](rewrite-body.md)
 - [`echo-response`](rewrite-echo-response.md)
-- [`script-request-header` / `script-request-body` / `script-response-header` / `script-response-body` / `script-echo-response` / `script-analyze-echo-response`](rewrite-script.md)
+- [Script types](rewrite-script.md)

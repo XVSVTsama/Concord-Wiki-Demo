@@ -2,7 +2,7 @@
 description: "Concord MITM 运行时 API：$script、$environment、$argument、console、$persistentStore、$notification.post、$httpClient 与工具对象。"
 ---
 
-# $script / $environment / $argument / console / $persistentStore / $notification.post / $httpClient / $utils.ungzip / URL / TextEncoder / btoa / atob
+# 全局对象
 
 ## $script {#runtime-script}
 

@@ -49,9 +49,13 @@ Settings for the protocols to sniff. Only `HTTP`/`TLS`/`QUIC` are supported (cas
 
 A protocol entry may be empty, in which case the default port and the global `override-destination` are used.
 
-## sniffing / port-whitelist
+## sniffing
 
-An alternative way to write protocols and ports, effective only when `sniff` is empty. `sniffing` lists the protocols; `port-whitelist` is a port list shared by all protocols (single ports and port ranges are supported). If omitted or empty, each protocol's default port is used. Every protocol's `override-destination` takes the global value.
+An alternative way to write protocols, effective only when `sniff` is empty. `sniffing` lists the protocols. Every protocol's `override-destination` takes the global value.
+
+## port-whitelist
+
+`port-whitelist` is a port list shared by all protocols (single ports and port ranges are supported). If omitted or empty, each protocol's default port is used. Effective only when `sniff` is empty.
 
 ```{.yaml linenums="1"}
 sniffer:

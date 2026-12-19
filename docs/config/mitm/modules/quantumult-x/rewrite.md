@@ -35,10 +35,10 @@ URL 正则不含空格，命中完整 URL 中的任一段即命中本行。
 
 `header-rewrite` 与 `body-rewrite` 按列表顺序全部执行，后面的行看到前面改过的内容。
 
-- [`url` / `url-and-header`](rewrite-url.md)
-- [`reject` / `reject-200` / `reject-img` / `reject-dict` / `reject-array`](rewrite-reject.md)
-- [`302` / `307`](rewrite-redirect.md)
-- [`request-header` / `response-header`](rewrite-header.md)
-- [`request-body` / `response-body` / `jsonjq-request-body` / `jsonjq-response-body`](rewrite-body.md)
+- [URL 条件](rewrite-url.md)
+- [拒绝动作](rewrite-reject.md)
+- [重定向](rewrite-redirect.md)
+- [头部重写](rewrite-header.md)
+- [正文重写](rewrite-body.md)
 - [`echo-response`](rewrite-echo-response.md)
-- [`script-request-header` / `script-request-body` / `script-response-header` / `script-response-body` / `script-echo-response` / `script-analyze-echo-response`](rewrite-script.md)
+- [脚本类型](rewrite-script.md)

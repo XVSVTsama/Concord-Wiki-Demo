@@ -32,7 +32,7 @@ rules:
 
 Файл без строк заголовков разделов вступает в силу как переопределение Stash, когда его верхний уровень содержит один из `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts`.
 
-## `arguments` / `http` / `cron` / `rule-providers` / `script-providers` / `dns` / `hosts` / `rules` {#top-level}
+## Ключи верхнего уровня {#top-level}
 
 ```yaml
 arguments:

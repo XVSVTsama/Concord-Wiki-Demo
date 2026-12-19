@@ -71,6 +71,10 @@ The matched username can be used in `IN-USER` rules.
 
 The server side verifies requests the AEAD way.
 
-### ws-path / grpc-service-name
+### ws-path
+
+Transport fields; see [Common Fields](./index.md#carriers).
+
+### grpc-service-name
 
 Transport fields; see [Common Fields](./index.md#carriers).

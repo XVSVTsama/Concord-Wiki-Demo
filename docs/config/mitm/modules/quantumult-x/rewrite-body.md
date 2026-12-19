@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X 重写：request-body、response-body、jsonjq-request-body 与 jsonjq-response-body 类型。"
 ---
 
-# `request-body` / `response-body` / `jsonjq-request-body` / `jsonjq-response-body`
+# 正文重写
 
 ## `request-body` {#request-body}
 

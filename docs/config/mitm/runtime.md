@@ -14,7 +14,7 @@ description: "Concord MITM 脚本运行时 API：$request、$response、$done �
 
 脚本顶层可写 `return`。
 
-- [$request 与 $response](runtime-request-response.md)
+- [请求与响应对象](runtime-request-response.md)
 - [$done](runtime-done.md)
-- [$script / $environment / $argument / console / $persistentStore / $notification.post / $httpClient / $utils.ungzip / URL / TextEncoder / btoa / atob](runtime-globals.md)
+- [全局对象](runtime-globals.md)
 - [Quantumult X 兼容对象](runtime-quantumult-x.md)

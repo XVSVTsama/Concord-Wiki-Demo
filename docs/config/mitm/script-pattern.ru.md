@@ -2,7 +2,7 @@
 description: "Параметры скриптов MITM в Concord: pattern, request-head и response-head."
 ---
 
-# pattern / request-head / response-head
+# Условия сопоставления
 
 ## pattern {#pattern}
 

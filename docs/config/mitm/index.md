@@ -48,8 +48,8 @@ https://other.example.com/
 
 开启 MITM 的开关。布尔值，可选 `true/false`，默认 `false`。
 
-- [hostname / hostname-disabled / skip-server-cert-verify / skip-server-cert-verify-hostname / client-source-address / auto-quic-block / h2](hostname.md)
-- [modules / module-policy / decrypt-tls / ca-fingerprint / module-language](module-keys.md)
+- [hostname](hostname.md)
+- [modules](module-keys.md)
 - [limits](limits.md)
 
 ## url-rewrite {#url-rewrite}

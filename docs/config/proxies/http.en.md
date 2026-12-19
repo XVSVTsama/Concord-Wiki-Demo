@@ -23,9 +23,13 @@ proxies:
 
 [Common Fields](./index.md)
 
-## username / password
+## username
 
-The username and password for proxy authentication.
+The username for proxy authentication.
+
+## password
+
+The password for proxy authentication.
 
 ## tls
 

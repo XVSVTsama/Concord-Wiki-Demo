@@ -97,22 +97,26 @@ UDP NAT expiry time in seconds; default `300`.
 
 Disable ICMP forwarding; default `false`.
 
-## include-interface / exclude-interface
+## include-interface
 
-`include-interface` restricts which interfaces are routed; `exclude-interface` excludes interfaces from routing.
-Neither restricts anything by default; when `include-interface` is non-empty, `exclude-interface` is ignored.
-For `include-interface / exclude-interface`, linux only, and requires `auto-route`.
+Restricts which interfaces are routed. Unrestricted by default; Linux only, and requires `auto-route`.
 
-## include-uid / exclude-uid
+## exclude-interface
 
-`include-uid` routes only the listed users' traffic; `exclude-uid` excludes the listed users.
-Neither restricts anything by default.
+Excludes interfaces from routing. Unrestricted by default; ignored when `include-interface` is non-empty; Linux only, and requires `auto-route`.
 
-!!! note ""
-    UID rules are supported only on Linux and require `auto-route`.
+## include-uid
 
-## exclude-src-port / exclude-dst-port
+Routes only the listed users' traffic. Unrestricted by default; supported only on Linux and requires `auto-route`.
 
-Exclude traffic from TUN routing by source or destination port.
-Lists of port numbers; neither restricts anything by default.
-For `exclude-src-port / exclude-dst-port`, linux only, and requires `auto-route`.
+## exclude-uid
+
+Excludes the listed users. Unrestricted by default; supported only on Linux and requires `auto-route`.
+
+## exclude-src-port
+
+Excludes traffic from TUN routing by source port. A list of port numbers, unrestricted by default; Linux only, and requires `auto-route`.
+
+## exclude-dst-port
+
+Excludes traffic from TUN routing by destination port. A list of port numbers, unrestricted by default; Linux only, and requires `auto-route`.

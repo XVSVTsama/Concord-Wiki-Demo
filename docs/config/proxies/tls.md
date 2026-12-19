@@ -42,11 +42,17 @@ proxies:
 
 `trojan`、`anytls`、`hysteria`、`hysteria2`、`tuic`、`shadowquic`、`naive` 强制启用 TLS，无需填写。`vmess`、`vless`、`http`、`socks5`、`gost-relay` 由此字段开关。
 
-## sni / servername
+## sni
 
-服务器名称指示（SNI）。`vmess`、`vless` 使用 `servername`；`trojan`、`anytls`、`hysteria`、`hysteria2`、`tuic`、`http`、`gost-relay`、`naive` 使用 `sni`。
+服务器名称指示（SNI）。`trojan`、`anytls`、`hysteria`、`hysteria2`、`tuic`、`http`、`gost-relay`、`naive` 使用 `sni`。
 
 为空时使用 `server` 的地址。`masque`、`shadowquic` 的 `sni` 另有默认，见协议页。
+
+## servername
+
+服务器名称指示（SNI）。`vmess`、`vless` 使用 `servername`。
+
+为空时使用 `server` 的地址。
 
 ## fingerprint
 

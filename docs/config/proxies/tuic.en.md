@@ -47,9 +47,13 @@ proxies:
 
 User identifier for TUIC v4. Setting `token` connects as v4.
 
-## uuid / password
+## uuid
 
-User ID and password for TUIC v5. When `token` is not set, both must be set, and the connection uses v5.
+User ID for TUIC v5. When `token` is not set, it and `password` must both be set, and the connection uses v5.
+
+## password
+
+Password for TUIC v5. When `token` is not set, it and `uuid` must both be set, and the connection uses v5.
 
 ## ip
 
@@ -99,9 +103,13 @@ Maximum size of UDP relay packets, in bytes. `0` or unset uses the default.
 
 Maximum size of QUIC datagram frames, in bytes. `0` or unset derives it from `max-udp-relay-packet-size`.
 
-## recv-window-conn / recv-window
+## recv-window-conn
 
-Per-stream / connection-level receive window, in bytes. `0` or unset uses the default.
+Per-stream receive window, in bytes. `0` or unset uses the default.
+
+## recv-window
+
+Connection-level receive window, in bytes. `0` or unset uses the default.
 
 ## disable-mtu-discovery
 

@@ -42,11 +42,17 @@ Enables TLS. Disabled by default.
 
 `trojan`, `anytls`, `hysteria`, `hysteria2`, `tuic`, `shadowquic`, and `naive` force TLS on, so there is no need to set it. For `vmess`, `vless`, `http`, `socks5`, and `gost-relay`, this field toggles it.
 
-## sni / servername
+## sni
 
-Server Name Indication (SNI). `vmess` and `vless` use `servername`; `trojan`, `anytls`, `hysteria`, `hysteria2`, `tuic`, `http`, `gost-relay`, and `naive` use `sni`.
+Server Name Indication (SNI). `trojan`, `anytls`, `hysteria`, `hysteria2`, `tuic`, `http`, `gost-relay`, and `naive` use `sni`.
 
 When empty, the `server` address is used. `masque` and `shadowquic` have their own defaults for `sni`; see their protocol pages.
+
+## servername
+
+Server Name Indication (SNI). `vmess` and `vless` use `servername`.
+
+When empty, the `server` address is used.
 
 ## fingerprint
 

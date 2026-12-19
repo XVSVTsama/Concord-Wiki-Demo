@@ -2,7 +2,7 @@
 description: "Перезапись Quantumult X в MITM Concord: типы url и url-and-header."
 ---
 
-# `url` / `url-and-header`
+# Условия URL
 
 ## `url` {#url}
 

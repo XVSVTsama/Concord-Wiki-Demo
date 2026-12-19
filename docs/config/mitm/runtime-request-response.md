@@ -2,7 +2,7 @@
 description: "Concord MITM 运行时 API：$request 与 $response 对象。"
 ---
 
-# $request 与 $response {#request-response}
+# 请求与响应对象 {#request-response}
 
 ### $request {#request-object}
 

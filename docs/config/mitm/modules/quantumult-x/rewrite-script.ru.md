@@ -2,7 +2,7 @@
 description: "Перезапись Quantumult X в MITM Concord: типы script-request-header, script-request-body, script-response-header, script-response-body, script-echo-response и script-analyze-echo-response."
 ---
 
-# `script-request-header` / `script-request-body` / `script-response-header` / `script-response-body` / `script-echo-response` / `script-analyze-echo-response`
+# Типы скриптов
 
 ## Путь скрипта {#rewrite-script-path}
 
@@ -20,9 +20,13 @@ description: "Перезапись Quantumult X в MITM Concord: типы script
 
 Внутри одной стадии выполняется первая строка, у которой совпали и шаблон, и условие на заголовки; остальные не выполняются.
 
-## `body` и `bodyBytes` {#rewrite-script-body}
+## body {#rewrite-script-body}
 
-В скрипте `body` — строка, байты, когда не UTF-8; рядом — `bodyBytes`.
+В скрипте `body` — строка, байты, когда не UTF-8.
+
+## bodyBytes {#rewrite-script-bodybytes}
+
+`bodyBytes` в скрипте — `ArrayBuffer`.
 
 ## Тайм-аут выполнения {#rewrite-script-timeout}
 
@@ -72,7 +76,7 @@ description: "Перезапись Quantumult X в MITM Concord: типы script
 
 Выполняется после возврата ответа, когда пришли заголовки ответа; `$response.body` не появляется.
 
-### `$request` и `$response` {#script-response-header-vars}
+### Объекты контекста {#script-response-header-vars}
 
 В скрипте есть и `$request`, и `$response`; `$request` — исходный запрос, без тела.
 
@@ -92,7 +96,7 @@ description: "Перезапись Quantumult X в MITM Concord: типы script
 
 Выполняется после возврата ответа и до передачи клиенту; полное тело ответа — в `$response.body`; при пустом теле свойство не появляется; `$request` — как в `script-response-header`.
 
-### `$request` и `$response` {#script-response-body-vars}
+### Объекты контекста {#script-response-body-vars}
 
 ### Результат `$done` {#script-response-body-done}
 

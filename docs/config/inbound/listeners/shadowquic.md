@@ -80,20 +80,25 @@ listeners:
 拥塞控制算法，可选值 `cubic`/`new_reno`/`bbr`，默认 `cubic`。
 `bbr_meta_v1`、`bbr_meta_v2` 同 `bbr`。
 
-### up / down
+### up
 
-Brutal 带宽协商。
-`up` 为服务端上传（客户端下载）速度上限，`down` 为服务端下载（客户端上传）速度。
-裸数字单位为 Mbps，也可写 `100 Mbps` 等。
+Brutal 带宽协商中服务端上传（客户端下载）速度上限。裸数字单位为 Mbps，也可写 `100 Mbps` 等。
+
+### down
+
+Brutal 带宽协商中服务端下载（客户端上传）速度。裸数字单位为 Mbps，也可写 `100 Mbps` 等。
 
 ### ignore-client-bandwidth
 
 `down` 只参与门控，不决定 Brutal 速率，默认 `false`。客户端申报接收速率为 `rx` 时：`down` 非零、`ignore-client-bandwidth: true` 且 `rx` 为 `0` 时不返回 Brutal 协商响应；`down` 为 `0` 且 `ignore-client-bandwidth: true`、或 `rx` 为 `0` 时使用 BBR；其余情况 Brutal 速率为 `min(rx, up)`，`up` 为 `0` 时为 `rx`。
 
-### cwnd / bbr-profile
+### cwnd
 
-`cwnd` 为 BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。
-`bbr-profile` 可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。
+BBR 初始拥塞窗口（包数），`0` 表示使用默认值 `32`。
+
+### bbr-profile
+
+可选值 `standard`/`conservative`/`aggressive`，默认 `standard`。
 
 ### max-idle-time
 
@@ -103,9 +108,13 @@ Brutal 带宽协商。
 
 最大 UDP datagram frame 大小，单位字节，默认 `1400`。
 
-### recv-window-conn / recv-window
+### recv-window-conn
 
-`recv-window-conn` 为流级接收窗口，`recv-window` 为连接级接收窗口，单位字节，`0` 表示使用内部默认值。
+流级接收窗口，单位字节，`0` 表示使用内部默认值。
+
+### recv-window
+
+连接级接收窗口，单位字节，`0` 表示使用内部默认值。
 
 ### disable-mtu-discovery
 

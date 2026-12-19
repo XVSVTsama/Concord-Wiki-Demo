@@ -2,7 +2,7 @@
 description: "Параметры скриптов MITM в Concord: script-path, timeout, argument и argument-json."
 ---
 
-# script-path / timeout / argument / argument-json
+# Параметры скрипта
 
 ## script-path {#script-path}
 

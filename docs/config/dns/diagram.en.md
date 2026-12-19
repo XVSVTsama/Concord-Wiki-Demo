@@ -114,11 +114,15 @@ Other types are queried for real upstream.
 
 Domains filtered by `fake-ip-filter` are queried for real; all IP hints are stripped from SVCB/HTTPS answers.
 
-### redir-host / normal
+### redir-host
 
-`redir-host` and real queries in fake-ip mode record the IP-to-domain mapping; `normal` does not.
+`redir-host` and real queries in fake-ip mode record the IP-to-domain mapping.
 
 The mapping records only global unicast IPs; IPs in `hosts` answers are not limited to global unicast.
+
+### normal
+
+`normal` does not record the IP-to-domain mapping.
 
 ### ipv6
 

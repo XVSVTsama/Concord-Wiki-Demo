@@ -2,7 +2,7 @@
 description: "API среды выполнения MITM в Concord: объекты $request и $response."
 ---
 
-# $request и $response {#request-response}
+# Объекты запроса и ответа {#request-response}
 
 ### $request {#request-object}
 

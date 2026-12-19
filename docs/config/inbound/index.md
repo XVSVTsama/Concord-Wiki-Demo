@@ -85,11 +85,13 @@ listeners:
 
 `ss-config`、`vmess-config` 和 `tuic-server` 可用于快速创建对应入站，传入流量与其他入站一样按照配置的 `mode` 处理。
 
-### ss-config / vmess-config
+### ss-config
 
-`ss-config` 和 `vmess-config` 的格式为 `scheme://用户:密钥@监听地址:端口`。监听地址可写多个，以逗号分隔。
+`ss-config` 的格式为 `scheme://用户:密钥@监听地址:端口`。监听地址可写多个，以逗号分隔。用户为加密方法，密钥为密码。
 
-`ss-config` 的用户为加密方法，密钥为密码。`vmess-config` 的用户为用户名，密钥为 UUID。
+### vmess-config
+
+`vmess-config` 的格式为 `scheme://用户:密钥@监听地址:端口`。监听地址可写多个，以逗号分隔。用户为用户名，密钥为 UUID。
 
 ```{.yaml linenums="1"}
 ss-config: ss://2022-blake3-aes-256-gcm:vlmpIPSyHH6f4S8WVPdRIHIlzmB+GIRfoH3aNJ/t9Gg=@:23456

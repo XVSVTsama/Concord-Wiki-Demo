@@ -2,7 +2,7 @@
 description: "Concord MITM 脚本参数：requires-body、binary-body-mode、full-header-mode 与 max-size。"
 ---
 
-# requires-body / binary-body-mode / full-header-mode / max-size
+# 运行选项
 
 ## requires-body {#requires-body}
 

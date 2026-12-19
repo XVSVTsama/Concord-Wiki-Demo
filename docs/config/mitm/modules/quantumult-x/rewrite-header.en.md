@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X rewrite: the request-header and response-header types."
 ---
 
-# `request-header` / `response-header`
+# Header rewrite
 
 ## `request-header` {#request-header}
 

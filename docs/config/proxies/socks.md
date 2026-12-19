@@ -19,9 +19,13 @@ proxies:
 
 [通用字段](./index.md)
 
-## username / password
+## username
 
-SOCKS5 认证的用户名与密码。
+SOCKS5 认证的用户名。
+
+## password
+
+SOCKS5 认证的密码。
 
 ## tls
 

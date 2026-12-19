@@ -245,6 +245,10 @@ TCP Brutal 设置。
 
 启用 TCP Brutal 拥塞控制协商，服务端据此控制发送速率，默认关闭。
 
-#### smux.brutal-opts.up/down
+#### smux.brutal-opts.up
 
-上传和下载带宽，默认以 Mbps 为单位。
+上传带宽，默认以 Mbps 为单位。
+
+#### smux.brutal-opts.down
+
+下载带宽，默认以 Mbps 为单位。

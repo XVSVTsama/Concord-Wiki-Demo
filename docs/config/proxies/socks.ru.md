@@ -19,9 +19,13 @@ proxies:
 
 [Общие поля](./index.md)
 
-## username / password
+## username
 
-Имя пользователя и пароль аутентификации SOCKS5.
+Имя пользователя для аутентификации SOCKS5.
+
+## password
+
+Пароль для аутентификации SOCKS5.
 
 ## tls
 

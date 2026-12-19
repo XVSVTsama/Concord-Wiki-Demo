@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X rewrite: the 302 and 307 types."
 ---
 
-# `302` / `307`
+# Redirects
 
 ## `302` {#302}
 

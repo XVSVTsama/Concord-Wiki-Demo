@@ -111,7 +111,11 @@ XHTTP 传输层配置，`path`、`host`、`mode` 均为空时不开启。
 `mode` 可选值 `auto`/`stream-one`/`stream-up`/`packet-up`，支持 HTTP/1.1 和 HTTP/2。
 其余字段为填充与会话放置选项，取值见示例注释。
 
-### ws-path / grpc-service-name
+### ws-path
+
+传输层字段，见[通用字段](./index.md#carriers)。
+
+### grpc-service-name
 
 传输层字段，见[通用字段](./index.md#carriers)。
 

@@ -73,9 +73,13 @@ proxies:
 
 传输协议，可选值 `udp`/`udp4`/`tcp`/`tcp-client`/`tcp4`/`tcp4-client`，默认 `udp`。
 
-## username / password
+## username
 
-`auth-user-pass` 认证模式所需的用户名与密码。
+`auth-user-pass` 认证模式所需的用户名。
+
+## password
+
+`auth-user-pass` 认证模式所需的密码。
 
 !!! note
     `cert` 与 `key` 必须同时填写或同时省略，省略时必须填写 `username`。`username`/`password` 也可与证书同时填写。

@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X 重写：reject、reject-200、reject-img、reject-dict 与 reject-array 类型。"
 ---
 
-# `reject` / `reject-200` / `reject-img` / `reject-dict` / `reject-array`
+# 拒绝动作
 
 ## `reject` {#reject}
 

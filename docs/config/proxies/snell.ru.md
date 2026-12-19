@@ -108,6 +108,22 @@ ALPN рукопожатия (массив строк). По умолчанию: 
 
 Имя пользователя JLS; задаётся только при `mode: jls`. Пароль заполняется в `obfs-opts.password`.
 
-### obfs-opts.fingerprint / skip-cert-verify / name-cert-verify / certificate / private-key
+### obfs-opts.fingerprint
 
-Проверка сертификата и клиентский сертификат для рукопожатия ShadowTLS; задаются только при `mode: shadow-tls`. Смысл см. в разделе [Конфигурация TLS](./tls.md).
+Проверка отпечатка сертификата для рукопожатия ShadowTLS; задаётся только при `mode: shadow-tls`. Смысл см. в разделе [Конфигурация TLS](./tls.md).
+
+### skip-cert-verify
+
+Пропуск проверки сертификата при рукопожатии ShadowTLS; задаётся только при `mode: shadow-tls`. Смысл см. в разделе [Конфигурация TLS](./tls.md).
+
+### name-cert-verify
+
+Проверка имени сертификата при рукопожатии ShadowTLS; задаётся только при `mode: shadow-tls`. Смысл см. в разделе [Конфигурация TLS](./tls.md).
+
+### certificate
+
+Клиентский сертификат для рукопожатия ShadowTLS; задаётся только при `mode: shadow-tls`. Смысл см. в разделе [Конфигурация TLS](./tls.md).
+
+### private-key
+
+Клиентский закрытый ключ для рукопожатия ShadowTLS; задаётся только при `mode: shadow-tls`. Смысл см. в разделе [Конфигурация TLS](./tls.md).

@@ -2,7 +2,7 @@
 description: "Concord MITM 脚本参数：pattern、request-head 与 response-head。"
 ---
 
-# pattern / request-head / response-head
+# 匹配条件
 
 ## pattern {#pattern}
 

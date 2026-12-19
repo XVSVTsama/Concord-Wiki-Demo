@@ -183,12 +183,19 @@ Tailscale 服务地址 `100.100.100.100` 与 `fd7a:115c:a1e0::53` 不提供服�
 跨重载与重启保持，直到配置换用另一个 key。
 `ephemeral: true` 时这份状态随内存一并忘记。
 
-### mesh.status / mesh.watch
+### mesh.status {#mesh-status}
 
-宿主经 JSON-RPC 的 `mesh.status` 与 `mesh.watch` 观察节点状态、登录状态
+宿主经 JSON-RPC 的 `mesh.status` 观察节点状态、登录状态
 （`login.state`：`idle`、`fetching`、`ready` 带 `url`、`failed` 带 `error`）、
-对等节点与流量计数，并以 `mesh.setExitNode`、`mesh.login`、`mesh.logout`、
-`mesh.ping` 操控运行中的节点。未启用时状态报告为 `stopped`。
+对等节点与流量计数。未启用时状态报告为 `stopped`。
+
+### mesh.watch {#mesh-watch}
+
+宿主经 JSON-RPC 的 `mesh.watch` 持续观察节点状态、登录状态与对等节点。未启用时状态报告为 `stopped`。
+
+### 控制方法 {#mesh-control}
+
+`mesh.setExitNode`、`mesh.login`、`mesh.logout`、`mesh.ping` 操控运行中的节点。
 
 ## 运行行为
 

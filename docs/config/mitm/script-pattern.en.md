@@ -2,7 +2,7 @@
 description: "Concord MITM script parameters: pattern, request-head, and response-head."
 ---
 
-# pattern / request-head / response-head
+# Match conditions
 
 ## pattern {#pattern}
 

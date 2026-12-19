@@ -28,7 +28,7 @@
 
 附加参数 `requires-resolve` 表示先解析主机名，并把全部地址作为 `dnsResult` 传给脚本，如 `SCRIPT,ad-check,REJECT,requires-resolve`。
 
-### AND & OR & NOT
+### 逻辑规则
 
 `LOGIC_TYPE,((payload1),(payload2)),Proxy`
 

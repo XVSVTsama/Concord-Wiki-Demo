@@ -22,9 +22,13 @@ proxies:
 
 [通用字段](./index.md)
 
-## username / password
+## username
 
-代理认证的用户名与密码。
+代理认证的用户名。
+
+## password
+
+代理认证的密码。
 
 ## tls
 

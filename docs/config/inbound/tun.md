@@ -97,22 +97,26 @@ UDP NAT 过期时间，单位秒，默认 `300`。
 
 禁用 ICMP 转发，默认 `false`。
 
-## include-interface / exclude-interface
+## include-interface
 
-`include-interface` 限制被路由的接口，`exclude-interface` 排除路由的接口。
-默认均不限制；`include-interface` 非空时 `exclude-interface` 被忽略。
-`include-interface / exclude-interface`：仅 Linux 生效，并需要 `auto-route`。
+限制被路由的接口。默认不限制；仅 Linux 生效，并需要 `auto-route`。
 
-## include-uid / exclude-uid
+## exclude-interface
 
-`include-uid` 只路由所列用户的流量，`exclude-uid` 排除所列用户。
-默认均不限制。
+排除路由的接口。默认不限制；`include-interface` 非空时本项被忽略；仅 Linux 生效，并需要 `auto-route`。
 
-!!! note ""
-    UID 规则仅在 Linux 下被支持，并且需要 `auto-route`。
+## include-uid
 
-## exclude-src-port / exclude-dst-port
+只路由所列用户的流量。默认不限制；仅 Linux 下被支持，并且需要 `auto-route`。
 
-按来源或目标端口排除被 TUN 路由的流量。
-端口号列表，默认均不限制。
-`exclude-src-port / exclude-dst-port`：仅 Linux 生效，并需要 `auto-route`。
+## exclude-uid
+
+排除所列用户。默认不限制；仅 Linux 下被支持，并且需要 `auto-route`。
+
+## exclude-src-port
+
+按来源端口排除被 TUN 路由的流量。端口号列表，默认不限制；仅 Linux 生效，并需要 `auto-route`。
+
+## exclude-dst-port
+
+按目标端口排除被 TUN 路由的流量。端口号列表，默认不限制；仅 Linux 生效，并需要 `auto-route`。

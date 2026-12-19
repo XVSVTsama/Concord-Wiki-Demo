@@ -44,10 +44,13 @@ listeners:
 Алгоритм управления перегрузкой; одно из `cubic`/`new_reno`/`bbr`, по умолчанию `cubic`.
 `bbr_meta_v1` и `bbr_meta_v2` эквивалентны `bbr`.
 
-### cwnd / bbr-profile
+### cwnd
 
-`cwnd` — начальное окно перегрузки BBR (пакеты); `0` означает значение по умолчанию `32`.
-`bbr-profile` — одно из `standard`/`conservative`/`aggressive`, по умолчанию `standard`.
+Начальное окно перегрузки BBR (пакеты); `0` означает значение по умолчанию `32`.
+
+### bbr-profile
+
+Одно из `standard`/`conservative`/`aggressive`, по умолчанию `standard`.
 
 ### max-idle-time
 

@@ -690,6 +690,7 @@ kbd {
   overflow-wrap: normal;
   word-break: normal;
   overflow-x: auto;
+  overflow-y: hidden;
   vertical-align: bottom;
   scrollbar-width: thin;
 }
@@ -701,6 +702,7 @@ kbd {
   word-break: normal;
   hyphens: none;
   overflow-x: auto;
+  overflow-y: hidden;
   vertical-align: bottom;
   scrollbar-width: thin;
 }

@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X 重写：request-header 与 response-header 类型。"
 ---
 
-# `request-header` / `response-header`
+# 头部重写
 
 ## `request-header` {#request-header}
 

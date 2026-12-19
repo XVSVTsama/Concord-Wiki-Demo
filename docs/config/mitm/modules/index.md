@@ -177,6 +177,6 @@ mitm:
 `module-language` 写在 `mitm` 下，对全部模块起作用。字符串，默认为空。需求表达式的 `LANGUAGE` 变量取此值，见[需求表达式](requirement.md#requirement)。
 
 - [`.sgmodule` / `[Rewrite]` / `[rewrite_local]` / `.stoverride`](recognition.md)
-- [`#!name` / `#!desc` / `#!author` / `#!icon` / `#!homepage` / `#!category` / `#!arguments-desc` / `#!system` / `#!tag`](meta.md)
+- [注释与 #! 键](meta.md)
 - [`#!requirement`](requirement.md)
 - [`modules`](merge-order.md)

@@ -30,9 +30,13 @@ Matches domains in the specified category of the GeoSite data, as in `GEOSITE,yo
 
 Prefix the category with `!` to negate it, as in `GEOSITE,!cn,PROXY`. Append `@attribute` after the category to take only entries carrying that attribute, as in `GEOSITE,google@ads,PROXY`; multiple attributes can be appended in sequence.
 
-### IP-CIDR & IP-CIDR6
+### IP-CIDR
 
-Matches a target IP address range. `IP-CIDR6` is just an alias of `IP-CIDR`; both accept IPv4 and IPv6 ranges.
+Matches a target IP address range; accepts IPv4 and IPv6 ranges.
+
+### IP-CIDR6
+
+Matches a target IP address range; accepts IPv4 and IPv6 ranges. `IP-CIDR6` is just an alias of `IP-CIDR`.
 
 ### IP-SUFFIX
 

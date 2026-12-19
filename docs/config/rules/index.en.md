@@ -92,21 +92,37 @@ When `PASS` matches, the current rule is skipped and matching continues downward
 
 REJECT variants reject the connection as `REJECT`, keeping their own names in the chain; the answers below are given only when MITM routes request by request, and an ordinary connection gets EOF at once. `REJECT-DROP` is not one of those variants: an ordinary TCP connection hangs silently for 60 seconds before ending, MITM request-by-request routing drops it at once, and it likewise keeps its name in the chain.
 
-#### REJECT / REJECT-NO-DROP
+#### REJECT
 
-Under MITM request-by-request routing, `REJECT` and `REJECT-NO-DROP` answer with a 404 empty response.
+Under MITM request-by-request routing, `REJECT` answers with a 404 empty response.
 
-#### REJECT-TINYGIF / REJECT-IMG
+#### REJECT-NO-DROP
 
-Under MITM request-by-request routing, `REJECT-TINYGIF` / `REJECT-IMG` answer with a GIF.
+Under MITM request-by-request routing, `REJECT-NO-DROP` answers with a 404 empty response.
 
-#### REJECT-DICT / REJECT-ARRAY
+#### REJECT-TINYGIF
 
-Under MITM request-by-request routing, `REJECT-DICT` answers `{}`, `REJECT-ARRAY` answers `[]`.
+Under MITM request-by-request routing, `REJECT-TINYGIF` answers with a GIF.
 
-#### REJECT-200 / REJECT-VIDEO
+#### REJECT-IMG
 
-Under MITM request-by-request routing, `REJECT-200` / `REJECT-VIDEO` answer with a 200 empty response.
+Under MITM request-by-request routing, `REJECT-IMG` answers with a GIF.
+
+#### REJECT-DICT
+
+Under MITM request-by-request routing, `REJECT-DICT` answers `{}`.
+
+#### REJECT-ARRAY
+
+Under MITM request-by-request routing, `REJECT-ARRAY` answers `[]`.
+
+#### REJECT-200
+
+Under MITM request-by-request routing, `REJECT-200` answers with a 200 empty response.
+
+#### REJECT-VIDEO
+
+Under MITM request-by-request routing, `REJECT-VIDEO` answers with a 200 empty response.
 
 #### REJECT-DROP
 

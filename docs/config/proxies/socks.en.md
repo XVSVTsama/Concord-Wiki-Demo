@@ -19,9 +19,13 @@ proxies:
 
 [Common Fields](./index.md)
 
-## username / password
+## username
 
-The username and password for SOCKS5 authentication.
+The username for SOCKS5 authentication.
+
+## password
+
+The password for SOCKS5 authentication.
 
 ## tls
 

@@ -32,7 +32,7 @@ rules:
 
 A file without section-header lines takes effect as a Stash override when its top level contains one of `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts`.
 
-## `arguments` / `http` / `cron` / `rule-providers` / `script-providers` / `dns` / `hosts` / `rules` {#top-level}
+## Top-level keys {#top-level}
 
 ```yaml
 arguments:

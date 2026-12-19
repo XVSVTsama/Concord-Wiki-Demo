@@ -30,17 +30,25 @@ proxies:
 
 [通用字段](./index.md)
 
-## username / password
+## username
 
-NaiveProxy 认证的用户名与密码。
+NaiveProxy 认证的用户名。
+
+## password
+
+NaiveProxy 认证的密码。
 
 ## quic
 
 启用后使用 HTTP/3（QUIC），否则使用 HTTP/2，默认关闭。
 
-## udp / udp-over-tcp
+## udp
 
-同时设置通用字段 `udp: true` 与 `udp-over-tcp: true` 后才支持 UDP，经 UDP-over-TCP 传输。
+通用字段设为 `true`，并与 `udp-over-tcp: true` 同时设置后才支持 UDP。
+
+## udp-over-tcp
+
+设为 `true`，并与 `udp: true` 同时设置后才支持 UDP；UDP 经 UDP-over-TCP 传输。
 
 ## udp-over-tcp-version
 
