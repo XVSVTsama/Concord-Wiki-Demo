@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://concord-wiki.xvsvt.dynv6.net/sitemap.xml

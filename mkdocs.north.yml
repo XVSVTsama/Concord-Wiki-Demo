@@ -1,4 +1,4 @@
-# Isolated NORTH prototype configuration. Production mkdocs.yml stays unchanged.
+# NORTH site configuration.
 site_name: Concord 非官方文档
 site_description: 'Concord 内核非官方配置文档：入站、出站代理、代理组、DNS、路由规则、MITM 与 Mesh 的字段说明，兼容 mihomo 风格的 Clash 配置格式。'
 site_url: https://xvsvtsama.github.io/Concord-Wiki-Demo/
