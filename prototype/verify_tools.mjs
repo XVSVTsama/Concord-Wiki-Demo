@@ -129,6 +129,7 @@ try{
     assert(near(standard.summary.right-standard.summary.x,standard.art.right-standard.art.x),'standard B and C should have equal widths');
     assert(near(standard.summary.y,standard.art.y,3),'standard B and C should share a row');
     assert(near(standard.summary.bottom,standard.art.bottom,3),'standard B and C should share the same bottom boundary');
+    assert(near(standard.title.bottom-standard.title.y,standard.art.bottom-standard.art.y,3),'standard A and B/C rows should have equal heights');
     assert(standard.title.bottom<standard.summary.y,'standard A should sit above B and C');
     await choose('compact');const compact=await layout();
     assert.equal(compact.mode,'compact');assert.equal(compact.marker,'same-document');
@@ -143,6 +144,7 @@ try{
     assert(near(large.title.x,large.hero.x)&&near(large.summary.x,large.hero.x)&&near(large.art.x,large.hero.x),'large A/B/C should align left');
     assert(near(large.title.right,large.hero.right)&&near(large.summary.right,large.hero.right)&&near(large.art.right,large.hero.right),'large A/B/C should keep the global right boundary');
     assert(near(large.lead.x,large.hero.x)&&near(large.actions.right,large.hero.right),'large B content should span the global row width');
+    assert(near(large.title.h,large.summary.h,3)&&near(large.summary.h,large.art.h,3),'large A/B/C rows should have equal heights');
     assert(large.title.bottom<large.summary.y&&large.summary.bottom<large.art.y,'large A/B/C should stack vertically');
     await page.setViewportSize({width:390,height:844});await visit('');await page.waitForTimeout(900);
     const mobileBoxes=[];

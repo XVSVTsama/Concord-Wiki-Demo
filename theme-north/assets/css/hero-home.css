@@ -47,6 +47,7 @@
 @media (min-width: 801px) {
   :root[data-reader-mode="standard"] .home-hero {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 1fr);
     grid-template-areas:
       "a a"
       "b c";
@@ -88,12 +89,13 @@
   }
   :root[data-reader-mode="large"] .home-hero {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(3, 1fr);
     grid-template-areas:
       "a"
       "b"
       "c";
     row-gap: 40px;
-    align-items: start;
+    align-items: stretch;
     min-height: 0;
   }
   :root[data-reader-mode="large"] .home-hero .hero-title,
@@ -106,29 +108,35 @@
   }
   :root[data-reader-mode="large"] .home-hero .hero-title {
     grid-area: a;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     margin: 0;
   }
   :root[data-reader-mode="large"] .home-hero .hero-summary {
     grid-area: b;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px 32px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 24px;
   }
   :root[data-reader-mode="large"] .home-hero .hero-lead {
-    flex: 1 1 280px;
+    flex: none;
     max-width: none;
     min-width: 0;
     margin: 0;
   }
   :root[data-reader-mode="large"] .home-hero .hero-actions {
-    flex: 0 0 auto;
-    margin: 0 0 0 auto;
+    width: 100%;
+    margin: 0;
+    justify-content: space-between;
   }
   :root[data-reader-mode="large"] .home-hero .hero-art {
     grid-area: c;
-    aspect-ratio: 2.15 / 1;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
   }
   :root[data-reader-mode="compact"] .home-hero {
     grid-template-columns: repeat(2, minmax(0, 1fr));
