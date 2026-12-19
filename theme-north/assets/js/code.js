@@ -49,7 +49,12 @@
     const preIds = new Map([...document.querySelectorAll(".prose pre")].map((pre, index) => [pre, index]));
     for (const pre of preIds.keys()) {
       if (!pre.querySelector("code")) continue;
-      if (!pre.closest(".codebox")) { const box = document.createElement("div"); box.className = "codebox"; pre.before(box); box.append(pre); }
+      if (!pre.closest(".codebox")) {
+        const table = pre.closest("table.highlighttable"), wrapper = table ? (table.closest(".highlight") || table) : null;
+        const box = document.createElement("div"); box.className = "codebox";
+        if (wrapper?.parentNode) wrapper.replaceWith(box); else pre.before(box);
+        box.append(pre);
+      }
     }
     document.querySelectorAll(".prose .codebox").forEach((box, index) => {
       if (states.has(box)) return;
