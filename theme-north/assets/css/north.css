@@ -603,7 +603,7 @@ kbd {
   max-width: var(--reader-measure);
 }
 .prose p {
-  margin-block: 0 20px;
+  margin-block: 0 calc(var(--reader-size) * 1.25);
 }
 .prose :is(h1, h2, h3, h4) {
   color: var(--fg);
@@ -611,14 +611,14 @@ kbd {
   overflow-wrap: anywhere;
 }
 .prose h2 {
-  font: 500 clamp(28px, 3.2vw, 36px)/1.28 var(--serif);
+  font: 500 clamp(calc(var(--reader-size) * 1.75), 3.2vw, calc(var(--reader-size) * 2.25))/1.28 var(--serif);
   letter-spacing: -0.025em;
   margin: 60px 0 22px;
   padding-top: 16px;
   border-top: 1px solid var(--edge-strong);
 }
 .prose h3 {
-  font: 600 19px/1.5 var(--sans);
+  font: 600 calc(var(--reader-size) * 1.1875)/1.5 var(--sans);
   margin: 38px 0 15px;
   padding-left: 13px;
   border-left: 2px solid var(--gold);
@@ -626,7 +626,7 @@ kbd {
 .prose h4 {
   display: inline-block;
   max-width: 100%;
-  font: 600 13px/1.7 var(--mono);
+  font: 600 calc(var(--reader-size) * 0.8125)/1.7 var(--mono);
   letter-spacing: 0.035em;
   color: var(--gold-bright);
   border-bottom: 1px dashed var(--edge-strong);
@@ -634,7 +634,7 @@ kbd {
   margin: 26px 0 13px;
 }
 .prose > h1:first-child {
-  font: 500 40px var(--serif);
+  font: 500 calc(var(--reader-size) * 2.5) var(--serif);
 }
 .prose p a,
 .prose li a,
@@ -653,7 +653,7 @@ kbd {
 .prose a.headerlink {
   padding-left: 9px;
   opacity: 0;
-  font: 13px var(--mono);
+  font: calc(var(--reader-size) * 0.8125) var(--mono);
   text-decoration: none;
 }
 .prose :is(h1, h2, h3, h4):hover .headerlink {
@@ -664,7 +664,7 @@ kbd {
   padding-left: 23px;
 }
 .prose li {
-  margin-bottom: 8px;
+  margin-bottom: calc(var(--reader-size) * 0.5);
 }
 .prose li::marker {
   color: var(--gold);
@@ -674,9 +674,9 @@ kbd {
   color: var(--fg);
 }
 .prose .lead {
-  font: 19px/1.9 var(--serif);
+  font: calc(var(--reader-size) * 1.1875)/1.9 var(--serif);
   color: var(--soft);
-  margin-bottom: 30px;
+  margin-bottom: calc(var(--reader-size) * 1.875);
 }
 .prose code {
   display: inline-block;
@@ -722,7 +722,7 @@ kbd {
   display: inline;
   max-width: none;
   overflow: visible;
-  font: 12px/1.9 var(--mono);
+  font: calc(var(--reader-size) * 0.75)/1.9 var(--mono);
   padding: 0;
   border: 0;
   background: transparent;
@@ -754,12 +754,12 @@ kbd {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  font-size: 13px;
+  font-size: calc(var(--reader-size) * 0.8125);
   line-height: 1.8;
   font-variant-numeric: tabular-nums;
 }
 .prose th {
-  font: 500 10px/1.7 var(--mono);
+  font: 500 calc(var(--reader-size) * 0.625)/1.7 var(--mono);
   letter-spacing: 0.04em;
   color: var(--gold-bright);
   padding: 15px 17px;
@@ -813,7 +813,7 @@ kbd {
   border: 1px solid var(--edge);
   border-left: 2px solid var(--gold);
   background: var(--gold-tint);
-  font-size: 14px;
+  font-size: calc(var(--reader-size) * 0.875);
   line-height: 1.9;
 }
 .callout p:last-child,
@@ -822,7 +822,7 @@ kbd {
   margin-bottom: 0;
 }
 .admonition-title {
-  font: 500 11px var(--mono);
+  font: 500 calc(var(--reader-size) * 0.6875) var(--mono);
   color: var(--gold-bright);
   margin-bottom: 12px !important;
 }
@@ -851,7 +851,7 @@ kbd {
   gap: 16px;
   border-bottom: 1px solid var(--edge);
   margin-top: 24px;
-  font: 11px var(--mono);
+  font: calc(var(--reader-size) * 0.6875) var(--mono);
   overflow: auto;
 }
 .prose .tabbed-labels label {
@@ -1871,7 +1871,7 @@ dialog:not([open]) {
     padding-bottom: 35px;
   }
   .prose h2 {
-    font-size: 26px;
+    font-size: calc(var(--reader-size) * 1.625);
   }
 }
 
@@ -1997,26 +1997,26 @@ dialog:not([open]) {
     font-size: 30px;
   }
   .prose h2 {
-    font-size: 25px;
+    font-size: calc(var(--reader-size) * 1.5625);
     margin-top: 42px;
   }
   .prose h3 {
-    font-size: 17px;
+    font-size: calc(var(--reader-size) * 1.0625);
   }
   .prose h4 {
-    font-size: 12px;
+    font-size: calc(var(--reader-size) * 0.75);
   }
   .prose pre {
     padding: 17px 15px;
   }
   .prose pre code {
-    font-size: 11px;
+    font-size: calc(var(--reader-size) * 0.6875);
   }
   .callout,
   .field-note,
   .admonition {
     padding: 16px 18px;
-    font-size: 13px;
+    font-size: calc(var(--reader-size) * 0.8125);
   }
   .article-head {
     padding-bottom: 23px;

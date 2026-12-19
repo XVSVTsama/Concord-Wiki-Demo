@@ -15,26 +15,45 @@ async function openTools(){if(!(await page.locator('#tools-dialog').evaluate(e=>
 async function closeTools(){await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.getElementById('tools-dialog').open);}
 async function reveal(selector){const field=page.locator(selector);for(const detail of await field.locator('xpath=ancestor::details').all()){if(await detail.getAttribute('open')===null)await detail.locator(':scope > summary').click();}return field;}
 try{
-  await check('Reading mode presets persist across pages and locales with distinct sizes',async()=>{
-    const expected={standard:16,large:20,compact:14};
+  await check('Reading mode presets persist and scale all article typography',async()=>{
+    const selectors={body:'.prose',paragraph:'.prose p:not(.lead):not(.field-note)',lead:'.prose .lead',h2:'.prose h2',h3:'.prose h3',note:'.prose .field-note',code:'.prose .codebox pre',codeLine:'.prose .codebox .code-line'};
     const presetSizes=async()=>{
       const sizes={};
       for(const preset of ['standard','large','compact']){
         await page.locator(`[data-reader-preset="${preset}"]`).click();
-        sizes[preset]=parseFloat(await page.locator('.prose').evaluate(e=>getComputedStyle(e).fontSize));
+        sizes[preset]={};
+        for(const [key,selector] of Object.entries(selectors))sizes[preset][key]=parseFloat(await page.locator(selector).first().evaluate(e=>getComputedStyle(e).fontSize));
       }
       return sizes;
+    };
+    const checkScale=sizes=>{
+      assert.equal(sizes.standard.body,16);assert.equal(sizes.large.body,20);assert.equal(sizes.compact.body,14);
+      for(const key of Object.keys(selectors)){
+        const base=sizes.standard[key];assert(base>0,key+' missing');
+        assert(Math.abs(sizes.large[key]/base-1.25)<0.02,key+' large ratio '+sizes.large[key]+'/'+base);
+        assert(Math.abs(sizes.compact[key]/base-0.875)<0.02,key+' compact ratio '+sizes.compact[key]+'/'+base);
+      }
     };
     await visit('config/general/');await openTools();await reveal('#tool-reader');
     assert.deepEqual(await page.locator('.reader-preset[data-reader-preset]').evaluateAll(nodes=>nodes.map(n=>n.dataset.readerPreset)),['standard','large','compact']);
     assert.equal(await page.locator('#reader-size,#reader-measure,#reader-density-comfortable,#reader-motion-standard,#reader-duration,#reader-motion-preview,#reader-reset,#reader-reset-dialog,#tool-checklist,[data-reader-check]').count(),0);
     assert.equal(await page.locator('#tool-reader .reader-hint,#tool-reader .reader-link').count(),0);
-    assert.deepEqual(await presetSizes(),expected);
+    const desktopSizes=await presetSizes();checkScale(desktopSizes);assert.deepEqual(desktopSizes.standard,{body:16,paragraph:16,lead:19,h2:36,h3:19,note:14,code:11.5,codeLine:11.5});
     await page.locator('[data-reader-preset="large"]').click();assert.equal(await page.locator('html').getAttribute('data-reader-mode'),'large');await closeTools();
     for(const locale of ['en','ru']){await visit(locale+'/config/general/');assert.equal(await page.locator('html').getAttribute('data-reader-mode'),'large');assert.equal(parseFloat(await page.locator('.prose').evaluate(e=>getComputedStyle(e).fontSize)),20);}
     const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('concord-reader')));assert.equal(stored.preset,'large');
-    await page.setViewportSize({width:360,height:800});await openTools();await reveal('#tool-reader');assert.deepEqual(await presetSizes(),expected);await closeTools();
+    await page.setViewportSize({width:360,height:800});await openTools();await reveal('#tool-reader');checkScale(await presetSizes());await closeTools();
     await page.setViewportSize({width:1440,height:1000});await openTools();await page.locator('[data-reader-preset="standard"]').click();await closeTools();
+  });
+  await check('Article tables scale with reading presets',async()=>{
+    await visit('en/config/mitm/modules/surge/script/');
+    const sizes={};
+    for(const preset of ['standard','large','compact']){
+      await openTools();await page.locator(`[data-reader-preset="${preset}"]`).click();await closeTools();
+      sizes[preset]=parseFloat(await page.locator('.prose table').first().evaluate(e=>getComputedStyle(e).fontSize));
+    }
+    assert.equal(sizes.standard,13);assert(Math.abs(sizes.large/sizes.standard-1.25)<0.02,String(sizes.large));assert(Math.abs(sizes.compact/sizes.standard-0.875)<0.02,String(sizes.compact));
+    await openTools();await page.locator('[data-reader-preset="standard"]').click();await closeTools();
   });
   await check('Color tones are textual, selectable and persist across pages',async()=>{
     await visit('config/general/');await openTools();await reveal('[data-tone-value="celadon"]');
