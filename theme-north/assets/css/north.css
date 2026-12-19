@@ -41,12 +41,13 @@
 }
 
 :root[data-reader-mode="large"] {
-  --reader-size: 18px;
-  --reader-measure: 66ch;
+  --reader-size: 20px;
+  --reader-measure: 64ch;
+  --reader-leading: 2.05;
 }
 :root[data-reader-mode="compact"] {
-  --reader-size: 15px;
-  --reader-measure: 82ch;
+  --reader-size: 14px;
+  --reader-measure: 86ch;
 }
 
 * {
@@ -1877,7 +1878,6 @@ dialog:not([open]) {
 @media (max-width: 520px) {
   :root {
     --gutter: 20px;
-    --reader-size: 15px;
   }
   .masthead-inner {
     height: 72px;

@@ -26,7 +26,6 @@ body,
 dialog,
 .reader-heading,
 .reader-section,
-.config-comparison > div,
 .trace-panel {
   transition:
     background-color var(--motion-ui) var(--ease),
@@ -74,23 +73,6 @@ select,
   overflow: hidden !important;
   overflow: clip !important;
 }
-.config-comparison {
-  grid-template-columns: minmax(0, 0fr) minmax(0, 1fr);
-  gap: 0;
-  transition:
-    grid-template-columns var(--motion-ui) var(--ease),
-    gap var(--motion-ui) var(--ease);
-}
-.config-comparison.comparing {
-  grid-template-columns: minmax(0, var(--comparison-split, 1fr)) minmax(0, 1fr);
-  gap: 12px;
-}
-.config-comparison > div:last-child {
-  grid-column: 2;
-}
-.config-comparison > div:first-child {
-  overflow: hidden;
-}
 .nav-chevron,
 .nav-toggle-icon,
 .reader-section > summary > span:last-child,
@@ -128,10 +110,8 @@ select,
   translate: 3px 0;
 }
 .button-link,
-.reader-button,
 .tools-trigger,
-.icon-button,
-.palette-token {
+.icon-button {
   transition:
     color var(--duration) var(--ease),
     background-color var(--duration) var(--ease),
@@ -150,9 +130,7 @@ select,
 }
 .button-link:active,
 .icon-button:active,
-.reader-button:active,
-.tools-trigger:active,
-.palette-token:active {
+.tools-trigger:active {
   translate: 0 1px;
 }
 [data-theme-toggle] svg {
@@ -243,41 +221,6 @@ dialog[data-motion-state="closing"] {
   opacity: 1;
   translate: 0 0;
   pointer-events: auto;
-}
-.reader-section input[role="switch"] {
-  appearance: none;
-  width: 37px;
-  height: 21px;
-  border: 1px solid var(--edge-strong);
-  border-radius: 20px;
-  background: var(--panel-subtle);
-  position: relative;
-  cursor: pointer;
-  flex: 0 0 auto;
-}
-.reader-section input[role="switch"]::before {
-  content: "";
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  left: 3px;
-  top: 3px;
-  border-radius: 50%;
-  background: var(--soft);
-  transition:
-    translate var(--duration) var(--ease),
-    background-color var(--duration) var(--ease);
-}
-.reader-section input[role="switch"]:checked {
-  background: var(--gold-tint);
-  border-color: var(--gold);
-}
-.reader-section input[role="switch"]:checked::before {
-  translate: 16px 0;
-  background: var(--gold-bright);
-}
-.reader-check:has(input:checked) {
-  color: var(--gold-bright);
 }
 .hero-art svg {
   animation: north-route-float calc(var(--duration) * 35.555556) ease-in-out

@@ -135,11 +135,7 @@
       : {
           opacity: drawer ? 1 : 0,
           translate: dialogOffset(dialog),
-          scale:
-            dialog.classList.contains("search-dialog") ||
-            dialog.id === "reader-reset-dialog"
-              ? ".975"
-              : "1",
+          scale: dialog.classList.contains("search-dialog") ? ".975" : "1",
         };
     dialog.dataset.motionState = "entering";
     modalLock();

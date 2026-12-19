@@ -15,15 +15,26 @@ async function openTools(){if(!(await page.locator('#tools-dialog').evaluate(e=>
 async function closeTools(){await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.getElementById('tools-dialog').open);}
 async function reveal(selector){const field=page.locator(selector);for(const detail of await field.locator('xpath=ancestor::details').all()){if(await detail.getAttribute('open')===null)await detail.locator(':scope > summary').click();}return field;}
 try{
-  await check('Reading mode presets persist across pages and locales',async()=>{
+  await check('Reading mode presets persist across pages and locales with distinct sizes',async()=>{
+    const expected={standard:16,large:20,compact:14};
+    const presetSizes=async()=>{
+      const sizes={};
+      for(const preset of ['standard','large','compact']){
+        await page.locator(`[data-reader-preset="${preset}"]`).click();
+        sizes[preset]=parseFloat(await page.locator('.prose').evaluate(e=>getComputedStyle(e).fontSize));
+      }
+      return sizes;
+    };
     await visit('config/general/');await openTools();await reveal('#tool-reader');
     assert.deepEqual(await page.locator('.reader-preset[data-reader-preset]').evaluateAll(nodes=>nodes.map(n=>n.dataset.readerPreset)),['standard','large','compact']);
-    assert.equal(await page.locator('#reader-size,#reader-measure,#reader-density-comfortable,#reader-motion-standard,#reader-duration,#reader-motion-preview').count(),0);
-    await page.locator('[data-reader-preset="large"]').click();assert.equal(await page.locator('html').getAttribute('data-reader-mode'),'large');
-    assert.equal(await page.locator('html').evaluate(e=>getComputedStyle(e).getPropertyValue('--reader-size').trim()),'18px');await closeTools();
-    for(const locale of ['en','ru']){await visit(locale+'/config/general/');assert.equal(await page.locator('html').getAttribute('data-reader-mode'),'large');assert.equal(await page.locator('html').evaluate(e=>getComputedStyle(e).getPropertyValue('--reader-size').trim()),'18px');}
+    assert.equal(await page.locator('#reader-size,#reader-measure,#reader-density-comfortable,#reader-motion-standard,#reader-duration,#reader-motion-preview,#reader-reset,#reader-reset-dialog,#tool-checklist,[data-reader-check]').count(),0);
+    assert.equal(await page.locator('#tool-reader .reader-hint,#tool-reader .reader-link').count(),0);
+    assert.deepEqual(await presetSizes(),expected);
+    await page.locator('[data-reader-preset="large"]').click();assert.equal(await page.locator('html').getAttribute('data-reader-mode'),'large');await closeTools();
+    for(const locale of ['en','ru']){await visit(locale+'/config/general/');assert.equal(await page.locator('html').getAttribute('data-reader-mode'),'large');assert.equal(parseFloat(await page.locator('.prose').evaluate(e=>getComputedStyle(e).fontSize)),20);}
     const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('concord-reader')));assert.equal(stored.preset,'large');
-    await openTools();await page.locator('[data-reader-preset="standard"]').click();await closeTools();
+    await page.setViewportSize({width:360,height:800});await openTools();await reveal('#tool-reader');assert.deepEqual(await presetSizes(),expected);await closeTools();
+    await page.setViewportSize({width:1440,height:1000});await openTools();await page.locator('[data-reader-preset="standard"]').click();await closeTools();
   });
   await check('Color tones are textual, selectable and persist across pages',async()=>{
     await visit('config/general/');await openTools();await reveal('[data-tone-value="celadon"]');
@@ -33,9 +44,11 @@ try{
     await visit('ru/config/general/');assert.equal(await page.locator('html').getAttribute('data-tone'),'celadon');
     await openTools();await reveal('[data-tone-value="celadon"]');await page.locator('[data-tone-value="brass"]').click();assert.equal(await page.locator('html').getAttribute('data-tone'),'brass');await closeTools();
   });
-  await check('Reader contains only preferences and checklist, and GRID comes from the URL',async()=>{
-    await openTools();assert.deepEqual(await page.locator('.reader-section').evaluateAll(nodes=>nodes.map(n=>n.id)),['tool-reader','tool-tone','tool-checklist']);
-    assert.equal(await page.locator('#reader-grid-toggle,#reader-trace-toggle,#reader-palette,#tool-trace,#tool-config,#config-snippet').count(),0);await closeTools();
+  await check('Reader contains only preferences and color tone, and GRID comes from the URL',async()=>{
+    await openTools();assert.deepEqual(await page.locator('.reader-section').evaluateAll(nodes=>nodes.map(n=>n.id)),['tool-reader','tool-tone']);
+    assert.equal(await page.locator('#reader-grid-toggle,#reader-trace-toggle,#reader-palette,#tool-trace,#tool-config,#tool-checklist,#reader-reset,#reader-reset-dialog,#config-snippet').count(),0);
+    const copy=await page.evaluate(()=>JSON.parse(document.getElementById('reader-i18n').textContent));for(const key of ['motion','saved','checklist','reset','help'])assert(!(key in copy),key);
+    await closeTools();
     await visit('config/general/?inspect=grid');assert.equal(await page.locator('html').getAttribute('data-grid'),'on');assert.equal(await page.locator('#reader-grid').evaluate(e=>getComputedStyle(e).display),'grid');
     await page.screenshot({path:path.join(output,'screenshots','grid-overlay-desktop.png')});await visit('config/general/');assert.notEqual(await page.locator('html').getAttribute('data-grid'),'on');
   });
@@ -76,15 +89,6 @@ try{
     await visit('en/config/general/');const code=page.locator('.prose .codebox').first();const expected=await code.locator('pre code').textContent();const trigger=code.locator('[data-code-action=copy]');
     await page.evaluate(()=>{window.__concordOriginalExec=document.execCommand;window.__concordWriteText=navigator.clipboard.writeText;window.__concordFallbackCalls=0;navigator.clipboard.writeText=async()=>{throw new DOMException('Clipboard denied','NotAllowedError');};document.execCommand=command=>{if(command!=='copy')return false;window.__concordFallbackCalls++;window.__concordCopied=document.querySelector('.reader-copy-buffer').value;return !window.__concordFallbackFail;};});
     await trigger.click();await page.waitForFunction(()=>window.__concordFallbackCalls===1);assert.equal(await page.evaluate(()=>window.__concordCopied),expected);assert.equal(await page.locator('.reader-copy-buffer').count(),0);assert.equal(await trigger.evaluate(e=>document.activeElement===e),true);await page.evaluate(()=>{window.__concordFallbackFail=true;});await trigger.click();await page.waitForFunction(()=>document.getElementById('reader-toast').textContent===JSON.parse(document.getElementById('reader-i18n').textContent).copyFailed);assert.equal(await page.locator('.reader-copy-buffer').count(),0);await page.evaluate(()=>{document.execCommand=window.__concordOriginalExec;navigator.clipboard.writeText=window.__concordWriteText;});
-  });
-  await check('Reading checklist and chapter locator use persistent real navigation',async()=>{
-    await openTools();const check=await reveal('[data-reader-check="0"]');await check.check();await closeTools();await visit('ru/config/general/');await openTools();assert.equal(await (await reveal('[data-reader-check="0"]')).isChecked(),true);await closeTools();
-  });
-  await check('Reader reset confirmation is functional',async()=>{
-    await openTools();await page.locator('[data-reader-preset="large"]').click();await reveal('[data-tone-value="celadon"]');await page.locator('[data-tone-value="celadon"]').click();
-    await (await reveal('#reader-reset')).click();await page.locator('#reader-reset-dialog button[value=cancel]').click();await page.waitForFunction(()=>!document.getElementById('reader-reset-dialog').open);assert.equal(await page.locator('#reader-reset-dialog').evaluate(e=>e.open),false);
-    await page.locator('#reader-reset').click();await page.locator('#reader-reset-dialog button[value=confirm]').click();await page.waitForFunction(()=>{const p=JSON.parse(localStorage.getItem('concord-reader')||'{}');return p.preset==='standard'&&p.tone==='brass';});
-    assert.equal(await page.locator('html').getAttribute('data-reader-mode'),'standard');assert.equal(await page.locator('html').getAttribute('data-tone'),'brass');await closeTools();
   });
   await check('Reader drawer fits 360px and local font files load without external font hosts',async()=>{
     const fonts=[];page.on('request',r=>{if(r.resourceType()==='font')fonts.push(r.url());});await page.setViewportSize({width:360,height:800});await visit('ru/config/mitm/modules/surge/script/');await openTools();assert.equal(await page.locator('#tools-dialog').evaluate(e=>e.scrollWidth<=e.clientWidth+1),true);await page.screenshot({path:path.join(output,'screenshots','reader-tools-mobile-ru.png')});await closeTools();assert(fonts.every(url=>url.startsWith(base)));assert(fonts.length>0);

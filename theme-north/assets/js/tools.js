@@ -11,8 +11,7 @@
     root = document.documentElement,
     $ = (id) => document.getElementById(id);
   const tones = ["brass", "celadon", "slate", "clay"],
-    readerPresets = { standard: "comfortable", large: "comfortable", compact: "compact" },
-    defaults = { preset: "standard", tone: "brass" };
+    readerPresets = { standard: "comfortable", large: "comfortable", compact: "compact" };
   function read(key, fallback) {
     try {
       return JSON.parse(localStorage.getItem(key)) ?? fallback;
@@ -177,19 +176,6 @@
     )
       closeModal(dialog);
   });
-  $("reader-reset").addEventListener("click", () => {
-    const reset = $("reader-reset-dialog");
-    reset.returnValue = "cancel";
-    showModal(reset);
-  });
-  $("reader-reset-dialog").addEventListener("close", (e) => {
-    if (e.target.returnValue === "confirm") {
-      prefs = { ...defaults };
-      apply();
-      toast(t.resetDone);
-    }
-    $("reader-reset").focus();
-  });
   let traceOrigin;
   const panel = $("trace-panel");
   function closeTrace() {
@@ -264,18 +250,5 @@
       wrap.setAttribute("aria-label", table.caption?.textContent.trim() || t.tableRegion);
     }
   });
-  const checks = read("concord-reader-checklist", []),
-    checkInputs = [...document.querySelectorAll("[data-reader-check]")];
-  function updateChecks() {
-    const values = checkInputs.map((input) => input.checked);
-    save("concord-reader-checklist", values);
-    $("reader-check-status").textContent =
-      values.filter(Boolean).length + " / " + values.length + " " + t.done;
-  }
-  checkInputs.forEach((input, i) => {
-    input.checked = checks[i] === true;
-    input.addEventListener("change", updateChecks);
-  });
-  updateChecks();
   setupTrace();
 })();
