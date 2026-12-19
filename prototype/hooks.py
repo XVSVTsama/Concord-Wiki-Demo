@@ -349,8 +349,7 @@ def _route(url: str | None) -> str:
 
 
 def _site_root(config) -> str:
-    extra = getattr(config, "extra", {}) or {}
-    root = str(extra.get("north_root_url") or config.site_url or "").rstrip("/") + "/"
+    root = str(getattr(config, "site_url", "") or "").rstrip("/") + "/"
     return root
 
 
@@ -729,9 +728,8 @@ def on_page_context(context, page, config, nav):
 
 @event_priority(-200)
 def on_post_build(config):
-    extra = getattr(config, "extra", {}) or {}
     root_dir = Path(getattr(config, "config_file_path", Path(__file__).resolve().parent.parent)).resolve().parent
-    output_dir = Path(str(extra.get("north_root_site_dir") or "site-north"))
+    output_dir = Path(str(getattr(config, "site_dir", "site")))
     if not output_dir.is_absolute():
         output_dir = root_dir / output_dir
     output_dir.mkdir(parents=True, exist_ok=True)

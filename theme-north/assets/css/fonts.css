@@ -1,4 +1,4 @@
-/* Corpus-subset OFL fonts. Refresh subsets when docs add new characters. */
+/* Corpus-subset OFL fonts. */
 @font-face {
   font-family: "DM Sans";
   src: url("../fonts/dm-sans.woff2") format("woff2");

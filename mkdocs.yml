@@ -1,8 +1,8 @@
-# NORTH site configuration.
+# Site configuration.
 site_name: Concord 非官方文档
 site_description: 'Concord 内核非官方配置文档：入站、出站代理、代理组、DNS、路由规则、MITM 与 Mesh 的字段说明，兼容 mihomo 风格的 Clash 配置格式。'
 site_url: https://xvsvtsama.github.io/Concord-Wiki-Demo/
-site_dir: site-north
+site_dir: site
 docs_dir: docs
 use_directory_urls: true
 repo_name: XVSVTsama/Concord-Wiki-Demo
@@ -19,10 +19,6 @@ theme:
 hooks:
   - prototype/hooks.py
   - prototype/reading.py
-
-extra:
-  north_root_url: https://xvsvtsama.github.io/Concord-Wiki-Demo/
-  north_root_site_dir: site-north
 
 plugins:
   - search:

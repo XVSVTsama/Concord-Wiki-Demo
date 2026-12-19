@@ -1,6 +1,6 @@
-# Concord Wiki (Unofficial) — NORTH Demo
+# Concord Wiki (Unofficial) — Demo
 
-> **Demo repository:** This repository mirrors the core Concord Wiki content and hosts the isolated NORTH editorial UI prototype. It is a preview only and does not publish to the main Wiki or its custom domain.
+> **Demo repository:** This repository mirrors the core Concord Wiki content and hosts the Demo preview site. It is a preview only and does not publish to the main Wiki or its custom domain.
 
 > **⚠️ Unofficial notice: This is third-party unofficial documentation. It is not affiliated with or endorsed by the official [concord-net/concord](https://github.com/concord-net/concord) project. The content is compiled by a third party and may lag behind or contain errors; for fields and behaviour, the official repository and source code prevail.**
 
@@ -25,14 +25,14 @@ A documentation site for [Concord](https://github.com/concord-net/concord), obje
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements-north.txt
-.venv/bin/mkdocs serve -f mkdocs.north.yml       # local NORTH preview
-.venv/bin/mkdocs build --strict -f mkdocs.north.yml   # build into site-north/
+.venv/bin/pip install -r requirements.txt
+.venv/bin/mkdocs serve -f mkdocs.yml       # local preview
+.venv/bin/mkdocs build --strict -f mkdocs.yml   # build into site/
 ```
 
 ## Deployment
 
-Pushing to the `main` branch triggers GitHub Actions (`.github/workflows/deploy.yml`) to install `requirements-north.txt`, build with `mkdocs.north.yml` and deploy `site-north/` to GitHub Pages. The Source under repository Settings → Pages must be set to **GitHub Actions**. The legacy Material `mkdocs.yml` and `overrides/` remain for reference and are not used by the Demo workflow.
+Pushing to the `main` branch triggers GitHub Actions (`.github/workflows/deploy.yml`) to install `requirements.txt`, build with `mkdocs.yml` and deploy `site/` to GitHub Pages. The Source under repository Settings → Pages must be set to **GitHub Actions**.
 
 ## Licence
 
