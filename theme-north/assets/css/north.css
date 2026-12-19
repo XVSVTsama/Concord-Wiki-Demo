@@ -40,6 +40,15 @@
   --edge-strong: rgba(66, 57, 40, 0.32);
 }
 
+:root[data-reader-mode="large"] {
+  --reader-size: 18px;
+  --reader-measure: 66ch;
+}
+:root[data-reader-mode="compact"] {
+  --reader-size: 15px;
+  --reader-measure: 82ch;
+}
+
 * {
   box-sizing: border-box;
 }

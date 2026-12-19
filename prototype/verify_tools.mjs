@@ -15,19 +15,23 @@ async function openTools(){if(!(await page.locator('#tools-dialog').evaluate(e=>
 async function closeTools(){await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.getElementById('tools-dialog').open);}
 async function reveal(selector){const field=page.locator(selector);for(const detail of await field.locator('xpath=ancestor::details').all()){if(await detail.getAttribute('open')===null)await detail.locator(':scope > summary').click();}return field;}
 try{
-  await check('Reader controls persist across pages and locales',async()=>{
-    await visit('config/general/');await openTools();const size=await reveal('#reader-size');await size.focus();await size.press('Home');for(let i=0;i<4;i++)await size.press('ArrowRight');
-    const expected=Number(await size.inputValue());await (await reveal('#reader-density-compact')).click();await (await reveal('#reader-motion-reduced')).click();await closeTools();
-    for(const locale of ['en','ru']){await visit(locale+'/config/general/');assert.equal(await page.locator('html').evaluate(e=>e.style.getPropertyValue('--reader-size')),expected+'px');assert.equal(await page.locator('html').getAttribute('data-density'),'compact');assert.equal(await page.locator('html').getAttribute('data-motion'),'reduced');}
-    const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('concord-reader')));assert.equal(stored.size,expected);assert.equal(stored.density,'compact');assert.equal(stored.motion,'reduced');
+  await check('Reading mode presets persist across pages and locales',async()=>{
+    await visit('config/general/');await openTools();await reveal('#tool-reader');
+    assert.deepEqual(await page.locator('.reader-preset[data-reader-preset]').evaluateAll(nodes=>nodes.map(n=>n.dataset.readerPreset)),['standard','large','compact']);
+    assert.equal(await page.locator('#reader-size,#reader-measure,#reader-density-comfortable,#reader-motion-standard,#reader-duration,#reader-motion-preview').count(),0);
+    await page.locator('[data-reader-preset="large"]').click();assert.equal(await page.locator('html').getAttribute('data-reader-mode'),'large');
+    assert.equal(await page.locator('html').evaluate(e=>getComputedStyle(e).getPropertyValue('--reader-size').trim()),'18px');await closeTools();
+    for(const locale of ['en','ru']){await visit(locale+'/config/general/');assert.equal(await page.locator('html').getAttribute('data-reader-mode'),'large');assert.equal(await page.locator('html').evaluate(e=>getComputedStyle(e).getPropertyValue('--reader-size').trim()),'18px');}
+    const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('concord-reader')));assert.equal(stored.preset,'large');
+    await openTools();await page.locator('[data-reader-preset="standard"]').click();await closeTools();
   });
   await check('Color tones are textual, selectable and persist across pages',async()=>{
-    await visit('config/general/');await openTools();await reveal('#tool-tone');
+    await visit('config/general/');await openTools();await reveal('[data-tone-value="celadon"]');
     assert.deepEqual(await page.locator('[data-tone-value]').evaluateAll(nodes=>nodes.map(n=>n.dataset.toneValue)),['brass','celadon','slate','clay']);
     const text=await page.locator('#tool-tone').innerText();assert(!/#[0-9a-fA-F]{3,8}|--[a-z-]+/.test(text));assert.equal(await page.locator('.palette-token').count(),0);
     await page.locator('[data-tone-value="celadon"]').click();assert.equal(await page.locator('html').getAttribute('data-tone'),'celadon');await closeTools();
     await visit('ru/config/general/');assert.equal(await page.locator('html').getAttribute('data-tone'),'celadon');
-    await openTools();await reveal('#tool-tone');await page.locator('[data-tone-value="brass"]').click();assert.equal(await page.locator('html').getAttribute('data-tone'),'brass');await closeTools();
+    await openTools();await reveal('[data-tone-value="celadon"]');await page.locator('[data-tone-value="brass"]').click();assert.equal(await page.locator('html').getAttribute('data-tone'),'brass');await closeTools();
   });
   await check('Reader contains only preferences and checklist, and GRID comes from the URL',async()=>{
     await openTools();assert.deepEqual(await page.locator('.reader-section').evaluateAll(nodes=>nodes.map(n=>n.id)),['tool-reader','tool-tone','tool-checklist']);
@@ -52,8 +56,8 @@ try{
     await visit('en/config/mitm/modules/surge/script/');await page.locator('.table-wrap').first().scrollIntoViewIfNeeded();await page.evaluate(()=>window.ConcordMotion.revealAll());await page.screenshot({path:path.join(output,'screenshots','script-table-static-en.png'),animations:'disabled'});
   });
 
-  await check('System reduced-motion remains effective over stored Reader preferences',async()=>{
-    await page.emulateMedia({reducedMotion:'reduce'});await openTools();await (await reveal('#reader-motion-standard')).click();await closeTools();
+  await check('System reduced-motion remains effective',async()=>{
+    await page.emulateMedia({reducedMotion:'reduce'});
     assert.equal(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches),true);const style=await page.locator('html').evaluate(e=>getComputedStyle(e).scrollBehavior);assert.equal(style,'auto');await page.emulateMedia({reducedMotion:'no-preference'});
   });
   await check('TRACE inspects component tokens and field evidence with keyboard controls',async()=>{
@@ -77,7 +81,10 @@ try{
     await openTools();const check=await reveal('[data-reader-check="0"]');await check.check();await closeTools();await visit('ru/config/general/');await openTools();assert.equal(await (await reveal('[data-reader-check="0"]')).isChecked(),true);await closeTools();
   });
   await check('Reader reset confirmation is functional',async()=>{
-    await openTools();await (await reveal('#reader-reset')).click();await page.locator('#reader-reset-dialog button[value=cancel]').click();await page.waitForFunction(()=>!document.getElementById('reader-reset-dialog').open);assert.equal(await page.locator('#reader-reset-dialog').evaluate(e=>e.open),false);await page.locator('#reader-reset').click();await page.locator('#reader-reset-dialog button[value=confirm]').click();await page.waitForFunction(()=>JSON.parse(localStorage.getItem('concord-reader')).size===16);assert.equal(await page.locator('html').getAttribute('data-density'),'comfortable');const size=page.locator('#reader-size');await size.focus();await size.press('End');const keep=Number(await size.inputValue());await page.locator('#reader-reset').click();await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.getElementById('reader-reset-dialog').open);assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('concord-reader')).size),keep);await closeTools();
+    await openTools();await page.locator('[data-reader-preset="large"]').click();await reveal('[data-tone-value="celadon"]');await page.locator('[data-tone-value="celadon"]').click();
+    await (await reveal('#reader-reset')).click();await page.locator('#reader-reset-dialog button[value=cancel]').click();await page.waitForFunction(()=>!document.getElementById('reader-reset-dialog').open);assert.equal(await page.locator('#reader-reset-dialog').evaluate(e=>e.open),false);
+    await page.locator('#reader-reset').click();await page.locator('#reader-reset-dialog button[value=confirm]').click();await page.waitForFunction(()=>{const p=JSON.parse(localStorage.getItem('concord-reader')||'{}');return p.preset==='standard'&&p.tone==='brass';});
+    assert.equal(await page.locator('html').getAttribute('data-reader-mode'),'standard');assert.equal(await page.locator('html').getAttribute('data-tone'),'brass');await closeTools();
   });
   await check('Reader drawer fits 360px and local font files load without external font hosts',async()=>{
     const fonts=[];page.on('request',r=>{if(r.resourceType()==='font')fonts.push(r.url());});await page.setViewportSize({width:360,height:800});await visit('ru/config/mitm/modules/surge/script/');await openTools();assert.equal(await page.locator('#tools-dialog').evaluate(e=>e.scrollWidth<=e.clientWidth+1),true);await page.screenshot({path:path.join(output,'screenshots','reader-tools-mobile-ru.png')});await closeTools();assert(fonts.every(url=>url.startsWith(base)));assert(fonts.length>0);

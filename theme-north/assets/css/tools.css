@@ -551,3 +551,43 @@ th > .trace-hotspot {
   line-height: 1.7;
   color: var(--muted);
 }
+
+.reader-presets {
+  display: grid;
+  gap: 8px;
+}
+.reader-preset {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  background: none;
+  color: var(--soft);
+  text-align: left;
+  transition:
+    border-color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+.reader-preset:hover {
+  border-color: var(--gold);
+}
+.reader-preset[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--gold-tint);
+}
+.reader-preset-name {
+  font: 500 11px/1.5 var(--mono);
+  letter-spacing: 0.04em;
+  color: var(--fg);
+}
+.reader-preset[aria-pressed="true"] .reader-preset-name {
+  color: var(--gold-bright);
+}
+.reader-preset-desc {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted);
+}

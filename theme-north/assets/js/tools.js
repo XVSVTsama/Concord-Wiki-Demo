@@ -11,14 +11,8 @@
     root = document.documentElement,
     $ = (id) => document.getElementById(id);
   const tones = ["brass", "celadon", "slate", "clay"],
-    defaults = {
-      size: 16,
-      measure: 70,
-      density: "comfortable",
-      motion: "standard",
-      duration: 225,
-      tone: "brass",
-    };
+    readerPresets = { standard: "comfortable", large: "comfortable", compact: "compact" },
+    defaults = { preset: "standard", tone: "brass" };
   function read(key, fallback) {
     try {
       return JSON.parse(localStorage.getItem(key)) ?? fallback;
@@ -31,10 +25,6 @@
       localStorage.setItem(key, JSON.stringify(value));
     } catch {}
   }
-  const clamp = (value, min, max, fallback) =>
-    Number.isFinite(Number(value))
-      ? Math.min(max, Math.max(min, Number(value)))
-      : fallback;
   function forcedInspection() {
     let grid = false,
       trace = false;
@@ -71,11 +61,7 @@
   if (inspection.trace) root.dataset.traceMode = "on";
   const stored = read("concord-reader", {});
   let prefs = {
-      size: clamp(stored.size, 15, 21, 16),
-      measure: clamp(stored.measure, 54, 84, 70),
-      density: stored.density === "compact" ? "compact" : "comfortable",
-      motion: stored.motion === "reduced" ? "reduced" : "standard",
-      duration: clamp(stored.duration, 0, 500, 225),
+      preset: readerPresets[stored.preset] ? stored.preset : "standard",
       tone: tones.includes(stored.tone) ? stored.tone : "brass",
     },
     lastTrigger,
@@ -121,32 +107,15 @@
     }
   }
   function apply() {
-    root.style.setProperty("--reader-size", prefs.size + "px");
-    root.style.setProperty("--reader-measure", prefs.measure + "ch");
-    root.style.setProperty("--duration", prefs.duration + "ms");
-    root.dataset.density = prefs.density;
-    root.dataset.motion = prefs.motion;
+    root.dataset.readerMode = prefs.preset;
+    root.dataset.density = readerPresets[prefs.preset] || "comfortable";
     root.dataset.tone = prefs.tone;
-    for (const key of ["size", "measure", "duration"]) {
-      $("reader-" + key).value = String(prefs[key]);
-      $("reader-" + key + "-value").textContent =
-        prefs[key] +
-        (key === "size" ? " px" : key === "measure" ? " ch" : " ms");
-    }
     document
-      .querySelectorAll("[data-density-value]")
+      .querySelectorAll("[data-reader-preset]")
       .forEach((b) =>
         b.setAttribute(
           "aria-pressed",
-          String(b.dataset.densityValue === prefs.density),
-        ),
-      );
-    document
-      .querySelectorAll("[data-motion-value]")
-      .forEach((b) =>
-        b.setAttribute(
-          "aria-pressed",
-          String(b.dataset.motionValue === prefs.motion),
+          String(b.dataset.readerPreset === prefs.preset),
         ),
       );
     document
@@ -160,20 +129,9 @@
     save("concord-reader", prefs);
     document.dispatchEvent(new CustomEvent("concord:reader"));
   }
-  for (const key of ["size", "measure", "duration"])
-    $("reader-" + key).addEventListener("input", (e) => {
-      prefs[key] = Number(e.target.value);
-      apply();
-    });
-  document.querySelectorAll("[data-density-value]").forEach((b) =>
+  document.querySelectorAll("[data-reader-preset]").forEach((b) =>
     b.addEventListener("click", () => {
-      prefs.density = b.dataset.densityValue;
-      apply();
-    }),
-  );
-  document.querySelectorAll("[data-motion-value]").forEach((b) =>
-    b.addEventListener("click", () => {
-      prefs.motion = b.dataset.motionValue;
+      prefs.preset = b.dataset.readerPreset;
       apply();
     }),
   );
@@ -232,9 +190,6 @@
     }
     $("reader-reset").focus();
   });
-  $("reader-motion-preview").addEventListener("click", () =>
-    $("motion-preview-dot").classList.toggle("motion-shift"),
-  );
   let traceOrigin;
   const panel = $("trace-panel");
   function closeTrace() {
