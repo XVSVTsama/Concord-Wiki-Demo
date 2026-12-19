@@ -13,15 +13,6 @@ A documentation site for [Concord](https://github.com/concord-net/concord), obje
 - Community: FlClash Telegram [channel](https://t.me/FlClash) and [group](https://t.me/+G-veVtwBOl4wODc1) (the FlClash community, not official Concord channels)
 - Scope: Handbook (complete example), configuration documentation (general, DNS, inbound, outbound proxies, proxy providers, proxy groups, rules, rule providers, MITM, Mesh, NTP, etc.), in Simplified Chinese, English and Russian (Chinese by default, English under `/en/`, Russian under `/ru/`).
 
-## Features
-
-- **Trilingual, with one set of terms.** The full site is available in Simplified Chinese, English and Russian, with consistent terminology across all three.
-- **Checked against the Concord source.** Field descriptions and behaviour are verified against the Concord source code, not copied from upstream docs. The README and every page state which Concord commit they describe.
-- **Covers the whole configuration surface.** Global settings, DNS, sniffing, inbound listeners, outbound proxies, proxy providers, proxy groups, routing rules and tunnels — plus MITM (rewrites, scripts, runtime API, Surge / Loon / Quantumult X / Stash modules), Mesh, NTP and experimental settings.
-- **A complete example to start from.** The Handbook provides a scenario-based full configuration, with field semantics checked against Concord's validation behaviour.
-- **Built to be read.** MkDocs Material with Chinese word-segmented search, default dark theme, copyable code blocks, Mermaid diagrams and a last-updated date on each page.
-- **Honest about what it is.** A clear unofficial notice, provenance anchors and per-source licensing tell you where the text comes from, which version it describes and what you can reuse.
-
 ## Provenance and version anchors
 
 - This site's documentation is adapted and rewritten from the `/config/` part of [MetaCubeX/Meta-Docs](https://github.com/MetaCubeX/Meta-Docs), based on commit `ae1be0ea31418552f79529cd54d3f7333b3cf7bf`.
