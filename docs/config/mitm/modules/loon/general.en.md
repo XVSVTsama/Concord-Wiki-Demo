@@ -1,6 +1,6 @@
 # General configuration aliases and differences {#general-aliases}
 
-The keys in `[General]` are as in Surge, with the aliases below; each alias has the same meaning as the key it points to, and an omitted key leaves the corresponding configuration list unchanged.
+The `[General]` section in a plugin appends Loon general settings. Concord also provides unified configuration aliases for some Loon fields and decides list insertion position by the markers below; fields that do not appear leave the current configuration unchanged.
 
 ### %INSERT% {#insert}
 

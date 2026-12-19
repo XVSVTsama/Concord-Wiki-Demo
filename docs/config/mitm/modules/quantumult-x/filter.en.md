@@ -32,6 +32,8 @@ The policy part's values are in the policy sections below; any other name is map
 
 ### Options part {#options-part}
 
+The `force-cellular`, `multi-interface`, `multi-interface-balance`, and `via-interface` options are filtered out and not mapped to the configuration.
+
 ```text
 ip-cidr, 203.0.113.0/24, proxy, no-resolve
 host-suffix, example.com, proxy, extended-matching

@@ -4,6 +4,8 @@
 <URL regex> [-|_] <action> <values…>
 ```
 
+Legacy rewrites handle only HTTP or already-decrypted HTTPS, and run before rule matching. A URL-type rewrite continues by sending the modified request; 302, 307 and the `reject` family generate a response directly.
+
 ## "hello world" {#double-quotes}
 
 ```text

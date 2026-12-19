@@ -68,7 +68,7 @@ When `true` and `xudp` is not enabled, packet-addr UDP encoding is used. Disable
 
 ## xudp
 
-Uses XUDP encoding. Disabled by default.
+Enables XUDP encoding. Disabled by default. When `packet-encoding` is unset, VLESS uses XUDP by default; when `packet-encoding: packetaddr` or `packet` is set, packet-addr is used instead and takes precedence over this field.
 
 ## encryption
 

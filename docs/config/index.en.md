@@ -4,8 +4,6 @@ description: "Concord configuration overview: top-level fields of the Clash prof
 
 # Configuration Architecture Overview
 
-<span id="configuration" class="anchor-alias"></span>
-
 The configuration file is a Clash profile in YAML format.
 
 Top-level fields consist of global scalars and configuration sections. Global scalars include ports, mode, and logging. Configuration sections include `dns`, `tun`, `proxies`, and `rules`.
@@ -77,7 +75,7 @@ rules:
 
 For a complete configuration with subscriptions, a smart group, and commented switches, see the [complete example](../handbook/example.md).
 
-Nodes that cannot be built are set aside and listed in the JSON warnings in the output. The rest loads as usual.
+Nodes that fail to parse are set aside and listed in the JSON warnings in the output; the rest loads as usual. A node that fails later during outbound construction is also set aside with a warning; `-t` only checks configuration parsing and does not run outbound construction.
 
 ## Top-level structure
 

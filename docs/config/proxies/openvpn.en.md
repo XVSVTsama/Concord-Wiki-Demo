@@ -86,21 +86,21 @@ Password required for the `auth-user-pass` authentication mode.
 
 ## ca
 
-Required. Inline CA certificate PEM content, which can be copied from the `<ca>` tag of an `.ovpn` file.
+Required. Inline CA certificate PEM content.
 
 The server certificate is verified only against `ca`; the hostname is not verified and no SNI is sent.
 
 ## cert
 
-Inline client certificate PEM content, which can be copied from the `<cert>` tag of an `.ovpn` file.
+Inline client certificate PEM content.
 
 ## key
 
-Inline client private key PEM content, which can be copied from the `<key>` tag of an `.ovpn` file.
+Inline client private key PEM content.
 
 ## tls-auth
 
-Copied from the `<tls-auth>` tag of an `.ovpn` file. Mutually exclusive with `tls-crypt` and `tls-crypt-v2`.
+Mutually exclusive with `tls-crypt` and `tls-crypt-v2`.
 
 ## key-direction
 
@@ -108,11 +108,11 @@ Set when using `tls-auth`: `"1"` or `"0"`. Unset or an empty string means bidire
 
 ## tls-crypt
 
-TLS encryption key. Copied from the `<tls-crypt>` tag of an `.ovpn` file; the tags need not be kept. Mutually exclusive with `tls-auth` and `tls-crypt-v2`.
+Mutually exclusive with `tls-auth` and `tls-crypt-v2`.
 
 ## tls-crypt-v2
 
-Client key copied from the `<tls-crypt-v2>` tag of an `.ovpn` file; the tags need not be kept. Mutually exclusive with `tls-auth` and `tls-crypt`.
+Mutually exclusive with `tls-auth` and `tls-crypt`.
 
 ## ping
 

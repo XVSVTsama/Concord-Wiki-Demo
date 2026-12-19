@@ -1,106 +1,56 @@
 # General settings {#general}
 
+`[General]` holds global settings such as DNS, proxy bypass and Surge VIF. Key names are case-insensitive; keys not written keep the configuration's existing values.
+
 ```text
 [General]
-always-real-ip = %APPEND% *.example.com
+dns-server = 223.5.5.5, system
+encrypted-dns-server = https://dns.example/dns-query
+skip-proxy = localhost, *.local
+always-real-ip = *.example.com
+tun-excluded-routes = 192.168.0.0/16
+tun-included-routes = 10.0.0.0/8
+```
+
+In a module, list values may use `%INSERT%` to go before the configuration list and `%APPEND%` to go after it; without a marker they replace that list. `force-http-engine-hosts` and `tun-included-routes` are exceptions: markers do not change their position and entries accumulate in line order.
+
+## DNS {#dns}
+
+### `dns-server`
+
+A comma-separated list of ordinary DNS servers, written as in `encrypted-dns-server`: IPs, `IP:port`, bare `system`/`syslib`, `udp://`, `tcp://`, `tls://`, `https://`, `http://`, `quic://`, `dhcp://`, `rcode://` or `h3://` forms. Addresses with a scheme must have a non-empty part after `://`; for system DNS write bare `system`/`syslib` (converted internally to `system://`).
+
+```text
+dns-server = 223.5.5.5, 223.5.5.5:5353, system, https://dns.example/dns-query
+```
+
+When only this key is configured, entries enter the configuration `dns.nameserver` by their marker. When `encrypted-dns-server` is also configured, `dns.nameserver` takes only the latter's entries; this key's plain-IP and `system`/`syslib` entries enter the configuration `dns.default-nameserver`, URL forms do not enter that list, and lists not written remain unchanged.
+
+### `encrypted-dns-server`
+
+A list of encrypted DNS URLs, written as `dns-server`, supporting `https://`, `h3://`, `quic://`, `tls://`, `tcp://` and similar forms.
+
+```text
+encrypted-dns-server = https://dns.example/dns-query
+```
+
+When `dns-server` is also configured, `dns.nameserver` takes only this key's entries.
+
+## Common network keys {#network}
+
+| Key | Effect |
+| --- | --- |
+| `skip-proxy` | Bypass domains, addresses or CIDRs for the system proxy, written to `bypass-domain` |
+| `always-real-ip` | Returns the real IP for matched hosts instead of a fake IP, written to `dns.fake-ip-filter` |
+| `tun-excluded-routes` | Excludes IPv4/IPv6 CIDRs from routes, written to `route-exclude-address` |
+| `tun-included-routes` | Adds IPv4/IPv6 CIDRs to routes, written to `route-address` |
+| `force-http-engine-hosts` | Parsed into the module view's `force-http-hostname` list for the host to inspect and decide; the core does not apply it at runtime |
+
+```text
+[General]
 skip-proxy = %INSERT% localhost, *.local
-DNS-SERVER = 223.5.5.5, system
-```
-
-Network setting keys such as DNS servers, proxy bypass and TUN routes.
-
-Key names are case-insensitive.
-
-An omitted key leaves the corresponding configuration list unchanged.
-
-The marker at the start of the value decides the module list's position in the corresponding configuration list: `%INSERT%` before, `%APPEND%` after, no marker replaces.
-
-Exceptions: `force-http-engine-hosts`, `tun-included-routes`.
-
-For repeated lines of one key, a later `%INSERT%` line's entries come before earlier ones, a later `%APPEND%` line's after, and a later unmarked line becomes the final list.
-
-## %INSERT% {#insert}
-
-```text
-skip-proxy = %INSERT% localhost, *.local
-```
-
-Entries come before the corresponding configuration list.
-
-## %APPEND% {#append}
-
-```text
 always-real-ip = %APPEND% *.example.com
+force-http-engine-hosts = api.example.com:8080
 ```
 
-Entries come after the corresponding configuration list.
-
-## force-http-engine-hosts {#force-http-engine-hosts}
-
-```text
-force-http-engine-hosts = *.example.com, -ads.example.com
-force-http-engine-hosts = %APPEND% cdn?.example.com, api.example.com:8080
-```
-
-A host list (host syntax as in the configuration's `hostname`, [MITM](../../hostname.md#hostname-语法), a separate list from `[MITM]` `hostname`); matching plain HTTP goes through the HTTP engine and TLS is not decrypted, the leading marker does not change the position, entries accumulate in line order, and when omitted no host goes through the HTTP engine on this account.
-
-## dns-server {#dns-server}
-
-```text
-dns-server = 223.5.5.5
-dns-server = 223.5.5.5:5353
-dns-server = [fd7a::1]:5353
-dns-server = system, syslib
-dns-server = udp://…, tcp://…, tls://…, https://…, http://…, quic://…, system://…, dhcp://…, rcode://…
-```
-
-A list of DNS servers: `system` and `syslib` are the system DNS, the rest are URLs of the corresponding scheme.
-
-Given alone, entries go into the configuration `dns.nameserver` by their leading marker.
-
-Given together with `encrypted-dns-server`, `dns.nameserver` holds the latter's servers.
-
-This key's plain-IP and `system` entries go into `dns.default-nameserver` by their marker; URL entries do not enter that list.
-
-Both lists are unchanged when omitted.
-
-## encrypted-dns-server {#encrypted-dns-server}
-
-```text
-encrypted-dns-server = https://dns.example.com/dns-query
-```
-
-A list of DNS servers, each entry written as in [`dns-server`](#dns-server), entries going into the configuration `dns.nameserver` by their leading marker.
-
-## skip-proxy {#skip-proxy}
-
-```text
-skip-proxy = %INSERT% localhost, *.local
-```
-
-A list of domains, entries of the proxy bypass list, a separate list from `always-real-ip`.
-
-## tun-excluded-routes {#tun-excluded-routes}
-
-```text
-tun-excluded-routes = %APPEND% 192.168.0.0/16, 10.0.0.1
-```
-
-A CIDR list (each item a CIDR or a single IP, a single IP counting as a host route), entries going into the configuration `tun.route-exclude-address`.
-
-## tun-included-routes {#tun-included-routes}
-
-```text
-tun-included-routes = 192.168.1.100/32
-tun-included-routes = %APPEND% 192.168.2.10
-```
-
-A CIDR list (each item a CIDR or a single IP, a single IP counting as a host route), entries coming after the configuration `tun.route-address`, the leading marker not changing the position, repeated lines accumulating in line order.
-
-## always-real-ip {#always-real-ip}
-
-```text
-always-real-ip = %APPEND% *.example.com
-```
-
-A list of domains, entries going into the configuration `dns.fake-ip-filter`, matching domains returning the real IP; it decides only the fake-ip filter and does not change the `dns.nameserver` servers.
+`skip-proxy` is a system proxy bypass setting and is not equivalent to making rules connect directly. `tun-included-routes` and `tun-excluded-routes` affect only VIF traffic.

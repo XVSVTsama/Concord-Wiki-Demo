@@ -165,7 +165,7 @@ mitm:
 
 ### Встроенные политики {#module-policy-builtins}
 
-`DIRECT`, `REJECT`. Встроенные политики, такие как выше, не сопоставляются.
+`DIRECT`, `REJECT`, `REJECT-DROP`, `REJECT-NO-DROP`, `REJECT-TINYGIF`, `REJECT-IMG`, `REJECT-DICT`, `REJECT-ARRAY`, `REJECT-200`, `REJECT-VIDEO`. Встроенные политики, такие как выше, не сопоставляются.
 
 ## module-language {#module-language}
 

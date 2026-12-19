@@ -26,7 +26,7 @@ JSON 动作的路径不需要以点开头，也可以用 `items[0].name` 访问�
 
 ## jq {#body-rewrite-jq}
 
-`request-jq` 和 `response-jq` 将正文作为 JSON 输入，用 jq 表达式生成新的 JSON 正文；可组合赋值、删除、筛选和管道操作。
+`request-jq` 和 `response-jq` 将正文作为 JSON 输入，用 jq 表达式生成新的 JSON 正文；可组合赋值、删除、筛选和管道操作。正文不是合法 JSON 时保留原文。
 
 ## json-add {#body-rewrite-json-add}
 

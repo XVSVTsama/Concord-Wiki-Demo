@@ -1,22 +1,24 @@
-# Map Local {#map-local-page}
+# Локальное сопоставление файлов {#map-local}
 
-## `[Map Local]` {#map-local}
+`[Map Local]` при совпадении URL сразу создаёт HTTP-ответ и не отправляет запрос выше по цепочке.
 
 ```text
 [Map Local]
-^https://api\.example\.com/ping data-type=json data={"ok":true}
-^https://cdn\.example\.com/app\.js data=app.js
-^https://cdn\.example\.com/lib\.js data=https://cdn.test/lib.js
+^http://surgetest\.com/json data-type=text data="{}" status-code=500
+^http://surgetest\.com/gif data-type=tiny-gif
+^http://surgetest\.com/file data-type=file data="data/map-local.json" header="a:b|foo:bar"
+^http://surgetest\.com/base64 data="dGVzdA==" data-type=base64
 ```
 
-Параметры: `data-type`, `data`, `status-code`, `header`.
+Первый параметр каждой строки — регулярное выражение полного URL, далее идут параметры через пробел. Применяется только к запросам HTTP-движка; для HTTPS сначала нужен MITM соответствующего хоста.
 
-Пропущенный `data-type` означает `file`, пропущенный `status-code` — 200.
+## Параметры {#parameters}
 
-Для файловых данных `data` в виде URL берёт содержимое по этому URL с фоновой загрузкой; `data` в виде относительного пути — соответствующий файл в `attachments`.
+| Параметр | Описание |
+| --- | --- |
+| `data-type` | `file` (по умолчанию), `text`, `json`, `tiny-gif` или `base64` |
+| `data` | Путь к файлу/URL, текст или данные Base64; для `tiny-gif` игнорируется |
+| `header` | Заголовки ответа; несколько пар `поле:значение` разделяются `|` |
+| `status-code` | Код ответа, по умолчанию 200, диапазон 200–999 |
 
-Строки попадают в `mitm.map-local` конфигурации после её собственных строк.
-
-Модули по порядку модулей, строки по порядку строк; при пропуске раздела список не меняется.
-
-Выполняется только первая совпавшая строка, запрос выше по цепочке не отправляется.
+`data-type=json` отвечает как текст JSON (`Content-Type: application/json`). Для `file` значение `data` в виде URL скачивается и кешируется, остальные значения должны быть ключами вложений модуля `attachments`; если вложения нет, строка игнорируется. `update-interval` не читается и ни на что не влияет. Если `header` не задан, `Content-Type` выводится из типа данных или расширения файла.

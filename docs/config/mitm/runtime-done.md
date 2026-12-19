@@ -14,7 +14,6 @@ description: "Concord MITM 运行时 API：$done 结果形式。"
 
 - `$script`
 - `$environment`
-- `$argument`
 - `console`
 - `setTimeout`
 - `clearTimeout`
@@ -29,7 +28,7 @@ description: "Concord MITM 运行时 API：$done 结果形式。"
 - `btoa`
 - `atob`
 
-`$request`、`$response`、`$cronexp`、`$event`、`$trigger`，仅手动运行、`$domain`，仅 `dns`
+`$argument` 仅在脚本声明了 `argument`/`argument-json` 且解析值不为 `null` 时出现（`argument` 为空串也会出现）。`$request` 用于 HTTP 与 `rule` 脚本，`$response` 用于 HTTP 响应脚本，`$cronexp` 用于定时脚本，`$event` 用于事件脚本，`$domain` 用于 DNS 脚本，`$trigger` 仅用于手动运行。
 
 ### http-request {#done-http-request}
 

@@ -61,7 +61,7 @@ arguments:
       - JP
 ```
 
-类型：列表，仅用于 `type: select`。每项可以是标量，也可以是 `{value, label}`；`value` 是写入配置的值，`label` 是表单显示文字。选项值须同为字符串或同为整数且不能重复；`default` 必须是其中一个值。
+类型：列表，省略时为空；给出 `type: select` 的选项、顺序即选项顺序，每项写标量或 `{value, label}`；映射项只读取 `value`，`label` 不保留为选项值。选项全为整数时参数值为数字，整串引用处为数字类型。
 
 ## value-type {#value-type}
 
@@ -69,7 +69,7 @@ arguments:
     value-type: integer
 ```
 
-取值为 `integer`。用于 `input` 时把参数作为整数；省略时文本参数为字符串，`select` 的类型由其选项值决定。
+取值：`integer`，省略时参数值按字符串（`options` 全为整数的 `select` 除外）；`value-type: integer` 使该参数的值接受 JSON Number，整串引用处最终为数字、串内引用处为数字的文本，不校验是否为整数。
 
 ## ${args.region} {#args-fill}
 

@@ -14,7 +14,7 @@ Reject; blocks data from going out.
 
 Reject. Unlike `REJECT`, this policy silently drops the request.
 
-The following seven REJECT variants come from Surge and Loon policy names. On ordinary connections they reject just like `REJECT`; HTTP requests intercepted by MITM are answered according to the name. `REJECT-IMG` is Loon's name for `REJECT-TINYGIF`, and `REJECT-VIDEO` is Loon's name for `REJECT-200`.
+A normal TCP connection hangs silently for 60 seconds and then ends; when MITM routes each request, it drops directly without answering.
 
 ## REJECT-NO-DROP {#reject-no-drop}
 
@@ -26,7 +26,7 @@ Reject; MITM HTTP requests return a tiny GIF image.
 
 ## REJECT-IMG
 
-Reject; MITM HTTP requests return a tiny GIF image.
+`REJECT-IMG` is Loon's name for `REJECT-TINYGIF`. Reject; MITM HTTP requests return a tiny GIF image.
 
 ## REJECT-DICT {#reject-dict}
 
@@ -42,7 +42,7 @@ Reject; MITM HTTP requests return an empty response with status code 200.
 
 ## REJECT-VIDEO
 
-Reject; MITM HTTP requests return an empty response with status code 200.
+`REJECT-VIDEO` is Loon's name for `REJECT-200`. Reject; MITM HTTP requests return an empty response with status code 200.
 
 ## PASS
 

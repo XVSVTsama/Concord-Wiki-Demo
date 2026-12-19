@@ -27,6 +27,13 @@ tun:
   # exclude-uid: [1000]
   # exclude-src-port: [53]
   # exclude-dst-port: [53]
+  # auto-redirect: false # Desktop Linux only; redirect TCP automatically, needs auto-route, default false
+  # auto-redirect-input-mark: 8227 # 0x2023, 0 uses the default
+  # auto-redirect-output-mark: 8228 # 0x2024, 0 uses the default
+  # auto-redirect-iproute2-fallback-rule-index: 32768 # 0 uses the default
+  # route-address-set: [cn] # ipcidr rule-provider names, nftables mode only
+  # route-exclude-address-set: [private] # Excluded ipcidr rule-provider names
+  # gso: false # Linux offload is always on; false only logs an info note
 ```
 
 TUN needs the permissions the platform requires to create the device and modify routes.
@@ -85,6 +92,38 @@ When `auto-route` is enabled, exclude custom subnets. A CIDR list.
 The legacy spellings `inet4-route-address`, `inet6-route-address`, `inet4-route-exclude-address` and `inet6-route-exclude-address` still work.
 Their entries are appended to the corresponding `route-address` / `route-exclude-address` lists.
 
+## auto-redirect
+
+Desktop Linux only, default `false`; requires `auto-route`. When enabled, the kernel redirects TCP the TUN would capture to a listener of this core and then routes it by its original destination, as `Redir` traffic of the TUN inbound; UDP and ICMP stay on the TUN.
+
+nftables is preferred, with rules in the `inet concord` table: kernels that support owned tables (Linux 5.12 and later) remove it with the process, otherwise the next TUN started with `auto-route` on desktop Linux removes it. In nftables mode, OpenWrt fw4 is handled through `/etc/nftables.d/0-concord-auto-redirect.nft` (followed by `fw4 reload`), and Docker gets an accept rule at the head of `DOCKER-USER` (added again whenever Docker rebuilds that chain).
+
+Without nftables, or when the environment variable `DISABLE_NFTABLES` is true, rules are installed with `iptables-restore` as `concord-*` chains; `iptables` and `iptables-restore` must be in `/usr/sbin`, `/usr/bin`, `/sbin`, or `/bin`. `route-address-set` and `route-exclude-address-set` support nftables only. When neither backend is usable or iptables refuses the rules, the TUN starts without redirection, logs a warning, and sets no marks.
+
+iptables rules, the fw4 file, and the Docker accept entries do not go away with the process: they are removed when the TUN stops, and after the core is killed by the next core that runs as root and initializes or starts a TUN with `auto-route` (unless another core's `auto-redirect` is running by then). Until then the rules stay, so in iptables mode redirected TCP and hijacked DNS fail until a core runs again.
+
+A network namespace runs only one `auto-redirect`, whichever backend it uses; while one core holds it, a TUN of another core asking for `auto-redirect` fails to start and changes nothing.
+
+## auto-redirect-input-mark
+
+Input-direction mark, default `0x2023` (8227); `0` uses the default. Effective only in nftables `auto-redirect` with `route-address-set` or `route-exclude-address-set` enabled. Input and output marks must differ after defaults are applied, otherwise the configuration is refused; with address sets, the top-level `routing-mark` must be `0` or equal to the output mark, otherwise the configuration is refused.
+
+## auto-redirect-output-mark
+
+Output-direction mark, default `0x2024` (8228); `0` uses the default. This mark is also set on the core's own connections. Other conditions are as for `auto-redirect-input-mark`.
+
+## auto-redirect-iproute2-fallback-rule-index
+
+iproute2 fallback rule index, default `32768`; `0` uses the default. Used only in nftables mark mode.
+
+## route-address-set
+
+List of `ipcidr` rule-provider names (merged in order); effective only on desktop Linux with `auto-redirect` and nftables. When either this or `route-exclude-address-set` is non-empty, nftables decides capture and marks packets for the TUN, and the TUN's own policy routes no longer decide the capture scope. A name that is not a rule provider refuses the configuration; a provider whose `behavior` is not `ipcidr` contributes no ranges; updates to a provider are applied to the running TUN. When `route-address-set` holds no ranges for an address family, all traffic of that family is redirected.
+
+## route-exclude-address-set
+
+List of `ipcidr` rule-provider names for ranges excluded from redirection; conditions are the same as `route-address-set`, and a non-empty list also selects mark mode.
+
 ## congestion-controller
 
 TCP congestion control algorithm inside TUN; one of `cubic/reno/bbr`, default `cubic`.
@@ -96,6 +135,10 @@ UDP NAT expiry time in seconds; default `300`.
 ## disable-icmp-forwarding
 
 Disable ICMP forwarding; default `false`.
+
+## gso
+
+On Linux, offload is always used whenever the device supports it, regardless of `gso`; setting `gso: false` only logs an `info` note saying offload remains on. Other platforms have no offload.
 
 ## include-interface
 

@@ -14,7 +14,6 @@ All script types have these objects:
 
 - `$script`
 - `$environment`
-- `$argument`
 - `console`
 - `setTimeout`
 - `clearTimeout`
@@ -29,7 +28,7 @@ All script types have these objects:
 - `btoa`
 - `atob`
 
-`$request`, `$response`, `$cronexp`, `$event`, `$trigger`, manual runs only, `$domain`, `dns` only
+`$argument` appears only when the script declares `argument`/`argument-json` and its parsed value is not `null` (an empty `argument` string also appears). `$request` is for HTTP and `rule` scripts, `$response` for HTTP response scripts, `$cronexp` for scheduled scripts, `$event` for event scripts, `$domain` for DNS scripts, and `$trigger` only for manual runs.
 
 ### http-request {#done-http-request}
 

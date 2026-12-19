@@ -176,6 +176,8 @@ dns:
 
 默认值为 `114.114.114.114`、`223.5.5.5`、`8.8.8.8`、`1.0.0.1`。
 
+在 Linux 上，systemd-resolved 的 stub 转发到本核 TUN 时，`system://` 使用其列出的非 TUN 上游；仅当系统 DNS 全部是本核 TUN 自己的服务器时，才回退用本项解析，详见 [system 类型](./type.md#system)。
+
 ## nameserver-policy
 
 指定域名查询的解析服务器，优先于 `nameserver`/`fallback` 查询，命中时只使用该条目的服务器。

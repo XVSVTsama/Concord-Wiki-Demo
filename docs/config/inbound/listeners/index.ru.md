@@ -51,13 +51,13 @@ listeners:
 Для VMess, VLESS, Trojan, AnyTLS, Hysteria2, Hysteria2 Realm и TUIC можно настроить TLS: 
 
 ```{.yaml linenums="1"}
-certificate:./server.crt # PEM-текст сертификата или путь к сертификату внутри домашнего каталога
-private-key:./server.key # PEM-текст закрытого ключа или путь к закрытому ключу внутри домашнего каталога
+certificate: ./server.crt # PEM-текст сертификата или путь к сертификату внутри домашнего каталога
+private-key: ./server.key # PEM-текст закрытого ключа или путь к закрытому ключу внутри домашнего каталога
 client-auth-type: "" # "" / request / require-any / verify-if-given / require-and-verify
-client-auth-cert:./client-ca.crt # PEM-текст сертификата клиентского CA или путь внутри домашнего каталога
+client-auth-cert: ./client-ca.crt # PEM-текст сертификата клиентского CA или путь внутри домашнего каталога
 ech-key: | # ключ ECH, PEM-текст или путь внутри домашнего каталога
   -----BEGIN ECH KEYS-----
-...
+  ...
   -----END ECH KEYS-----
 ```
 

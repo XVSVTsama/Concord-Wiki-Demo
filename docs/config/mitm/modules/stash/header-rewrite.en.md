@@ -1,6 +1,6 @@
 # header-rewrite {#http-header-rewrite}
 
-Type: list, one string per item. Omitted: no header-rewrite entries.
+HTTP header rewriting can add, delete or replace request and response headers. Type: list, one string per item, executed in configuration order.
 
 ```yaml
 http:

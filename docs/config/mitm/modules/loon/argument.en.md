@@ -1,6 +1,6 @@
 # Arguments {#argument}
 
-Argument values can be changed in the module settings:
+`[Argument]` declares input items in the plugin settings; users can type or choose values in the plugin settings:
 
 ```text
 name = control[,values…][,type=string|number|boolean][,tag=<label>][,desc=<description>]
@@ -103,7 +103,7 @@ In legacy lines and lines in Surge sections, `${name}` is the argument's text va
 cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 ```
 
-The keys are argument names and the values keep the declared type, see [new-style scripts](script.md#script-new); an `input`/`select` with no default and no filled value has no value and is recorded as `null` in the script argument object, and the effective value of a valueless argument in the `enable` and `timeout` options is in the corresponding options of [new-style scripts](script.md#script-new).
+The keys are argument names and the values keep the declared type, see [new-style scripts](script.md#script-new); an `input` with no declared value and no filled value has no value and is recorded as `null` in the script argument object; a `select` requires at least one option and always uses the first option as its default. The effective value of a valueless argument in the `enable` and `timeout` options is in the corresponding options of [new-style scripts](script.md#script-new).
 
 ## argument=[{host},{enabled}] {#argument-list}
 

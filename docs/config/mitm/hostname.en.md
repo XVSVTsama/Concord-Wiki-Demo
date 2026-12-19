@@ -9,11 +9,11 @@ description: "Concord MITM: hostname, hostname-disabled, skip-server-cert-verify
 ```{.yaml linenums="1"}
 mitm:
   hostname:
-    - "*.example.com"
     - "-ads.example.com"
+    - "*.example.com"
 ```
 
-The list of hosts to decrypt, empty by default. HTTPS hosts not written here are not decrypted.
+The list of hosts to decrypt, empty by default. HTTPS hosts not written here are not decrypted. The first matching entry wins in list order; an exclusion placed after a broader rule may not take effect.
 
 ### `*.example.com, api.example.com` {#hostname-语法}
 
@@ -179,7 +179,7 @@ When TLS can be decrypted and the source satisfies `client-source-address`, all 
 
 ### hostname entries without a port {#auto-quic-block-no-port}
 
-`hostname` entries without a port cover only ports 80 and 443.
+When matched by the connection target address, `hostname` entries without a port cover only ports 80 and 443; when matched by sniffing or the ClientHello SNI, bare entries can match any port.
 
 ## h2 {#h2}
 

@@ -70,7 +70,7 @@ Body processing limit (bytes). Default `10 MiB`.
 body-buffer: 83886080
 ```
 
-The combined buffering limit for request and response bodies. Default `80 MiB`.
+The combined buffering limit for request and response bodies. A positive value below `max-body-size` is clamped to `max-body-size`. Default `80 MiB`. A body a script returns and the message goes on with (including a direct answer) also counts against this buffer until sent; when there is no room the run counts as failed, the message goes on as it came, and a request the script was to answer directly goes to the upstream server instead.
 
 #### body-buffer unset {#body-buffer-unset}
 
@@ -82,7 +82,7 @@ The limit is `2 × script-concurrency × max-body-size`. It is also at least `ma
 script-memory: 503316480
 ```
 
-The total script memory limit. Default `480 MiB`.
+The total script memory limit. Default `480 MiB`. The configured value must be at least `script-concurrency`; otherwise the configuration is refused.
 
 #### Per concurrent script {#script-memory-per-script}
 

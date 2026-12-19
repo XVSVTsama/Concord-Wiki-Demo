@@ -22,7 +22,7 @@ Here `*` can match across `.`, unlike the wildcards in rule provider `domain` en
 
 ### DOMAIN-REGEX
 
-Domain regular expression matching. The regex may contain commas; the target is taken from after the last comma.
+Domain regular expression matching; case-insensitive by default. The regex may contain commas; the target is taken from after the last comma.
 
 ### GEOSITE
 

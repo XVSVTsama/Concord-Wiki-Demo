@@ -94,6 +94,10 @@ proxies:
 
 适用于 `vmess`、`vless`、`trojan`、`anytls`、`gost-relay`，以及 `ss`、`snell` 的 `shadow-tls`/`jls` 插件握手。QUIC 节点（如 `hysteria`、`hysteria2`、`tuic`）填写时忽略，仅 TCP TLS 握手生效。`naive` 固定使用 Chrome 指纹。
 
+## reality-opts {#reality-opts}
+
+REALITY 配置。设置本项且 `public-key` 非空时启用 REALITY；适用于 `vmess`、`vless`、`trojan`，不能与 `ws`/`httpupgrade` 传输组合。
+
 ### reality-opts.public-key
 
 在 `reality-opts` 内填写，REALITY 服务端私钥对应的公钥（base64url 编码的 32 字节）。填空字符串时 REALITY 静默不启用，按普通 TLS 连接。

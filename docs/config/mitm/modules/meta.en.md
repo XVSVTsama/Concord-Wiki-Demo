@@ -45,7 +45,7 @@ Argument description.
 
 ### #!system=iOS {#meta-system}
 
-Target systems
+Only displays the current environment value; it does not enable or disable the module. Whether the module is kept is controlled by `#!requirement`.
 
 ### #!tag=example {#meta-tag}
 

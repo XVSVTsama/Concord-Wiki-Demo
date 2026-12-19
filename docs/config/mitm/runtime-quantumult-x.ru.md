@@ -33,10 +33,18 @@ $prefs.valueForKey("key")
 ### $prefs.setValueForKey {#prefs-setvalueforkey}
 
 ```javascript
-$prefs.setValueForKey("key")
+$prefs.setValueForKey("value", "key")
 ```
 
 Запись `$prefs`, как `$persistentStore`.
+
+### $prefs.removeAllValues {#prefs-removeallvalues}
+
+```javascript
+$prefs.removeAllValues()
+```
+
+Ничего не делает, всегда возвращает `false` и не удаляет значения.
 
 ### $prefs.removeValueForKey {#prefs-removevalueforkey}
 

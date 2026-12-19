@@ -176,6 +176,8 @@ Each entry must be a plain IP or `system`, may carry a port, and may use the enc
 
 The defaults are `114.114.114.114`, `223.5.5.5`, `8.8.8.8`, and `1.0.0.1`.
 
+On Linux, when systemd-resolved's stub forwards to this core's TUN, `system://` uses its listed non-TUN upstreams; only when the system DNS is entirely this core's own TUN servers does it fall back to resolving with this key, see the [system type](./type.md#system).
+
 ## nameserver-policy
 
 Specifies the resolution servers for particular domain queries, taking priority over `nameserver`/`fallback` queries; on a match, only that entry's servers are used.
@@ -217,7 +219,7 @@ Servers within the same list are queried concurrently, and the first usable resu
 
 ## fallback
 
-Fallback domain resolution servers; generally overseas DNS, to keep results trustworthy. Effective only for A/AAAA/CNAME queries; see `fallback-filter` for how the decision is made.
+Fallback domain resolution servers. Effective only for A/AAAA/CNAME queries; see `fallback-filter` for how the decision is made.
 
 ## fallback-filter
 

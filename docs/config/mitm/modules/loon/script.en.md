@@ -8,7 +8,9 @@ generic then script("<path>"[, <argument>]) [with <options…>]
 network-changed then script("<path>"[, <argument>]) [with <options…>]
 ```
 
-Conditions are written as in [Rewrite, new syntax](rewrite-new.md).
+The new Script syntax unifies the configuration formats of Request, Response, Cron, Network Changed and Generic; it is parsed only on the module-file reading path, while top-level configuration `mitm.script` still parses lines with the configuration script-line syntax. A plugin script may also reference the current plugin's `[Argument]`. The JavaScript API inside scripts does not change with the configuration syntax.
+
+The first argument of `script(...)` is a non-empty fixed script path, either an attachment key in the module's `attachments` or a remote URL; variables and templates cannot be used. The second argument may be omitted or be a string, a backtick raw string or a plugin argument object; it is passed to the script as `$argument`, a string, or an object respectively. Each rule can hold only one `script(...)` and does not support Rewrite's `|` Action pipeline. Conditions are written as in [Rewrite (new syntax)](rewrite-new.md), but Script URL regexes do not support `as` named captures.
 
 ### request {#request}
 
@@ -35,7 +37,7 @@ cron "0 9 * * *" then script("daily.js")
 cron ${schedule} then script("daily.js")
 ```
 
-Runs the script on schedule by the cron expression.
+Runs the script on schedule by a five- or six-field cron expression: the five fields are minute, hour, day, month and weekday, and with six fields the first is seconds. A plugin may provide a dynamic expression with a string-typed argument; due tasks follow the existing scheduling rules.
 
 ### generic {#generic}
 
@@ -51,7 +53,7 @@ Run manually from the interface, not automatically by condition or time.
 network-changed then script("on-network.js")
 ```
 
-`network-changed` runs the script when the network changes.
+`network-changed` runs when the network-change condition holds; one network-change event runs all enabled scripts of this kind.
 
 ### script {#script}
 
@@ -65,7 +67,7 @@ cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 cron "0 9 * * *" then script("daily.js")
 ```
 
-The script path content is used literally.
+The script path must be a non-empty fixed string and its content is used literally; variables or templates cannot be written.
 
 ### {${host}, ${enabled}} {#script-argument}
 
@@ -75,7 +77,7 @@ generic then script("tool.js", "arg")
 cron "0 9 * * *" then script("daily.js")
 ```
 
-Declared arguments correspond by name and keep their type, and a valueless argument is `null`; with the argument omitted the script has no argument.
+Declared arguments correspond by name and keep their type, and a valueless argument is `null`; when the argument is omitted, `$argument` does not appear. String arguments and plugin object arguments are mutually exclusive.
 
 ### enable {#enable}
 
@@ -92,7 +94,7 @@ cron "0 9 * * *" then script("daily.js") with tag="Daily", enable=${enabled}
 generic then script("tool.js") with debug=true
 ```
 
-`debug` takes `true`/`false` or a switch argument `${name}`, defaults to `false`, and a valueless switch argument counts as `false`.
+`debug` takes `true`/`false` or a switch argument `${name}`, defaults to `false`, and a valueless switch argument counts as `false`; this value has no effect in Concord.
 
 ### tag {#tag}
 
@@ -108,7 +110,7 @@ cron "0 9 * * *" then script("daily.js") with tag="Daily"
 generic then script("tool.js") with img_url="icon.png"
 ```
 
-The content of `img_url` is used literally, and omitted there is none.
+The content of `img_url` is read literally, and omitted there is none; this value has no effect in Concord.
 
 ### timeout {#timeout}
 
@@ -133,7 +135,7 @@ response if ${url} ~= /api/ then script("clean.js") with requires_body=true
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true, binary_body_mode=true
 ```
 
-`binary_body_mode` takes `true`/`false`, defaults to `false`, and is for HTTP scripts; `true` means the body is passed in binary, and written together with `requires_body` the body is handed to the script in binary form.
+`binary_body_mode` takes `true`/`false`, defaults to `false`, and is for HTTP scripts only; it only decides the binary representation of the body and does not automatically enable `requires_body`. Cron, Network Changed and Generic have no HTTP body and cannot set these two options.
 
 ### Legacy script lines
 

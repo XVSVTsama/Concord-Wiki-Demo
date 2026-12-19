@@ -70,7 +70,7 @@ max-body-size: 10485760
 body-buffer: 83886080
 ```
 
-请求与响应正文合计的缓冲上限。正数值低于 `max-body-size` 时按 `max-body-size` 取值。默认 `80 MiB`。
+请求与响应正文合计的缓冲上限。正数值低于 `max-body-size` 时按 `max-body-size` 取值。默认 `80 MiB`。脚本返回并随消息发送的正文（含直接应答）在发送前也计入此缓冲；空间不足时本次运行按失败处理，消息按原样发出，请求脚本原本要直接应答的请求改为发往上游。
 
 #### 未写 body-buffer {#body-buffer-unset}
 

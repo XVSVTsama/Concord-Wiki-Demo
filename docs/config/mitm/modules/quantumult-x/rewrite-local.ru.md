@@ -30,6 +30,6 @@ host-suffix, ads.example.com, reject
 ^https://ads\.example\.com/ url reject-dict
 ```
 
-Строка перезаписи попадает в `mitm.url-rewrite`.
+Перезаписи URL попадают в `mitm.url-rewrite`; перезаписи заголовков, перезаписи тела, Map Local и скрипты попадают соответственно в `mitm.header-rewrite`, `mitm.body-rewrite`, `mitm.map-local` и `mitm.script`.
 
 ### Строки ключей MITM {#rewrite-local-mitm-key}

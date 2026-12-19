@@ -17,7 +17,7 @@ mixed-port: 7890        # HTTP and SOCKS mixed inbound port, default 0 (disabled
 # tproxy-port: 7894     # TProxy inbound port, default 0
 allow-lan: false        # Allow LAN devices to access via the proxy ports, default false
 bind-address: '*'       # Bind address, default * (all addresses); a single IP may be given
-lan-allowed-ips:        # Networks allowed to connect, only effective with allow-lan, default 0.0.0.0/0 and ::/0
+lan-allowed-ips:        # Always checked for proxy-port connections (including loopback when allow-lan: false), default 0.0.0.0/0 and ::/0
   - 0.0.0.0/0
   - ::/0
 lan-disallowed-ips: []  # Networks denied connection; the deny list wins, default empty
@@ -113,8 +113,8 @@ dns:
   fallback:             # Fallback resolution servers
     - tls://8.8.8.8
   fallback-filter:      # Filtering of fallback results
-    geoip: true         # Filter by GeoIP, default true
-    geoip-code: CN      # Country code, default CN
+    geoip: true         # Filter by GeoIP, default false
+    geoip-code: CN      # Country code, default empty
     geosite: [gfw]      # Matching geosite entries go to fallback
     ipcidr: [240.0.0.0/4] # Matching networks go to fallback
     domain: ['+.google.com'] # Matching domains go to fallback
@@ -147,6 +147,13 @@ tun:
   # exclude-uid: [1000]        # Exclude these users
   # exclude-src-port: [53]     # Exclude by source port
   # exclude-dst-port: [53]     # Exclude by destination port
+  auto-redirect: false  # Desktop Linux only; redirect TCP automatically, needs auto-route, default false
+  # auto-redirect-input-mark: 8227          # 0x2023, 0 uses the default
+  # auto-redirect-output-mark: 8228         # 0x2024, 0 uses the default
+  # auto-redirect-iproute2-fallback-rule-index: 32768 # 0 uses the default
+  # route-address-set: [cn]                 # ipcidr rule-provider names, nftables mode only
+  # route-exclude-address-set: [private]    # Excluded ipcidr rule-provider names
+  # gso: false                             # Linux offload is always on; false only logs an info note
 
 # ===== listeners: server inbounds (common fields; type-specific fields are on each type page) =====
 listeners: []
@@ -206,7 +213,7 @@ proxy-providers:
     path: ./providers/sub.yaml   # Cache path
     interval: 3600      # Update interval (seconds); 0 means no updating
     proxy: DIRECT       # Download via this outbound
-    size-limit: 0       # Download size limit (bytes); 0 means unlimited
+    size-limit: 0       # Download size limit (bytes); 0, negative, or unset means 64 MiB
     header: {}          # Custom request headers
     dialer-proxy: ''    # Uniform chained outbound for nodes in the provider
     # age-secret-key: '' # Private key for an age-encrypted subscription
@@ -266,7 +273,7 @@ rule-providers:
     proxy: DIRECT       # Download via this outbound
     behavior: domain    # domain/ipcidr
     format: mrs         # mrs/yaml/text
-    size-limit: 0       # Download size limit (bytes); 0 means unlimited
+    size-limit: 0       # Download size limit (bytes); 0, negative, or unset means 64 MiB
     header: {}          # Custom request headers
     # payload: []       # For type: inline, write the entries directly
 
@@ -288,8 +295,8 @@ rules:
 # ===== Domain sniffing =====
 sniffer:
   enable: false         # Enable sniffing, default false
-  force-dns-mapping: true # Force sniffing for redir-host traffic, default true
-  parse-pure-ip: true   # Force sniffing for pure-IP destinations, default true
+  force-dns-mapping: true # Add redir-host traffic to sniffing candidates, default true
+  parse-pure-ip: true   # Add pure-IP destinations to sniffing candidates, default true
   override-destination: true # Use the sniffed result as the actual destination, default true
   sniff:                # Sniff by protocol; keys are only HTTP/TLS/QUIC
     HTTP: {ports: [80, 8080-8880], override-destination: true}
@@ -297,7 +304,7 @@ sniffer:
     QUIC: {ports: [443, 8443]}
   # sniffing: [HTTP, TLS, QUIC]  # Alternative form when sniff is empty
   # port-whitelist: [80, 443]    # Shared ports for all protocols when sniff is empty
-  force-domain: []      # Force sniffing even for known domains
+  force-domain: []      # Known domains also enter the forced sniffing flow
   skip-domain: []       # Do not use sniffed results that match
   skip-src-address: []  # Skip these sources
   skip-dst-address: []  # Skip these destinations
@@ -330,10 +337,15 @@ mitm:
   modules: []           # Active modules; see the modules page
   module-policy: {}     # Mapping from module policy names to outbound names
   module-language: ''   # Language for module requirement checks, e.g. zh-Hans
+  decrypt-tls: true     # Host-controlled: when false, HTTPS is not decrypted; only plain HTTP is rewritten
+  ca-fingerprint: ''    # CA fingerprint verified by the host; empty means unrestricted
   limits:               # Resource limits; a positive number overrides the default
     script-concurrency: 4
     max-body-size: 10485760
+    body-buffer: 83886080    # Body buffer limit, default 80 MiB
+    script-memory: 503316480 # Script memory limit, default 480 MiB
     capture-entries: 2000
+    capture-bytes: 67108864  # Captured body limit, default 64 MiB
     certificate-cache: 1024
     max-sessions: 0     # 0 means unlimited
 
@@ -347,9 +359,12 @@ mesh:
     state-dir: ''       # State directory, default tailscale under the home directory
     ephemeral: false    # Ephemeral node, default false
     accept-routes: false # Accept subnet routes, default false
+    inbound:             # Device loopback ports that tailnet peers may access
+      tcp: [8080]
+      udp: [41641]
     exit-node: ''       # Exit node IP/name or auto:any, default unused
     exit-node-allow-lan-access: false # Still access the LAN when using an exit node, default false
-    dialer-proxy: ''    # Dial the node's own traffic out via this
+    dialer-proxy: ''    # Dial the node's own stream connections out via this; the WireGuard UDP socket stays on the device
     interface-name: ''  # Node outbound interface, default follows the top level
     routing-mark: 0     # Node routing mark, default follows the top level
 ```

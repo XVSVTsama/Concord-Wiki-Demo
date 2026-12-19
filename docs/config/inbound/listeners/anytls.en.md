@@ -10,10 +10,10 @@ listeners:
     users:
       username1: password1
       username2: password2
-    certificate:./server.crt # certificate PEM text, or a certificate path inside the home directory
-    private-key:./server.key # private key PEM text, or a private key path inside the home directory
+    certificate: ./server.crt # certificate PEM text, or a certificate path inside the home directory
+    private-key: ./server.key # private key PEM text, or a private key path inside the home directory
     # client-auth-type: "" # mTLS, see "TLS Fields" under Common Fields
-    # client-auth-cert:./client-ca.crt
+    # client-auth-cert: ./client-ca.crt
     # ech-key: |
     #   -----BEGIN ECH KEYS-----
     #...

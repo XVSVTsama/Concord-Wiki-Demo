@@ -32,6 +32,8 @@ host-suffix, example.com, direct
 
 ### Часть параметров {#options-part}
 
+Параметры `force-cellular`, `multi-interface`, `multi-interface-balance` и `via-interface` отфильтровываются и не отображаются в конфигурацию.
+
 ```text
 ip-cidr, 203.0.113.0/24, proxy, no-resolve
 host-suffix, example.com, proxy, extended-matching

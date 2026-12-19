@@ -10,8 +10,7 @@ DOMAIN-SUFFIX,{{{host}}},Proxy
 hostname = {{{host}}}
 ```
 
-## 声明格式
-#declaration
+## 声明格式 {#declaration}
 
 ```text
 #!arguments=name
@@ -23,8 +22,7 @@ hostname = {{{host}}}
 
 当默认值正好是 `true` 或 `false` 时，参数按开关参数声明；其他默认值按文本处理。模块配置传入的参数值会覆盖默认值，并按文本替换。
 
-## 引用参数
-#argument-reference
+## 引用参数 {#argument-reference}
 
 ```text
 #!arguments=host:api.example.com

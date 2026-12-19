@@ -21,7 +21,7 @@ cron "0 9 * * *" then script("https://cdn.test/daily.js") with tag="Daily"
 hostname = api.example.com, ads.example.com
 ```
 
-Loon 插件是规则、复写、脚本等配置的集合，可同时包含 `[General]`、`[Rule]`、`[Rewrite]`、`[Host]`、`[Script]` 与 `[MITM]`。插件规则未指定策略时默认为 `DIRECT`；插件规则可使用 `DIRECT`、`REJECT` 系列和 `PROXY`，其中 `PROXY` 表示用户选择的策略组。
+Loon 插件是规则、复写、脚本等配置的集合，可同时包含 `[General]`、`[Rule]`、`[Rewrite]`、`[Host]`、`[Script]` 与 `[MITM]`。插件规则未指定策略时默认为 `DIRECT`；策略名可以为 `DIRECT`、`REJECT` 系列或任意名称，具名策略经 `module-policy` 映射，未映射时对应同名出站。
 
 ## 参数 {#argument}
 

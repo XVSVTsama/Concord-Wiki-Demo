@@ -27,6 +27,13 @@ tun:
   # exclude-uid: [1000]
   # exclude-src-port: [53]
   # exclude-dst-port: [53]
+  # auto-redirect: false # только desktop Linux; автоматически перенаправлять TCP, нужен auto-route, по умолчанию false
+  # auto-redirect-input-mark: 8227 # 0x2023, 0 — по умолчанию
+  # auto-redirect-output-mark: 8228 # 0x2024, 0 — по умолчанию
+  # auto-redirect-iproute2-fallback-rule-index: 32768 # 0 — по умолчанию
+  # route-address-set: [cn] # имена ipcidr rule-provider, только nftables
+  # route-exclude-address-set: [private] # исключаемые имена ipcidr rule-provider
+  # gso: false # на Linux offload всегда включён, false лишь пишет info-заметку
 ```
 
 TUN требует разрешений, необходимых на платформе для создания устройства и изменения маршрутов.
@@ -85,6 +92,38 @@ ICMP echo пересылается; возвращаются только echo-�
 Старые написания `inet4-route-address`, `inet6-route-address`, `inet4-route-exclude-address` и `inet6-route-exclude-address` по-прежнему работают.
 Их записи добавляются в соответствующие списки `route-address` / `route-exclude-address`.
 
+## auto-redirect
+
+Только desktop Linux, по умолчанию `false`; требуется `auto-route`. При включении ядро перенаправляет TCP, который захватил бы TUN, на слушатель этого ядра и затем маршрутизирует его по исходному адресу назначения как трафик `Redir` входящего TUN; UDP и ICMP остаются на TUN.
+
+Предпочтителен nftables с правилами в таблице `inet concord`: ядра с поддержкой owned tables (Linux 5.12 и новее) удаляют её вместе с процессом, иначе её удаляет следующий TUN, запущенный с `auto-route` на desktop Linux. В режиме nftables OpenWrt fw4 обрабатывается через `/etc/nftables.d/0-concord-auto-redirect.nft` (с последующим `fw4 reload`), а Docker получает разрешающее правило в начале `DOCKER-USER` (добавляется снова, когда Docker перестраивает эту цепочку).
+
+Без nftables или при истинном значении переменной среды `DISABLE_NFTABLES` правила устанавливаются через `iptables-restore` в цепочки `concord-*`; `iptables` и `iptables-restore` должны находиться в `/usr/sbin`, `/usr/bin`, `/sbin` или `/bin`. `route-address-set` и `route-exclude-address-set` поддерживаются только с nftables. Если недоступен ни один backend или iptables отклонил правила, TUN запускается без перенаправления, записывает предупреждение и не устанавливает метки.
+
+Правила iptables, файл fw4 и разрешающие записи Docker не исчезают вместе с процессом: они удаляются при остановке TUN, а после убийства ядра — следующим ядром, работающим от root, которое инициализирует или запускает TUN с `auto-route` (если к тому моменту не работает `auto-redirect` другого ядра). До этого правила остаются, поэтому в режиме iptables перенаправленный TCP и перехваченный DNS не работают, пока ядро снова не запустится.
+
+Одно сетевое пространство имён выполняет только один `auto-redirect`, какой бы backend ни использовался; пока его удерживает одно ядро, TUN другого ядра с запросом `auto-redirect` не запускается и ничего не меняет.
+
+## auto-redirect-input-mark
+
+Метка входящего направления, по умолчанию `0x2023` (8227); `0` использует значение по умолчанию. Действует только в nftables `auto-redirect` при включённом `route-address-set` или `route-exclude-address-set`. Входная и выходная метки после подстановки значений по умолчанию должны различаться, иначе конфигурация отклоняется; при наборах адресов верхнеуровневый `routing-mark` должен быть `0` или равен выходной метке, иначе конфигурация отклоняется.
+
+## auto-redirect-output-mark
+
+Метка исходящего направления, по умолчанию `0x2024` (8228); `0` использует значение по умолчанию. Эта метка также ставится на собственных соединениях ядра. Остальные условия — как у `auto-redirect-input-mark`.
+
+## auto-redirect-iproute2-fallback-rule-index
+
+Индекс резервного правила iproute2, по умолчанию `32768`; `0` использует значение по умолчанию. Используется только в режиме mark с nftables.
+
+## route-address-set
+
+Список имён `ipcidr` rule-provider (объединяются по порядку); действует только на desktop Linux с `auto-redirect` и nftables. Если этот список или `route-exclude-address-set` не пуст, захват определяет nftables и помечает пакеты метками для TUN, а собственные политические маршруты TUN больше не определяют область захвата. Если имя не находит rule-provider, конфигурация отклоняется; provider с `behavior`, отличным от `ipcidr`, не добавляет диапазонов; обновления provider применяются к работающему TUN. Если в `route-address-set` нет диапазонов для какого-либо семейства адресов, весь трафик этого семейства перенаправляется.
+
+## route-exclude-address-set
+
+Список имён `ipcidr` rule-provider для диапазонов, исключаемых из перенаправления; условия те же, что у `route-address-set`, и непустой список также включает режим mark.
+
 ## congestion-controller
 
 Алгоритм управления перегрузкой TCP внутри TUN; одно из `cubic/reno/bbr`, по умолчанию `cubic`.
@@ -96,6 +135,10 @@ ICMP echo пересылается; возвращаются только echo-�
 ## disable-icmp-forwarding
 
 Отключить пересылку ICMP; по умолчанию `false`.
+
+## gso
+
+На Linux offload всегда используется, если устройство его поддерживает, независимо от `gso`; запись `gso: false` лишь добавляет `info`-заметку о том, что offload остаётся включённым. На других платформах offload отсутствует.
 
 ## include-interface
 

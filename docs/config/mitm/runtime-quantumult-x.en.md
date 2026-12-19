@@ -33,10 +33,18 @@ The read of `$prefs`, as `$persistentStore`. Returns `undefined` when absent.
 ### $prefs.setValueForKey {#prefs-setvalueforkey}
 
 ```javascript
-$prefs.setValueForKey("key")
+$prefs.setValueForKey("value", "key")
 ```
 
 The write of `$prefs`, as `$persistentStore`.
+
+### $prefs.removeAllValues {#prefs-removeallvalues}
+
+```javascript
+$prefs.removeAllValues()
+```
+
+A no-op that always returns `false` and deletes no values.
 
 ### $prefs.removeValueForKey {#prefs-removevalueforkey}
 

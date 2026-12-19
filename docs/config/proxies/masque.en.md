@@ -77,7 +77,7 @@ Required. Base64-encoded ECDSA public key (the server's public key).
 
 ## ip
 
-Local IPv4 address, in CIDR or bare IP form, e.g. `172.16.0.2/32`. In `quic`/`h2` mode, at least one of `ip` and `ipv6` must be set.
+Local IPv4 address, in CIDR or bare IP form, e.g. `172.16.0.2/32`. In `quic`/`h3`/`h2` modes, at least one of `ip` and `ipv6` must be set.
 
 ## ipv6
 
@@ -115,7 +115,7 @@ QUIC congestion control algorithm: `cubic`, `new_reno`, `bbr`, `bbr_meta_v1`, or
 
 ## network
 
-`quic`/`h3` (CONNECT-IP over HTTP/3), `h2` (CONNECT-IP over HTTP/2 capsule), or `h3-l4proxy` (TCP-only L4 proxy). Default: `quic`. Any other value is treated as `quic`.
+`quic`/`h3` (CONNECT-IP over HTTP/3), `h2` (CONNECT-IP over HTTP/2 capsule), or `h3-l4proxy` (TCP-only L4 proxy). Default: `quic`. Any other value is treated as `quic`. `quic`, `h3`, and `h2` modes require at least one of `ip` or `ipv6`; `h3-l4proxy` does not need these two fields.
 
 !!! note
     UDP in the other modes also requires the common field `udp: true`.

@@ -165,7 +165,7 @@ Unmapped names correspond to outbounds of the same name.
 
 ### Built-in policies {#module-policy-builtins}
 
-`DIRECT`, `REJECT`. Built-in policies such as the above are not mapped.
+`DIRECT`, `REJECT`, `REJECT-DROP`, `REJECT-NO-DROP`, `REJECT-TINYGIF`, `REJECT-IMG`, `REJECT-DICT`, `REJECT-ARRAY`, `REJECT-200`, `REJECT-VIDEO`. Built-in policies such as the above are not mapped.
 
 ## module-language {#module-language}
 

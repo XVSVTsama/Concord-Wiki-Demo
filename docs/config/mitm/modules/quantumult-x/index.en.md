@@ -64,7 +64,7 @@ host-suffix, ads.example.com, reject
 
 ## MitM keys {#mitm-keys}
 
-MITM keys as bare lines and inside the `[mitm]` section: `hostname`, `skip_validating_cert`, `skip_src_ip`, `hostname-disabled`, `h2`, `skip-server-cert-verify`, `client-source-address`.
+Bare lines or the `[mitm]` section both accept: `hostname`, `skip_validating_cert`, `skip_src_ip`; only the `[mitm]` section accepts: `hostname-disabled`, `h2`, `skip-server-cert-verify`, `client-source-address`.
 
 [MitM keys](mitm.md)
 

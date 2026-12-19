@@ -30,6 +30,6 @@ A filter-rule line enters the rule table; its place is before the profile's rule
 ^https://ads\.example\.com/ url reject-dict
 ```
 
-A rewrite line enters `mitm.url-rewrite`.
+URL rewrites enter `mitm.url-rewrite`; header rewrites, body rewrites, Map Local, and scripts enter `mitm.header-rewrite`, `mitm.body-rewrite`, `mitm.map-local`, and `mitm.script` respectively.
 
 ### MITM key lines {#rewrite-local-mitm-key}

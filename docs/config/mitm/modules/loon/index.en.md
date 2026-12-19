@@ -21,7 +21,7 @@ cron "0 9 * * *" then script("https://cdn.test/daily.js") with tag="Daily"
 hostname = api.example.com, ads.example.com
 ```
 
-A Loon plugin is a collection of configuration for rules, rewrites, and scripts. It can contain `[General]`, `[Rule]`, `[Rewrite]`, `[Host]`, `[Script]`, and `[MITM]`. A plugin rule without a policy defaults to `DIRECT`; plugin rules can use `DIRECT`, the `REJECT` family, and `PROXY`, where `PROXY` means the policy group selected by the user.
+A Loon plugin is a collection of configuration for rules, rewrites, scripts and so on, and may contain `[General]`, `[Rule]`, `[Rewrite]`, `[Host]`, `[Script]` and `[MITM]` together. A plugin rule without a policy defaults to `DIRECT`; a policy name may be `DIRECT`, the `REJECT` family or any name, and named policies are mapped through `module-policy`, falling back to the outbound of the same name when unmapped.
 
 ## Arguments {#argument}
 

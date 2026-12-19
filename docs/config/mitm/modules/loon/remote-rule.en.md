@@ -1,6 +1,6 @@
 # Remote rule sets {#remote-rule}
 
-Loon plugin rules are limited to `DIRECT`, the `REJECT` family, and `PROXY`; when omitted, the policy defaults to `DIRECT`, and `PROXY` means the policy group selected by the user. The URL rule-set parameters below are the input format accepted by the Concord module.
+A plugin rule's policy name may be `DIRECT`, the `REJECT` family or any name; when omitted the policy defaults to `DIRECT`, and named policies are mapped through `module-policy`, falling back to the outbound of the same name when unmapped. The URL rule-set parameters below are the input format accepted by the Concord module.
 
 ### URL {#url}
 
@@ -27,7 +27,7 @@ https://cdn.test/rules.txt,Proxy,policy=DIRECT
 https://cdn.test/rules.txt,Proxy,tag=Example
 ```
 
-`tag` is the name of the remote rule set, omitted there is no name, and its order relative to `policy` and `enabled` is unrestricted.
+`tag` is ignored; the remote rule set's name is generated as a hash of the URL. Its order relative to `policy` and `enabled` is unrestricted.
 
 ### enabled {#enabled}
 

@@ -14,7 +14,7 @@
 
 拒绝。与 `REJECT` 不同，该策略将静默抛弃请求。
 
-普通连接上与 `REJECT` 一样拒绝；MITM 拦截的 HTTP 请求按名字回答对应内容。`REJECT-IMG` 是 Loon 对 `REJECT-TINYGIF` 的叫法，`REJECT-VIDEO` 是 Loon 对 `REJECT-200` 的叫法。
+普通 TCP 连接静默挂起 60 秒后才结束；MITM 逐请求路由时直接 Drop，不作回答。
 
 ## REJECT-NO-DROP {#reject-no-drop}
 
@@ -26,7 +26,7 @@
 
 ## REJECT-IMG
 
-拒绝，MITM 的 HTTP 请求返回一张极小的 GIF 图片。
+`REJECT-IMG` 是 Loon 对 `REJECT-TINYGIF` 的叫法。拒绝，MITM 的 HTTP 请求返回一张极小的 GIF 图片。
 
 ## REJECT-DICT {#reject-dict}
 
@@ -42,7 +42,7 @@
 
 ## REJECT-VIDEO
 
-拒绝，MITM 的 HTTP 请求返回状态码 200 的空响应。
+`REJECT-VIDEO` 是 Loon 对 `REJECT-200` 的叫法。拒绝，MITM 的 HTTP 请求返回状态码 200 的空响应。
 
 ## PASS
 

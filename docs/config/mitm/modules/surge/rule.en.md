@@ -1,366 +1,53 @@
 # Rules {#rule}
 
-```text
-[Rule]
-DOMAIN-SUFFIX,ads.example.com,REJECT
-IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
-DEST-PORT,>=8000,Proxy
-```
-
-Lines come before the configuration's own rules, modules in module order and lines in line order, omitting this section leaving the configuration's own rules unchanged; comments start with `//`, `#` or `;`, a double-quoted payload may contain commas, types and options are case-insensitive, an omitted policy means `DIRECT` (an option may follow the payload directly), and a line starting with a URL is likewise a rule-set rule.
+Lines in `[Rule]` come before the configuration's own rules and match from top to bottom; the first matching rule decides the policy, and when none match matching continues with the configuration's own rules. `FINAL`, `MATCH` and device-specific rules are refused; module rules cannot use them as a default policy.
 
 ```text
 [Rule]
-DOMAIN-SUFFIX,ads.example.com,REJECT // comment
-URL-REGEX,"^https://ads\.example\.com/a,b",REJECT
-domain-suffix,example.com,Proxy,EXTENDED-MATCHING
-IP-CIDR,10.0.0.0/8,no-resolve
-https://cdn.test/rules.list,REJECT
-```
-
-A port payload may be a single port, a range (`80-90`), several values (`80/443`) or a comparison (`>=8000`, `>8000`, `<=8000`, `<8000`, with `=>` and `=<` meaning `>=` and `<=`); built-in policy names are case-insensitive, other names match `module-policy` and configuration outbounds literally, and the final outbound is the configuration outbound mapped in `module-policy`, or the outbound of the same name when there is no mapping.
-
-## DIRECT {#direct}
-
-```text
-DOMAIN-SUFFIX,example.com,DIRECT
-```
-
-Direct connection.
-
-## REJECT {#reject}
-
-```text
-DOMAIN-SUFFIX,example.com,REJECT
-```
-
-Reject.
-
-## REJECT-NO-DROP {#reject-no-drop}
-
-```text
-DOMAIN-SUFFIX,example.com,REJECT-NO-DROP
-```
-
-Reject.
-
-## REJECT-DROP {#reject-drop}
-
-```text
-DOMAIN-SUFFIX,example.com,REJECT-DROP
-```
-
-Reject, silently dropping.
-
-## REJECT-TINYGIF {#reject-tinygif}
-
-```text
-DOMAIN-SUFFIX,example.com,REJECT-TINYGIF
-```
-
-For `REJECT-TINYGIF`, reject; an MITM HTTP request is answered with a tiny GIF.
-
-## REJECT-IMG {#reject-img}
-
-```text
-DOMAIN-SUFFIX,example.com,REJECT-IMG
-```
-
-For `REJECT-IMG`, reject; an MITM HTTP request is answered with a tiny GIF.
-
-## REJECT-DICT {#reject-dict}
-
-```text
-DOMAIN-SUFFIX,example.com,REJECT-DICT
-```
-
-Reject; an MITM HTTP request is answered with `{}`.
-
-## REJECT-ARRAY {#reject-array}
-
-```text
-DOMAIN-SUFFIX,example.com,REJECT-ARRAY
-```
-
-Reject; an MITM HTTP request is answered with `[]`.
-
-## REJECT-200 {#reject-200}
-
-```text
-DOMAIN-SUFFIX,example.com,REJECT-200
-```
-
-For `REJECT-200`, reject; an MITM HTTP request is answered with an empty 200 response.
-
-## REJECT-VIDEO {#reject-video}
-
-```text
-DOMAIN-SUFFIX,example.com,REJECT-VIDEO
-```
-
-For `REJECT-VIDEO`, reject; an MITM HTTP request is answered with an empty 200 response.
-
-## DOMAIN {#domain}
-
-```text
-DOMAIN,api.example.com,Proxy
-```
-
-The payload is a full domain, matching that domain itself.
-
-## DOMAIN-SUFFIX {#domain-suffix}
-
-```text
 DOMAIN-SUFFIX,example.com,Proxy
+DOMAIN-KEYWORD,ads,REJECT
+IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+RULE-SET,https://example.com/list.txt,Proxy
 ```
 
-The payload is a domain suffix, matching that domain and its subdomains.
-
-## DOMAIN-KEYWORD {#domain-keyword}
-
-```text
-DOMAIN-KEYWORD,example,Proxy
-```
-
-The payload is a keyword, matching when the domain contains that substring.
-
-## DOMAIN-WILDCARD {#domain-wildcard}
-
-```text
-DOMAIN-WILDCARD,*.example.com,Proxy
-```
-
-The payload is a wildcard pattern with `*`, matching domains by the pattern.
-
-## DOMAIN-REGEX {#domain-regex}
-
-```text
-DOMAIN-REGEX,^api\d+\.example\.com$,Proxy
-```
-
-The payload is a regular expression, matching when the domain matches it.
-
-## IP-CIDR {#ip-cidr}
-
-```text
-IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
-```
-
-The payload is a destination address or CIDR (prefix length optional, a single address counting as a host route), and `no-resolve` applies to this type.
-
-## IP-CIDR6 {#ip-cidr6}
-
-```text
-IP-CIDR6,fd7a::/16,DIRECT,no-resolve
-```
-
-The payload is a destination IPv6 address or CIDR (prefix length optional, a single address counting as a host route), and `no-resolve` applies to this type.
-
-## SRC-IP {#src-ip}
-
-```text
-SRC-IP,192.168.1.10,DIRECT
-```
-
-The payload is a source address or CIDR (prefix length optional, a single address counting as a host route), and the final rule's type is `SRC-IP-CIDR`.
-
-## SRC-IP-CIDR {#src-ip-cidr}
-
-```text
-SRC-IP-CIDR,192.168.1.0/24,DIRECT
-```
-
-The payload is a source address or CIDR (prefix length optional, a single address counting as a host route), and the final rule's type is `SRC-IP-CIDR`, the same as `SRC-IP`.
-
-## DEST-PORT {#dest-port}
-
-```text
-DEST-PORT,>=8000,Proxy
-```
-
-The payload is a destination port, and the final rule's type is `DST-PORT`.
-
-## DST-PORT {#dst-port}
-
-```text
-DST-PORT,443,Proxy
-```
-
-The payload is a destination port, and the final rule's type is `DST-PORT`, the same as `DEST-PORT`.
-
-## SRC-PORT {#src-port}
-
-```text
-SRC-PORT,1024-65535,DIRECT
-```
-
-The payload is a source port.
-
-## IN-PORT {#in-port}
-
-```text
-IN-PORT,7890,DIRECT
-```
-
-The payload is an inbound port.
-
-## PROCESS-NAME {#process-name}
-
-```text
-PROCESS-NAME,example-app,DIRECT
-```
-
-The payload is a process name, matching by process name.
-
-## PROCESS-PATH {#process-path}
-
-```text
-PROCESS-PATH,/usr/bin/example-app,DIRECT
-```
-
-The payload is a process path, matching by process path.
-
-## GEOIP {#geoip}
-
-```text
-GEOIP,CN,DIRECT,no-resolve
-```
-
-The payload is a country code, matching by the GeoIP result for the destination address, and `no-resolve` applies to this type.
-
-## IP-ASN {#ip-asn}
-
-```text
-IP-ASN,13335,DIRECT,no-resolve
-```
-
-The payload is an ASN number, matching by the ASN of the destination address, and `no-resolve` applies to this type.
-
-## GEOSITE {#geosite}
-
-```text
-GEOSITE,cn,DIRECT
-```
-
-The payload is a geosite name, matching domains by that geosite set.
-
-## NETWORK {#network}
-
-```text
-NETWORK,UDP,DIRECT
-NETWORK,TCP,DIRECT
-```
-
-The payload is `TCP` or `UDP`, matching by the connection's network type.
-
-## PROTOCOL {#protocol}
-
-```text
-PROTOCOL,UDP,DIRECT
-PROTOCOL,TCP,DIRECT
-AND,((PROTOCOL,QUIC),(DEST-PORT,443)),Proxy
-```
-
-The payload is `TCP` or `UDP`, matching by the connection's network type, the final rule's type is `NETWORK`, and inside a logical rule `PROTOCOL,QUIC` matches the same traffic as `PROTOCOL,UDP`.
-
-## URL-REGEX {#url-regex}
-
-```text
-URL-REGEX,^https://ads\.example\.com/,REJECT
-```
-
-The payload is a URL regular expression, matching by the request URL, and may contain commas.
-
-## USER-AGENT {#user-agent}
-
-```text
-USER-AGENT,ExampleApp*,REJECT
-```
-
-The payload is a User-Agent pattern, matching by the request User-Agent, and may contain commas.
-
-## SCRIPT {#script}
-
-```text
-SCRIPT,pick,Proxy,requires-resolve
-```
-
-The payload is the name of a `rule` script, which answers whether the rule matches (see [Scripts](script.md#rule)), and `requires-resolve` applies to this type.
-
-## RULE-SET {#rule-set}
-
-```text
-RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
-RULE-SET,LAN,DIRECT
-RULE-SET,SYSTEM,DIRECT
-RULE-SET,Mine,REJECT
-RULE-SET,rules.list,REJECT
-```
-
-The payload is a rule-set source (a URL is a remote rule set, `LAN` and `SYSTEM` are built-in sets, `Mine` is the inline set declared by `[Ruleset Mine]`, a relative path is a file given by `attachments`), and this line matches when a rule in the set matches; `no-resolve` and, for URL sources, `update-interval=<seconds>` apply to this type, and the final rule is a configuration rule provider plus one `RULE-SET` rule.
-
-## DOMAIN-SET {#domain-set}
-
-```text
-DOMAIN-SET,https://cdn.test/domains.list,REJECT
-```
-
-The payload is a domain-set source written as in `RULE-SET`, the file holding one domain per line; `no-resolve` and, for URL sources, `update-interval=<seconds>` apply to this type, and the final rule is a domain-behavior configuration rule provider plus one `RULE-SET` rule.
-
-## AND {#and}
-
-```text
-AND,((DOMAIN-SUFFIX,example.com),(DEST-PORT,443)),Proxy
-```
-
-The payload is a group of sub-rules, this line matching when all sub-rules match, sub-rule types being those of this page and carrying no policy.
-
-## OR {#or}
-
-```text
-OR,((DOMAIN-SUFFIX,example.com),(DOMAIN-SUFFIX,example.net)),Proxy
-```
-
-The payload is a group of sub-rules, this line matching when any sub-rule matches, sub-rule types being those of this page and carrying no policy.
-
-## NOT {#not}
-
-```text
-NOT,((DOMAIN-SUFFIX,example.com)),Proxy
-```
-
-The payload is one sub-rule, this line matching when that sub-rule does not match, sub-rule types being those of this page and carrying no policy.
-
-## no-resolve {#no-resolve}
-
-```text
-IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
-GEOIP,CN,DIRECT,no-resolve
-```
-
-Applies to `IP-CIDR`, `IP-CIDR6`, `GEOIP`, `IP-ASN` and rule-set rules; with this option matching the line does not trigger DNS resolution, and without it resolution may be triggered.
-
-## extended-matching {#extended-matching}
+Each line is usually `type,payload,policy`; when the payload contains commas, quote it. When the policy column is omitted it defaults to `DIRECT`. Type and option names are case-insensitive; the policy may be a proxy, a proxy group, `DIRECT` or a REJECT family name. Options may follow the policy. Comments may use `#`, `;` or `//`.
+
+## Common types {#types}
+
+| Type | Matches |
+| --- | --- |
+| `DOMAIN` | Exact hostname |
+| `DOMAIN-SUFFIX` | Hostname and its subdomains |
+| `DOMAIN-KEYWORD` | Hostname containing the given string |
+| `DOMAIN-WILDCARD` | Hostname matched by a wildcard pattern |
+| `DOMAIN-REGEX` | Domain regular expression |
+| `IP-CIDR` / `IP-CIDR6` | IPv4 / IPv6 address range |
+| `GEOIP` | Country or region of the target IP |
+| `IP-ASN` | ASN to which the target IP belongs |
+| `GEOSITE` | Geosite set |
+| `USER-AGENT` | HTTP User-Agent |
+| `URL-REGEX` | Request URL regular expression |
+| `DEST-PORT` / `SRC-PORT` | Destination / source port |
+| `SRC-IP` | Client source address |
+| `IN-PORT` | Port on which the request entered Surge |
+| `PROTOCOL` | Connection protocol |
+| `NETWORK` | Connection network type |
+| `PROCESS-NAME` / `PROCESS-PATH` | Source process name / path |
+| `SCRIPT` | Result of a `rule` script |
+| `RULE-SET` | Rule set |
+| `AND` / `OR` / `NOT` | Logical combination |
+
+## Common options {#options}
+
+- `no-resolve`: IP, GeoIP, ASN or rule-set matches do not trigger DNS resolution.
+- `extended-matching`: for `DOMAIN`, `DOMAIN-SUFFIX`, `DOMAIN-KEYWORD` and `DOMAIN-WILDCARD`, also matches the dialed name, the sniffed name and the Host of MITM requests; when not sniffed, SNI is not included; it is not applied to `RULE-SET`, `URL-REGEX` or `DOMAIN-SET`.
+- `requires-resolve`: resolves the address before running `SCRIPT` rules.
+- `update-interval=<seconds>`: sets the update interval of URL rule sets or domain sets; the key is case-sensitive; when omitted, negative or 0 it is treated as 0 and automatic updates are disabled.
+- `pre-matching`: accepted but currently has no effect.
 
 ```text
 DOMAIN-SUFFIX,example.com,Proxy,extended-matching
+RULE-SET,https://example.com/list.txt,REJECT,update-interval=43200
 ```
 
-With this option the domain matches against both the SNI and the Host header, and without it by the usual domain matching.
-
-## requires-resolve {#requires-resolve}
-
-```text
-SCRIPT,pick,Proxy,requires-resolve
-```
-
-Applies to [`SCRIPT`](#script) rules; with this option the script can read the resolved address, and without it cannot.
-
-## update-interval {#update-interval}
-
-```text
-RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
-RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=-1
-```
-
-Applies to URL-sourced [`RULE-SET`](#rule-set) and [`DOMAIN-SET`](#domain-set), the value being the update interval in seconds, a negative value meaning no updates, and omission meaning the host default.
+IP-type rules may trigger one DNS resolution when the target is a domain; use `no-resolve` when resolution should be avoided.

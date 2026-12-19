@@ -165,7 +165,7 @@ mitm:
 
 ### 内建策略 {#module-policy-builtins}
 
-`DIRECT`、`REJECT`、`REJECT-DROP`、`REJECT-NO-DROP`、`REJECT-TINYGIF`、`REJECT-DICT`、`REJECT-ARRAY`、`REJECT-200`。以上内建策略不经映射。
+`DIRECT`、`REJECT`、`REJECT-DROP`、`REJECT-NO-DROP`、`REJECT-TINYGIF`、`REJECT-IMG`、`REJECT-DICT`、`REJECT-ARRAY`、`REJECT-200`、`REJECT-VIDEO`。以上内建策略不经映射。
 
 ## module-language {#module-language}
 

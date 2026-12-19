@@ -6,7 +6,7 @@ description: "Concord MITM Quantumult X rewrite: the script-request-header, scri
 
 ## Script path {#rewrite-script-path}
 
-The first parameter field of a script type is the script path, required: a remote URL, or a relative path (a module attachment).
+The first parameter field of a script type is the script path, required: a remote URL, or a relative path (a module attachment); remaining whitespace-separated fields are discarded.
 
 ## Script name {#rewrite-script-name}
 
@@ -18,7 +18,7 @@ Scripts land in `mitm.script`.
 
 ## Within one stage {#rewrite-script-stage}
 
-Within one stage, the first line whose pattern and header condition both match runs; the rest do not.
+Within one stage, the first line whose `pattern` and header condition both match runs; the rest do not.
 
 ## body {#rewrite-script-body}
 
@@ -30,7 +30,7 @@ In the script, `body` is a string, bytes when not UTF-8.
 
 ## Run timeout {#rewrite-script-timeout}
 
-The run timeout defaults to 5 seconds.
+The run timeout defaults to 5 seconds; an extra `timeout` field in the script line has no effect.
 
 ## `script-request-header` {#script-request-header}
 

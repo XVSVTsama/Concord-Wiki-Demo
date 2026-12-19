@@ -74,6 +74,8 @@ Rules are matched from top to bottom; earlier rules take priority.
 
 If a request is UDP and the matched outbound does not support UDP, matching continues downward.
 
+When no rule matches, `DIRECT` is used by default.
+
 
 - [Domain and IP Rules](./domain-ip.md)
 - [Inbound and Process Rules](./inbound-process.md)

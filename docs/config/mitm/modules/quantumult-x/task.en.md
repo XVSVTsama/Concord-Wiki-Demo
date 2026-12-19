@@ -16,7 +16,7 @@ The script is a remote URL or a relative path (a module attachment); it is taken
 0 9 * * * https://cdn.test/daily.js, tag=Daily, enabled=false
 ```
 
-Parameters after the script are comma-separated `name=value` pairs; parameter names are case-insensitive and are judged in the order they appear.
+Parameters after the script are comma-separated `name=value` pairs; parameter names are case-insensitive and are judged in the order they appear. A line that writes `require-devices` is ignored as a whole; `img-url` is an unknown parameter and has no effect.
 
 ### `mitm.script` {#task-target}
 
@@ -43,7 +43,7 @@ Tasks land in `mitm.script`; the run timeout is 60 seconds.
 
 ### Field characters {#cron-chars}
 
-Fields consist only of letters, digits, and `*?/,-#`.
+Fields consist only of letters, digits, and `*?/,-`; `#` is not accepted.
 
 ### Field forms {#cron-forms}
 
@@ -88,7 +88,7 @@ If the previous run has not finished, this one is skipped.
 
 ### `$cronexp` {#cron-cronexp}
 
-In the script, `$cronexp` is this line's cron expression as written.
+In the script, `$cronexp` is this line's cron expression split on whitespace and rejoined with single spaces; consecutive spaces and tabs are collapsed.
 
 ### Manual runs {#cron-manual}
 

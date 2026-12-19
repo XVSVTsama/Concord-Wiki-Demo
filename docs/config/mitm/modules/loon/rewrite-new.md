@@ -177,7 +177,7 @@ request if ${url} ~= /^https:\/\/old\.example\.com(\/.*)$/ as m then redirect(30
 request if ${url} ~= /ads/ then reject(403, "blocked")
 ```
 
-以该状态码应答，正文省略时为空，状态码取 100–599；条件对象不含响应，命中即应答，不向上游发送。
+以该状态码应答，正文省略时为空，状态码取 200–599；条件对象不含响应，命中即应答，不向上游发送。
 
 ## reject_img {#reject-img}
 
@@ -185,7 +185,7 @@ request if ${url} ~= /ads/ then reject(403, "blocked")
 request if ${url} ~= /ads/ then reject_img(200)
 ```
 
-以该状态码应答 1×1 GIF，状态码取 100–599，条件对象不含响应。
+以该状态码应答 1×1 GIF，状态码取 200–599，条件对象不含响应。
 
 ## reject_dict {#reject-dict}
 
@@ -193,7 +193,7 @@ request if ${url} ~= /ads/ then reject_img(200)
 request if ${url} ~= /ads/ then reject_dict(200)
 ```
 
-以该状态码应答 `{}`，状态码取 100–599，条件对象不含响应。
+以该状态码应答 `{}`，状态码取 200–599，条件对象不含响应。
 
 ## reject_array {#reject-array}
 
@@ -201,7 +201,7 @@ request if ${url} ~= /ads/ then reject_dict(200)
 request if ${url} ~= /ads/ then reject_array(200)
 ```
 
-以该状态码应答 `[]`，状态码取 100–599，条件对象不含响应。
+以该状态码应答 `[]`，状态码取 200–599，条件对象不含响应。
 
 ## reject_video {#reject-video}
 
@@ -209,7 +209,7 @@ request if ${url} ~= /ads/ then reject_array(200)
 request if ${url} ~= /ads/ then reject_video(200)
 ```
 
-以该状态码应答空的 `video/mp4` 正文，状态码取 100–599，条件对象不含响应。
+以该状态码应答空的 `video/mp4` 正文，状态码取 200–599，条件对象不含响应。
 
 ## request.header.add {#header-add}
 

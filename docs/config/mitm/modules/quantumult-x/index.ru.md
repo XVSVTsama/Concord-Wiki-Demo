@@ -64,7 +64,7 @@ host-suffix, ads.example.com, reject
 
 ## Ключи MitM {#mitm-keys}
 
-Ключи MITM голых строк и внутри раздела `[mitm]`: `hostname`, `skip_validating_cert`, `skip_src_ip`, `hostname-disabled`, `h2`, `skip-server-cert-verify`, `client-source-address`.
+Голые строки и раздел `[mitm]` принимают: `hostname`, `skip_validating_cert`, `skip_src_ip`; только раздел `[mitm]` принимает: `hostname-disabled`, `h2`, `skip-server-cert-verify`, `client-source-address`.
 
 [Ключи MitM](mitm.md)
 

@@ -36,13 +36,13 @@ listeners:
     #   sc-stream-up-server-secs: "20-80"
     #   sc-max-each-post-bytes: 1000000
     # decryption: "mlkem768x25519plus.native.600s.<закрытый ключ X25519>.<сид ML-KEM-768>" # настройки серверной стороны VLESS Encryption
-    # certificate:./server.crt # PEM-текст сертификата или путь к сертификату внутри домашнего каталога
-    # private-key:./server.key # PEM-текст закрытого ключа или путь к закрытому ключу внутри домашнего каталога
+    # certificate: ./server.crt # PEM-текст сертификата или путь к сертификату внутри домашнего каталога
+    # private-key: ./server.key # PEM-текст закрытого ключа или путь к закрытому ключу внутри домашнего каталога
     # client-auth-type: "" # mTLS, см. «Поля TLS» в общих полях
-    # client-auth-cert:./client-ca.crt
+    # client-auth-cert: ./client-ca.crt
     # ech-key: |
     #   -----BEGIN ECH KEYS-----
-    #...
+    # ...
     #   -----END ECH KEYS-----
     reality-config:
       dest: test.com:443

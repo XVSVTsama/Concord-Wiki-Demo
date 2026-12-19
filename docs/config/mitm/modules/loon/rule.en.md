@@ -1,6 +1,6 @@
 # Rules {#rule-remote-rule}
 
-The basic form of `[Rule]` is as in Surge, and the lines sit before the configuration's own rules.
+Loon rules choose the policy for requests. A policy name may be `DIRECT`, the `REJECT` family or any name; when omitted the policy defaults to `DIRECT`, and named policies are mapped through `module-policy`, falling back to the outbound of the same name when unmapped. Plugin rules sit before the configuration's own rules and match in list order; a domain target matches domain rules first, and only if none match does it resolve DNS and match IP rules.
 
 ### DOMAIN-SUFFIX,example.com,no-resolve {#payload-form}
 
@@ -16,10 +16,9 @@ The third segment holds an option or is left empty.
 ```text
 https://cdn.test/rules.txt,Proxy
 https://cdn.test/rules.txt
-https://cdn.test/rules.txt,Proxy,tag=Example
 ```
 
-References a remote rule set.
+References a remote rule set; `tag` on the same line has no effect.
 
 ### DIRECT {#direct}
 

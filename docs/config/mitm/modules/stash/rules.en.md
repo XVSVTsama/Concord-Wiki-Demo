@@ -8,7 +8,7 @@ rules:
   - RULE-SET,extra,DIRECT
 ```
 
-Rules sit before the profile's own rules and match in list order; the policy field is required. Common types include `DOMAIN`, `DOMAIN-SUFFIX`, `DOMAIN-KEYWORD`, `IP-CIDR`, `GEOIP`, `RULE-SET`, `NETWORK`, `PROTOCOL`, and `DST-PORT`; policies are `DIRECT`, `REJECT`, or outbound names from the configuration.
+Rules sit before the profile's own rules and match in list order; an omitted policy defaults to `DIRECT`. `FINAL`, `MATCH`, and device-specific rules are refused. Common types include `DOMAIN`, `DOMAIN-SUFFIX`, `DOMAIN-KEYWORD`, `IP-CIDR`, `GEOIP`, `RULE-SET`, `NETWORK`, `PROTOCOL`, and `DST-PORT`; policies are `DIRECT`, `REJECT`, or outbound names from the configuration.
 
 ## `RULE-SET,extra,DIRECT` {#rule-set}
 

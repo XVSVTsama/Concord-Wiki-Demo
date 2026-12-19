@@ -14,10 +14,10 @@ listeners:
         uuid: 9d0cb9d0-964f-4ef6-897d-6c6b3ccf9e68
     # ws-path: "/" # non-empty enables the WebSocket transport
     # grpc-service-name: "GunService" # non-empty enables the gRPC transport
-    certificate:./server.crt # certificate PEM text, or a certificate path inside the home directory
-    private-key:./server.key # private key PEM text, or a private key path inside the home directory
+    certificate: ./server.crt # certificate PEM text, or a certificate path inside the home directory
+    private-key: ./server.key # private key PEM text, or a private key path inside the home directory
     # client-auth-type: "" # mTLS, see "TLS Fields" under Common Fields
-    # client-auth-cert:./client-ca.crt
+    # client-auth-cert: ./client-ca.crt
     # ech-key: |
     #   -----BEGIN ECH KEYS-----
     #...

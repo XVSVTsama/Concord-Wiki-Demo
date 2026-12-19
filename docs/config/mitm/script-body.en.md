@@ -54,7 +54,7 @@ raw = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,
 raw = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,binary-body-mode=true,script-path=raw.js
 ```
 
-`body` is an `ArrayBuffer`, read with `new Uint8Array($response.body)`. A returned body may also be an `ArrayBuffer` or a view of one.
+`body` is a `Uint8Array` and can be read directly. A returned body may also be an `ArrayBuffer` or a view of one.
 
 ### Quantumult X module lines {#binary-body-mode-quantumult-x}
 
@@ -115,3 +115,5 @@ big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,
 ```
 
 `-1`: the full `limits.body-buffer`.
+
+A body a script returns through `$done` that the message goes on with (including a direct answer) counts against `limits.body-buffer` until sent; when there is no room the run counts as failed, the message goes on as it came, and a request the script was to answer directly goes to the upstream server instead.

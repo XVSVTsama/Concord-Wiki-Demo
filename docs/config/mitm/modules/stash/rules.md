@@ -8,7 +8,7 @@ rules:
   - RULE-SET,extra,DIRECT
 ```
 
-规则排在配置自身规则之前，按列表顺序逐条匹配；策略列必填。常用类型包括 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`IP-CIDR`、`GEOIP`、`RULE-SET`、`NETWORK`、`PROTOCOL` 和 `DST-PORT`；策略是 `DIRECT`、`REJECT` 或配置中的出站名。
+规则排在配置自身规则之前，按列表顺序逐条匹配；省略策略列时默认为 `DIRECT`。`FINAL`、`MATCH` 和设备专用规则会被拒绝。常用类型包括 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`IP-CIDR`、`GEOIP`、`RULE-SET`、`NETWORK`、`PROTOCOL` 和 `DST-PORT`；策略是 `DIRECT`、`REJECT` 或配置中的出站名。
 
 ## `RULE-SET,extra,DIRECT` {#rule-set}
 

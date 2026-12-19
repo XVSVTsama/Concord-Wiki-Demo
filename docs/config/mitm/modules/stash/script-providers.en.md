@@ -1,6 +1,6 @@
 # Script management {#script-providers}
 
-`script-providers` gives script code by name, its keys matching the `name` of `http.script` and `cron.script` items, and one item may be referenced from several places under the same `name`:
+`script-providers` gives script code by name; its keys correspond to the `name` of `http.script` and `cron.script`, and the same script may be referenced from several places:
 
 ```yaml
 script-providers:
@@ -11,7 +11,7 @@ script-providers:
       $done();
 ```
 
-The code comes from the item's `url`, `path` or `payload`, in that priority order.
+The script body is taken from one of the item's `url`, `path` and `payload`; a module selects them in that order.
 
 ## url {#url}
 
@@ -19,7 +19,7 @@ The code comes from the item's `url`, `path` or `payload`, in that priority orde
     url: https://cdn.test/clean.js
 ```
 
-Type: string. Omitted, the item's `path` is used, and failing that its `payload`.
+Type: string. When omitted, the item's `path` is used, and failing that its `payload`.
 
 ## path {#path}
 
@@ -27,7 +27,7 @@ Type: string. Omitted, the item's `path` is used, and failing that its `payload`
     path: clean.js
 ```
 
-Type: string. Omitted, the item's `payload` is used; when `url` is given, `url` wins.
+Type: string. When starting with `http://` or `https://` it is read as a remote URL; any other value must correspond to a module attachment, and a missing attachment makes the script rejected or ignored. When omitted the item's `payload` is used; when `url` is given, `url` wins.
 
 ## payload {#payload}
 
@@ -36,4 +36,4 @@ Type: string. Omitted, the item's `payload` is used; when `url` is given, `url` 
       $done();
 ```
 
-Type: string, the full script text. Omitted, the code comes from the item's `url` or `path`.
+Type: string, the full script text. When omitted the script body comes from the item's `url` or `path`.

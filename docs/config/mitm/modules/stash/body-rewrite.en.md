@@ -1,39 +1,41 @@
 # body-rewrite {#http-body-rewrite}
 
-Type: list, one string per item. Omitted: no body-rewrite entries.
+HTTP body rewriting matches requests by URL regex and modifies the request body or response body. Type: list; each item is written as "URL regex, action, expression", executing in configuration order, with later rules seeing the body produced by earlier rules. Stash handles compressed bodies automatically.
 
 ```yaml
 http:
   body-rewrite:
-    - ^https://api\.example\.com/ response-jq del(.ads)
-    - ^https://api\.example\.com/ response-json-del data.ads
-    - ^https://api\.example\.com/ response-replace-regex "ad":true "ad":false
+    - '^https://api\.example\.com/ response-replace-regex old new'
+    - '^https://api\.example\.com/ response-jq del(.debug) | .name = "Stash"'
+    - '^https://api\.example\.com/ response-json-replace data.name "Stash"'
+    - '^https://api\.example\.com/ response-json-add meta.enabled true'
+    - '^https://api\.example\.com/ response-json-del debug internal.trace'
 ```
 
 ## `^https://api\.example\.com/ response-jq del(.ads)` {#body-rewrite-form}
 
-The stage is `request` or `response`; all matching items run in list order, later items seeing earlier body changes.
+Actions starting with `request-` modify the request body, and those starting with `response-` modify the response body.
 
 ## Key paths {#body-rewrite-key-path}
 
-Key paths follow Loon, as in `data.ads[0].id`, with an optional `$` or `$.` prefix; a value written by `json-add` or `json-replace` is that JSON value when written as JSON, otherwise that string.
+JSON action paths do not need a leading dot and may access array elements with `items[0].name`. Values are written as jq/JSON literals, as a single argument containing no spaces.
 
 ## replace-regex {#body-rewrite-replace-regex}
 
-Arguments are regex-and-replacement pairs, possibly several, each pair without spaces and the replacement able to reference capture groups; pairs run in turn, each seeing the previous result.
+`request-replace-regex` and `response-replace-regex` accept one or more "regex replacement" argument pairs. Each regex matches globally and pairs execute in written order; the replacement may use `$1`, `${1}`, `$0` and `$$`.
 
 ## jq {#body-rewrite-jq}
 
-The argument is a jq expression, taken as the rest of the line and allowed to contain spaces; jq runs on the body.
+`request-jq` and `response-jq` take the body as JSON input and produce a new JSON body with a jq expression; assignments, deletions, filters and pipes may be combined. When the body is not valid JSON the original is kept.
 
 ## json-add {#body-rewrite-json-add}
 
-Arguments are key-path-and-value pairs; only paths that are missing or `null` are written.
+The action format is "path value [path value ...]"; writes when the path is missing or its current value is `null`, while an existing non-`null` value is kept.
 
 ## json-replace {#body-rewrite-json-replace}
 
-Arguments are key-path-and-value pairs; only paths neither `null` nor `false` are touched.
+The action format is "path value [path value ...]"; replaces only when the current value is neither `null` nor `false`.
 
 ## json-del {#body-rewrite-json-del}
 
-The argument is a key path; only paths neither `null` nor `false` are deleted.
+The action format is "path [path ...]"; deletes only when the current value is neither `null` nor `false`.

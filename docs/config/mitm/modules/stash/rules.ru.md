@@ -8,7 +8,7 @@ rules:
   - RULE-SET,extra,DIRECT
 ```
 
-Правила стоят перед собственными правилами профиля и сопоставляются по порядку списка; поле политики обязательно. Часто используются типы `DOMAIN`, `DOMAIN-SUFFIX`, `DOMAIN-KEYWORD`, `IP-CIDR`, `GEOIP`, `RULE-SET`, `NETWORK`, `PROTOCOL` и `DST-PORT`; политики — `DIRECT`, `REJECT` или имена исходящих из конфигурации.
+Правила стоят перед собственными правилами профиля и сопоставляются по порядку списка; при пропуске поля политики используется `DIRECT`. Правила `FINAL`, `MATCH` и специфичные для устройств отклоняются. Часто используются типы `DOMAIN`, `DOMAIN-SUFFIX`, `DOMAIN-KEYWORD`, `IP-CIDR`, `GEOIP`, `RULE-SET`, `NETWORK`, `PROTOCOL` и `DST-PORT`; политики — `DIRECT`, `REJECT` или имена исходящих из конфигурации.
 
 ## `RULE-SET,extra,DIRECT` {#rule-set}
 

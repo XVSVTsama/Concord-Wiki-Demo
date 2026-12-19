@@ -36,13 +36,13 @@ listeners:
     #   sc-stream-up-server-secs: "20-80"
     #   sc-max-each-post-bytes: 1000000
     # decryption: "mlkem768x25519plus.native.600s.<X25519 private key>.<ML-KEM-768 seed>" # VLESS Encryption server-side settings
-    # certificate:./server.crt # certificate PEM text, or a certificate path inside the home directory
-    # private-key:./server.key # private key PEM text, or a private key path inside the home directory
+    # certificate: ./server.crt # certificate PEM text, or a certificate path inside the home directory
+    # private-key: ./server.key # private key PEM text, or a private key path inside the home directory
     # client-auth-type: "" # mTLS, see "TLS Fields" under Common Fields
-    # client-auth-cert:./client-ca.crt
+    # client-auth-cert: ./client-ca.crt
     # ech-key: |
     #   -----BEGIN ECH KEYS-----
-    #...
+    # ...
     #   -----END ECH KEYS-----
     reality-config:
       dest: test.com:443

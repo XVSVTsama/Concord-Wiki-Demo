@@ -29,7 +29,7 @@ allow-lan: true
 bind-address: "*"
 lan-allowed-ips:
   - 0.0.0.0/0
-  -::/0
+  - ::/0
 lan-disallowed-ips: []
 ```
 

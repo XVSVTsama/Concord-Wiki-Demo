@@ -74,4 +74,4 @@ When the expression produces no output, as with `empty`, the body stays as it wa
 
 ### Nesting depth and time limit {#body-jq-limits}
 
-Body JSON nesting is limited to 128 levels. The whole stage has a 5-second time limit.
+Body JSON nesting depth is at most 127 levels. Each jq execution has a 5-second time budget; preliminary work such as reading and queuing the body does not count against that budget, so the whole body-rewrite stage may take longer than 5 seconds.

@@ -56,6 +56,8 @@ When empty, the `server` address is used.
 
 ## fingerprint
 
+The SHA256 fingerprint of the server certificate, pinning the server certificate.
+
 * When the fingerprint of a leaf certificate (the certificate containing the SNI name) is given, only whether the certificate sent by the server matches that fingerprint is verified
 * When the fingerprint of an intermediate or root certificate is given, whether the server certificate chain is issued by that certificate and satisfies the SNI/servername requirement is verified
 * This is the fingerprint of the full certificate, not the HPKP certificate public-key fingerprint
@@ -94,7 +96,7 @@ The legacy names `chrome_psk`, `chrome_psk_shuffle`, `chrome_padding_psk_shuffle
 
 Applies to `vmess`, `vless`, `trojan`, `anytls`, and `gost-relay`, as well as the `shadow-tls`/`jls` plugin handshake of `ss` and `snell`. On QUIC nodes (such as `hysteria`, `hysteria2`, and `tuic`) it is ignored; it only takes effect in TCP TLS handshakes. `naive` always uses the Chrome fingerprint.
 
-## reality-opts
+## reality-opts {#reality-opts}
 
 REALITY configuration. REALITY is enabled when this is set and `public-key` is non-empty. Applies to `vmess`, `vless`, and `trojan`; it cannot be combined with the `ws`/`httpupgrade` transports.
 

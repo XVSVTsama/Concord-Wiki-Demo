@@ -12,10 +12,10 @@ listeners:
       00000000-0000-0000-0000-000000000001: PASSWORD-1
     # token: # TUIC v4; can be configured together with users
     #   - TOKEN
-    certificate:./server.crt # certificate PEM text, or a certificate path inside the home directory
-    private-key:./server.key # private key PEM text, or a private key path inside the home directory
+    certificate: ./server.crt # certificate PEM text, or a certificate path inside the home directory
+    private-key: ./server.key # private key PEM text, or a private key path inside the home directory
     # client-auth-type: "" # mTLS, see "TLS Fields" under Common Fields
-    # client-auth-cert:./client-ca.crt
+    # client-auth-cert: ./client-ca.crt
     congestion-controller: bbr # cubic / new_reno / bbr
     # cwnd: 0 # initial BBR congestion window (packets), 0 uses the default 32
     # bbr-profile: "" # standard / conservative / aggressive, default standard

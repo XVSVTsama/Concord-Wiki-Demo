@@ -1,62 +1,35 @@
 # Arguments {#arguments}
 
+Concord modules can declare substitutable parameters with `#!arguments` and reference them in any section with `{{{name}}}`.
+
 ```text
-#!arguments=host:api.example.com,on:true,note:"a, b"
+#!arguments=host:api.example.com,on:true
 [Rule]
 DOMAIN-SUFFIX,{{{host}}},Proxy
-```
-
-Parameters declared on multiple `#!arguments` lines take effect together, a reference line may precede the declaration, and a value given in the configuration `arguments` takes precedence over the default (see [Modules](../index.md#arguments)).
-
-## `#!arguments=host` {#name}
-
-```text
-#!arguments=host
 [MITM]
-hostname = %APPEND% {{{host}}}
+hostname = {{{host}}}
 ```
 
-A declaration item with only a name is a text parameter with an empty default (spaces around the name are not part of it); when the configuration `arguments` does not give it, the final content of `{{{host}}}` is the empty string, and when given, it is the given value.
-
-## `#!arguments=host:api.example.com` {#name-default}
+## Declaration format {#declaration}
 
 ```text
-#!arguments=host:api.example.com,path:/v1
-#!arguments=url:https://api.example.com
-[Rule]
-DOMAIN-SUFFIX,{{{host}}},Proxy
+#!arguments=name
+#!arguments=name:default value
+#!arguments=first:one,second:"two, two"
 ```
 
-A text parameter whose default is the part after the first colon (later colons belong to the default, spaces around it are not part of it); when the configuration `arguments` does not give it, the reference is the default, and when given, it is the given value without changing the text type.
+With only a name the default is the empty string; the text after the colon is the default. Double quotes let the default contain commas, and the outer quotes are not included when written into a reference. Spaces around the name and the default are removed.
 
-## Switch parameters {#name-true-false}
+When the default is exactly `true` or `false`, the parameter is declared as a switch parameter; any other default is treated as text. A value passed in the module configuration's arguments overrides the default and is substituted as text.
 
-```text
-#!arguments=on:true
-[MITM]
-hostname = %APPEND% {{{on}}}
-```
-
-When the default is exactly `true` or `false` it is a switch parameter and the default is that value, and a value given in the configuration `arguments` is likewise filled into the reference as text; any other default makes it a text parameter (see [`#!arguments=host:api.example.com`](#name-default)).
-
-## `#!arguments=note:"a, b"` {#name-quoted-default}
-
-```text
-#!arguments=note:"a, b",host:api.example.com
-#!arguments=label:'a b'
-#!arguments=on:"true"
-```
-
-In a double-quoted default a comma does not separate declaration items, in a single-quoted default it still does, and in both cases the final content excludes the outer quotes; a quoted default of exactly `true` or `false` makes it a switch parameter.
-
-## `{{{host}}}` {#argument-reference}
+## Reference parameters {#argument-reference}
 
 ```text
 #!arguments=host:api.example.com
 [General]
-always-real-ip = %APPEND% {{{host}}}
-[MITM]
-hostname = %APPEND% {{{host}}}
+always-real-ip = {{{host}}}
+[Rule]
+DOMAIN-SUFFIX,{{{host}}},Proxy
 ```
 
-In lines of every section, `{{{name}}}` is replaced with the parameter's final content (the value given in the configuration `arguments`, or the declared default when not given) before the line is read under its section's syntax; names match literally and case-sensitively, an undeclared placeholder stays literal, a repeated declaration of the same name takes the first declaration's default, and every reference to one parameter has the same final content.
+Placeholders match by their literal name, case-sensitively. An undeclared placeholder stays literal; repeated references to one parameter use the same final value. When a parameter is declared repeatedly, the first declaration's default is used.

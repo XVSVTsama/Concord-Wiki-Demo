@@ -5,6 +5,10 @@ request if <условие> then <действие>[ | <действие>…]
 response if <условие> then <действие>[ | <действие>…]
 ```
 
+Новый синтаксис Rewrite применяется к HTTP и уже расшифрованному HTTPS и выполняется до сопоставления с правилами. Каждая строка состоит из стадии, условия и Action; Action в одной строке выполняются слева направо через `|`.
+
+На стадии `request` доступны URL, метод и заголовки запроса; на стадии `response` также доступны код состояния и заголовки ответа. Обычный Rewrite не может смешивать Action запроса и ответа; исключение — `response.body.mock(...)`, подробные ограничения см. в [Mock Body](#body-mock).
+
 ```text
 request if ${request.method} == "POST" then request.header.set("X-Env", "prod")
 request if ${url} ~= /api/ then reject(403)

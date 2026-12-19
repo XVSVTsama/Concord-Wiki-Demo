@@ -12,13 +12,13 @@ http:
 
 ## `^http://example\.com/ https://example.com/ 302` {#url-rewrite-form}
 
-The three parts are space-separated and contain no spaces themselves; the regex search-matches the full URL, only the first matching item runs, and the replacement replaces only the matched span (the unmatched head and tail stay) and may reference capture groups.
+The three parts are space-separated and contain no spaces themselves; the regex search-matches the full URL, only the first matching item runs, and the replacement changes only the matched part and supports `$1`, `${1}`, `$0` and `$`.
 
 Refusals and redirects answer directly and later stages do not run; after a `transparent` / `header` rewrite, `mock` matches against the new URL.
 
 ## reject {#reject}
 
-The replacement may be omitted or written `-`; answered with an empty 404 response, not sent upstream.
+The replacement may be omitted or written `-`; the request is rejected with the same effect as a rule matching `REJECT`.
 
 ## reject-200 {#reject-200}
 

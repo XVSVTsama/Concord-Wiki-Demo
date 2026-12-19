@@ -28,7 +28,7 @@ allow-lan: true
 
 ### bind-address
 
-Bind address: other devices may connect only through this address. Default `"*"`.
+Bind address. Default `"*"`. When `allow-lan` is `true`, other devices may connect through this address; when `allow-lan` is `false`, only loopback is used and this field has no effect.
 
 ***`"*"`*** binds all IP addresses
 

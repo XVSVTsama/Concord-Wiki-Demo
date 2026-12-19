@@ -1,6 +1,6 @@
 # Hosts {#hosts-page}
 
-`hosts` is a top-level key beside `dns`, mapping domains (`*` wildcards allowed) to resolution targets; omitted, the profile's `hosts` is unchanged:
+`hosts` is a top-level domain mapping, mapping domains to IP addresses or another domain. Wildcard domains are supported: `*` matches only one domain label, `*.example.com` matches only one level of subdomain, and `+.example.com` matches `example.com` itself and subdomains at any depth. Exact domains take priority over wildcard domains:
 
 ```yaml
 hosts:
@@ -13,7 +13,7 @@ hosts:
 
 ## hosts {#hosts}
 
-A value is an IP, an alias domain, or a list of them in target order, landing in the profile's `hosts`.
+The value is an IP, an alias domain, `lan`, or a list of these; `lan` means using LAN addresses. List order is the target order, and when one domain maps to several IPs, Stash randomly selects one for a connection. A domain alias is equivalent to a CNAME and is converted to an IP during resolution.
 
 ### `server:1.1.1.1` {#hosts-server}
 
@@ -22,7 +22,7 @@ hosts:
   internal.example.com: server:1.1.1.1
 ```
 
-The domain's `nameserver-policy`, with server forms as in `dns`; `server:` goes in a single value, never mixed with a target list.
+The `nameserver-policy` for that domain, with server syntax as in `dns`; `server:` is written only as a single value and cannot be mixed with a target list.
 
 ### `script:clean` {#hosts-script}
 
@@ -31,4 +31,4 @@ hosts:
   internal.example.com: script:clean
 ```
 
-Resolved by that `dns` script, named after `script:`; likewise a single value only.
+Resolved by the declared `dns` script named after `script:`; likewise written only as a single value. When the script name is not declared, that entry is rejected and removed from the final Hosts configuration.

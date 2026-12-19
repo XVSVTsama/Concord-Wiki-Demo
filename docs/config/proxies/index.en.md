@@ -134,6 +134,10 @@ Reject the connection; see [Built-in Outbounds](./built-in.md)
 
 [Gost relay](./gost-relay.md)
 
+### `easytier`
+
+EasyTier network proxy. Configure the network with `network-name`, `peers`, `listeners`, and similar fields; the common `server` and `port` fields are not used.
+
 For TLS-related fields, see [TLS Configuration](./tls.md); for the `network` transport layer fields, see [Transport Layer Configuration](./transport.md).
 
 ## name
@@ -146,15 +150,17 @@ Required. The proxy node type; see above for the values.
 
 ## server
 
-The proxy node server (domain name or IP). `server` is required for every protocol except `direct`, `reject`, `dns`, and `rematch`.
+The proxy node server (domain name or IP). `server` is required for every protocol except `direct`, `reject`, `dns`, `rematch`, and `easytier`.
 
 For `server`, when `wireguard` uses the `peers` form, fill it in within each peer instead.
 
 ## port
 
-The proxy node port. `port` is required for every protocol except `direct`, `reject`, `dns`, and `rematch`.
+The proxy node port. `port` is required for every protocol except `direct`, `reject`, `dns`, `rematch`, and `easytier`.
 
 `hysteria` and `hysteria2` may use a `ports` port-hopping range instead, and `mieru` may use `port-range`. For `port`, when `wireguard` uses the `peers` form, fill it in within each peer instead.
+
+`easytier` uses a network name, node list, listeners, and similar fields; it does not read the common `server` and `port`.
 
 ## ip-version
 

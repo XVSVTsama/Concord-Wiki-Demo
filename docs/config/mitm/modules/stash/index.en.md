@@ -4,7 +4,7 @@ description: "Concord MITM Stash overrides (.stoverride): top-level keys, argume
 
 # Stash overrides {#stash}
 
-One YAML document may carry all the top-level keys below, with `arguments` values chosen when the override is enabled:
+One YAML document may carry the top-level keys below; undeclared keys do not override existing configuration, and `arguments` is used only to generate the parameter form for the current override:
 
 ```yaml
 name: Example
@@ -30,7 +30,7 @@ rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
 ```
 
-A file without section-header lines takes effect as a Stash override when its top level contains one of `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts`.
+A file without section-header lines takes effect as a Stash override when its top level contains one of `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts`; `tiles` is only for the application UI and is ignored by the module.
 
 ## Top-level keys {#top-level}
 
@@ -44,9 +44,10 @@ dns:
 hosts:
 rules:
   - DOMAIN-SUFFIX,ads.example.com,REJECT
+tiles: [] # only for the application UI; ignored by the module
 ```
 
-`rules` is a list; every key defaults to empty.
+`rules` is a list; undeclared keys do not override existing configuration.
 
 - [Override parameters](arguments.md): `arguments` declarations, YAML anchors and merge keys
 - HTTP engine: `http` holds hosts, rewrites, mock and scripts, see [mitm](mitm.md), [force-http-engine](force-http-engine.md), [url-rewrite](url-rewrite.md), [header-rewrite](header-rewrite.md), [body-rewrite](body-rewrite.md), [mock](mock.md), [script](script.md)

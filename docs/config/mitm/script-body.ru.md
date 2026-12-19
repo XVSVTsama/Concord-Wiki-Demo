@@ -54,7 +54,7 @@ raw = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,
 raw = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,binary-body-mode=true,script-path=raw.js
 ```
 
-`body` — `ArrayBuffer`, читаемый через `new Uint8Array($response.body)`. Возвращаемое тело также может быть `ArrayBuffer` или его представлением.
+`body` — `Uint8Array`, можно читать напрямую. Возвращаемое тело также может быть `ArrayBuffer` или его представлением.
 
 ### Строки модулей Quantumult X {#binary-body-mode-quantumult-x}
 
@@ -115,3 +115,5 @@ big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,
 ```
 
 Записано `-1`: берётся весь `limits.body-buffer`.
+
+Возвращаемое через `$done` тело, отправляемое с сообщением (включая прямой ответ), перед отправкой учитывается в `limits.body-buffer`; при нехватке места этот запуск считается неуспешным, сообщение отправляется как есть, а запрос, на который скрипт запроса собирался ответить напрямую, вместо этого отправляется вверх по цепочке.

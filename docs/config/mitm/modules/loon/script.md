@@ -8,9 +8,9 @@ generic then script("<路径>"[, <参数>]) [with <选项…>]
 network-changed then script("<路径>"[, <参数>]) [with <选项…>]
 ```
 
-新版 Script 统一了 Request、Response、Cron、Network Changed 和 Generic 的配置格式；插件 `[Script]`、主配置和远程脚本使用同一套语法，插件脚本还可以引用当前插件的 `[Argument]`。脚本中的 JavaScript API 不因配置语法改变。
+新版 Script 统一了 Request、Response、Cron、Network Changed 和 Generic 的配置格式；它只在模块文件读取路径中解析，顶层配置 `mitm.script` 仍按配置脚本行语法解析。插件脚本还可以引用当前插件的 `[Argument]`。脚本中的 JavaScript API 不因配置语法改变。
 
-`script(...)` 的第一个参数是非空固定脚本路径，可以是本地文件、相对路径或远程 URL；不能使用变量或模板。第二个参数可省略，也可以是字符串、反引号原始字符串或插件参数对象；它分别作为脚本的 `$argument`、字符串或对象传入。每条规则只能有一个 `script(...)`，不支持 Rewrite 的 `|` Action 管道。条件写法同[复写新版语法](rewrite-new.md)，但 Script 的 URL 正则不支持 `as` 命名捕获。
+`script(...)` 的第一个参数是非空固定脚本路径，可以是模块 `attachments` 中的附件键或远程 URL；不能使用变量或模板。第二个参数可省略，也可以是字符串、反引号原始字符串或插件参数对象；它分别作为脚本的 `$argument`、字符串或对象传入。每条规则只能有一个 `script(...)`，不支持 Rewrite 的 `|` Action 管道。条件写法同[复写新版语法](rewrite-new.md)，但 Script 的 URL 正则不支持 `as` 命名捕获。
 
 ### request {#request}
 
@@ -77,7 +77,7 @@ generic then script("tool.js", "arg")
 cron "0 9 * * *" then script("daily.js")
 ```
 
-已声明参数按名对应、类型保留，无值的参数为 `null`；省略参数时 `$argument` 为 `null`。字符串参数与插件对象参数互斥；本地脚本和普通远程脚本没有插件参数作用域，不能使用对象参数。
+已声明参数按名对应、类型保留，无值的参数为 `null`；省略参数时 `$argument` 不出现。字符串参数与插件对象参数互斥。
 
 ### enable {#enable}
 

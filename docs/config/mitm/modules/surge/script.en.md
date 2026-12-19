@@ -1,108 +1,37 @@
 # Scripts {#script}
 
+Each line in `[Script]` declares a JavaScript script. Scripts can be triggered by HTTP requests/responses, rules, DNS, system events, timers or manual invocation.
+
 ```text
 [Script]
-clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=https://cdn.test/clean.js
-clean2 = type=HTTP-RESPONSE,pattern=^https://api\.example\.com/,script-path=https://cdn.test/clean.js
-```
-
-Lines enter the configuration `mitm.script` after the configuration's own lines, modules in module order and lines in line order, omitting this section leaving the configuration `mitm.script` unchanged; an omitted or empty `type` means `generic`, values are case-insensitive, and the script file is given by [`script-path`](#script-path) on the same line.
-
-## http-request {#http-request}
-
-```text
-check = type=http-request,pattern=^https://api\.example\.com/,requires-body=true,script-path=check.js
-check2 = type=http-request,pattern=^https://api\.example\.com/,requires-body=false,script-path=check.js
-```
-
-Runs before the request is sent, the first line whose `pattern` and header conditions both match running; `requires-body=true` waits for the complete request body, omission or `false` runs when the request headers arrive.
-
-## http-response {#http-response}
-
-```text
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
-clean2 = type=http-response,pattern=^https://api\.example\.com/,requires-body=false,script-path=clean.js
-```
-
-Runs after the response returns and before it reaches the client, the first line whose `pattern` and header conditions both match running; `requires-body=true` waits for the complete response body, omission or `false` runs when the response headers arrive.
-
-## cron {#cron}
-
-```text
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
-```
-
-Runs on schedule in local time by the `cronexp` cron expression on the same line, is not triggered by traffic, and can also be run manually by the host by name.
-
-## event {#event}
-
-```text
-net = type=event,event-name=network-changed,script-path=net.js
-```
-
-Runs when the event named by [`event-name`](#event-name) on the same line occurs, is not triggered by traffic, and can also be run manually by the host by name.
-
-## generic {#generic}
-
-```text
-tool = type=generic,script-path=tool.js
-tool2 = script-path=tool.js
-tool3 = type=,script-path=tool.js
-```
-
-Runs when run manually by the host by name, a script line with `type` omitted or empty likewise being `generic`; this type carries no trigger condition (`pattern`, `cronexp`, `event-name`).
-
-## rule {#rule}
-
-```text
 pick = type=rule,script-path=pick.js
-[Rule]
-SCRIPT,pick,Proxy
-```
-
-Runs when referenced by name from a [`SCRIPT`](rule.md#script) rule, the script answering whether that rule matches; the rule's policy decides the outbound on a match and the script itself carries no policy.
-
-## dns {#dns}
-
-```text
 resolve = type=dns,script-path=resolve.js
-[Host]
-api.example.com = script:resolve
 ```
 
-Runs when referenced by name from a [`[Host]`](host.md#script-target) `script:<name>` target, the script answering that domain's resolution result, the reference deciding only which domain the script resolves.
+The declaration format is `name = comma-separated key=value`; `script-path` is required: an HTTP(S) URL is downloaded and cached as a remote script, and any other value must be an attachment key in this module's `attachments`; when the attachment is missing the script line is ignored.
 
-## event-name {#event-name}
+## Script types {#types}
 
-```text
-net = type=event,event-name=network-changed,script-path=net.js
-net2 = type=event,event-name=engine-started,script-path=net.js
-net3 = type=event,event-name=profile-reloaded,script-path=net.js
-```
+| `type` | Trigger | Required parameters |
+| --- | --- | --- |
+| `http-request` | Before the request is forwarded | `pattern` |
+| `http-response` | Before the response is returned | `pattern` |
+| `rule` | Referenced by a `SCRIPT` rule | none |
+| `dns` | Referenced by `script:<name>` in `[Host]` | none |
+| `event` | System event | `event-name` |
+| `cron` | Scheduled run | `cronexp` |
+| `generic` | Manual run, shortcut or panel invocation | none |
 
-The event name on which an `event` script runs (`network-changed` for a network change, `engine-started` for engine start, `profile-reloaded` for a configuration reload), deciding only the trigger event of `event` scripts, other types not being triggered by it.
+## Common parameters {#parameters}
 
-## enable {#enable}
+- `pattern`: regex matching the request URL for HTTP scripts. At most one matching request script and one matching response script run per request.
+- `requires-body=true`: buffers the complete request or response body, allowing the script to read and replace the body.
+- `max-size=<bytes>`: limits the body size for `requires-body`.
+- `timeout=<seconds>`: maximum script execution time, default 5 seconds.
+- `argument=<text>` / `argument-json=<JSON>`: provides `$argument` to the script.
+- `binary-body-mode=true`: provides `body` in binary form; `full-header-mode=true`: provides `headers` as an array of entries.
+- `enable=false` / `enabled=false`: does not run the line.
 
-```text
-clean = type=http-response,pattern=^https://api\.example\.com/,enable=false,script-path=clean.js
-```
-
-With `enable=false` (`false` case-insensitive) this line's script does not run, and with any other value or omission it runs by its `type`; if either this or [`enabled`](#enabled) is `false`, the script does not run.
-
-## enabled {#enabled}
-
-```text
-clean = type=http-response,pattern=^https://api\.example\.com/,enabled=false,script-path=clean.js
-```
-
-With `enabled=false` (`false` case-insensitive) this line's script does not run, and with any other value or omission it runs by its `type`; if either this or [`enable`](#enable) is `false`, the script does not run.
-
-## script-path {#script-path}
-
-```text
-clean = type=http-response,pattern=^https://api\.example\.com/,script-path=https://cdn.test/clean.js
-daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
-```
-
-The script file run when this line runs, independent of `type` (`type` decides when it runs); a URL is fetched in the background, a relative path is the corresponding file in `attachments`.
+HTTP body scripts buffer the complete body; enable `requires-body` only when needed. `event-name` for `event` accepts only `network-changed`, `engine-started` and `profile-reloaded`; `notification` is refused. `script-update-interval`, `engine` and `debug` are not read and have no effect when written.

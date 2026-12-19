@@ -212,7 +212,7 @@ See [ip-version](../proxies/index.md#ip-version).
 
 Selects nodes whose names match a keyword or regular expression. Multiple regular expressions can be separated with `` ` ``.
 
-Nodes are output grouped in segment order, and each node appears only once; after `override` renames a node, a later segment can match it again by its new name, outputting and renaming it again.
+Nodes are output grouped in segment order, and each name is output at most once; after `override` renames a node, a later segment can match it again by its new name, outputting and renaming it again (so the same original node may appear multiple times).
 
 ## exclude-filter
 

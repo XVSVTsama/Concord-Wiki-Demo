@@ -16,7 +16,7 @@ event-interaction <脚本>[,参数…]
 0 9 * * * https://cdn.test/daily.js, tag=Daily, enabled=false
 ```
 
-脚本后的参数以逗号分隔，逐个 `名=值`，参数名不分大小写，按出现顺序判定。`require-devices` 不满足时本行可能被拒绝或忽略；`img-url` 是未知参数，不生效。
+脚本后的参数以逗号分隔，逐个 `名=值`，参数名不分大小写，按出现顺序判定。写了 `require-devices` 的行会被整行忽略；`img-url` 是未知参数，不生效。
 
 ### `mitm.script` {#task-target}
 

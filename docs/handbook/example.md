@@ -17,7 +17,7 @@ mixed-port: 7890        # HTTP 与 SOCKS 混合入站端口，默认 0（关闭�
 # tproxy-port: 7894     # TProxy 入站端口，默认 0
 allow-lan: false        # 允许局域网设备经代理端口访问，默认 false
 bind-address: '*'       # 绑定地址，默认 *（所有地址），可填单个 IP
-lan-allowed-ips:        # 允许连接的网段，仅 allow-lan 时作用，默认 0.0.0.0/0 与 ::/0
+lan-allowed-ips:        # 对代理端口连接恒检查（含 allow-lan: false 的回环连接），默认 0.0.0.0/0 与 ::/0
   - 0.0.0.0/0
   - ::/0
 lan-disallowed-ips: []  # 禁止连接的网段，黑名单优先，默认空
@@ -113,8 +113,8 @@ dns:
   fallback:             # 备用解析服务器
     - tls://8.8.8.8
   fallback-filter:      # fallback 结果过滤
-    geoip: true         # 按 GeoIP 过滤，默认 true
-    geoip-code: CN      # 国家代码，默认 CN
+    geoip: true         # 按 GeoIP 过滤，默认 false
+    geoip-code: CN      # 国家代码，默认空
     geosite: [gfw]      # 命中的 geosite 走 fallback
     ipcidr: [240.0.0.0/4] # 命中的网段走 fallback
     domain: ['+.google.com'] # 命中的域名走 fallback
@@ -147,6 +147,13 @@ tun:
   # exclude-uid: [1000]        # 排除这些用户
   # exclude-src-port: [53]     # 按来源端口排除
   # exclude-dst-port: [53]     # 按目标端口排除
+  auto-redirect: false  # 仅桌面 Linux，自动重定向 TCP，需 auto-route，默认 false
+  # auto-redirect-input-mark: 8227          # 0x2023，0 使用默认
+  # auto-redirect-output-mark: 8228         # 0x2024，0 使用默认
+  # auto-redirect-iproute2-fallback-rule-index: 32768 # 0 使用默认
+  # route-address-set: [cn]                 # ipcidr 规则提供者名，仅 nftables 模式
+  # route-exclude-address-set: [private]    # 排除的 ipcidr 规则提供者名
+  # gso: false                             # Linux 上 offload 始终启用；false 仅给出 info 提示
 
 # ===== listeners：服务端入站（通用字段，专属字段见各类型页）=====
 listeners: []
@@ -206,7 +213,7 @@ proxy-providers:
     path: ./providers/sub.yaml   # 缓存路径
     interval: 3600      # 更新间隔（秒），0 不更新
     proxy: DIRECT       # 经此出站下载
-    size-limit: 0       # 下载大小上限（字节），0 不限
+    size-limit: 0       # 下载大小上限（字节）；0、负数或不填时为 64 MiB
     header: {}          # 自定义请求头
     dialer-proxy: ''    # 集合内节点统一链式出站
     # age-secret-key: '' # age 加密订阅的私钥
@@ -266,7 +273,7 @@ rule-providers:
     proxy: DIRECT       # 经此出站下载
     behavior: domain    # domain/ipcidr
     format: mrs         # mrs/yaml/text
-    size-limit: 0       # 下载大小上限（字节），0 不限
+    size-limit: 0       # 下载大小上限（字节）；0、负数或不填时为 64 MiB
     header: {}          # 自定义请求头
     # payload: []       # type: inline 时直接写条目
 
@@ -330,10 +337,15 @@ mitm:
   modules: []           # 生效模块，见模块页
   module-policy: {}     # 模块策略名到出站名的映射
   module-language: ''   # 模块需求判定语言，如 zh-Hans
+  decrypt-tls: true     # 宿主控制：false 时不解密 HTTPS，只改明文 HTTP
+  ca-fingerprint: ''    # 宿主核验的 CA 指纹；空表示不限定
   limits:               # 资源上限，正数覆盖默认
     script-concurrency: 4
     max-body-size: 10485760
+    body-buffer: 83886080    # 正文缓冲上限，默认 80 MiB
+    script-memory: 503316480 # 脚本内存上限，默认 480 MiB
     capture-entries: 2000
+    capture-bytes: 67108864  # 捕获正文上限，默认 64 MiB
     certificate-cache: 1024
     max-sessions: 0     # 0 不限
 

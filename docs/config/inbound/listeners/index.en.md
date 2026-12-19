@@ -51,10 +51,10 @@ When empty, matching follows `rules` (or the sub-rule named by `rule`).
 VMess, VLESS, Trojan, AnyTLS, Hysteria2, Hysteria2 Realm and TUIC can be configured with TLS: 
 
 ```{.yaml linenums="1"}
-certificate:./server.crt # certificate PEM text, or a certificate path inside the home directory
-private-key:./server.key # private key PEM text, or a private key path inside the home directory
+certificate: ./server.crt # certificate PEM text, or a certificate path inside the home directory
+private-key: ./server.key # private key PEM text, or a private key path inside the home directory
 client-auth-type: "" # "" / request / require-any / verify-if-given / require-and-verify
-client-auth-cert:./client-ca.crt # client CA certificate PEM text, or a path inside the home directory
+client-auth-cert: ./client-ca.crt # client CA certificate PEM text, or a path inside the home directory
 ech-key: | # ECH key, PEM text or a path inside the home directory
   -----BEGIN ECH KEYS-----
 ...

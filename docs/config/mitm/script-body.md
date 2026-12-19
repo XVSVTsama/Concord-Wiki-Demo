@@ -54,7 +54,7 @@ raw = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,
 raw = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,binary-body-mode=true,script-path=raw.js
 ```
 
-`body` 是 `ArrayBuffer`，用 `new Uint8Array($response.body)` 读取。返回正文也可给 `ArrayBuffer` 或其视图。
+`body` 是 `Uint8Array`，可直接读取。返回正文也可给 `ArrayBuffer` 或其视图。
 
 ### Quantumult X 模块行 {#binary-body-mode-quantumult-x}
 
@@ -115,3 +115,5 @@ big = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,
 ```
 
 写 `-1`：取满 `limits.body-buffer`。
+
+脚本通过 `$done` 返回并随消息发送的正文（含直接应答）在发送前计入 `limits.body-buffer`；空间不足时本次运行按失败处理，消息按原样发出，请求脚本原本要直接应答的请求改为发往上游。

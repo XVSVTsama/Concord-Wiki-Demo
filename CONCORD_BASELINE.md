@@ -8,7 +8,7 @@
 - 来源：FlClash GitHub Actions `build` [#501](https://github.com/concord-net/FlClash/actions/runs/50056988388)（`release v0.9.7-pre.1+1`，run `50056988388`，成功，2026-12-17 20:51 +08:00 触发）
 - 来源 FlClash commit：`a0b528c79d475d3ce19d8c61f203da5412928ee9`
 - 固定日期：2026-12-20
-- 当前文档内容核对至：`fcc50791e1156c1e0f3c30a21bda3c1aa185bc82`（距基线 30 个提交，待同步）
+- 文档内容核对：已逐页核对全部三语文档至基线提交 `08d5aa526c2826c1912b568f7b355cf3b318fb0e`（2026-12-20）
 
 ## 更新规则
 

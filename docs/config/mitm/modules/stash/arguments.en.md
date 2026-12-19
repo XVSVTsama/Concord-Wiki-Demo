@@ -1,6 +1,6 @@
 # Override parameters {#arguments}
 
-`arguments` maps argument names to declarations, each name a key whose value is a mapping of the keys below, values chosen when the override is enabled, references written as [`${args.region}`](#args-fill):
+`arguments` declares fillable parameters for an override. Parameters take effect only in the current override and are not written into the final configuration; reference them in the override body as [`${args.region}`](#args-fill), and declaration order is the form's display order:
 
 ```yaml
 arguments:
@@ -26,7 +26,7 @@ arguments:
     type: select
 ```
 
-Values: `input`, `select`, `switch`, omitted meaning `input`; a `switch` value is boolean, and `switch` and numeric arguments keep their boolean/number type at whole-string references while other arguments are strings, see [fill](#args-fill).
+Values: `input`, `select`, `switch`, omitted meaning `input`. `input` is a text box, `select` a single-choice list, and `switch` a toggle; a switch value is boolean.
 
 ## title {#title}
 
@@ -61,7 +61,7 @@ Type: any scalar (string, number, boolean), omitted meaning empty, or `false` un
       - JP
 ```
 
-Type: list, omitted meaning empty; it gives the `type: select` options in option order, each item a scalar or `{value, label}`, and when all options are integers the argument value is a number, of number type at whole-string references.
+Type: list, empty when omitted; it gives the `type: select` options in option order, each item written as a scalar or `{value, label}`; for a mapping item only `value` is read, and `label` is not kept as an option value. When all options are integers the argument value is a number, of number type at whole-string references.
 
 ## value-type {#value-type}
 
@@ -69,11 +69,11 @@ Type: list, omitted meaning empty; it gives the `type: select` options in option
     value-type: integer
 ```
 
-Values: `integer`, omitted meaning the argument value is a string (except a `select` whose `options` are all integers); `value-type: integer` makes the value a number, a number at whole-string references and the number's text within a string.
+Values: `integer`; when omitted the argument value is a string (except a `select` whose `options` are all integers). `value-type: integer` makes the argument value accept any JSON Number—a number at whole-string references and the number's text inside a string—without checking that it is an integer.
 
 ## ${args.region} {#args-fill}
 
-A `${args.<name>}` reference ends as the chosen value, or the declared `default` when none is chosen; references appear in strings in mapping values and list items, nested mappings and lists fill likewise, mapping key names do not fill, and one string may hold several references, substituted one by one:
+`${args.<name>}` may appear only in values of the override body, not in key names, display fields or parameter declarations. References recursively fill strings in mappings and lists; user-provided content is not expanded again. A reference ends as the chosen value, or the declared `default` when none is chosen, and one string may hold several references, substituted one by one:
 
 ```yaml
 http:
@@ -107,7 +107,7 @@ That spot is the value's text.
       argument: "${args.region|json}"
 ```
 
-That spot is the value's JSON form: strings quoted, booleans and numbers in their JSON form.
+`|json` makes that spot the value's JSON form: strings quoted with special characters escaped, and booleans and numbers output as JSON.
 
 ### `$${args.region}` {#args-escaped}
 

@@ -40,7 +40,7 @@ Matches by process path wildcard; case-insensitive. For `PROCESS-PATH-WILDCARD`,
 
 ### PROCESS-PATH-REGEX
 
-Matches by process path regular expression. For `PROCESS-PATH-REGEX`, the regex may contain commas; the target is taken from after the last comma.
+Matches by process path regular expression; case-insensitive by default. For `PROCESS-PATH-REGEX`, the regex may contain commas; the target is taken from after the last comma.
 
 ### PROCESS-NAME
 
@@ -52,7 +52,7 @@ Matches by process name wildcard; case-insensitive. For `PROCESS-NAME-WILDCARD`,
 
 ### PROCESS-NAME-REGEX
 
-Matches by process name regular expression; on Android it can match package names. For `PROCESS-NAME-REGEX`, the regex may contain commas; the target is taken from after the last comma.
+Matches by process name regular expression; case-insensitive by default; on Android it can match package names. For `PROCESS-NAME-REGEX`, the regex may contain commas; the target is taken from after the last comma.
 
 ### UID
 

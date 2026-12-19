@@ -19,13 +19,11 @@ hostname = *.example.com
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 ```
 
-## 模块头部
-#module-header
+## 模块头部 {#module-header}
 
 `#!name` 设置模块名称。Concord 支持用 `#!arguments` 声明模块参数，并在正文中使用 `{{{name}}}` 引用；未提供参数时使用声明的默认值。
 
-## 支持的段
-#sections
+## 支持的段 {#sections}
 
 | 段 | 用途 |
 | --- | --- |
@@ -33,7 +31,7 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 | `[Host]` | 本地 DNS 映射 |
 | `[Rule]` | 分流规则 |
 | `[Ruleset <name>]` | 内联规则集 |
-| `[IP Rewrite]` | VIF 的 IP 包处理 |
+| `[IP Rewrite]` | 映射为 `IP-CIDR`/`IP-CIDR6` 的 `REJECT` 或 `REJECT-DROP` 规则 |
 | `[URL Rewrite]` | URL 改写、重定向和拒绝 |
 | `[Header Rewrite]` | HTTP 请求或响应头改写 |
 | `[Body Rewrite]` | HTTP 请求或响应正文改写 |
@@ -41,10 +39,9 @@ clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=tru
 | `[MITM]` | HTTPS 解密 |
 | `[Script]` | JavaScript 脚本触发器 |
 
-未识别的段会被保留，但不会改变 Surge 的行为。HTTP 相关功能只处理经过 HTTP 引擎的流量；HTTPS 必须先在 `[MITM]` 中启用对应主机。
+未识别的段会被记为未识别项供展示，不进入生效配置，也不改变行为。`#!tag` 会写入模块视图，供宿主分类；不改变匹配行为。HTTP 相关功能只处理经过 HTTP 引擎的流量；HTTPS 必须先在 `[MITM]` 中启用对应主机。
 
-## 目录
-#directory
+## 目录 {#directory}
 
 - [参数声明](arguments.md#arguments)
 - [通用设置](general.md#general)

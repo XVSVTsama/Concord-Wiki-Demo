@@ -62,6 +62,8 @@ DNS over QUIC 使用 `quic://`，未指定端口时连接 853。
 
 使用系统 DNS 解析。
 
+Linux 上 systemd-resolved 将 stub 转发给本核 TUN 时，`system://` 改为询问 systemd-resolved 在 `/run/systemd/resolve/resolv.conf` 中列出的上游，不包含 TUN 自己的地址；该查询不遵循 systemd-resolved 的 per-link 路由域与 DNS over TLS，上游变化在下次网络变化时或最多 5 分钟内生效。仅当系统 DNS 只剩 TUN 自己的服务器时，回退使用 `default-nameserver`。
+
 ```{.yaml linenums="1"}
 - system://
 - system

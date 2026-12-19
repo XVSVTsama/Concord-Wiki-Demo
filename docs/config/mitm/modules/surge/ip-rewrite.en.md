@@ -1,30 +1,19 @@
-# IP Rewrite {#ip-rewrite-page}
+# IP Rewrite {#ip-rewrite}
 
-## `[IP Rewrite]` {#ip-rewrite}
-
-```text
-[IP Rewrite]
-10.0.0.0/8 = reject
-192.168.1.10 = drop
-```
-
-The prefix length may be omitted, a single address counting as a host route, and the action is case-insensitive; lines come before the configuration's own rules as module rules together with `[Rule]` lines, and omitting this section means no such rules.
-
-## reject {#ip-rewrite-reject}
+Each line of `[IP Rewrite]` becomes an ordinary module rule: an `IP-CIDR`/`IP-CIDR6` target with `REJECT` (`reject`) or `REJECT-DROP` (`drop`), with `no-resolve`. These rules sit with the other module rules before the configuration's own rules and match in written order; they are not an independent IP-layer pre-hook and do not distinguish VIF traffic from proxy-server traffic.
 
 ```text
 [IP Rewrite]
-10.0.0.0/8 = reject
-10.1.0.0/8 = REJECT
+203.0.113.0/24 = reject
+2001:db8::/32 = drop
 ```
 
-Reject, corresponding to the `REJECT` policy.
+When the prefix length is omitted, the address counts as a single host; the `reflect` action is ignored.
 
-## drop {#ip-rewrite-drop}
+## `reject` {#reject}
 
-```text
-[IP Rewrite]
-192.168.1.10 = drop
-```
+Converted to a `REJECT` rule.
 
-Silently drop, corresponding to the `REJECT-DROP` policy.
+## `drop` {#drop}
+
+Converted to a `REJECT-DROP` rule.

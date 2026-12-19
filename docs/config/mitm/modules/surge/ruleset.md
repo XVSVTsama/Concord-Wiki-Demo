@@ -1,6 +1,6 @@
 # 规则集 {#ruleset}
 
-`RULE-SET` 将一组规则绑定到同一个策略。来源可以是内建集合、`[Ruleset <name>]` 内联段、本地文件或 URL。
+`RULE-SET` 将一组规则绑定到同一个策略。载荷可以是 URL、内建 `LAN`/`SYSTEM`、`[Ruleset <name>]` 内联段或模块 `attachments` 中的附件；同名内联规则集跨模块合并为同一集合。
 
 ```text
 [Ruleset Streaming]
@@ -14,13 +14,11 @@ RULE-SET,https://example.com/streaming.list,Proxy
 RULE-SET,LAN,DIRECT
 ```
 
-## 来源顺序
-#sources
+## 来源顺序 {#sources}
 
-规则集名称按以下顺序解析：内建 `SYSTEM` 或 `LAN`；配置中的 `[Ruleset <name>]`；`http://`、`https://` URL 或本地文件路径。
+规则集载荷按以下顺序解析：URL；内建 `SYSTEM` 或 `LAN`；`[Ruleset <name>]` 内联段；模块附件。
 
-## 规则集文件
-#file
+## 规则集文件 {#file}
 
 外部文件每行一条不带策略的规则，允许注释和行级选项：
 
@@ -31,17 +29,16 @@ IP-CIDR,203.0.113.0/24,no-resolve
 IP-ASN,13335
 ```
 
-`FINAL` 不能放入规则集文件。无效行会被跳过并记录警告。
+`FINAL` 与 `MATCH` 不能放入规则集文件。无效行会被跳过并记录警告。
 
-## 选项
-#options
+## 选项 {#options}
 
 - `no-resolve`：让集合内规则都不触发 DNS 解析。
-- `extended-matching`：让集合中的域名规则检查 SNI 和 HTTP Host。
-- `update-interval=<秒>`：设置 URL 重新下载间隔，默认 86400 秒；负数停用自动更新。
+- `update-interval=<秒>`：设置 URL 重新下载间隔，键名区分大小写；省略、写负数或写 `0` 时按 0 处理，不自动更新。
+- `extended-matching` 会被接受但对规则集无效（集合内域名规则不会因此检查 SNI 或 Host）。
 
 ```text
-RULE-SET,https://example.com/social.list,Proxy,no-resolve,extended-matching,update-interval=43200
+RULE-SET,https://example.com/social.list,Proxy,no-resolve,update-interval=43200
 ```
 
 内联规则集使用与 `[Rule]` 相同的规则语法，但每行省略策略。

@@ -2,7 +2,7 @@
 
 ### URL-REGEX {#url-regex}
 
-Runs a regex match against the full URL of an HTTP request; a match anywhere counts.
+Runs a regex match against the full URL of an HTTP request; a match anywhere counts; case-sensitive by default. Only case-control escapes in the `\cX` form are normalized.
 
 When the condition contains a comma, wrap the whole condition in double quotes, as in `URL-REGEX,"^https://a\.com/(x|y),?z",REJECT`.
 
@@ -32,7 +32,7 @@ The additional parameter `requires-resolve` means the hostname is resolved first
 
 `LOGIC_TYPE,((payload1),(payload2)),Proxy`
 
-*payload1* and *payload2* are a rule type and other payload, such as `DOMAIN,google.com`. Logic rules can nest; `NOT` can contain only one.
+*payload1* and *payload2* are a rule type and other payload, such as `DOMAIN,google.com`. Logic rules can nest; `NOT` can contain only one. `MATCH` and `SUB-RULE` cannot appear inside a logic rule.
 
 ### SUB-RULE
 

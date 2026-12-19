@@ -179,7 +179,7 @@ TLS 可以解密、且来源符合 `client-source-address` 时，发往 `hostnam
 
 ### 无端口的 hostname 条目 {#auto-quic-block-no-port}
 
-无端口的 `hostname` 条目只覆盖 80 与 443 端口。
+按连接目标地址匹配时，无端口的 `hostname` 条目只覆盖 80 与 443 端口；当嗅探或 ClientHello SNI 命中时，裸条目可匹配任意端口。
 
 ## h2 {#h2}
 

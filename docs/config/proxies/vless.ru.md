@@ -68,7 +68,7 @@ proxies:
 
 ## xudp
 
-Использует кодирование XUDP. По умолчанию отключено.
+Включает кодирование XUDP. По умолчанию отключено. Если `packet-encoding` не задано, VLESS по умолчанию использует XUDP; при `packet-encoding: packetaddr` или `packet` используется packet-addr, и это имеет приоритет над данным полем.
 
 ## encryption
 

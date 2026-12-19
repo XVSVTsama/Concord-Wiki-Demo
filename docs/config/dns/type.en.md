@@ -62,6 +62,8 @@ DNS over QUIC uses `quic://`; when no port is specified, it connects to port 853
 
 Use the system DNS resolution.
 
+On Linux, when systemd-resolved forwards its stub to this core's TUN, `system://` asks the upstream servers listed in `/run/systemd/resolve/resolv.conf` without the TUN's own addresses; these lookups do not follow systemd-resolved's per-link routing domains or DNS over TLS, and changes to its servers are seen at the next network change or within 5 minutes. Only when the system DNS is solely the TUN's own servers does it fall back to `default-nameserver`.
+
 ```{.yaml linenums="1"}
 - system://
 - system

@@ -51,4 +51,4 @@ script-providers:
       argument: "region=${args.region}"
 ```
 
-类型：字符串，省略时为空；传给脚本的参数，脚本以 `$argument` 读取，含 `${args.<名>}` 时先按[填充规则](arguments.md#args-fill)替换。
+类型：字符串，省略时为 `undefined`（脚本中 `$argument` 不出现）；传给脚本的参数，脚本以 `$argument` 读取，含 `${args.<名>}` 时先按[填充规则](arguments.md#args-fill)替换。

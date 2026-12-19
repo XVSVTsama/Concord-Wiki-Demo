@@ -1,88 +1,57 @@
 ---
-description: "Модули Surge MITM в Concord (.sgmodule): разделы, ключи и синтаксис правил."
+description: "Синтаксис модулей Surge для Concord и описание основных разделов."
 ---
 
-# Модули Surge {#surge}
+# Модуль Surge {#surge}
+
+Модули Surge используют разделы и ключи в стиле INI; содержимое модуля объединяется с одноимёнными разделами конфигурации. Разделы с порядком — правила, перезаписи, скрипты и т. п. — обрабатываются в порядке следования в файле.
 
 ```text
 #!name=Example
-#!arguments=host:api.example.com,on:true
+#!arguments=host:api.example.com
 [General]
-always-real-ip = %APPEND% *.example.com
+dns-server = system
 [Rule]
 DOMAIN-SUFFIX,{{{host}}},Proxy
 [MITM]
-hostname = %APPEND% {{{host}}}
+hostname = *.example.com
 [Script]
-clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=https://cdn.test/clean.js
+clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 ```
 
-`{{{host}}}` — значение параметра `host` (по умолчанию `api.example.com`, см. [`#!arguments`](arguments.md#arguments)); список `[General]` через `%APPEND%` идёт после соответствующего списка конфигурации, правила `[Rule]` стоят перед собственными правилами конфигурации, `[MITM]` требует расшифровки `api.example.com`, а файл скрипта загружается по URL в фоне.
+## Заголовок модуля {#module-header}
 
-## Разделы
+`#!name` задаёт имя модуля. Concord поддерживает объявление параметров модуля через `#!arguments` и их подстановку в тексте через `{{{name}}}`; если параметр не передан, используется объявленное значение по умолчанию.
 
-- `[General]`
-- `[Host]`
-- `[Rule]`
-- `[IP Rewrite]`
-- `[URL Rewrite]`
-- `[Header Rewrite]`
-- `[Body Rewrite]`
-- `[Map Local]`
-- `[MITM]`
-- `[Script]`
-- `[Ruleset <имя>]`
+## Поддерживаемые разделы {#sections}
 
-Ключи-псевдонимы других форматов в том же разделе действуют как ключи этого раздела.
+| Раздел | Назначение |
+| --- | --- |
+| `[General]` | Глобальные настройки: DNS, обход прокси, виртуальный интерфейс и т. п. |
+| `[Host]` | Локальное сопоставление DNS |
+| `[Rule]` | Правила маршрутизации |
+| `[Ruleset <name>]` | Встроенный набор правил |
+| `[IP Rewrite]` | Правила `REJECT` или `REJECT-DROP` типа `IP-CIDR`/`IP-CIDR6` |
+| `[URL Rewrite]` | Перезапись URL, перенаправление и отклонение |
+| `[Header Rewrite]` | Перезапись заголовков HTTP-запроса или ответа |
+| `[Body Rewrite]` | Перезапись тела HTTP-запроса или ответа |
+| `[Map Local]` | Возврат локального имитационного ответа |
+| `[MITM]` | Расшифровка HTTPS |
+| `[Script]` | Триггеры JavaScript-скриптов |
 
-Разделы Loon `[Rewrite]`, `[Argument]`, `[Remote Rule]`, `[Plugin]` и Quantumult X `[rewrite_local]` и подобные также действуют (см. [Плагины Loon](../loon/index.md), [Фрагменты Quantumult X](../quantumult-x/index.md)).
+Неизвестные разделы отмечаются как нераспознанные для показа и не входят в действующую конфигурацию, не меняя поведение. `#!tag` записывается в представление модуля для классификации хостом и не влияет на сопоставление. Функции HTTP работают только с трафиком HTTP-движка; для HTTPS сначала нужно включить соответствующие хосты в `[MITM]`.
 
-Ключи отображения, выражения требований и итоговый порядок позиций разделов — в [Модулях](../index.md).
+## Содержание {#directory}
 
-## Объявление параметров {#arguments}
-
-См. [Объявление параметров](arguments.md#arguments).
-
-## Общие настройки {#general}
-
-`[General]` содержит ключи сетевых настроек: DNS-серверы, обход прокси, маршруты TUN и т. п., см. [Общие настройки](general.md#general).
-
-## Локальное сопоставление DNS {#host}
-
-Цели `[Host]` — IP, домен-псевдоним, DNS-сервер или скрипт `dns` для домена, см. [Локальное сопоставление DNS](host.md#host).
-
-## Правила {#rule}
-
-См. [Правила](rule.md#rule).
-
-## Наборы правил {#ruleset}
-
-`[Ruleset <имя>]` — встроенный набор правил без политики, см. [Наборы правил](ruleset.md#ruleset).
-
-## IP Rewrite {#ip-rewrite}
-
-`[IP Rewrite]` содержит действия `reject` и `drop` для адресов или префиксов, см. [IP Rewrite](ip-rewrite.md#ip-rewrite).
-
-## Перезапись URL {#url-rewrite}
-
-`[URL Rewrite]` содержит строки перезаписи URL, перенаправления и отклонения, см. [Перезапись URL](url-rewrite.md#url-rewrite).
-
-## Перезапись заголовков {#header-rewrite}
-
-`[Header Rewrite]` содержит строки перезаписи заголовков запроса и ответа, см. [Перезапись заголовков](header-rewrite.md#header-rewrite).
-
-## Перезапись тела {#body-rewrite}
-
-`[Body Rewrite]` содержит строки перезаписи тела запроса и ответа, см. [Перезапись тела](body-rewrite.md#body-rewrite).
-
-## Map Local {#map-local}
-
-`[Map Local]` содержит строки, возвращающие фиксированные данные при совпадении URL, см. [Map Local](map-local.md#map-local).
-
-## Расшифровка HTTPS {#mitm}
-
-Ключи: `hostname`, `hostname-disabled`, `h2`, `skip-server-cert-verify`, `client-source-address`, см. [Расшифровка HTTPS](mitm.md#mitm).
-
-## Скрипты {#script}
-
-Типы: `http-request`, `http-response`, `cron`, `event`, `generic`, `rule`, `dns`, см. [Скрипты](script.md#script).
+- [Объявление параметров](arguments.md#arguments)
+- [Общие настройки](general.md#general)
+- [Локальное сопоставление DNS](host.md#host)
+- [Правила](rule.md#rule)
+- [Наборы правил](ruleset.md#ruleset)
+- [Перезапись IP](ip-rewrite.md#ip-rewrite)
+- [Перезапись URL](url-rewrite.md#url-rewrite)
+- [Перезапись заголовков](header-rewrite.md#header-rewrite)
+- [Перезапись тела](body-rewrite.md#body-rewrite)
+- [Локальное сопоставление файлов](map-local.md#map-local)
+- [Расшифровка HTTPS](mitm.md#mitm)
+- [Скрипты](script.md#script)

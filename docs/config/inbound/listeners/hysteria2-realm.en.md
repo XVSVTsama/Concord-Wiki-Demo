@@ -15,13 +15,13 @@ listeners:
     max-realms-per-ip: 4 # Realm limit per client IP, 0 means unlimited
     trusted-proxy-header: "" # request header to read the real client IP from, such as X-Forwarded-For
     realm-name-pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$" # regex the Realm name must match
-    # certificate:./server.crt # certificate PEM text, or a certificate path inside the home directory
-    # private-key:./server.key # private key PEM text, or a private key path inside the home directory
+    # certificate: ./server.crt # certificate PEM text, or a certificate path inside the home directory
+    # private-key: ./server.key # private key PEM text, or a private key path inside the home directory
     # client-auth-type: "" # mTLS, see "TLS Fields" under Common Fields
-    # client-auth-cert:./client-ca.crt
+    # client-auth-cert: ./client-ca.crt
     # ech-key: |
     #   -----BEGIN ECH KEYS-----
-    #...
+    # ...
     #   -----END ECH KEYS-----
 ```
 
@@ -45,7 +45,7 @@ Maximum number of Realms a single client IP can register; default `4`, `0` means
 
 ### trusted-proxy-header
 
-Request header to read the real client IP from, such as `X-Forwarded-For`. When empty, the connection's source IP is used.
+Request header to read the real client IP from, such as `X-Forwarded-For`. When empty, the connection's source IP is used. Enable this only when a trusted reverse proxy overwrites and sanitizes this request header; the read IP is used to count each IP's Realm quota.
 
 
 ### realm-name-pattern

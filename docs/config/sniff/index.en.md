@@ -30,11 +30,11 @@ Whether to enable the sniffer. Disabled by default.
 
 ## force-dns-mapping
 
-Forces sniffing of traffic identified as `redir-host`. Enabled by default.
+Adds traffic identified as `redir-host` and without a known domain to the sniffing candidates. Enabled by default. `force-dns-mapping`: whether sniffing actually runs remains subject to protocol, port, skipped addresses, and the failure cache.
 
 ## parse-pure-ip
 
-Forces sniffing of all traffic whose domain is not yet known (pure IP targets). Enabled by default.
+Adds traffic with a pure-IP destination and no known domain to the sniffing candidates. Enabled by default. `parse-pure-ip`: whether sniffing actually runs remains subject to protocol, port, skipped addresses, and the failure cache.
 
 ## override-destination
 
@@ -66,7 +66,7 @@ sniffer:
 
 ## force-domain
 
-List of domains to sniff forcibly; sniffing also happens when a known domain matches.
+List of domains to sniff forcibly; a known domain that matches still enters the sniffing flow. Sniffing remains subject to protocol, port, and skipped-address limits; the failure cache does not block forced sniffing, and results matching `skip-domain` are not used.
 
 Domain wildcards are used: `*.example.com` matches one level of subdomain, `+.example.com` matches the domain itself and all subdomains, `.example.com` matches all subdomains, and `*` can also appear in a middle level. Domain sets can also be included as `geosite:<set-name>` and `rule-set:<rule-provider-name>`; multiple set names can be separated by commas.
 

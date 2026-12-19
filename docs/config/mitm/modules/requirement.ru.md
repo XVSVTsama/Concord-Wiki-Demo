@@ -190,11 +190,15 @@ SYSTEM_VERSION == '17'
 DEVICE_MODEL == 'example'
 ```
 
+`DEVICE_MODEL`: текущее значение пусто, поэтому сравнение с непустой строкой не выполняется.
+
 ### DEVICE_NAME {#device-name}
 
 ```text
 DEVICE_NAME == 'example'
 ```
+
+`DEVICE_NAME`: текущее значение пусто, поэтому сравнение с непустой строкой не выполняется.
 
 ### Требования строки {#line-requirement}
 

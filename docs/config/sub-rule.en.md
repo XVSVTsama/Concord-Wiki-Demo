@@ -23,16 +23,16 @@ rules:
 
 In the main rules, write `SUB-RULE,(condition),sub-rule-name`.
 
-When a connection satisfies the condition in parentheses, matching proceeds through the corresponding sub-rule list in order. The matched rule decides the outbound; if no sub-rule matches, matching returns to the parent rules.
+When a connection satisfies the condition in parentheses, matching proceeds through the corresponding sub-rule list one by one. The matched rule decides the outbound.
+
+When no rule in the sub-rule list matches, matching returns to the parent rule list and continues.
 
 Multiple conditions can be combined inside the parentheses.
 
-A sub-rule can itself reference other sub-rules with `SUB-RULE`.
+A sub-rule can itself reference other sub-rules with `SUB-RULE`. Sub-rules must not reference each other cyclically; a cycle causes an error when the configuration is loaded.
 
-Referencing a non-existent sub-rule name inside a sub-rule causes an error when the configuration is loaded. The `rule` field of `listeners` also takes a sub-rule name.
+Referencing a non-existent sub-rule name from the main rules reports an error. If the target name is already occupied by a proxy or proxy group, that rule may be accepted but never matches; nested sub-rules and the `rule` field of `listeners` referencing a non-existent name report an error.
 
-If the target of a `SUB-RULE` in the main rules is not a sub-rule name but the name of an existing proxy or proxy group, that rule is accepted but never matches. If the target is neither, loading the configuration fails with an error.
-
-The `target-sub-rule` field of the rematch outbound also takes a sub-rule name. If it cannot be found, rematching falls back to the main rules.
+The `rule` field of `listeners` takes a sub-rule name. The `target-sub-rule` field of the rematch outbound falls back to matching the main rules when it cannot find the corresponding sub-rule.
 
 Connections from the corresponding inbound or outbound start matching from that sub-list.

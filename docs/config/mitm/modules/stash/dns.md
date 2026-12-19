@@ -35,7 +35,7 @@ dns:
     - h3://dns.example.com/dns-query
 ```
 
-`system` 使用系统 DNS；DoH3 使用 HTTPS 地址并在末尾加 `#h3=true`（YAML 中请加引号）。`rcode://<code>` 直接返回 DNS 响应码，可用于 `nameserver-policy` 拦截域名。
+带协议的地址在 `://` 后须有非空参数，如 `dhcp://eth0`、`rcode://success`，不要直接写空的 `system://`、`dhcp://` 或 `rcode://`。裸写 `system` / `syslib` 会转为内部的 `system://`。`dhcp://` 地址按系统 DNS 处理，不启动 DHCP 客户端，也不绑定指定接口；`h3://` 地址按 HTTPS 处理，无片段时加 `#h3=true`，已有片段时追加 `&h3=true`。`rcode://<code>` 直接返回 DNS 响应码，可用于 `nameserver-policy` 拦截域名。
 
 ## 列表顺序 {#list-order}
 

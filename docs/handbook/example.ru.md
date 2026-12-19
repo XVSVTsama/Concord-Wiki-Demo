@@ -17,7 +17,7 @@ mixed-port: 7890        # смешанный входящий порт HTTP и S
 # tproxy-port: 7894     # входящий порт TProxy, по умолчанию 0
 allow-lan: false        # разрешить устройствам локальной сети доступ через порты прокси, по умолчанию false
 bind-address: '*'       # адрес привязки, по умолчанию * (все адреса), можно указать один IP
-lan-allowed-ips:        # разрешённые подсети, действует только при allow-lan, по умолчанию 0.0.0.0/0 и ::/0
+lan-allowed-ips:        # проверяется всегда для подключений к прокси-портам (включая loopback при allow-lan: false), по умолчанию 0.0.0.0/0 и ::/0
   - 0.0.0.0/0
   - ::/0
 lan-disallowed-ips: []  # запрещённые подсети, чёрный список в приоритете, по умолчанию пусто
@@ -113,8 +113,8 @@ dns:
   fallback:             # резервные серверы разрешения
     - tls://8.8.8.8
   fallback-filter:      # фильтрация результатов fallback
-    geoip: true         # фильтрация по GeoIP, по умолчанию true
-    geoip-code: CN      # код страны, по умолчанию CN
+    geoip: true         # фильтрация по GeoIP, по умолчанию false
+    geoip-code: CN      # код страны, по умолчанию пусто
     geosite: [gfw]      # совпавшие geosite идут через fallback
     ipcidr: [240.0.0.0/4] # совпавшие подсети идут через fallback
     domain: ['+.google.com'] # совпавшие домены идут через fallback
@@ -147,6 +147,13 @@ tun:
   # exclude-uid: [1000]        # исключать этих пользователей
   # exclude-src-port: [53]     # исключать по порту источника
   # exclude-dst-port: [53]     # исключать по порту назначения
+  auto-redirect: false  # только desktop Linux; автоматически перенаправлять TCP, нужен auto-route, по умолчанию false
+  # auto-redirect-input-mark: 8227          # 0x2023, 0 — значение по умолчанию
+  # auto-redirect-output-mark: 8228         # 0x2024, 0 — значение по умолчанию
+  # auto-redirect-iproute2-fallback-rule-index: 32768 # 0 — значение по умолчанию
+  # route-address-set: [cn]                 # имена ipcidr rule-provider, только режим nftables
+  # route-exclude-address-set: [private]    # исключаемые имена ipcidr rule-provider
+  # gso: false                             # на Linux offload всегда включён; false лишь пишет info-заметку
 
 # ===== listeners: серверные входящие (общие поля, специфичные — на страницах типов) =====
 listeners: []
@@ -206,7 +213,7 @@ proxy-providers:
     path: ./providers/sub.yaml   # путь кэша
     interval: 3600      # интервал обновления (секунды), 0 — не обновлять
     proxy: DIRECT       # скачивать через этот исходящий
-    size-limit: 0       # предел размера загрузки (байты), 0 — без предела
+    size-limit: 0       # предел размера загрузки (байты); 0, отрицательное или пусто — 64 MiB
     header: {}          # пользовательские заголовки запроса
     dialer-proxy: ''    # единый цепочный исходящий для узлов набора
     # age-secret-key: '' # закрытый ключ подписки с шифрованием age
@@ -266,7 +273,7 @@ rule-providers:
     proxy: DIRECT       # скачивать через этот исходящий
     behavior: domain    # domain/ipcidr
     format: mrs         # mrs/yaml/text
-    size-limit: 0       # предел размера загрузки (байты), 0 — без предела
+    size-limit: 0       # предел размера загрузки (байты); 0, отрицательное или пусто — 64 MiB
     header: {}          # пользовательские заголовки запроса
     # payload: []       # при type: inline записи пишутся прямо здесь
 
@@ -288,8 +295,8 @@ rules:
 # ===== Сниффинг доменов =====
 sniffer:
   enable: false         # включить сниффинг, по умолчанию false
-  force-dns-mapping: true # принудительный сниффинг трафика redir-host, по умолчанию true
-  parse-pure-ip: true   # принудительный сниффинг целей с чистым IP, по умолчанию true
+  force-dns-mapping: true # трафик redir-host добавляется в кандидаты на сниффинг, по умолчанию true
+  parse-pure-ip: true   # цели с чистым IP добавляются в кандидаты на сниффинг, по умолчанию true
   override-destination: true # результат сниффинга как фактическая цель, по умолчанию true
   sniff:                # сниффинг по протоколам, ключи только HTTP/TLS/QUIC
     HTTP: {ports: [80, 8080-8880], override-destination: true}
@@ -297,7 +304,7 @@ sniffer:
     QUIC: {ports: [443, 8443]}
   # sniffing: [HTTP, TLS, QUIC]  # альтернативная запись при пустом sniff
   # port-whitelist: [80, 443]    # общие порты протоколов при пустом sniff
-  force-domain: []      # принудительный сниффинг и для известных доменов
+  force-domain: []      # известные домены также проходят через принудительный сниффинг
   skip-domain: []       # не применять результат сниффинга при совпадении
   skip-src-address: []  # пропускать эти источники
   skip-dst-address: []  # пропускать эти цели
@@ -330,10 +337,15 @@ mitm:
   modules: []           # действующие модули, см. страницу модулей
   module-policy: {}     # сопоставление имён политик модулей именам исходящих
   module-language: ''   # язык определения требований модулей, напр. zh-Hans
+  decrypt-tls: true     # управление хостом: при false HTTPS не расшифровывается, меняется только открытый HTTP
+  ca-fingerprint: ''    # проверенный хостом отпечаток CA; пусто — без ограничения
   limits:               # пределы ресурсов, положительное число перекрывает значение по умолчанию
     script-concurrency: 4
     max-body-size: 10485760
+    body-buffer: 83886080    # предел буфера тела, по умолчанию 80 MiB
+    script-memory: 503316480 # предел памяти скриптов, по умолчанию 480 MiB
     capture-entries: 2000
+    capture-bytes: 67108864  # предел захваченного тела, по умолчанию 64 MiB
     certificate-cache: 1024
     max-sessions: 0     # 0 — без предела
 
@@ -347,9 +359,12 @@ mesh:
     state-dir: ''       # каталог состояния, по умолчанию tailscale в домашнем каталоге
     ephemeral: false    # временный узел, по умолчанию false
     accept-routes: false # принимать маршруты подсетей, по умолчанию false
+    inbound:             # порты loopback устройства, доступные пирам tailnet
+      tcp: [8080]
+      udp: [41641]
     exit-node: ''       # IP/имя выходного узла или auto:any, по умолчанию не используется
     exit-node-allow-lan-access: false # при использовании выходного узла сохранять доступ к локальной сети, по умолчанию false
-    dialer-proxy: ''    # собственный трафик узла набирать через этот исходящий
+    dialer-proxy: ''    # потоковые соединения самого узла набирать через этот исходящий; UDP-сокет WireGuard остаётся на устройстве
     interface-name: ''  # исходящий интерфейс узла, по умолчанию как верхний уровень
     routing-mark: 0     # метка маршрутизации узла, по умолчанию как верхний уровень
 ```

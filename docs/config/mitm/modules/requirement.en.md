@@ -190,11 +190,15 @@ Equality comparisons against non-empty strings do not hold
 DEVICE_MODEL == 'example'
 ```
 
+`DEVICE_MODEL`: the current value is empty, so comparison with a non-empty string does not hold.
+
 ### DEVICE_NAME {#device-name}
 
 ```text
 DEVICE_NAME == 'example'
 ```
+
+`DEVICE_NAME`: the current value is empty, so comparison with a non-empty string does not hold.
 
 ### Line requirements {#line-requirement}
 

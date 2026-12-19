@@ -1,6 +1,6 @@
 # script {#http-script}
 
-Each item is a mapping whose `name` corresponds to the script code of the same-named [`script-providers`](script-providers.md#script-providers) item:
+HTTP scripts run JavaScript in the request or response phase. Each item is a mapping whose `name` refers to the script of the same name in `script-providers`:
 
 ```yaml
 http:
@@ -18,7 +18,7 @@ http:
       name: clean
 ```
 
-Type: string, required; the script name and `script-providers` key, the code coming from the same-named item's `url`, `path` or `payload`, and one `name` may appear in several items under different `match` and `type` values.
+Type: string, required; the script name, also the key in `script-providers`. The body comes from the same-named item's `url`, `path` or `payload`, and one `name` may appear in several items attached to different `match` and `type` values. An undeclared script name makes the item rejected and ignored.
 
 ## type {#script-type}
 
@@ -26,7 +26,7 @@ Type: string, required; the script name and `script-providers` key, the code com
       type: response
 ```
 
-Values: `request`, `response`, required; `request` runs before the request is sent, `response` after the response returns and before it reaches the client, and within one stage the first `match` hit runs and the rest do not.
+Values: `request` or `response`, required. `request` runs before the request is sent; `response` runs after the response returns and before it is handed to the client; within one stage only the first matching script in list order runs.
 
 ## match {#script-match}
 
@@ -34,7 +34,7 @@ Values: `request`, `response`, required; `request` runs before the request is se
       match: ^https://api\.example\.com/
 ```
 
-Type: URL regex, required; it search-matches the full URL case-sensitively, and under `type: response` still matches the original request URL.
+Type: URL regex, required; search-matches the full URL, case-sensitively. Under `type: response` it matches the final upstream URL after the request script and URL rewrite.
 
 ## require-body {#script-require-body}
 
@@ -42,7 +42,7 @@ Type: URL regex, required; it search-matches the full URL case-sensitively, and 
       require-body: true
 ```
 
-Type: boolean, omitted meaning `false`; `true` waits for the full body before running, the body in `$request.body` or `$response.body`, `false` runs once headers arrive with no `body`, and `binary-mode` and `max-size` act only when the body is read.
+Type: boolean, omitted meaning `false`; `true` waits for the complete body before running, with the body in `$request.body` or `$response.body`; `false` runs as soon as headers arrive and `body` does not appear. `binary-mode` and `max-size` take effect only when the body is read. The script is skipped when the body exceeds the limit, has an unsuitable encoding or is not text; a lower-level read failure preserves the failing stream and does not guarantee continued passthrough.
 
 ## binary-mode {#script-binary-mode}
 
@@ -50,7 +50,7 @@ Type: boolean, omitted meaning `false`; `true` waits for the full body before ru
       binary-mode: true
 ```
 
-Type: boolean, omitted meaning `false`; it decides the form of `body`, a string when `false` and an `ArrayBuffer` when `true`.
+Type: boolean, omitted meaning `false`; decides the form of `body`: a string when `false`, a `Uint8Array` when `true`.
 
 ## max-size {#script-max-size}
 
@@ -58,7 +58,7 @@ Type: boolean, omitted meaning `false`; it decides the form of `body`, a string 
       max-size: 1048576
 ```
 
-Type: integer (bytes); the cap on body the script can read, acting under `require-body: true`, omitted or `0` meaning the profile's `limits.max-body-size`, a positive value capping at that value and no more than `limits.body-buffer`, and `-1` taking the full `limits.body-buffer`.
+Type: integer (bytes); the cap on body the script can read, acting under `require-body: true`. Omitted or `0` means the profile's `limits.max-body-size`, a positive value caps at that value and no more than `limits.body-buffer`, and `-1` takes the full `limits.body-buffer`.
 
 ## timeout {#script-timeout}
 
@@ -66,7 +66,7 @@ Type: integer (bytes); the cap on body the script can read, acting under `requir
       timeout: 10
 ```
 
-Type: number (seconds), decimals allowed, omitted meaning the script default timeout of `5` seconds; the per-run timeout including waiting before the run, capped at `60` seconds for HTTP scripts with larger values counting as `60`, the scheduled-script cap being [`cron` `timeout`](cron.md#cron-timeout).
+Type: number (seconds), decimals allowed; omitted meaning the script default timeout of `5` seconds; the per-run timeout including waiting before the run. HTTP scripts are capped at `60` seconds, larger values counting as `60`; for the scheduled script cap see [`cron` `timeout`](cron.md#cron-timeout).
 
 ## argument {#script-argument}
 
@@ -74,4 +74,8 @@ Type: number (seconds), decimals allowed, omitted meaning the script default tim
       argument: "region=${args.region}"
 ```
 
-Type: string, omitted meaning empty; the argument passed to the script, read as `$argument`, with `${args.<name>}` first substituted per the [fill rules](arguments.md#args-fill), the example ending as `region=` plus the chosen `region` value.
+Type: string, omitted meaning `undefined`; the argument passed to the script, read as `$argument`, with `${args.<name>}` first substituted per the [fill rules](arguments.md#args-fill); the example ends as `region=` plus the chosen `region` value.
+
+## $done {#script-done}
+
+The `$done` return forms of request and response scripts differ by phase: a request may modify the URL, request headers and request body, or answer directly or abort; a response may modify the status code, response headers, response body and trailers, or abort. See [`$done` return results](../../runtime-done.md#done-http-request). Under `require-body: false`, returning `body` aborts the script.

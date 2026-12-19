@@ -5,6 +5,10 @@ request if <condition> then <action>[ | <action>…]
 response if <condition> then <action>[ | <action>…]
 ```
 
+The new Rewrite syntax applies to HTTP and already-decrypted HTTPS, and runs before rule matching. Each entry consists of a phase, a condition and Actions; Actions on one line execute from left to right separated by `|`.
+
+The `request` phase can read the URL, request method and request headers; the `response` phase can also read the response status code and response headers. An ordinary Rewrite cannot mix request Actions and response Actions; `response.body.mock(...)` is an exception, see [Mock Body](#body-mock) for the specific restrictions.
+
 ```text
 request if ${request.method} == "POST" then request.header.set("X-Env", "prod")
 request if ${url} ~= /api/ then reject(403)

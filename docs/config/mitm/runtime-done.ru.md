@@ -14,7 +14,6 @@ description: "API среды выполнения MITM в Concord: формы р
 
 - `$script`
 - `$environment`
-- `$argument`
 - `console`
 - `setTimeout`
 - `clearTimeout`
@@ -29,7 +28,7 @@ description: "API среды выполнения MITM в Concord: формы р
 - `btoa`
 - `atob`
 
-`$request`, `$response`, `$cronexp`, `$event`, `$trigger`, только ручные запуски, `$domain`, только `dns`
+`$argument` появляется, только когда скрипт объявил `argument`/`argument-json` и разобранное значение не равно `null` (пустая строка `argument` тоже появляется). `$request` используется для HTTP- и `rule`-скриптов, `$response` — для HTTP-скриптов ответа, `$cronexp` — для скриптов по расписанию, `$event` — для событий, `$domain` — для DNS-скриптов, `$trigger` — только для ручного запуска.
 
 ### http-request {#done-http-request}
 

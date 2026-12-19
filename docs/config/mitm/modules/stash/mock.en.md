@@ -1,6 +1,6 @@
 # mock {#http-mock}
 
-Each item is a mapping giving matching requests a static answer without sending them upstream; only the first matching item runs:
+Mock returns a static response directly and the request is not sent upstream; only the first matching item in list order runs. Use a JavaScript script when a dynamic response is needed:
 
 ```yaml
 http:
@@ -18,7 +18,7 @@ http:
     - match: ^https://api\.example\.com/ping
 ```
 
-Type: URL regex, required. The regex search-matches the full URL, case-sensitively, deciding which requests the item answers.
+Type: URL regex, required. The regex search-matches the full URL, case-sensitively.
 
 ## text {#mock-text}
 
@@ -26,7 +26,7 @@ Type: URL regex, required. The regex search-matches the full URL, case-sensitive
       text: '{"ok":true}'
 ```
 
-Type: string. The answer body as text, with default `Content-Type` `text/plain; charset=utf-8`; omitted with no `base64` in the item, the body is empty.
+Type: string. The response body in text form; the default `Content-Type` is `text/plain; charset=utf-8`. When omitted and the item has no `base64`, the body is empty.
 
 ## base64 {#mock-base64}
 
@@ -34,7 +34,7 @@ Type: string. The answer body as text, with default `Content-Type` `text/plain; 
       base64: 'CgVUZXJyeQ=='
 ```
 
-Type: string, base64-encoded. Decoded, it is the answer body, with default `Content-Type` `application/octet-stream`; given together with `text`, `base64` wins.
+Type: string, encoded with standard base64. Decoded with standard base64 it is the response body, with default `Content-Type` `application/octet-stream`; when both `text` and `base64` are given, `base64` wins.
 
 ## status-code {#mock-status-code}
 
@@ -42,7 +42,7 @@ Type: string, base64-encoded. Decoded, it is the answer body, with default `Cont
       status-code: 201
 ```
 
-Type: integer. Omitted: `200`.
+Type: integer. When omitted: `200`.
 
 ## headers {#mock-headers}
 
@@ -51,4 +51,4 @@ Type: integer. Omitted: `200`.
         X-Tag: [a, b]
 ```
 
-Type: mapping of header names to a value or value list; omitted, only the default `Content-Type` is present. A list value yields repeated headers, all kept, and a `Content-Type` here replaces the `text` / `base64` default.
+Type: mapping from header name to a value or list of values; when omitted only the default `Content-Type` applies. When the value is a list, several headers of the same name are emitted and all are kept; when `Content-Type` is included, its value replaces the default from `text` / `base64`.
