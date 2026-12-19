@@ -826,7 +826,7 @@ kbd {
   color: var(--gold-bright);
   margin-bottom: 12px !important;
 }
-.prose details:not(.trace-target) {
+.prose details {
   padding: 16px 18px;
   border: 1px solid var(--edge);
   margin-block: 18px;

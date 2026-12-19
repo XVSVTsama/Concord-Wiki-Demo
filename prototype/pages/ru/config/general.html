@@ -1,6 +1,6 @@
 <span id="_1" class="anchor-alias"></span>
 <span id="общие-настройки" class="anchor-alias"></span>
-<section class="field-block" data-trace="field" data-trace-title="Concord / Входящие порты" data-trace-detail="Все входящие прокси-порты по умолчанию равны 0, то есть слушатель отключён." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h2 id="_2">Входящие порты</h2>
   <p class="lead">Порты прослушивания входящих прокси; по умолчанию все равны <code>0</code> (слушатель отключён). Подробности о портах см. в разделе <a href="inbound/port.md" data-doc="config/inbound/port.md">прокси-порты</a>.</p>
   <div class="codebox">
@@ -12,7 +12,7 @@
 <span id="__codelineno-0-5"></span>tproxy-port: 7894  # входящий порт TProxy</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / allow-lan" data-trace-detail="Разрешает другим устройствам доступ через прокси-порты Concord; по умолчанию false." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h2 id="allow-lan">allow-lan</h2>
   <p>Разрешает другим устройствам выходить в интернет через <a href="inbound/port.md" data-doc="config/inbound/port.md">прокси-порты</a> Concord. По умолчанию <code>false</code>.</p>
   <p class="field-note">Допустимые значения: <code>true/false</code></p>
@@ -21,7 +21,7 @@
 <pre><code class="language-yaml"><span id="__codelineno-1-1"></span>allow-lan: true</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / bind-address" data-trace-detail="Другие устройства могут подключаться только через этот адрес; источник указывает значение по умолчанию со звёздочкой." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h3 id="bind-address">bind-address</h3>
   <p>Адрес привязки: другие устройства могут подключаться только через этот адрес. По умолчанию <code>"*"</code>.</p>
   <ul><li><strong><code>"*"</code></strong> привязывается ко всем IP-адресам</li><li><strong><code>192.168.31.31</code></strong> привязывается к одному IPv4-адресу</li><li><strong><code>[aaaa::a8aa:ff:fe09:57d8]</code></strong> привязывается к одному IPv6-адресу</li></ul>
@@ -30,7 +30,7 @@
 <pre><code class="language-yaml"><span id="__codelineno-2-1"></span>bind-address: "*"</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / lan-allowed-ips" data-trace-detail="Разрешённые адреса проверяются всегда, включая loopback при allow-lan: false." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h3 id="lan-allowed-ips">lan-allowed-ips</h3>
   <p>Диапазоны исходных IP, которым разрешено подключаться; проверяются всегда для подключений к прокси-портам, а при <code>allow-lan: false</code> подключения с loopback ограничены так же.</p>
   <p>По умолчанию <code>0.0.0.0/0</code> и <code>::/0</code>. Если список пуст, подключаться не может ни один адрес, включая loopback.</p>
@@ -41,7 +41,7 @@
 <span id="__codelineno-3-3"></span>- ::/0</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / lan-disallowed-ips" data-trace-detail="Чёрный список приоритетнее белого; по умолчанию пуст." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h3 id="lan-disallowed-ips">lan-disallowed-ips</h3>
   <p>Диапазоны IP, которым подключаться запрещено; чёрный список имеет приоритет над белым. По умолчанию пусто.</p>
   <div class="codebox">
@@ -50,7 +50,7 @@
 <span id="__codelineno-4-2"></span>- 192.168.0.3/32</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / authentication" data-trace-detail="Аутентификация прокси http(s), socks и mixed; записи без двоеточия игнорируются." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h3 id="authentication">authentication</h3>
   <p>Аутентификация пользователей прокси <code>http(s)</code>/<code>socks</code>/<code>mixed</code>. По умолчанию пусто.</p>
   <p>Каждая запись — <code>имя_пользователя:пароль</code>; пароль может содержать двоеточия. Записи без двоеточия игнорируются.</p>
@@ -61,7 +61,7 @@
 <span id="__codelineno-5-3"></span>- "user2:pass2"</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / skip-auth-prefixes" data-trace-detail="Каждый диапазон обхода аутентификации должен иметь длину префикса; список по умолчанию пуст." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h3 id="skip-auth-prefixes">skip-auth-prefixes</h3>
   <p>Диапазоны IP, которым разрешено пропускать аутентификацию. По умолчанию пусто.</p>
   <p>Каждая запись должна содержать длину префикса.</p>
@@ -72,7 +72,7 @@
 <span id="__codelineno-6-3"></span>- ::1/128</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / mode" data-trace-detail="Выбирает правила, глобальный прокси или прямое подключение; по умолчанию режим правил." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h2 id="mode">mode</h2>
   <ul><li><strong><code>rule</code></strong> сопоставление по правилам</li><li><strong><code>global</code></strong> глобальный прокси (прокси/политика выбирается в группе прокси GLOBAL)</li><li><strong><code>direct</code></strong> глобальное прямое подключение</li></ul>
   <p>У параметра есть значение по умолчанию — режим правил.</p>
@@ -83,7 +83,7 @@
 <pre data-code-label="direct"><code class="language-yaml">mode: direct</code></pre>
 </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / log-level" data-trace-detail="Журналы выводятся только в консоль и на страницу управления; уровень по умолчанию info." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h2 id="log-level">log-level</h2>
   <p>Уровень журналов, выводимых Concord; вывод только в консоль и на страницу управления. По умолчанию <code>info</code>.</p>
   <ul><li><strong><code>silent</code></strong> тихо, без вывода</li><li><strong><code>error</code></strong> только ошибки, делающие работу невозможной</li><li><strong><code>warning</code></strong> ошибки, не влияющие на работу, а также содержимое уровня error</li><li><strong><code>info</code></strong> обычная работа, а также журналы уровней error и warning</li><li><strong><code>debug</code></strong> как можно больше информации о работе</li></ul>
@@ -92,7 +92,7 @@
 <pre><code class="language-yaml"><span id="__codelineno-8-1"></span>log-level: info</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / ipv6" data-trace-detail="Управляет приёмом IPv6 ядром; по умолчанию true." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h2 id="ipv6">ipv6</h2>
   <p>Принимает ли ядро трафик IPv6.</p>
   <p class="field-note">Допустимые значения: <code>true/false</code>. По умолчанию <code>true</code>.</p>
@@ -101,12 +101,12 @@
 <pre><code class="language-yaml"><span id="__codelineno-9-1"></span>ipv6: true</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / Настройки TCP Keep Alive" data-trace-detail="Применяется к исходящим и принимаемым TCP-подключениям; 0 означает 15 секунд, на Android keep-alive отключён." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h2 id="tcp-keep-alive">Настройки TCP Keep Alive</h2>
   <p>Действует на исходящие и принимаемые TCP-подключения.</p>
   <p><code>keep-alive-idle</code> и <code>keep-alive-interval</code> по умолчанию равны <code>0</code>; <code>0</code> трактуется как 15 секунд. <code>disable-keep-alive</code> по умолчанию <code>false</code>. На Android keep-alive жёстко отключён.</p>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / keep-alive-idle" data-trace-detail="Максимальное время простоя TCP Keep Alive в секундах." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h3 id="keep-alive-idle">keep-alive-idle</h3>
   <p>Максимальное время простоя TCP Keep Alive в секундах:</p>
   <div class="codebox">
@@ -114,7 +114,7 @@
 <pre><code class="language-yaml"><span id="__codelineno-10-1"></span>keep-alive-idle: 15</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / keep-alive-interval" data-trace-detail="Интервал пакетов TCP Keep Alive в секундах." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h3 id="keep-alive-interval">keep-alive-interval</h3>
   <p>Интервал пакетов TCP Keep Alive в секундах:</p>
   <div class="codebox">
@@ -122,7 +122,7 @@
 <pre><code class="language-yaml"><span id="__codelineno-11-1"></span>keep-alive-interval: 15</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / disable-keep-alive" data-trace-detail="True отключает TCP Keep Alive." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h3 id="disable-keep-alive">disable-keep-alive</h3>
   <p>Отключение TCP Keep Alive:</p>
   <div class="codebox">
@@ -130,7 +130,7 @@
 <pre><code class="language-yaml"><span id="__codelineno-12-1"></span>disable-keep-alive: false</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / find-process-mode" data-trace-detail="Управляет сопоставлением процессов; по умолчанию strict, решение принимает Concord." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/general.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h2 id="find-process-mode">find-process-mode</h2>
   <p>Управляет тем, сопоставляет ли Concord процессы.</p>
   <ul><li><strong><code>always</code></strong> включено; принудительно сопоставлять все процессы</li><li><strong><code>strict</code></strong> по умолчанию; Concord решает сам, включать ли сопоставление</li><li><strong><code>off</code></strong> не сопоставлять процессы</li></ul>

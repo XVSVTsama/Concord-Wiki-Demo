@@ -103,98 +103,7 @@
   display: none !important;
 }
 
-#reader-grid {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(1320px, calc(100% - var(--gutter) * 2));
-  display: none;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 16px;
-  z-index: 68;
-  pointer-events: none;
-}
-#reader-grid span {
-  background: rgba(163, 131, 80, 0.065);
-  border-inline: 1px solid rgba(198, 165, 110, 0.24);
-}
-[data-grid="on"] #reader-grid {
-  display: grid;
-}
 
-.trace-target:not(.masthead) {
-  position: relative;
-}
-.prose.trace-target > .trace-hotspot {
-  top: -28px;
-  right: 0;
-}
-.trace-hotspot {
-  display: none;
-  background: var(--bg);
-  color: var(--gold-bright);
-  border: 1px dashed var(--gold);
-  font: 8px/1.5 var(--mono);
-  padding: 4px 6px;
-  z-index: 4;
-  white-space: nowrap;
-}
-.trace-target > .trace-hotspot {
-  position: absolute;
-  right: 5px;
-  top: 5px;
-}
-[data-trace-mode="on"] .trace-hotspot {
-  display: inline-block;
-}
-[data-trace-mode="on"] .trace-target:hover {
-  outline: 1px dashed var(--gold);
-  outline-offset: 3px;
-}
-td > .trace-hotspot,
-th > .trace-hotspot {
-  margin-left: 8px;
-}
-
-.trace-panel {
-  position: fixed;
-  z-index: 75;
-  right: 24px;
-  bottom: 24px;
-  width: min(360px, calc(100% - 40px));
-  max-height: 70vh;
-  overflow: auto;
-  background: var(--panel);
-  border: 1px solid var(--gold);
-  box-shadow: 0 15px 55px #0004;
-  padding: 20px 24px;
-}
-.trace-panel[hidden] {
-  display: none;
-}
-.trace-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.trace-heading p {
-  margin: 0;
-}
-.trace-heading button {
-  font-size: 24px;
-}
-.trace-panel h2 {
-  font: 500 24px/1.5 var(--serif);
-  margin: 14px 0;
-}
-.trace-panel > p {
-  font-size: 12px;
-  line-height: 1.9;
-  color: var(--soft);
-}
 
 .reader-toast {
   position: fixed;
@@ -296,20 +205,10 @@ th > .trace-hotspot {
   .reader-line-gutter {
     font-size: 11px;
   }
-  .trace-panel {
-    right: 15px;
-    bottom: 15px;
-  }
-  #reader-grid {
-    gap: 8px;
-  }
 }
 
 @media print {
-  .reader-code-actions,
-  .trace-hotspot,
-  .trace-panel,
-  #reader-grid {
+  .reader-code-actions {
     display: none !important;
   }
 }

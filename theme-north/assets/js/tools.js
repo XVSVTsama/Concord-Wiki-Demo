@@ -24,40 +24,6 @@
       localStorage.setItem(key, JSON.stringify(value));
     } catch {}
   }
-  function forcedInspection() {
-    let grid = false,
-      trace = false;
-    const on = new Set(["", "1", "true", "on", "all", "both"]),
-      off = /^(0|false|off|no)$/i;
-    try {
-      const params = new URLSearchParams(window.location.search);
-      for (const key of ["inspect", "check"]) {
-        for (const raw of params.getAll(key)) {
-          const value = raw.trim().toLowerCase();
-          if (on.has(value)) {
-            grid = true;
-            trace = true;
-            continue;
-          }
-          if (off.test(value)) continue;
-          const parts = value.split(/[+,\s]+/).filter(Boolean);
-          if (parts.includes("grid")) grid = true;
-          if (parts.includes("trace") || parts.includes("trace-mode")) trace = true;
-        }
-      }
-      for (const key of ["grid", "trace"]) {
-        if (!params.has(key)) continue;
-        const values = params.getAll(key);
-        if (!values.some((value) => !off.test(value.trim()))) continue;
-        if (key === "grid") grid = true;
-        else trace = true;
-      }
-    } catch {}
-    return { grid, trace };
-  }
-  const inspection = forcedInspection();
-  if (inspection.grid) root.dataset.grid = "on";
-  if (inspection.trace) root.dataset.traceMode = "on";
   const stored = read("concord-reader", {});
   let prefs = {
       preset: readerPresets[stored.preset] ? stored.preset : "standard",
@@ -419,65 +385,6 @@
     )
       closeModal(dialog);
   });
-  let traceOrigin;
-  const panel = $("trace-panel");
-  function closeTrace() {
-    if (motion) motion.visibility(panel, false);
-    else panel.hidden = true;
-    traceOrigin?.focus();
-  }
-  $("trace-close").addEventListener("click", closeTrace);
-  panel.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      e.preventDefault();
-      e.stopPropagation();
-      closeTrace();
-    }
-  });
-  function inspectTarget(target, button) {
-    traceOrigin = button;
-    $("trace-kind").textContent =
-      "TRACE / " + (target.dataset.trace === "field" ? t.field : t.component);
-    $("trace-title").textContent = target.dataset.traceTitle || t.traceTitle;
-    $("trace-detail").textContent = target.dataset.traceDetail || "";
-    $("trace-version").textContent =
-      target.dataset.trace === "field"
-        ? t.version + ": " + (target.dataset.traceVersion || t.unspecified)
-        : "";
-    const link = $("trace-source");
-    link.hidden = true;
-    link.removeAttribute("href");
-    try {
-      const url = new URL(target.dataset.traceSource);
-      if (["https:", "http:"].includes(url.protocol)) {
-        link.href = url.href;
-        link.hidden = false;
-      }
-    } catch {}
-    if (motion) motion.visibility(panel, true);
-    else panel.hidden = false;
-    panel.focus();
-  }
-  function setupTrace() {
-    document.querySelectorAll("[data-trace]").forEach((target) => {
-      if (target.closest("table, .table-wrap, .table-scroll-wrapper")) return;
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "trace-hotspot";
-      button.textContent = "TRACE";
-      button.setAttribute(
-        "aria-label",
-        "TRACE: " + (target.dataset.traceTitle || t.traceTitle),
-      );
-      button.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        inspectTarget(target, button);
-      });
-      target.classList.add("trace-target");
-      target.append(button);
-    });
-  }
   window.ConcordCode?.setup({ copy, t, motion });
   document.querySelectorAll(".prose table").forEach((table) => {
     let wrap = table.closest(".table-wrap, .table-scroll-wrapper");
@@ -493,5 +400,4 @@
       wrap.setAttribute("aria-label", table.caption?.textContent.trim() || t.tableRegion);
     }
   });
-  setupTrace();
 })();

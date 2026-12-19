@@ -12,13 +12,13 @@ clean2 = type=HTTP-RESPONSE,pattern=^https://api\.example\.com/,script-path=http
     <caption>Семь типов скриптов, описанных на этой странице</caption>
     <thead><tr><th scope="col"><code>type</code></th><th scope="col">Когда запускается</th><th scope="col">Условие в той же строке</th></tr></thead>
     <tbody>
-      <tr data-trace="field" data-trace-title="http-request" data-trace-detail="Выполняется первый запросный скрипт с совпадением pattern и заголовков." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана"><th scope="row"><code>http-request</code></th><td>Перед отправкой запроса; выполняется первая строка с совпадением pattern и условий заголовков.</td><td><code>pattern</code></td></tr>
-      <tr data-trace="field" data-trace-title="http-response" data-trace-detail="Выполняется первый ответный скрипт с совпадением pattern и заголовков." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана"><th scope="row"><code>http-response</code></th><td>После получения ответа и перед передачей клиенту; выполняется первая совпавшая строка.</td><td><code>pattern</code></td></tr>
-      <tr data-trace="field" data-trace-title="cron" data-trace-detail="Cron-выражение запускает скрипт по местному времени." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана"><th scope="row"><code>cron</code></th><td>По расписанию в местном времени или вручную хостом по имени.</td><td><code>cronexp</code></td></tr>
-      <tr data-trace="field" data-trace-title="event" data-trace-detail="event-name задаёт событие запуска скриптов event." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана"><th scope="row"><code>event</code></th><td>При наступлении названного события или вручную хостом по имени.</td><td><code>event-name</code></td></tr>
-      <tr data-trace="field" data-trace-title="generic" data-trace-detail="У этого типа нет условия pattern, cronexp или event-name." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана"><th scope="row"><code>generic</code></th><td>Вручную хостом по имени; пропущенный или пустой type также означает generic.</td><td>Нет</td></tr>
-      <tr data-trace="field" data-trace-title="rule" data-trace-detail="Политика правила определяет исходящее; у скрипта политики нет." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана"><th scope="row"><code>rule</code></th><td>По ссылке по имени из правила SCRIPT; отвечает, совпадает ли правило.</td><td><a href="rule.md#script" data-doc="config/mitm/modules/surge/rule.md">Правило <code>SCRIPT</code></a></td></tr>
-      <tr data-trace="field" data-trace-title="dns" data-trace-detail="Ссылка Host определяет домен, разрешаемый скриптом." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана"><th scope="row"><code>dns</code></th><td>По ссылке по имени из цели Host script; отвечает результатом разрешения домена.</td><td><a href="host.md#script-target" data-doc="config/mitm/modules/surge/host.md">Цель <code>[Host]</code></a></td></tr>
+      <tr><th scope="row"><code>http-request</code></th><td>Перед отправкой запроса; выполняется первая строка с совпадением pattern и условий заголовков.</td><td><code>pattern</code></td></tr>
+      <tr><th scope="row"><code>http-response</code></th><td>После получения ответа и перед передачей клиенту; выполняется первая совпавшая строка.</td><td><code>pattern</code></td></tr>
+      <tr><th scope="row"><code>cron</code></th><td>По расписанию в местном времени или вручную хостом по имени.</td><td><code>cronexp</code></td></tr>
+      <tr><th scope="row"><code>event</code></th><td>При наступлении названного события или вручную хостом по имени.</td><td><code>event-name</code></td></tr>
+      <tr><th scope="row"><code>generic</code></th><td>Вручную хостом по имени; пропущенный или пустой type также означает generic.</td><td>Нет</td></tr>
+      <tr><th scope="row"><code>rule</code></th><td>По ссылке по имени из правила SCRIPT; отвечает, совпадает ли правило.</td><td><a href="rule.md#script" data-doc="config/mitm/modules/surge/rule.md">Правило <code>SCRIPT</code></a></td></tr>
+      <tr><th scope="row"><code>dns</code></th><td>По ссылке по имени из цели Host script; отвечает результатом разрешения домена.</td><td><a href="host.md#script-target" data-doc="config/mitm/modules/surge/host.md">Цель <code>[Host]</code></a></td></tr>
     </tbody>
   </table>
 </div>
@@ -27,19 +27,19 @@ clean2 = type=HTTP-RESPONSE,pattern=^https://api\.example\.com/,script-path=http
     <caption>Параметры из разделов и примеров исходной страницы</caption>
     <thead><tr><th scope="col">Параметр</th><th scope="col">Документированное поведение</th><th scope="col">Значения или ссылка</th></tr></thead>
     <tbody>
-      <tr data-trace="field" data-trace-title="type" data-trace-detail="Регистр type не учитывается; пустое или пропущенное значение означает generic." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана"><th scope="row"><code>type</code></th><td>Определяет время запуска. Пропуск или пустое значение означает generic; регистр не учитывается.</td><td>Семь типов выше</td></tr>
-      <tr data-trace="field" data-trace-title="pattern" data-trace-detail="Выполняется первая HTTP-строка с совпадением pattern и заголовков." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана"><th scope="row"><code>pattern</code></th><td>Совпадение URL HTTP-запроса вместе с условиями заголовков.</td><td>Примеры HTTP request и response</td></tr>
-      <tr data-trace="field" data-trace-title="requires-body" data-trace-detail="True ждёт полное тело; false или пропуск запускает по заголовкам." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана"><th scope="row"><code>requires-body</code></th><td>True ждёт полное тело запроса или ответа; пропуск или false запускает по заголовкам.</td><td><code>true</code> / <code>false</code></td></tr>
-      <tr data-trace="field" data-trace-title="cronexp" data-trace-detail="Cron-расписание использует местное время." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана"><th scope="row"><code>cronexp</code></th><td>Cron-выражение расписания по местному времени.</td><td>Пример <code>0 9 * * *</code></td></tr>
-      <tr data-trace="field" data-trace-title="event-name" data-trace-detail="Только скрипты event запускаются по event-name." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана"><th scope="row"><code>event-name</code></th><td>Задаёт событие запуска event; другие типы не запускает.</td><td><code>network-changed</code>, <code>engine-started</code>, <code>profile-reloaded</code></td></tr>
-      <tr data-trace="field" data-trace-title="enable" data-trace-detail="Другое значение или пропуск запускает скрипт по type, если enabled не false." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана"><th scope="row"><code>enable</code></th><td>False отключает строку. Если enable или enabled равен false, запуска нет.</td><td>Регистр <code>false</code> не учитывается</td></tr>
-      <tr data-trace="field" data-trace-title="enabled" data-trace-detail="Другое значение или пропуск запускает скрипт по type, если enable не false." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана"><th scope="row"><code>enabled</code></th><td>False отключает строку. Если enabled или enable равен false, запуска нет.</td><td>Регистр <code>false</code> не учитывается</td></tr>
-      <tr data-trace="field" data-trace-title="script-path" data-trace-detail="Относительный script-path — соответствующий файл в attachments." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана"><th scope="row"><code>script-path</code></th><td>Файл скрипта независимо от type; URL загружается в фоне.</td><td>Относительный путь указывает на <code>attachments</code></td></tr>
+      <tr><th scope="row"><code>type</code></th><td>Определяет время запуска. Пропуск или пустое значение означает generic; регистр не учитывается.</td><td>Семь типов выше</td></tr>
+      <tr><th scope="row"><code>pattern</code></th><td>Совпадение URL HTTP-запроса вместе с условиями заголовков.</td><td>Примеры HTTP request и response</td></tr>
+      <tr><th scope="row"><code>requires-body</code></th><td>True ждёт полное тело запроса или ответа; пропуск или false запускает по заголовкам.</td><td><code>true</code> / <code>false</code></td></tr>
+      <tr><th scope="row"><code>cronexp</code></th><td>Cron-выражение расписания по местному времени.</td><td>Пример <code>0 9 * * *</code></td></tr>
+      <tr><th scope="row"><code>event-name</code></th><td>Задаёт событие запуска event; другие типы не запускает.</td><td><code>network-changed</code>, <code>engine-started</code>, <code>profile-reloaded</code></td></tr>
+      <tr><th scope="row"><code>enable</code></th><td>False отключает строку. Если enable или enabled равен false, запуска нет.</td><td>Регистр <code>false</code> не учитывается</td></tr>
+      <tr><th scope="row"><code>enabled</code></th><td>False отключает строку. Если enabled или enable равен false, запуска нет.</td><td>Регистр <code>false</code> не учитывается</td></tr>
+      <tr><th scope="row"><code>script-path</code></th><td>Файл скрипта независимо от type; URL загружается в фоне.</td><td>Относительный путь указывает на <code>attachments</code></td></tr>
     </tbody>
   </table>
 </div>
 </details>
-<section class="field-block" data-trace="field" data-trace-title="Concord / http-request" data-trace-detail="Первый скрипт с совпавшими pattern и заголовками выполняется перед отправкой запроса." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h2 id="http-request">http-request</h2>
   <p>Запускается перед отправкой запроса, выполняется первая строка, у которой совпали и <code>pattern</code>, и условия заголовков; <code>requires-body=true</code> ждёт полное тело запроса, пропуск или <code>false</code> запускает при приходе заголовков запроса.</p>
   <div class="codebox">
@@ -48,7 +48,7 @@ clean2 = type=HTTP-RESPONSE,pattern=^https://api\.example\.com/,script-path=http
 check2 = type=http-request,pattern=^https://api\.example\.com/,requires-body=false,script-path=check.js</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / http-response" data-trace-detail="Первый скрипт с совпавшими pattern и заголовками выполняется перед передачей ответа клиенту." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h2 id="http-response">http-response</h2>
   <p>Запускается после возвращения ответа и перед передачей клиенту, выполняется первая строка, у которой совпали и <code>pattern</code>, и условия заголовков; <code>requires-body=true</code> ждёт полное тело ответа, пропуск или <code>false</code> запускает при приходе заголовков ответа.</p>
   <div class="codebox">
@@ -57,7 +57,7 @@ check2 = type=http-request,pattern=^https://api\.example\.com/,requires-body=fal
 clean2 = type=http-response,pattern=^https://api\.example\.com/,requires-body=false,script-path=clean.js</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / cron" data-trace-detail="Скрипт cron запускается по местному времени и может запускаться хостом вручную по имени." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h2 id="cron">cron</h2>
   <p>Запускается по расписанию в местном времени по cron-выражению <code>cronexp</code> той же строки, трафиком не запускается, а также может запускаться хостом вручную по имени.</p>
   <div class="codebox">
@@ -65,7 +65,7 @@ clean2 = type=http-response,pattern=^https://api\.example\.com/,requires-body=fa
   <pre><code class="language-text">daily = type=cron,cronexp="0 9 * * *",script-path=daily.js</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / event" data-trace-detail="Скрипт event запускается при названном событии и может запускаться хостом вручную по имени." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h2 id="event">event</h2>
   <p>Запускается при наступлении события, названного <a href="#event-name"><code>event-name</code></a> той же строки, трафиком не запускается, а также может запускаться хостом вручную по имени.</p>
   <div class="codebox">
@@ -73,7 +73,7 @@ clean2 = type=http-response,pattern=^https://api\.example\.com/,requires-body=fa
   <pre><code class="language-text">net = type=event,event-name=network-changed,script-path=net.js</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / generic" data-trace-detail="Generic запускается вручную по имени; пропущенный или пустой type означает generic без условий запуска." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h2 id="generic">generic</h2>
   <p>Запускается при ручном запуске хостом по имени, строка скрипта с пропущенным или пустым <code>type</code> также является <code>generic</code>; у этого типа нет условия запуска (<code>pattern</code>, <code>cronexp</code>, <code>event-name</code>).</p>
   <div class="codebox">
@@ -83,7 +83,7 @@ tool2 = script-path=tool.js
 tool3 = type=,script-path=tool.js</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / rule" data-trace-detail="Правило SCRIPT вызывает скрипт по имени; скрипт отвечает за совпадение, а политика правила — за исходящее." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h2 id="rule">rule</h2>
   <p>Запускается при ссылке по имени из правила <a href="rule.md#script" data-doc="config/mitm/modules/surge/rule.md"><code>SCRIPT</code></a>, скрипт отвечает, совпадает ли это правило; политика правила определяет исходящее при совпадении, у самого скрипта политики нет.</p>
   <div class="codebox">
@@ -93,7 +93,7 @@ tool3 = type=,script-path=tool.js</code></pre>
 SCRIPT,pick,Proxy</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / dns" data-trace-detail="Цель Host script вызывает скрипт по имени; скрипт возвращает результат разрешения домена." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h2 id="dns">dns</h2>
   <p>Запускается при ссылке по имени из цели <code>script:&lt;имя&gt;</code> раздела <a href="host.md#script-target" data-doc="config/mitm/modules/surge/host.md"><code>[Host]</code></a>, скрипт отвечает результат разрешения этого домена, ссылка определяет только, какой домен разрешает скрипт.</p>
   <div class="codebox">
@@ -103,7 +103,7 @@ SCRIPT,pick,Proxy</code></pre>
 api.example.com = script:resolve</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / event-name" data-trace-detail="Поле задаёт событие запуска event; другие типы им не запускаются." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h2 id="event-name">event-name</h2>
   <p>Имя события, по которому запускается скрипт <code>event</code> (<code>network-changed</code> — изменение сети, <code>engine-started</code> — запуск движка, <code>profile-reloaded</code> — перезагрузка конфигурации), определяет только событие запуска скриптов <code>event</code>, другие типы им не запускаются.</p>
   <div class="codebox">
@@ -113,7 +113,7 @@ net2 = type=event,event-name=engine-started,script-path=net.js
 net3 = type=event,event-name=profile-reloaded,script-path=net.js</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / enable" data-trace-detail="False без учёта регистра отключает скрипт; false в enable или enabled запрещает выполнение." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h2 id="enable">enable</h2>
   <p>При <code>enable=false</code> (<code>false</code> без учёта регистра) скрипт этой строки не запускается, при другом значении или пропуске запускается по своему <code>type</code>; если этот ключ или <a href="#enabled"><code>enabled</code></a> равен <code>false</code>, скрипт не запускается.</p>
   <div class="codebox">
@@ -121,7 +121,7 @@ net3 = type=event,event-name=profile-reloaded,script-path=net.js</code></pre>
   <pre><code class="language-text">clean = type=http-response,pattern=^https://api\.example\.com/,enable=false,script-path=clean.js</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / enabled" data-trace-detail="False без учёта регистра отключает скрипт; false в enabled или enable запрещает выполнение." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h2 id="enabled">enabled</h2>
   <p>При <code>enabled=false</code> (<code>false</code> без учёта регистра) скрипт этой строки не запускается, при другом значении или пропуске запускается по своему <code>type</code>; если этот ключ или <a href="#enable"><code>enable</code></a> равен <code>false</code>, скрипт не запускается.</p>
   <div class="codebox">
@@ -129,7 +129,7 @@ net3 = type=event,event-name=profile-reloaded,script-path=net.js</code></pre>
   <pre><code class="language-text">clean = type=http-response,pattern=^https://api\.example\.com/,enabled=false,script-path=clean.js</code></pre>
   </div>
 </section>
-<section class="field-block" data-trace="field" data-trace-title="Concord / script-path" data-trace-detail="Поле задаёт файл скрипта; URL загружается в фоне, относительные пути указывают на attachments." data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.ru.md" data-trace-version="Версия в источнике не указана">
+<section class="field-block">
   <h2 id="script-path">script-path</h2>
   <p>Файл скрипта, запускаемый при запуске этой строки, независим от <code>type</code> (<code>type</code> определяет, когда запускать); URL загружается в фоне, относительный путь — соответствующий файл в <code>attachments</code>.</p>
   <div class="codebox">

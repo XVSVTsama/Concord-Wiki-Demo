@@ -15,13 +15,13 @@ resolve = type=dns,script-path=resolve.js</code></pre>
     <caption>七种脚本类型及触发条件</caption>
     <thead><tr><th scope="col"><code>type</code></th><th scope="col">触发方式</th><th scope="col">必要参数</th></tr></thead>
     <tbody>
-      <tr data-trace="field" data-trace-title="http-request" data-trace-detail="在请求转发前触发 HTTP 请求脚本。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.md" data-trace-version="来源未指定版本"><th scope="row"><code>http-request</code></th><td>请求转发前</td><td><code>pattern</code></td></tr>
-      <tr data-trace="field" data-trace-title="http-response" data-trace-detail="在响应返回前触发 HTTP 响应脚本。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.md" data-trace-version="来源未指定版本"><th scope="row"><code>http-response</code></th><td>响应返回前</td><td><code>pattern</code></td></tr>
-      <tr data-trace="field" data-trace-title="rule" data-trace-detail="由 SCRIPT 规则按名称引用。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.md" data-trace-version="来源未指定版本"><th scope="row"><code>rule</code></th><td>被 <code>SCRIPT</code> 规则引用</td><td>无</td></tr>
-      <tr data-trace="field" data-trace-title="dns" data-trace-detail="由 Host 的 script:name 目标引用。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.md" data-trace-version="来源未指定版本"><th scope="row"><code>dns</code></th><td>被 <code>[Host]</code> 的 <code>script:&lt;name&gt;</code> 引用</td><td>无</td></tr>
-      <tr data-trace="field" data-trace-title="event" data-trace-detail="由 event-name 指定系统事件。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.md" data-trace-version="来源未指定版本"><th scope="row"><code>event</code></th><td>系统事件</td><td><code>event-name</code></td></tr>
-      <tr data-trace="field" data-trace-title="cron" data-trace-detail="由 cronexp 指定定时运行。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.md" data-trace-version="来源未指定版本"><th scope="row"><code>cron</code></th><td>定时运行</td><td><code>cronexp</code></td></tr>
-      <tr data-trace="field" data-trace-title="generic" data-trace-detail="由手动运行、快捷指令或面板调用触发。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.md" data-trace-version="来源未指定版本"><th scope="row"><code>generic</code></th><td>手动运行、快捷指令或面板调用</td><td>无</td></tr>
+      <tr><th scope="row"><code>http-request</code></th><td>请求转发前</td><td><code>pattern</code></td></tr>
+      <tr><th scope="row"><code>http-response</code></th><td>响应返回前</td><td><code>pattern</code></td></tr>
+      <tr><th scope="row"><code>rule</code></th><td>被 <code>SCRIPT</code> 规则引用</td><td>无</td></tr>
+      <tr><th scope="row"><code>dns</code></th><td>被 <code>[Host]</code> 的 <code>script:&lt;name&gt;</code> 引用</td><td>无</td></tr>
+      <tr><th scope="row"><code>event</code></th><td>系统事件</td><td><code>event-name</code></td></tr>
+      <tr><th scope="row"><code>cron</code></th><td>定时运行</td><td><code>cronexp</code></td></tr>
+      <tr><th scope="row"><code>generic</code></th><td>手动运行、快捷指令或面板调用</td><td>无</td></tr>
     </tbody>
   </table>
 </div>
@@ -32,14 +32,14 @@ resolve = type=dns,script-path=resolve.js</code></pre>
     <caption>八个常用脚本参数</caption>
     <thead><tr><th scope="col">参数</th><th scope="col">行为</th><th scope="col">取值与默认值</th></tr></thead>
     <tbody>
-      <tr data-trace="field" data-trace-title="pattern" data-trace-detail="每个请求最多执行一个匹配的请求脚本和一个响应脚本。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.md" data-trace-version="来源未指定版本"><th scope="row"><code>pattern</code></th><td>HTTP 脚本匹配请求 URL 的正则。每个请求最多执行一个匹配的请求脚本和一个响应脚本。</td><td>正则表达式</td></tr>
-      <tr data-trace="field" data-trace-title="requires-body" data-trace-detail="启用后缓存完整请求或响应正文，允许脚本读取和替换正文。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.md" data-trace-version="来源未指定版本"><th scope="row"><code>requires-body</code></th><td>缓存完整请求或响应正文，允许脚本读取和替换正文。</td><td><code>requires-body=true</code></td></tr>
-      <tr data-trace="field" data-trace-title="max-size" data-trace-detail="以字节为单位限制 requires-body 正文大小。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.md" data-trace-version="来源未指定版本"><th scope="row"><code>max-size</code></th><td>限制 <code>requires-body</code> 的正文大小。</td><td><code>max-size=&lt;字节&gt;</code></td></tr>
-      <tr data-trace="field" data-trace-title="script-update-interval" data-trace-detail="远程脚本默认每 86400 秒更新。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.md" data-trace-version="来源未指定版本"><th scope="row"><code>script-update-interval</code></th><td>远程脚本的更新间隔。</td><td><code>script-update-interval=&lt;秒&gt;</code>；默认 86400 秒</td></tr>
-      <tr data-trace="field" data-trace-title="timeout" data-trace-detail="脚本最长执行时间默认 5 秒。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.md" data-trace-version="来源未指定版本"><th scope="row"><code>timeout</code></th><td>脚本最长执行时间。</td><td><code>timeout=&lt;秒&gt;</code>；默认 5 秒</td></tr>
-      <tr data-trace="field" data-trace-title="argument" data-trace-detail="将文本传入脚本的 $argument。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.md" data-trace-version="来源未指定版本"><th scope="row"><code>argument</code></th><td>向脚本提供 <code>$argument</code>。</td><td><code>argument=&lt;文本&gt;</code></td></tr>
-      <tr data-trace="field" data-trace-title="engine" data-trace-detail="选择 auto、jsc 或 webview 引擎。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.md" data-trace-version="来源未指定版本"><th scope="row"><code>engine</code></th><td>选择 JavaScript 引擎。</td><td><code>engine=auto|jsc|webview</code></td></tr>
-      <tr data-trace="field" data-trace-title="debug" data-trace-detail="每次运行重新加载本地脚本，并记录 HTTP 脚本日志到请求备注。" data-trace-source="https://github.com/XVSVTsama/Concord-Wiki-Demo/blob/main/docs/config/mitm/modules/surge/script.md" data-trace-version="来源未指定版本"><th scope="row"><code>debug</code></th><td>每次运行重新加载本地脚本，并将 HTTP 脚本的 <code>console.log()</code> 写入请求备注。</td><td><code>debug=true</code></td></tr>
+      <tr><th scope="row"><code>pattern</code></th><td>HTTP 脚本匹配请求 URL 的正则。每个请求最多执行一个匹配的请求脚本和一个响应脚本。</td><td>正则表达式</td></tr>
+      <tr><th scope="row"><code>requires-body</code></th><td>缓存完整请求或响应正文，允许脚本读取和替换正文。</td><td><code>requires-body=true</code></td></tr>
+      <tr><th scope="row"><code>max-size</code></th><td>限制 <code>requires-body</code> 的正文大小。</td><td><code>max-size=&lt;字节&gt;</code></td></tr>
+      <tr><th scope="row"><code>script-update-interval</code></th><td>远程脚本的更新间隔。</td><td><code>script-update-interval=&lt;秒&gt;</code>；默认 86400 秒</td></tr>
+      <tr><th scope="row"><code>timeout</code></th><td>脚本最长执行时间。</td><td><code>timeout=&lt;秒&gt;</code>；默认 5 秒</td></tr>
+      <tr><th scope="row"><code>argument</code></th><td>向脚本提供 <code>$argument</code>。</td><td><code>argument=&lt;文本&gt;</code></td></tr>
+      <tr><th scope="row"><code>engine</code></th><td>选择 JavaScript 引擎。</td><td><code>engine=auto|jsc|webview</code></td></tr>
+      <tr><th scope="row"><code>debug</code></th><td>每次运行重新加载本地脚本，并将 HTTP 脚本的 <code>console.log()</code> 写入请求备注。</td><td><code>debug=true</code></td></tr>
     </tbody>
   </table>
 </div>
