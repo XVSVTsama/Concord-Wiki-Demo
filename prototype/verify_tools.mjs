@@ -118,7 +118,7 @@ try{
       const box=s=>{const e=document.querySelector(s),b=e.getBoundingClientRect();return {x:b.x,y:b.y,right:b.right,bottom:b.bottom,w:b.width,h:b.height,cx:(b.left+b.right)/2}};
       return {mode:document.documentElement.dataset.readerMode,marker:window.__heroLayoutMarker,hero:box('.home-hero'),title:box('.hero-title'),summary:box('.hero-summary'),lead:box('.hero-lead'),art:box('.hero-art')};
     });
-    const choose=async preset=>{await openTools();await page.locator(`[data-reader-preset="${preset}"]`).click();await closeTools();await page.waitForTimeout(120);};
+    const choose=async preset=>{await openTools();await page.locator(`[data-reader-preset="${preset}"]`).click();await page.waitForFunction(p=>document.documentElement.dataset.readerMode===p,preset);if(await page.locator('#tools-dialog').evaluate(e=>e.open))await closeTools();await page.waitForTimeout(120);};
     await page.setViewportSize({width:1440,height:1000});
     await visit('');await page.waitForTimeout(1400);await page.evaluate(()=>{window.__heroLayoutMarker='same-document';});
     const ring=await page.evaluate(()=>{const e=document.querySelector('.ht-ring-path'),c=getComputedStyle(e);return {pathLength:e.getAttribute('pathLength'),dash:parseFloat(c.strokeDasharray),offset:parseFloat(c.strokeDashoffset)}});
@@ -139,6 +139,8 @@ try{
     assert(near(standard.title.bottom-standard.title.y,standard.art.bottom-standard.art.y,3),'standard A and B/C rows should have equal heights');
     assert(standard.title.bottom<standard.summary.y,'standard A should sit above B and C');
     await choose('compact');const compact=await layout();
+    await page.waitForSelector('.hero-clone-host .hero-title',{timeout:2500});
+    assert.equal(await page.locator('.hero-clone-host .hero-title .ht-ring-path').count(),1);
     assert.equal(compact.mode,'compact');assert.equal(compact.marker,'same-document');
     assert(near(compact.title.x,compact.hero.x)&&near(compact.summary.x,compact.hero.x),'compact A and B should align left');
     assert(near(compact.title.right,compact.summary.right),'compact A and B should share the left column');
@@ -157,6 +159,7 @@ try{
     const mobileBoxes=[];
     for(const preset of ['standard','compact','large']){
       await choose(preset);const item=await layout();mobileBoxes.push(item);
+      assert(await page.locator('.home-hero .hero-title .ht-g').first().evaluate(e=>e.getAnimations().some(a=>a.playState==='running')),'title entrance should replay when the mobile reading size changes');
       assert(item.mode===preset);assert(near(item.title.x,item.hero.x)&&near(item.summary.x,item.hero.x)&&near(item.art.x,item.hero.x),'mobile blocks should align left');
       assert(near(item.title.right,item.hero.right)&&near(item.summary.right,item.hero.right)&&near(item.art.right,item.hero.right),'mobile blocks should fill the global width');
       assert(item.title.bottom<item.summary.y&&item.summary.bottom<item.art.y,'mobile should remain stacked');

@@ -407,3 +407,74 @@
   from { opacity: 0; transform: translate(-34px, -18px) scale(0.25); }
   to { opacity: 1; transform: translate(0, 0) scale(1); }
 }
+
+/* Reading-size changes move the hero blocks while the wordmark replays in a
+   top-layer clone above the view-transition snapshots but below modal dialogs. */
+@media (min-width: 801px) {
+  :root[data-hero-transition="on"] .home-hero .hero-title {
+    view-transition-name: hero-title;
+  }
+  :root[data-hero-transition="on"] .home-hero .hero-summary {
+    view-transition-name: hero-summary;
+  }
+  :root[data-hero-transition="on"] .home-hero .hero-art {
+    view-transition-name: hero-art;
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-group(hero-title) {
+  animation: none;
+}
+::view-transition-old(hero-title),
+::view-transition-new(hero-title) {
+  opacity: 0;
+  animation: none;
+}
+::view-transition-group(hero-summary),
+::view-transition-group(hero-art) {
+  animation-duration: 560ms;
+  animation-timing-function: var(--ease);
+}
+::view-transition-old(hero-summary),
+::view-transition-new(hero-summary),
+::view-transition-old(hero-art),
+::view-transition-new(hero-art) {
+  animation-duration: 320ms;
+  animation-timing-function: ease-out;
+}
+.hero-ghost-layer {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  pointer-events: none;
+}
+.home-hero.hero-clone-host {
+  position: fixed !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  overflow: visible !important;
+  background: transparent !important;
+  pointer-events: none !important;
+}
+.home-hero.hero-clone-host .hero-title {
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  max-width: none !important;
+  pointer-events: none !important;
+}

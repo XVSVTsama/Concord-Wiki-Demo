@@ -128,10 +128,187 @@
     save("concord-reader", prefs);
     document.dispatchEvent(new CustomEvent("concord:reader"));
   }
+  const heroDesktop = matchMedia("(min-width: 801px)");
+  const titleAnimationSelector =
+    ".ht-meta,.ht-g,.ht-ring-path,.ht-sat,.ht-mini,.ht-square,.ht-label > span,.ht-tail";
+  let ghostLayer,
+    ghostGeneration = 0,
+    activeHeroTransition,
+    presetRequest = 0,
+    dialogClosing;
+  function heroTitle() {
+    return document.querySelector(".home-hero .hero-title");
+  }
+  function ensureGhostLayer() {
+    if (!ghostLayer) {
+      ghostLayer = document.createElement("div");
+      ghostLayer.className = "hero-ghost-layer";
+      ghostLayer.setAttribute("popover", "manual");
+      ghostLayer.setAttribute("aria-hidden", "true");
+      ghostLayer.style.cssText =
+        "position:fixed;inset:0 auto auto 0;margin:0;padding:0;border:0;background:transparent;width:0;height:0;overflow:visible;pointer-events:none;max-width:none;max-height:none";
+      document.body.append(ghostLayer);
+    }
+    if (
+      typeof ghostLayer.showPopover === "function" &&
+      !ghostLayer.matches(":popover-open")
+    ) {
+      try {
+        ghostLayer.showPopover();
+      } catch {}
+    }
+    return ghostLayer;
+  }
+  function clearGhost() {
+    ghostGeneration += 1;
+    if (ghostLayer) ghostLayer.replaceChildren();
+  }
+  function replayTitleIntro(title) {
+    if (!title) return;
+    title.querySelectorAll(titleAnimationSelector).forEach((el) => {
+      el.getAnimations().forEach((animation) => {
+        animation.currentTime = 0;
+        animation.play();
+      });
+    });
+  }
+  function closeReaderPanel() {
+    if (!dialog.open) return Promise.resolve();
+    if (dialogClosing) return dialogClosing;
+    dialogClosing = new Promise((resolve) => {
+      dialog.addEventListener(
+        "close",
+        () => {
+          dialogClosing = null;
+          resolve();
+        },
+        { once: true },
+      );
+      closeModal(dialog);
+    });
+    return dialogClosing;
+  }
+  function canMorphHero() {
+    return (
+      typeof document.startViewTransition === "function" &&
+      typeof document.body.showPopover === "function" &&
+      heroDesktop.matches &&
+      !!heroTitle() &&
+      (!motion || motion.enabled())
+    );
+  }
+  function showTitleGhost(title, oldRect, newRect, generation) {
+    const layer = ensureGhostLayer();
+    const host = document.createElement("div");
+    host.className = "home-hero hero-clone-host";
+    host.style.left = oldRect.left + "px";
+    host.style.top = oldRect.top + "px";
+    host.style.width = oldRect.width + "px";
+    host.style.height = oldRect.height + "px";
+    const clone = title.cloneNode(true);
+    clone.removeAttribute("id");
+    clone.setAttribute("aria-hidden", "true");
+    clone.style.margin = "0";
+    clone.style.width = "100%";
+    clone.style.height = "100%";
+    host.append(clone);
+    layer.replaceChildren(host);
+    host.animate(
+      [
+        {
+          left: oldRect.left + "px",
+          top: oldRect.top + "px",
+          width: oldRect.width + "px",
+          height: oldRect.height + "px",
+        },
+        {
+          left: newRect.left + "px",
+          top: newRect.top + "px",
+          width: newRect.width + "px",
+          height: newRect.height + "px",
+        },
+      ],
+      {
+        duration: 560,
+        easing: "cubic-bezier(.22,.8,.22,1)",
+        fill: "both",
+      },
+    );
+    const animations = [
+      ...clone.querySelectorAll(titleAnimationSelector),
+    ].flatMap((el) => el.getAnimations());
+    const cleanup = () => {
+      if (ghostGeneration === generation) layer.replaceChildren();
+    };
+    Promise.all(animations.map((animation) => animation.finished.catch(() => {}))).then(cleanup);
+    setTimeout(cleanup, 2600);
+  }
+  async function applyPreset(next) {
+    const previous = prefs.preset;
+    prefs.preset = next;
+    if (next === previous) {
+      apply();
+      return;
+    }
+    const title = heroTitle();
+    if (!title || !motion?.enabled()) {
+      apply();
+      return;
+    }
+    const request = ++presetRequest;
+    if (dialog.open) await closeReaderPanel();
+    if (request !== presetRequest) return;
+    if (!canMorphHero()) {
+      if (activeHeroTransition) {
+        try {
+          activeHeroTransition.skipTransition();
+        } catch {}
+        activeHeroTransition = null;
+      }
+      clearGhost();
+      root.removeAttribute("data-hero-transition");
+      apply();
+      replayTitleIntro(title);
+      return;
+    }
+    if (activeHeroTransition) {
+      try {
+        activeHeroTransition.skipTransition();
+      } catch {}
+      activeHeroTransition = null;
+    }
+    clearGhost();
+    const generation = ghostGeneration;
+    root.dataset.heroTransition = "on";
+    const oldRect = title.getBoundingClientRect();
+    ensureGhostLayer();
+    let transition;
+    try {
+      transition = document.startViewTransition(() => apply());
+    } catch {
+      root.removeAttribute("data-hero-transition");
+      apply();
+      replayTitleIntro(title);
+      return;
+    }
+    activeHeroTransition = transition;
+    const finish = () => {
+      if (activeHeroTransition === transition) activeHeroTransition = null;
+      if (ghostGeneration === generation)
+        root.removeAttribute("data-hero-transition");
+    };
+    transition.ready
+      .then(() => {
+        if (ghostGeneration !== generation) return;
+        const newRect = title.getBoundingClientRect();
+        showTitleGhost(title, oldRect, newRect, generation);
+      })
+      .catch(() => {});
+    transition.finished.then(finish, finish);
+  }
   document.querySelectorAll("[data-reader-preset]").forEach((b) =>
     b.addEventListener("click", () => {
-      prefs.preset = b.dataset.readerPreset;
-      apply();
+      applyPreset(b.dataset.readerPreset);
     }),
   );
   document.querySelectorAll("[data-tone-value]").forEach((b) =>
@@ -143,6 +320,7 @@
   apply();
   function open(trigger) {
     lastTrigger = trigger || document.activeElement;
+    if (heroTitle()) ensureGhostLayer();
     showModal(dialog);
     const section = $("tool-" + trigger?.dataset.toolFocus);
     if (section) {
