@@ -116,7 +116,7 @@ try{
     const near=(a,b,t=2.5)=>Math.abs(a-b)<=t;
     const layout=()=>page.evaluate(()=>{
       const box=s=>{const e=document.querySelector(s),b=e.getBoundingClientRect();return {x:b.x,y:b.y,right:b.right,bottom:b.bottom,w:b.width,h:b.height,cx:(b.left+b.right)/2}};
-      return {mode:document.documentElement.dataset.readerMode,marker:window.__heroLayoutMarker,hero:box('.home-hero'),title:box('.hero-title'),summary:box('.hero-summary'),art:box('.hero-art')};
+      return {mode:document.documentElement.dataset.readerMode,marker:window.__heroLayoutMarker,hero:box('.home-hero'),title:box('.hero-title'),summary:box('.hero-summary'),lead:box('.hero-lead'),actions:box('.hero-actions'),art:box('.hero-art')};
     });
     const choose=async preset=>{await openTools();await page.locator(`[data-reader-preset="${preset}"]`).click();await closeTools();await page.waitForTimeout(120);};
     await page.setViewportSize({width:1440,height:1000});
@@ -127,6 +127,7 @@ try{
     assert(near(standard.summary.x,standard.hero.x),'standard B should align to the global left edge');
     assert(near(standard.art.right,standard.hero.right),'standard C should align to the global right edge');
     assert(near(standard.summary.y,standard.art.y,3),'standard B and C should share a row');
+    assert(near(standard.summary.bottom,standard.art.bottom,3),'standard B and C should share the same bottom boundary');
     assert(standard.title.bottom<standard.summary.y,'standard A should sit above B and C');
     await choose('compact');const compact=await layout();
     assert.equal(compact.mode,'compact');assert.equal(compact.marker,'same-document');
@@ -138,6 +139,7 @@ try{
     assert.equal(large.mode,'large');assert.equal(large.marker,'same-document');
     assert(near(large.title.x,large.hero.x)&&near(large.summary.x,large.hero.x)&&near(large.art.x,large.hero.x),'large A/B/C should align left');
     assert(near(large.title.right,large.hero.right)&&near(large.summary.right,large.hero.right)&&near(large.art.right,large.hero.right),'large A/B/C should keep the global right boundary');
+    assert(near(large.lead.x,large.hero.x)&&near(large.actions.right,large.hero.right),'large B content should span the global row width');
     assert(large.title.bottom<large.summary.y&&large.summary.bottom<large.art.y,'large A/B/C should stack vertically');
     await page.setViewportSize({width:390,height:844});await visit('');await page.waitForTimeout(900);
     const mobileBoxes=[];
