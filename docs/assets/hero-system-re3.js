@@ -190,6 +190,10 @@
     var usable = Math.max(140, H - top - bot);
     CY = top + usable * 0.5;
     S = Math.min(W * 0.4, usable * 0.5);
+    if (window.matchMedia("(min-width: 801px)").matches) {
+      var readerMode = document.documentElement.dataset.readerMode;
+      if (readerMode === "standard" || readerMode === "large") S = W * 0.45;
+    }
     STRI = S * 1.12;
     sm = W < 500;
   }

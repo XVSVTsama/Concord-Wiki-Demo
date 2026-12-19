@@ -219,7 +219,10 @@
   height: 1px;
   background: var(--edge-strong);
 }
-.home-hero h1.hero-title .ht-meta-end { flex: 0 0 auto; }
+.home-hero h1.hero-title .ht-meta-end {
+  flex: 0 0 auto;
+  margin-right: -0.16em;
+}
 .home-hero h1.hero-title .ht-stage {
   position: relative;
   display: block;
@@ -298,6 +301,7 @@
 .home-hero h1.hero-title .ht-label > span { display: inline-block; }
 .home-hero h1.hero-title .ht-tail {
   margin-left: auto;
+  margin-right: -0.18em;
   color: var(--gold-bright);
   font: 500 8px/1 var(--mono);
   letter-spacing: 0.18em;
