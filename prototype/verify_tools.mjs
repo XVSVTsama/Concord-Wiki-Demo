@@ -123,7 +123,7 @@ try{
     await visit('');await page.waitForTimeout(900);await page.evaluate(()=>{window.__heroLayoutMarker='same-document';});
     await choose('standard');const standard=await layout();
     assert.equal(standard.mode,'standard');assert.equal(standard.marker,'same-document');
-    assert(near(standard.title.cx,standard.hero.cx),'standard title should be centered');
+    assert(near(standard.title.x,standard.hero.x)&&near(standard.title.right,standard.hero.right),'standard A should keep the global left/right boundaries');
     assert(near(standard.summary.x,standard.hero.x),'standard B should align to the global left edge');
     assert(near(standard.art.right,standard.hero.right),'standard C should align to the global right edge');
     assert(near(standard.summary.y,standard.art.y,3),'standard B and C should share a row');

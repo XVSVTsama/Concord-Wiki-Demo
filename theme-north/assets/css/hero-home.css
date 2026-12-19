@@ -60,9 +60,14 @@
   }
   :root[data-reader-mode="standard"] .home-hero .hero-title {
     grid-area: a;
-    justify-self: center;
-    width: min(100%, 780px);
+    justify-self: stretch;
+    width: 100%;
+    max-width: 100%;
     margin: 0;
+  }
+  :root[data-reader-mode="standard"] .home-hero .hero-title .ht-word {
+    justify-content: center;
+    gap: 0.08em;
   }
   :root[data-reader-mode="standard"] .home-hero .hero-summary {
     grid-area: b;
