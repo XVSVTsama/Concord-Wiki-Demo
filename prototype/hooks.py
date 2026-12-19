@@ -6,7 +6,8 @@ import json
 import math
 import posixpath
 import re
-from datetime import datetime, timezone
+import subprocess
+from datetime import date, datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urljoin, urlsplit, urlunsplit
@@ -39,6 +40,11 @@ HEADING = re.compile(r"^h([1-4])$", re.I)
 HEADING_TAG = re.compile(r"<h([1-4])\b([^>]*)>(.*?)</h[1-4]\s*>", re.I | re.S)
 ID_ATTR = re.compile(r"\bid=([\x22\x27])(.*?)\1", re.I | re.S)
 _SEARCH_DOCS: dict[str, dict] = {}
+_PAGE_DATES: dict[str, str] = {}
+MONTHS = {
+    "en": ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"),
+    "ru": ("января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"),
+}
 
 
 class _TextParser(HTMLParser):
@@ -464,6 +470,86 @@ def _page_record(page, content: str, logical: str, lang: str) -> None:
         _SEARCH_DOCS[heading_location] = {"title": heading["title"], "text": heading_text, "location": heading_location, "lang": lang, "terms": _search_terms(heading["title"] + " " + heading_text, lang)}
 
 
+def _project_root(config) -> Path:
+    return Path(getattr(config, "config_file_path", Path(__file__).resolve().parent.parent)).resolve().parent
+
+
+def _collect_page_dates(config) -> dict[str, str]:
+    """Map each documentation source file to its most recent author date."""
+    try:
+        result = subprocess.run(
+            [
+                "git", "-C", str(_project_root(config)), "-c", "core.quotepath=false",
+                "log", "--pretty=format:\x1e%as", "--name-only", "--no-renames",
+                "--", "docs", "prototype/pages",
+            ],
+            check=True, capture_output=True, text=True, encoding="utf-8",
+            errors="replace", timeout=60,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    dates: dict[str, str] = {}
+    current = ""
+    for line in result.stdout.split("\n"):
+        if not line:
+            continue
+        if line.startswith("\x1e"):
+            value = line[1:].strip()
+            current = value if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) else ""
+            continue
+        if current:
+            dates.setdefault(line, current)
+    return dates
+
+
+def _source_paths(page, config, logical: str, lang: str) -> list[str]:
+    root = _project_root(config)
+    paths: list[str] = []
+    source = getattr(page.file, "abs_src_path", None)
+    if not source:
+        source = posixpath.join(str(config.docs_dir), str(getattr(page.file, "src_uri", "")))
+    try:
+        paths.append(Path(source).resolve().relative_to(root).as_posix())
+    except (OSError, ValueError):
+        pass
+    if logical in PROTOTYPES:
+        relative = PurePosixPath(logical).with_suffix(".html")
+        prototype = root / "prototype" / "pages" / lang / Path(*relative.parts)
+        if prototype.is_file():
+            paths.append(prototype.relative_to(root).as_posix())
+    return paths
+
+
+def _updated_info(page, config, logical: str, lang: str) -> dict | None:
+    paths = _source_paths(page, config, logical, lang)
+    stamps = [(path, _PAGE_DATES[path]) for path in paths if path in _PAGE_DATES]
+    if not stamps:
+        return None
+    value = max(stamp for _, stamp in stamps)
+    try:
+        day = date.fromisoformat(value)
+    except ValueError:
+        return None
+    if lang == "zh":
+        display = f"{day.year}年{day.month}月{day.day}日"
+        label = "更新于"
+        title = f"本页最后更新于 {display}"
+    elif lang == "ru":
+        display = f"{day.day} {MONTHS['ru'][day.month - 1]} {day.year} г."
+        label = "Обновлено"
+        title = f"Страница обновлена {display}"
+    else:
+        display = f"{MONTHS['en'][day.month - 1]} {day.day}, {day.year}"
+        label = "Updated"
+        title = f"Page last updated {display}"
+    return {"iso": value, "display": display, "label": label, "title": title}
+
+
+def on_pre_build(config):
+    _PAGE_DATES.clear()
+    _PAGE_DATES.update(_collect_page_dates(config))
+
+
 def on_page_content(content, page, config, files):
     logical = _logical_uri(page.file)
     lang = _locale(page.file)
@@ -636,6 +722,7 @@ def on_page_context(context, page, config, nav):
         "breadcrumbs": _find_breadcrumbs(nav, page),
         "stats": {"stars": None, "forks": None},
         "prototype": logical in PROTOTYPES,
+        "updated": _updated_info(page, config, logical, lang),
     }
     return context
 
