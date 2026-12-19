@@ -112,5 +112,45 @@ try{
   await check('Reader drawer fits 360px and local font files load without external font hosts',async()=>{
     const fonts=[];page.on('request',r=>{if(r.resourceType()==='font')fonts.push(r.url());});await page.setViewportSize({width:360,height:800});await visit('ru/config/mitm/modules/surge/script/');await openTools();assert.equal(await page.locator('#tools-dialog').evaluate(e=>e.scrollWidth<=e.clientWidth+1),true);await page.screenshot({path:path.join(output,'screenshots','reader-tools-mobile-ru.png')});await closeTools();assert(fonts.every(url=>url.startsWith(base)));assert(fonts.length>0);
   });
+  await check('Home hero desktop layout switches live with reading presets while mobile stays stacked',async()=>{
+    const near=(a,b,t=2.5)=>Math.abs(a-b)<=t;
+    const layout=()=>page.evaluate(()=>{
+      const box=s=>{const e=document.querySelector(s),b=e.getBoundingClientRect();return {x:b.x,y:b.y,right:b.right,bottom:b.bottom,w:b.width,h:b.height,cx:(b.left+b.right)/2}};
+      return {mode:document.documentElement.dataset.readerMode,marker:window.__heroLayoutMarker,hero:box('.home-hero'),title:box('.hero-title'),summary:box('.hero-summary'),art:box('.hero-art')};
+    });
+    const choose=async preset=>{await openTools();await page.locator(`[data-reader-preset="${preset}"]`).click();await closeTools();await page.waitForTimeout(120);};
+    await page.setViewportSize({width:1440,height:1000});
+    await visit('');await page.waitForTimeout(900);await page.evaluate(()=>{window.__heroLayoutMarker='same-document';});
+    await choose('standard');const standard=await layout();
+    assert.equal(standard.mode,'standard');assert.equal(standard.marker,'same-document');
+    assert(near(standard.title.cx,standard.hero.cx),'standard title should be centered');
+    assert(near(standard.summary.x,standard.hero.x),'standard B should align to the global left edge');
+    assert(near(standard.art.right,standard.hero.right),'standard C should align to the global right edge');
+    assert(near(standard.summary.y,standard.art.y,3),'standard B and C should share a row');
+    assert(standard.title.bottom<standard.summary.y,'standard A should sit above B and C');
+    await choose('compact');const compact=await layout();
+    assert.equal(compact.mode,'compact');assert.equal(compact.marker,'same-document');
+    assert(near(compact.title.x,compact.hero.x)&&near(compact.summary.x,compact.hero.x),'compact A and B should align left');
+    assert(near(compact.title.right,compact.summary.right),'compact A and B should share the left column');
+    assert(near(compact.art.right,compact.hero.right)&&compact.art.x>compact.title.right,'compact C should sit in the right column');
+    assert(compact.title.bottom<compact.summary.y,'compact A should sit above B');
+    await choose('large');const large=await layout();
+    assert.equal(large.mode,'large');assert.equal(large.marker,'same-document');
+    assert(near(large.title.x,large.hero.x)&&near(large.summary.x,large.hero.x)&&near(large.art.x,large.hero.x),'large A/B/C should align left');
+    assert(near(large.title.right,large.hero.right)&&near(large.summary.right,large.hero.right)&&near(large.art.right,large.hero.right),'large A/B/C should keep the global right boundary');
+    assert(large.title.bottom<large.summary.y&&large.summary.bottom<large.art.y,'large A/B/C should stack vertically');
+    await page.setViewportSize({width:390,height:844});await visit('');await page.waitForTimeout(900);
+    const mobileBoxes=[];
+    for(const preset of ['standard','compact','large']){
+      await choose(preset);const item=await layout();mobileBoxes.push(item);
+      assert(item.mode===preset);assert(near(item.title.x,item.hero.x)&&near(item.summary.x,item.hero.x)&&near(item.art.x,item.hero.x),'mobile blocks should align left');
+      assert(near(item.title.right,item.hero.right)&&near(item.summary.right,item.hero.right)&&near(item.art.right,item.hero.right),'mobile blocks should fill the global width');
+      assert(item.title.bottom<item.summary.y&&item.summary.bottom<item.art.y,'mobile should remain stacked');
+      assert(Math.abs(item.art.w/item.art.h-1.1)<0.06,'mobile art aspect ratio should stay unchanged');
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile should not overflow');
+    }
+    for(const item of mobileBoxes.slice(1)){assert(near(item.title.y,mobileBoxes[0].title.y,1)&&near(item.summary.y,mobileBoxes[0].summary.y,1)&&near(item.art.y,mobileBoxes[0].art.y,1),'mobile layout should not change with presets');}
+    await choose('standard');await page.setViewportSize({width:1440,height:1000});
+  });
   assert.deepEqual(errors,[]);await fs.writeFile(path.join(output,'tools-report.json'),JSON.stringify({base,reports,errors},null,2));process.stdout.write(JSON.stringify({passed:reports.length,reports,errors},null,2));
 }catch(error){await fs.writeFile(path.join(output,'tools-report.json'),JSON.stringify({base,reports,errors,failure:String(error)},null,2));throw error;}finally{await browser.close();}

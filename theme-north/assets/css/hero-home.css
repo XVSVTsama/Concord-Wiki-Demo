@@ -43,6 +43,69 @@
   .home-hero .hero-art { display: none; }
 }
 
+/* Desktop hero layout follows the reading preset without a reload. */
+@media (min-width: 801px) {
+  :root[data-reader-mode="standard"] .home-hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-areas:
+      "a a"
+      "b c";
+    column-gap: 7%;
+    row-gap: 40px;
+    align-items: start;
+  }
+  :root[data-reader-mode="standard"] .home-hero .hero-copy,
+  :root[data-reader-mode="large"] .home-hero .hero-copy {
+    display: contents;
+  }
+  :root[data-reader-mode="standard"] .home-hero .hero-title {
+    grid-area: a;
+    justify-self: center;
+    width: min(100%, 780px);
+    margin: 0;
+  }
+  :root[data-reader-mode="standard"] .home-hero .hero-summary {
+    grid-area: b;
+    min-width: 0;
+  }
+  :root[data-reader-mode="standard"] .home-hero .hero-art {
+    grid-area: c;
+    width: 100%;
+    min-width: 0;
+  }
+  :root[data-reader-mode="large"] .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "a"
+      "b"
+      "c";
+    row-gap: 40px;
+    align-items: start;
+    min-height: 0;
+  }
+  :root[data-reader-mode="large"] .home-hero .hero-title,
+  :root[data-reader-mode="large"] .home-hero .hero-summary,
+  :root[data-reader-mode="large"] .home-hero .hero-art {
+    justify-self: stretch;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  :root[data-reader-mode="large"] .home-hero .hero-title {
+    grid-area: a;
+    margin: 0;
+  }
+  :root[data-reader-mode="large"] .home-hero .hero-title .ht-word {
+    justify-content: flex-start;
+    gap: 0.08em;
+  }
+  :root[data-reader-mode="large"] .home-hero .hero-summary { grid-area: b; }
+  :root[data-reader-mode="large"] .home-hero .hero-art {
+    grid-area: c;
+    aspect-ratio: 2.15 / 1;
+  }
+}
+
 /* NORTH homepage masthead — alternate-fill wordmark over a brass orbit. */
 .home-hero h1.hero-title {
   display: block;
