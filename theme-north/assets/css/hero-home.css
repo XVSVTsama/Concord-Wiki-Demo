@@ -126,11 +126,17 @@
     max-width: none;
     min-width: 0;
     margin: 0;
+    font-size: clamp(24px, 2.2vw, 32px);
+    line-height: 1.8;
   }
   :root[data-reader-mode="large"] .home-hero .hero-actions {
     width: 100%;
     margin: 0;
     justify-content: space-between;
+  }
+  :root[data-reader-mode="large"] .home-hero .hero-actions .button-link {
+    font-size: 14px;
+    padding: 14px 22px;
   }
   :root[data-reader-mode="large"] .home-hero .hero-art {
     grid-area: c;
@@ -279,7 +285,7 @@
   fill: none;
   stroke: var(--gold-bright);
   stroke-width: 0.82px;
-  stroke-dasharray: 1;
+  stroke-dasharray: 3200;
   opacity: 0.74;
   vector-effect: non-scaling-stroke;
 }
@@ -415,7 +421,7 @@
   100% { opacity: 1; transform: translateX(0); clip-path: inset(-0.1em -0.06em -0.1em -0.06em); }
 }
 @keyframes north-title-draw {
-  from { stroke-dashoffset: 1; }
+  from { stroke-dashoffset: 3200; }
   to { stroke-dashoffset: 0; }
 }
 @keyframes north-title-char {

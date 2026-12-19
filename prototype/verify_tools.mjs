@@ -120,7 +120,9 @@ try{
     });
     const choose=async preset=>{await openTools();await page.locator(`[data-reader-preset="${preset}"]`).click();await closeTools();await page.waitForTimeout(120);};
     await page.setViewportSize({width:1440,height:1000});
-    await visit('');await page.waitForTimeout(900);await page.evaluate(()=>{window.__heroLayoutMarker='same-document';});
+    await visit('');await page.waitForTimeout(1400);await page.evaluate(()=>{window.__heroLayoutMarker='same-document';});
+    const ring=await page.evaluate(()=>{const e=document.querySelector('.ht-ring-path'),c=getComputedStyle(e);return {pathLength:e.getAttribute('pathLength'),dash:parseFloat(c.strokeDasharray),offset:parseFloat(c.strokeDashoffset)}});
+    assert.equal(ring.pathLength,null);assert(ring.dash>=3200);assert(Math.abs(ring.offset)<1);
     await choose('standard');const standard=await layout();
     assert.equal(standard.mode,'standard');assert.equal(standard.marker,'same-document');
     assert(near(standard.title.x,standard.hero.x)&&near(standard.title.right,standard.hero.right),'standard A should keep the global left/right boundaries');
