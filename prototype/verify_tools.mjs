@@ -126,6 +126,7 @@ try{
     assert.equal(await page.locator('.home-hero .hero-actions').count(),0);
     const heroLinks=await page.locator('.home-hero .hero-lead a.inline-link').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
     assert.deepEqual(heroLinks,['https://github.com/concord-net/concord','https://github.com/XVSVTsama/Concord-Wiki-Demo','https://github.com/chen08209/FlClash']);
+    assert.equal(await page.locator('.home-hero .hero-title .ht-word').evaluate(e=>getComputedStyle(e).justifyContent),'space-between');
     assert.equal(await page.locator('.home-hero .hero-lead a.inline-link').first().evaluate(e=>getComputedStyle(e).fontSize),await page.locator('.home-hero .hero-lead').evaluate(e=>getComputedStyle(e).fontSize));
     await choose('standard');const standard=await layout();
     assert.equal(standard.mode,'standard');assert.equal(standard.marker,'same-document');
