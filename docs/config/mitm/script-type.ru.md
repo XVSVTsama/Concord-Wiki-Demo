@@ -2,7 +2,7 @@
 description: "Скрипты MITM в Concord: значения type http-request, http-response, rule, dns, cron, event и generic."
 ---
 
-# <span class="concord-new-field">type</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#type}
+# <span class="concord-new-field">type</span> {#type}
 
 `type` определяет, когда скрипт выполняется, что получает и чем отвечает. Отсутствие или пустое значение означает `generic`, значения нечувствительны к регистру.
 

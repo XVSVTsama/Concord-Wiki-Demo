@@ -2,7 +2,7 @@
 description: "Модули MITM в Concord: выражение #!requirement."
 ---
 
-# <span class="concord-new-field">`#!requirement`</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#requirement}
+# <span class="concord-new-field">`#!requirement`</span> {#requirement}
 
 ```text
 #!requirement=SYSTEM == 'iOS' && CORE_VERSION >= 20

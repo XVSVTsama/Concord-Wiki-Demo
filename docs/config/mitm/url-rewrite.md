@@ -2,7 +2,7 @@
 description: "Concord MITM 重写行 url-rewrite：URL 替换、重定向与拒绝动作。"
 ---
 
-# <span class="concord-new-title">url-rewrite</span> <span class="concord-new-badge">✦ Concord 新增</span> {#url-rewrite}
+# <span class="concord-new-title">url-rewrite</span> {#url-rewrite}
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header

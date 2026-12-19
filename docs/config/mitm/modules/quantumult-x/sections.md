@@ -1,4 +1,4 @@
-# <span class="concord-new-title">段与裸行</span> <span class="concord-new-badge">✦ Concord 新增</span> {#sections}
+# <span class="concord-new-title">段与裸行</span> {#sections}
 
 ### <span class="concord-new-title">段头</span> {#section-header}
 

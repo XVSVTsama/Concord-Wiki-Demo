@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Override parameters</span> <span class="concord-new-badge">✦ New in Concord</span> {#arguments}
+# <span class="concord-new-title">Override parameters</span> {#arguments}
 
 `arguments` maps argument names to declarations, each name a key whose value is a mapping of the keys below, values chosen when the override is enabled, references written as [`${args.region}`](#args-fill):
 

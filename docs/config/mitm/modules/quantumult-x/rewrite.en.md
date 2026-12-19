@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Rewrites</span> <span class="concord-new-badge">✦ New in Concord</span> {#rewrite}
+# <span class="concord-new-title">Rewrites</span> {#rewrite}
 
 ```text
 <URL regex> url <type> …

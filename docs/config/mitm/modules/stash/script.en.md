@@ -1,4 +1,4 @@
-# <span class="concord-new-title">script</span> <span class="concord-new-badge">✦ New in Concord</span> {#http-script}
+# <span class="concord-new-title">script</span> {#http-script}
 
 Each item is a mapping whose `name` corresponds to the script code of the same-named [`script-providers`](script-providers.md#script-providers) item:
 

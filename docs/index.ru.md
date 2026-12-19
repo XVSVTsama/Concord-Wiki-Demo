@@ -27,7 +27,7 @@ Concord — прокси-ядро на Rust. Оно читает конфигу�
 
     [:octicons-arrow-right-24: Смотреть конфигурацию](config/index.md) · [Полный пример](handbook/example.md)
 
--   :material-shield-lock:{ .lg .middle } __MITM__ <span class="concord-new-badge">✦ Новое в Concord</span>
+-   :material-shield-lock:{ .lg .middle } __MITM__
 
     ---
 
@@ -35,7 +35,7 @@ Concord — прокси-ядро на Rust. Оно читает конфигу�
 
     [:octicons-arrow-right-24: Смотреть MITM](config/mitm/index.md)
 
--   :material-lan:{ .lg .middle } __Mesh__ <span class="concord-new-badge">✦ Архитектура Concord</span>
+-   :material-lan:{ .lg .middle } __Mesh__
 
     ---
 

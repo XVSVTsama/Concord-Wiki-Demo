@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Перезаписи</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rewrite}
+# <span class="concord-new-title">Перезаписи</span> {#rewrite}
 
 ```text
 <регулярное выражение URL> url <тип> …

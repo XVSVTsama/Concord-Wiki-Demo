@@ -2,7 +2,7 @@
 description: "Concord MITM scripts: legacy http-request, cron, and network-changed lines."
 ---
 
-# <span class="concord-new-field">`http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true`</span> <span class="concord-new-badge">✦ New in Concord</span> {#legacy}
+# <span class="concord-new-field">`http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true`</span> {#legacy}
 
 ```text
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true

@@ -2,7 +2,7 @@
 description: "Concord MITM Loon plugins: [Argument] declarations, legacy and new-style [Rewrite] lines, new-style script lines."
 ---
 
-# <span class="concord-new-title">Loon plugins</span> <span class="concord-new-badge">✦ New in Concord</span> {#loon}
+# <span class="concord-new-title">Loon plugins</span> {#loon}
 
 ```text
 #!name=Example

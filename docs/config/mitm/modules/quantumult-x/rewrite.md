@@ -1,4 +1,4 @@
-# <span class="concord-new-title">重写</span> <span class="concord-new-badge">✦ Concord 新增</span> {#rewrite}
+# <span class="concord-new-title">重写</span> {#rewrite}
 
 ```text
 <URL 正则> url <类型> …

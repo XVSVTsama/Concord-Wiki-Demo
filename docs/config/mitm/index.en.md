@@ -2,7 +2,7 @@
 description: "Concord MITM: HTTPS interception and decryption, rewrite lines, Map Local, scripts and Surge/Loon/Stash/Quantumult X module formats."
 ---
 
-# <span class="concord-new-title">MITM</span> <span class="concord-new-badge">✦ New in Concord</span> {#mitm}
+# <span class="concord-new-title">MITM</span> {#mitm}
 
 ```{.yaml linenums="1"}
 mitm:

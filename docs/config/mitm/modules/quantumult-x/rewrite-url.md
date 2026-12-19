@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X 重写：url 与 url-and-header 类型。"
 ---
 
-# <span class="concord-new-title">`url` / `url-and-header`</span> <span class="concord-new-badge">✦ Concord 新增</span>
+# <span class="concord-new-title">`url` / `url-and-header`</span>
 
 ## <span class="concord-new-title">`url`</span> {#url}
 

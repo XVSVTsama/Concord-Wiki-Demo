@@ -1,4 +1,4 @@
-# <span class="concord-new-title">mock</span> <span class="concord-new-badge">✦ Concord 新增</span> {#http-mock}
+# <span class="concord-new-title">mock</span> {#http-mock}
 
 Mock 直接返回静态响应，请求不会发往上游；按列表顺序只执行第一条命中的项。需要动态响应时使用 JavaScript 脚本：
 

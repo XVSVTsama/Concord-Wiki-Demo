@@ -1,4 +1,4 @@
-# <span class="concord-new-title">复写（旧版语法）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#rewrite-legacy}
+# <span class="concord-new-title">复写（旧版语法）</span> {#rewrite-legacy}
 
 ```text
 <URL 正则> [-|_] <动作> <值…>

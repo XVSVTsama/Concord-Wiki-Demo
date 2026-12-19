@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Map Local</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#map-local-page}
+# <span class="concord-new-title">Map Local</span> {#map-local-page}
 
 ## <span class="concord-new-title">`[Map Local]`</span> {#map-local}
 

@@ -2,7 +2,7 @@
 description: "Модули MITM в Concord: строки комментариев и ключи #!name, #!desc, #!author, #!icon, #!homepage, #!category, #!system и #!tag."
 ---
 
-# <span class="concord-new-title">`#!name` / `#!desc` / `#!author` / `#!icon` / `#!homepage` / `#!category` / `#!arguments-desc` / `#!system` / `#!tag`</span> <span class="concord-new-badge">✦ Новое в Concord</span>
+# <span class="concord-new-title">`#!name` / `#!desc` / `#!author` / `#!icon` / `#!homepage` / `#!category` / `#!arguments-desc` / `#!system` / `#!tag`</span>
 
 ## <span class="concord-new-field">Строки комментариев</span> {#meta-comments}
 

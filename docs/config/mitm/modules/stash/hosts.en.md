@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Hosts</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#hosts-page}
+# <span class="concord-new-title">Hosts</span> {#hosts-page}
 
 `hosts` is a top-level key beside `dns`, mapping domains (`*` wildcards allowed) to resolution targets; omitted, the profile's `hosts` is unchanged:
 

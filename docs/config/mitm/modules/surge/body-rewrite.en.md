@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Body Rewrite</span> <span class="concord-new-badge">✦ New in Concord</span> {#body-rewrite-page}
+# <span class="concord-new-title">Body Rewrite</span> {#body-rewrite-page}
 
 ## <span class="concord-new-title">`[Body Rewrite]`</span> {#body-rewrite}
 

@@ -2,7 +2,7 @@
 description: "Concord MITM 模块：注释行与 #!name、#!desc、#!author、#!icon、#!homepage、#!category、#!system、#!tag 键。"
 ---
 
-# <span class="concord-new-title">`#!name` / `#!desc` / `#!author` / `#!icon` / `#!homepage` / `#!category` / `#!arguments-desc` / `#!system` / `#!tag`</span> <span class="concord-new-badge">✦ Concord 新增</span>
+# <span class="concord-new-title">`#!name` / `#!desc` / `#!author` / `#!icon` / `#!homepage` / `#!category` / `#!arguments-desc` / `#!system` / `#!tag`</span>
 
 ## <span class="concord-new-field">注释行</span> {#meta-comments}
 

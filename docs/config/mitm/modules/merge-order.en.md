@@ -2,7 +2,7 @@
 description: "Concord MITM modules: merge order and remote files."
 ---
 
-# <span class="concord-new-field">`modules`</span> <span class="concord-new-badge">✦ New in Concord</span> {#merge-order}
+# <span class="concord-new-field">`modules`</span> {#merge-order}
 
 In the merged result, modules follow `modules` order.
 

@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Scripts (new syntax)</span> <span class="concord-new-badge">✦ New in Concord</span> {#script-new}
+# <span class="concord-new-title">Scripts (new syntax)</span> {#script-new}
 
 ```text
 request if <condition> then script("<path>"[, <argument>]) [with <options…>]

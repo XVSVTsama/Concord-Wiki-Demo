@@ -2,7 +2,7 @@
 description: "Плагины Loon MITM в Concord: объявления [Argument], устаревшие и новые строки [Rewrite], новые строки скриптов."
 ---
 
-# <span class="concord-new-title">Плагины Loon</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#loon}
+# <span class="concord-new-title">Плагины Loon</span> {#loon}
 
 ```text
 #!name=Example

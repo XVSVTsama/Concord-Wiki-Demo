@@ -2,7 +2,7 @@
 description: "Concord MITM scripts: type values http-request, http-response, rule, dns, cron, event, and generic."
 ---
 
-# <span class="concord-new-field">type</span> <span class="concord-new-badge">✦ New in Concord</span> {#type}
+# <span class="concord-new-field">type</span> {#type}
 
 `type` decides when the script runs, what it receives, and how it answers. Unwritten or empty means `generic`, and values are case-insensitive.
 

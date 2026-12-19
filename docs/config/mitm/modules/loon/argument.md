@@ -1,4 +1,4 @@
-# <span class="concord-new-title">参数</span> <span class="concord-new-badge">✦ Concord 新增</span> {#argument}
+# <span class="concord-new-title">参数</span> {#argument}
 
 `[Argument]` 声明插件设置中的输入项；用户可在插件设置中填写或选择值：
 

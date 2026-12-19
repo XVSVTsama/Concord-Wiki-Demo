@@ -1,4 +1,4 @@
-# <span class="concord-new-title">script</span> <span class="concord-new-badge">✦ Concord 新增</span> {#http-script}
+# <span class="concord-new-title">script</span> {#http-script}
 
 HTTP 脚本在请求或响应阶段运行 JavaScript。每项是一个映射，`name` 对应 `script-providers` 中同名脚本：
 

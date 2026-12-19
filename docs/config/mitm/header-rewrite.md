@@ -2,7 +2,7 @@
 description: "Concord MITM 重写行 header-rewrite：请求与响应头部的增删与替换。"
 ---
 
-# <span class="concord-new-title">header-rewrite</span> <span class="concord-new-badge">✦ Concord 新增</span> {#header-rewrite}
+# <span class="concord-new-title">header-rewrite</span> {#header-rewrite}
 
 ```text
 ^https://api\.example\.com/ header-add X-Client concord

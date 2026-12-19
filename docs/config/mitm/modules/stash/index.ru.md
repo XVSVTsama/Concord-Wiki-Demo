@@ -2,7 +2,7 @@
 description: "Переопределения Stash MITM в Concord (.stoverride): ключи верхнего уровня, arguments, http, cron, rules, dns и hosts."
 ---
 
-# <span class="concord-new-title">Перезаписи Stash</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#stash}
+# <span class="concord-new-title">Перезаписи Stash</span> {#stash}
 
 Один документ YAML может содержать все ключи верхнего уровня ниже, значения `arguments` выбираются при включении переопределения:
 

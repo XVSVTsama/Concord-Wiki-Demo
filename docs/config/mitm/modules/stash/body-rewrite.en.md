@@ -1,4 +1,4 @@
-# <span class="concord-new-title">body-rewrite</span> <span class="concord-new-badge">✦ New in Concord</span> {#http-body-rewrite}
+# <span class="concord-new-title">body-rewrite</span> {#http-body-rewrite}
 
 Type: list, one string per item. Omitted: no body-rewrite entries.
 

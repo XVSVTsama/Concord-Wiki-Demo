@@ -1,4 +1,4 @@
-# <span class="concord-new-title">`[rewrite_local]`</span> <span class="concord-new-badge">✦ Concord 新增</span> {#rewrite-local}
+# <span class="concord-new-title">`[rewrite_local]`</span> {#rewrite-local}
 
 ```text
 [rewrite_local]

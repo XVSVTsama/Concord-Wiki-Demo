@@ -1,4 +1,4 @@
-# <span class="concord-new-title">force-http-engine</span> <span class="concord-new-badge">✦ New in Concord</span> {#http-force-http-engine}
+# <span class="concord-new-title">force-http-engine</span> {#http-force-http-engine}
 
 One host per item, written as Surge `[General]` `force-http-engine-hosts`, with optional port and `*` wildcards; omitted, no host is added:
 

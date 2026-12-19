@@ -2,7 +2,7 @@
 description: "Перезапись Quantumult X в MITM Concord: типы request-header и response-header."
 ---
 
-# <span class="concord-new-title">`request-header` / `response-header`</span> <span class="concord-new-badge">✦ Новое в Concord</span>
+# <span class="concord-new-title">`request-header` / `response-header`</span>
 
 ## <span class="concord-new-title">`request-header`</span> {#request-header}
 

@@ -1,4 +1,4 @@
-# <span class="concord-new-title">`[task_local]`</span> <span class="concord-new-badge">✦ Concord 新增</span> {#task-local}
+# <span class="concord-new-title">`[task_local]`</span> {#task-local}
 
 ```text
 [task_local]

@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X rewrite: the request-body, response-body, jsonjq-request-body, and jsonjq-response-body types."
 ---
 
-# <span class="concord-new-title">`request-body` / `response-body` / `jsonjq-request-body` / `jsonjq-response-body`</span> <span class="concord-new-badge">✦ New in Concord</span>
+# <span class="concord-new-title">`request-body` / `response-body` / `jsonjq-request-body` / `jsonjq-response-body`</span>
 
 ## <span class="concord-new-title">`request-body`</span> {#request-body}
 

@@ -2,7 +2,7 @@
 description: "Concord MITM 脚本：http-request、cron、network-changed 旧式行。"
 ---
 
-# <span class="concord-new-field">`http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true`</span> <span class="concord-new-badge">✦ Concord 新增</span> {#legacy}
+# <span class="concord-new-field">`http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true`</span> {#legacy}
 
 ```text
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true

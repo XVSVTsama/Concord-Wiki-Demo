@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Rewrite (new syntax)</span> <span class="concord-new-badge">✦ New in Concord</span> {#rewrite-new}
+# <span class="concord-new-title">Rewrite (new syntax)</span> {#rewrite-new}
 
 ```text
 request if <condition> then <action>[ | <action>…]

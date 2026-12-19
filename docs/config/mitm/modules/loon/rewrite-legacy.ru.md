@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Перезапись (устаревший синтаксис)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rewrite-legacy}
+# <span class="concord-new-title">Перезапись (устаревший синтаксис)</span> {#rewrite-legacy}
 
 ```text
 <регулярное выражение URL> [-|_] <действие> <значения…>

@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Перезапись (новый синтаксис)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rewrite-new}
+# <span class="concord-new-title">Перезапись (новый синтаксис)</span> {#rewrite-new}
 
 ```text
 request if <условие> then <действие>[ | <действие>…]

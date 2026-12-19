@@ -2,7 +2,7 @@
 description: "Строки перезаписи MITM в Concord: url-rewrite, header-rewrite, body-rewrite, map-local, request-body-mock, $1 и request-head/response-head."
 ---
 
-# <span class="concord-new-title">Строки перезаписи</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#rewrite}
+# <span class="concord-new-title">Строки перезаписи</span> {#rewrite}
 
 ```text
 ^https://ads\.example\.com/ reject-dict

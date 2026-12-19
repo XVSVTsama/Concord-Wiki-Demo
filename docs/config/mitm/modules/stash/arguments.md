@@ -1,4 +1,4 @@
-# <span class="concord-new-title">覆写参数</span> <span class="concord-new-badge">✦ Concord 新增</span> {#arguments}
+# <span class="concord-new-title">覆写参数</span> {#arguments}
 
 `arguments` 用于为覆写声明可填写的参数。参数只在当前覆写中生效，不会写入最终配置；正文中用 `${args.<参数名>}` 引用，声明顺序就是表单显示顺序：
 

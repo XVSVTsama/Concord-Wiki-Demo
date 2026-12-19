@@ -1,4 +1,4 @@
-# <span class="concord-new-title">过滤规则</span> <span class="concord-new-badge">✦ Concord 引入</span> {#filter}
+# <span class="concord-new-title">过滤规则</span> {#filter}
 
 ```text
 host-suffix, ads.example.com, reject

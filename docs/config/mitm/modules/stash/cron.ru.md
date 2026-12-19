@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Задачи по расписанию</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#cron}
+# <span class="concord-new-title">Задачи по расписанию</span> {#cron}
 
 Под `cron` только ключ `script`, код скриптов задаётся по именам в [`script-providers`](script-providers.md#script-providers) верхнего уровня:
 

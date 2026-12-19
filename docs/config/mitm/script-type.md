@@ -2,7 +2,7 @@
 description: "Concord MITM 脚本：type 的 http-request、http-response、rule、dns、cron、event 与 generic。"
 ---
 
-# <span class="concord-new-field">type</span> <span class="concord-new-badge">✦ Concord 新增</span> {#type}
+# <span class="concord-new-field">type</span> {#type}
 
 `type` 决定脚本何时运行、拿到什么、以什么回答。不写或写空为 `generic`，取值不区分大小写。
 

@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Параметры переопределения</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#arguments}
+# <span class="concord-new-title">Параметры переопределения</span> {#arguments}
 
 `arguments` — сопоставление имён параметров с объявлениями, каждое имя — ключ, значение которого — сопоставление ключей ниже, значения выбираются при включении переопределения, ссылки пишутся как [`${args.region}`](#args-fill):
 

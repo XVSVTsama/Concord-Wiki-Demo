@@ -2,7 +2,7 @@
 description: "Скрипты MITM в Concord: параметры строк скриптов, типы http-request/http-response/rule/dns/cron/event и старые строки."
 ---
 
-# <span class="concord-new-title">Скрипты</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#script}
+# <span class="concord-new-title">Скрипты</span> {#script}
 
 ```{.yaml linenums="1"}
 mitm:

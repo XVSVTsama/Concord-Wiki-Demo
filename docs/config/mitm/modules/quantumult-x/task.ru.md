@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Задачи</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#task}
+# <span class="concord-new-title">Задачи</span> {#task}
 
 ```text
 <выражение cron> <скрипт>[,параметры…]

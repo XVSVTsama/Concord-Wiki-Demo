@@ -2,7 +2,7 @@
 description: "Concord MITM 脚本：脚本行参数、http-request/http-response/rule/dns/cron/event 类型与旧式行。"
 ---
 
-# <span class="concord-new-title">脚本</span> <span class="concord-new-badge">✦ Concord 新增</span> {#script}
+# <span class="concord-new-title">脚本</span> {#script}
 
 ```{.yaml linenums="1"}
 mitm:

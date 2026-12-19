@@ -2,7 +2,7 @@
 description: "Перезапись Quantumult X в MITM Concord: типы 302 и 307."
 ---
 
-# <span class="concord-new-title">`302` / `307`</span> <span class="concord-new-badge">✦ Новое в Concord</span>
+# <span class="concord-new-title">`302` / `307`</span>
 
 ## <span class="concord-new-title">`302`</span> {#302}
 

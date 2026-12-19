@@ -2,7 +2,7 @@
 description: "Фрагменты Quantumult X MITM в Concord: разделы и голые строки, ключи MITM, правила фильтрации, формы строк перезаписи и задач."
 ---
 
-# <span class="concord-new-title">Фрагменты Quantumult X</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#quantumult-x}
+# <span class="concord-new-title">Фрагменты Quantumult X</span> {#quantumult-x}
 
 ### <span class="concord-new-title">Ключ MITM</span> {#form-mitm-key}
 

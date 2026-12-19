@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Перезапись заголовков</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#header-rewrite-page}
+# <span class="concord-new-title">Перезапись заголовков</span> {#header-rewrite-page}
 
 ## <span class="concord-new-title">`[Header Rewrite]`</span> {#header-rewrite}
 

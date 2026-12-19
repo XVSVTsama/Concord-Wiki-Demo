@@ -2,7 +2,7 @@
 description: "Параметры скриптов MITM в Concord: cronexp, event-name и tag."
 ---
 
-# <span class="concord-new-title">cronexp / event-name / tag</span> <span class="concord-new-badge">✦ Новое в Concord</span>
+# <span class="concord-new-title">cronexp / event-name / tag</span>
 
 ## <span class="concord-new-field">cronexp</span> {#cronexp}
 

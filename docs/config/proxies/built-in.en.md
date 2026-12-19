@@ -54,6 +54,6 @@ Compatible; appears when a proxy group cannot select any node, equivalent to `DI
 
 The global proxy group, containing all outbounds and proxy groups, used by the `global` mode.
 
-## <span class="concord-new-field">TAILSCALE</span> <span class="concord-new-badge">✦ Concord Architecture</span> {#tailscale}
+## <span class="concord-new-field">TAILSCALE</span> {#tailscale}
 
 Appears after `mesh.tailscale` is enabled; traffic goes out through the joined tailnet. For configuration, see [mesh](../mesh/tailscale.md). When not enabled, this name does not exist.

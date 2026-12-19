@@ -2,7 +2,7 @@
 description: "Перезапись Quantumult X в MITM Concord: типы url и url-and-header."
 ---
 
-# <span class="concord-new-title">`url` / `url-and-header`</span> <span class="concord-new-badge">✦ Новое в Concord</span>
+# <span class="concord-new-title">`url` / `url-and-header`</span>
 
 ## <span class="concord-new-title">`url`</span> {#url}
 

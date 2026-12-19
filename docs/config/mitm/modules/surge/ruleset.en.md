@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Rule sets</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#ruleset-page}
+# <span class="concord-new-title">Rule sets</span> {#ruleset-page}
 
 ## <span class="concord-new-title">`[Ruleset Mine]`</span> {#ruleset}
 

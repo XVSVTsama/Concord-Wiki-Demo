@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Правила</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#rule}
+# <span class="concord-new-title">Правила</span> {#rule}
 
 ```text
 [Rule]

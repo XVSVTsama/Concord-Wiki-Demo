@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X rewrite: the script-request-header, script-request-body, script-response-header, script-response-body, script-echo-response, and script-analyze-echo-response types."
 ---
 
-# <span class="concord-new-title">`script-request-header` / `script-request-body` / `script-response-header` / `script-response-body` / `script-echo-response` / `script-analyze-echo-response`</span> <span class="concord-new-badge">✦ New in Concord</span>
+# <span class="concord-new-title">`script-request-header` / `script-request-body` / `script-response-header` / `script-response-body` / `script-echo-response` / `script-analyze-echo-response`</span>
 
 ## <span class="concord-new-title">Script path</span> {#rewrite-script-path}
 

@@ -1,4 +1,4 @@
-# <span class="concord-new-title">script</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#http-script}
+# <span class="concord-new-title">script</span> {#http-script}
 
 Каждый элемент — сопоставление, `name` которого соответствует коду одноимённого элемента [`script-providers`](script-providers.md#script-providers):
 

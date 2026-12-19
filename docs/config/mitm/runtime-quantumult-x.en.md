@@ -2,7 +2,7 @@
 description: "Concord MITM runtime API: Quantumult X form objects."
 ---
 
-# <span class="concord-new-field">Quantumult X compatibility objects</span> <span class="concord-new-badge">✦ New in Concord</span> {#quantumult}
+# <span class="concord-new-field">Quantumult X compatibility objects</span> {#quantumult}
 
 When a script contains any of these forms, it also has Quantumult X form objects: `$task.fetch`, `$prefs.`, `$notify(`. And it does not contain these forms: `$httpClient`, `$persistentStore`, `$notification`
 

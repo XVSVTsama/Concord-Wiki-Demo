@@ -2,7 +2,7 @@
 description: "Concord MITM：hostname、hostname-disabled、skip-server-cert-verify、skip-server-cert-verify-hostname、client-source-address、auto-quic-block 与 h2。"
 ---
 
-# <span class="concord-new-title">hostname / hostname-disabled / skip-server-cert-verify / skip-server-cert-verify-hostname / client-source-address / auto-quic-block / h2</span> <span class="concord-new-badge">✦ Concord 新增</span>
+# <span class="concord-new-title">hostname / hostname-disabled / skip-server-cert-verify / skip-server-cert-verify-hostname / client-source-address / auto-quic-block / h2</span>
 
 ## <span class="concord-new-field">hostname</span> {#hostname}
 

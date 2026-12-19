@@ -2,7 +2,7 @@
 description: "Строка перезаписи body-rewrite MITM в Concord: замена по регулярным выражениям и jq в телах запроса и ответа."
 ---
 
-# <span class="concord-new-title">body-rewrite</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#body-rewrite}
+# <span class="concord-new-title">body-rewrite</span> {#body-rewrite}
 
 ```text
 http-response-jq ^https://api\.example\.com/user .vip = true | .level = 9

@@ -2,7 +2,7 @@
 description: "Строка перезаписи request-body-mock MITM в Concord: отправка фиксированных данных наверх как тела запроса."
 ---
 
-# <span class="concord-new-title">request-body-mock</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#request-body-mock}
+# <span class="concord-new-title">request-body-mock</span> {#request-body-mock}
 
 ```text
 ^https://api\.example\.com/ping data-type=json data="{"ping":1}"

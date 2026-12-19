@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Наборы правил</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#rule-providers}
+# <span class="concord-new-title">Наборы правил</span> {#rule-providers}
 
 `rule-providers` объявляет наборы правил по именам для ссылок из [`rules`](rules.md#rules), содержимое пишется встроенно или задаётся по URL:
 

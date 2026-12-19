@@ -1,4 +1,4 @@
-# <span class="concord-new-title">force-http-engine</span> <span class="concord-new-badge">✦ Concord 新增</span> {#http-force-http-engine}
+# <span class="concord-new-title">force-http-engine</span> {#http-force-http-engine}
 
 `force-http-engine` 将从 Tunnel 进入、命中的 TCP 连接交给 HTTP 引擎处理。每项一个主机，可带端口，并支持 `*` 与 `?` 通配；省略时无主机并入：
 

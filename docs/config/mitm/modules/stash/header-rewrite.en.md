@@ -1,4 +1,4 @@
-# <span class="concord-new-title">header-rewrite</span> <span class="concord-new-badge">✦ New in Concord</span> {#http-header-rewrite}
+# <span class="concord-new-title">header-rewrite</span> {#http-header-rewrite}
 
 Type: list, one string per item. Omitted: no header-rewrite entries.
 

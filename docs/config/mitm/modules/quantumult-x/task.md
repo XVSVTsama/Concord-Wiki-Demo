@@ -1,4 +1,4 @@
-# <span class="concord-new-title">任务</span> <span class="concord-new-badge">✦ Concord 新增</span> {#task}
+# <span class="concord-new-title">任务</span> {#task}
 
 ```text
 <cron 表达式> <脚本>[,参数…]

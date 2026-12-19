@@ -27,7 +27,7 @@ This site records its configuration fields and behaviour.
 
     [:octicons-arrow-right-24: View configuration](config/index.md) · [Complete example](handbook/example.md)
 
--   :material-shield-lock:{ .lg .middle } __MITM__ <span class="concord-new-badge">✦ New in Concord</span>
+-   :material-shield-lock:{ .lg .middle } __MITM__
 
     ---
 
@@ -35,7 +35,7 @@ This site records its configuration fields and behaviour.
 
     [:octicons-arrow-right-24: View MITM](config/mitm/index.md)
 
--   :material-lan:{ .lg .middle } __Mesh__ <span class="concord-new-badge">✦ Concord Architecture</span>
+-   :material-lan:{ .lg .middle } __Mesh__
 
     ---
 

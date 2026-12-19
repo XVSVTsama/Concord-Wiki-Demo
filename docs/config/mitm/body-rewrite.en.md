@@ -2,7 +2,7 @@
 description: "Concord MITM rewrite line body-rewrite: regex and jq replacement in request and response bodies."
 ---
 
-# <span class="concord-new-title">body-rewrite</span> <span class="concord-new-badge">✦ New in Concord</span> {#body-rewrite}
+# <span class="concord-new-title">body-rewrite</span> {#body-rewrite}
 
 ```text
 http-response-jq ^https://api\.example\.com/user .vip = true | .level = 9

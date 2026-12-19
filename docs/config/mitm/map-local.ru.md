@@ -2,7 +2,7 @@
 description: "Строка перезаписи map-local MITM в Concord: ответ фиксированными данными на совпадающий URL без отправки запроса наверх."
 ---
 
-# <span class="concord-new-title">map-local</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#map-local}
+# <span class="concord-new-title">map-local</span> {#map-local}
 
 ```text
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}" status-code=200

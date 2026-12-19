@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Arguments</span> <span class="concord-new-badge">✦ New in Concord</span> {#arguments}
+# <span class="concord-new-title">Arguments</span> {#arguments}
 
 ```text
 #!arguments=host:api.example.com,on:true,note:"a, b"

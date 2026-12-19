@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Перезапись тела</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#body-rewrite-page}
+# <span class="concord-new-title">Перезапись тела</span> {#body-rewrite-page}
 
 ## <span class="concord-new-title">`[Body Rewrite]`</span> {#body-rewrite}
 

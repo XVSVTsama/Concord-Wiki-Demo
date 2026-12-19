@@ -2,7 +2,7 @@
 description: "Модули Surge MITM в Concord (.sgmodule): разделы, ключи и синтаксис правил."
 ---
 
-# <span class="concord-new-title">Модули Surge</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#surge}
+# <span class="concord-new-title">Модули Surge</span> {#surge}
 
 ```text
 #!name=Example

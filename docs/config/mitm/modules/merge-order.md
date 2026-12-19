@@ -2,7 +2,7 @@
 description: "Concord MITM 模块：合并顺序与远程文件。"
 ---
 
-# <span class="concord-new-field">`modules`</span> <span class="concord-new-badge">✦ Concord 新增</span> {#merge-order}
+# <span class="concord-new-field">`modules`</span> {#merge-order}
 
 合并结果中，模块之间按 `modules` 的顺序。
 

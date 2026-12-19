@@ -1,4 +1,4 @@
-# <span class="concord-new-title">规则</span> <span class="concord-new-badge">✦ Concord 引入</span> {#rules}
+# <span class="concord-new-title">规则</span> {#rules}
 
 `rules` 每项一行规则，使用 Stash 的规则类型和策略格式；省略时无规则并入。规则按列表顺序匹配：
 

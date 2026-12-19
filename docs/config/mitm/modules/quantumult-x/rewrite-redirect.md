@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X 重写：302 与 307 类型。"
 ---
 
-# <span class="concord-new-title">`302` / `307`</span> <span class="concord-new-badge">✦ Concord 新增</span>
+# <span class="concord-new-title">`302` / `307`</span>
 
 ## <span class="concord-new-title">`302`</span> {#302}
 

@@ -2,7 +2,7 @@
 description: "MITM в Concord: limits."
 ---
 
-# <span class="concord-new-field">limits</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#limits}
+# <span class="concord-new-field">limits</span> {#limits}
 
 ```{.yaml linenums="1"}
 mitm:

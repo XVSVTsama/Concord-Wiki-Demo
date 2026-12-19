@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Локальное сопоставление DNS</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#host}
+# <span class="concord-new-title">Локальное сопоставление DNS</span> {#host}
 
 ```text
 [Host]

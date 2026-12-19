@@ -2,7 +2,7 @@
 description: "Скрипты MITM в Concord: устаревшие строки http-request, cron и network-changed."
 ---
 
-# <span class="concord-new-field">`http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true`</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#legacy}
+# <span class="concord-new-field">`http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true`</span> {#legacy}
 
 ```text
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true

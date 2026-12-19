@@ -1,4 +1,4 @@
-# <span class="concord-new-title">复写（新版语法）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#rewrite-new}
+# <span class="concord-new-title">复写（新版语法）</span> {#rewrite-new}
 
 ```text
 request if <条件> then <动作>[ | <动作>…]

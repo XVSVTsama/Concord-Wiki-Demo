@@ -1,4 +1,4 @@
-# <span class="concord-new-title">mitm</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#http-mitm}
+# <span class="concord-new-title">mitm</span> {#http-mitm}
 
 Один расшифровываемый хост на элемент, допустим подстановочный `*`, без порта — 443; без него хосты в список расшифровки не добавляются:
 

@@ -2,7 +2,7 @@
 description: "Модули MITM в Concord: распознавание четырёх форматов Surge, Loon, Quantumult X и Stash, порядок слияния и module-policy."
 ---
 
-# <span class="concord-new-title">Модули</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#index}
+# <span class="concord-new-title">Модули</span> {#index}
 
 ```{.yaml linenums="1"}
 mitm:

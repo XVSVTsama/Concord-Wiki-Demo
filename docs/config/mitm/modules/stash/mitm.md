@@ -1,4 +1,4 @@
-# <span class="concord-new-title">mitm</span> <span class="concord-new-badge">✦ Concord 新增</span> {#http-mitm}
+# <span class="concord-new-title">mitm</span> {#http-mitm}
 
 启用 MitM 后，命中列表的 HTTPS 请求会用配置的 CA 证书解密，再交给 HTTP 引擎处理。每项一个主机，支持通配符和端口；省略端口时只匹配 443：
 

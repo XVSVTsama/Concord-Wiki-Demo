@@ -1,4 +1,4 @@
-# <span class="concord-new-title">header-rewrite</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#http-header-rewrite}
+# <span class="concord-new-title">header-rewrite</span> {#http-header-rewrite}
 
 Тип: список, одна строка на элемент. Без него: записей перезаписи заголовков нет.
 

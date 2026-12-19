@@ -2,7 +2,7 @@
 description: "Concord MITM：HTTPS 拦截与解密、重写行、Map Local、脚本与 Surge/Loon/Stash/Quantumult X 模块格式。"
 ---
 
-# <span class="concord-new-title">MITM</span> <span class="concord-new-badge">✦ Concord 新增</span> {#mitm}
+# <span class="concord-new-title">MITM</span> {#mitm}
 
 ```{.yaml linenums="1"}
 mitm:

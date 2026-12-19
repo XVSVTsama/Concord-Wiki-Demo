@@ -2,7 +2,7 @@
 description: "Concord MITM rewrite line map-local: answer a matching URL with fixed data without sending the request upstream."
 ---
 
-# <span class="concord-new-title">map-local</span> <span class="concord-new-badge">✦ New in Concord</span> {#map-local}
+# <span class="concord-new-title">map-local</span> {#map-local}
 
 ```text
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}" status-code=200

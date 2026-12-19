@@ -1,4 +1,4 @@
-# <span class="concord-new-title">url-rewrite</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#http-url-rewrite}
+# <span class="concord-new-title">url-rewrite</span> {#http-url-rewrite}
 
 Алиас `rewrite` — то же, что `url-rewrite`, записи обоих ключей имеют общую семантику списка; тип — список по одной строке на элемент, без него записей перезаписи URL нет:
 

@@ -2,7 +2,7 @@
 description: "Concord MITM 脚本参数：script-path、timeout、argument 与 argument-json。"
 ---
 
-# <span class="concord-new-title">script-path / timeout / argument / argument-json</span> <span class="concord-new-badge">✦ Concord 新增</span>
+# <span class="concord-new-title">script-path / timeout / argument / argument-json</span>
 
 ## <span class="concord-new-field">script-path</span> {#script-path}
 

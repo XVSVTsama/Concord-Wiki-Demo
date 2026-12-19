@@ -2,7 +2,7 @@
 description: "Concord MITM rewrite line header-rewrite: adding, deleting, and replacing request and response headers."
 ---
 
-# <span class="concord-new-title">header-rewrite</span> <span class="concord-new-badge">✦ New in Concord</span> {#header-rewrite}
+# <span class="concord-new-title">header-rewrite</span> {#header-rewrite}
 
 ```text
 ^https://api\.example\.com/ header-add X-Client concord

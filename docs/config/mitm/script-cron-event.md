@@ -2,7 +2,7 @@
 description: "Concord MITM 脚本参数：cronexp、event-name 与 tag。"
 ---
 
-# <span class="concord-new-title">cronexp / event-name / tag</span> <span class="concord-new-badge">✦ Concord 新增</span>
+# <span class="concord-new-title">cronexp / event-name / tag</span>
 
 ## <span class="concord-new-field">cronexp</span> {#cronexp}
 

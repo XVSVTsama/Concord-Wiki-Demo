@@ -1,6 +1,6 @@
 # Memory Watchdog
 
-## <span class="concord-new-field">memory-watchdog</span> <span class="concord-new-badge">✦ New in Concord</span> {#_10}
+## <span class="concord-new-field">memory-watchdog</span> {#_10}
 
 Process-level memory watchdog. Disabled by default.
 

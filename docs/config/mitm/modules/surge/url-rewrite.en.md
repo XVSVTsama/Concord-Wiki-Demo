@@ -1,4 +1,4 @@
-# <span class="concord-new-title">URL Rewrite</span> <span class="concord-new-badge">✦ New in Concord</span> {#url-rewrite-page}
+# <span class="concord-new-title">URL Rewrite</span> {#url-rewrite-page}
 
 ## <span class="concord-new-title">`[URL Rewrite]`</span> {#url-rewrite}
 

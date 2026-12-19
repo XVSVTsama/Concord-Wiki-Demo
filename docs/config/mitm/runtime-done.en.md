@@ -2,7 +2,7 @@
 description: "Concord MITM runtime API: $done result forms."
 ---
 
-# <span class="concord-new-field">$done</span> <span class="concord-new-badge">✦ New in Concord</span> {#done}
+# <span class="concord-new-field">$done</span> {#done}
 
 `$done(value)` ends the run and gives the result, in a form depending on the type. The first call's result is taken.
 

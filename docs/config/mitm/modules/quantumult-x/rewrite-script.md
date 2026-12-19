@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X 重写：script-request-header、script-request-body、script-response-header、script-response-body、script-echo-response 与 script-analyze-echo-response 类型。"
 ---
 
-# <span class="concord-new-title">`script-request-header` / `script-request-body` / `script-response-header` / `script-response-body` / `script-echo-response` / `script-analyze-echo-response`</span> <span class="concord-new-badge">✦ Concord 新增</span>
+# <span class="concord-new-title">`script-request-header` / `script-request-body` / `script-response-header` / `script-response-body` / `script-echo-response` / `script-analyze-echo-response`</span>
 
 ## <span class="concord-new-title">脚本路径</span> {#rewrite-script-path}
 

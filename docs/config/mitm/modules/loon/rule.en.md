@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Rules</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#rule-remote-rule}
+# <span class="concord-new-title">Rules</span> {#rule-remote-rule}
 
 The basic form of `[Rule]` is as in Surge, and the lines sit before the configuration's own rules.
 

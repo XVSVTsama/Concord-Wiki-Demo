@@ -27,7 +27,7 @@ Concord 是 Rust 编写的代理内核，读取 Clash 格式配置。
 
     [:octicons-arrow-right-24: 查看配置](config/index.md) · [完整示例](handbook/example.md)
 
--   :material-shield-lock:{ .lg .middle } __MITM__ <span class="concord-new-badge">✦ Concord 新增</span>
+-   :material-shield-lock:{ .lg .middle } __MITM__
 
     ---
 
@@ -35,7 +35,7 @@ Concord 是 Rust 编写的代理内核，读取 Clash 格式配置。
 
     [:octicons-arrow-right-24: 查看 MITM](config/mitm/index.md)
 
--   :material-lan:{ .lg .middle } __Mesh__ <span class="concord-new-badge">✦ Concord 架构</span>
+-   :material-lan:{ .lg .middle } __Mesh__
 
     ---
 

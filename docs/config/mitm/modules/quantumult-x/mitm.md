@@ -1,4 +1,4 @@
-# <span class="concord-new-title">MITM 键</span> <span class="concord-new-badge">✦ Concord 新增</span> {#mitm-keys}
+# <span class="concord-new-title">MITM 键</span> {#mitm-keys}
 
 ### <span class="concord-new-title">键形</span> {#key-form}
 

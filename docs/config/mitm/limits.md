@@ -2,7 +2,7 @@
 description: "Concord MITM：limits 上限。"
 ---
 
-# <span class="concord-new-field">limits</span> <span class="concord-new-badge">✦ Concord 新增</span> {#limits}
+# <span class="concord-new-field">limits</span> {#limits}
 
 ```{.yaml linenums="1"}
 mitm:

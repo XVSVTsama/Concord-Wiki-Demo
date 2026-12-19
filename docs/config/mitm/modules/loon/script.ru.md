@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Скрипты (новый синтаксис)</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#script-new}
+# <span class="concord-new-title">Скрипты (новый синтаксис)</span> {#script-new}
 
 ```text
 request if <условие> then script("<путь>"[, <аргумент>]) [with <параметры…>]

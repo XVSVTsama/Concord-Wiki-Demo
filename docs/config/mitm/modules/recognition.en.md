@@ -2,7 +2,7 @@
 description: "Concord MITM modules: recognizing Surge, Loon, Quantumult X, and Stash formats."
 ---
 
-# <span class="concord-new-field">`.sgmodule` / `[Rewrite]` / `[rewrite_local]` / `.stoverride`</span> <span class="concord-new-badge">✦ New in Concord</span> {#recognition}
+# <span class="concord-new-field">`.sgmodule` / `[Rewrite]` / `[rewrite_local]` / `.stoverride`</span> {#recognition}
 
 ### <span class="concord-new-field">Stash</span> {#recognition-stash}
 

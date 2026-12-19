@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Hosts</span> <span class="concord-new-badge">✦ Concord 引入</span> {#hosts-page}
+# <span class="concord-new-title">Hosts</span> {#hosts-page}
 
 `hosts` 是顶层域名映射，将域名映射到 IP 地址或另一个域名。支持通配域名；`+.example.com` 等价于 `*.example.com` 与 `example.com`。精确域名优先于通配域名：
 

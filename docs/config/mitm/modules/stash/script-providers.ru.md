@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Управление скриптами</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#script-providers}
+# <span class="concord-new-title">Управление скриптами</span> {#script-providers}
 
 `script-providers` задаёт код скриптов по именам, ключи соответствуют `name` элементов `http.script` и `cron.script`, и один элемент может упоминаться из нескольких мест под тем же `name`:
 

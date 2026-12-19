@@ -2,7 +2,7 @@
 description: "Concord MITM runtime API: the $request and $response objects."
 ---
 
-# <span class="concord-new-field">$request and $response</span> <span class="concord-new-badge">✦ New in Concord</span> {#request-response}
+# <span class="concord-new-field">$request and $response</span> {#request-response}
 
 ### <span class="concord-new-field">$request</span> {#request-object}
 

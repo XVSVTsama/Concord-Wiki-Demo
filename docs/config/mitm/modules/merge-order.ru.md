@@ -2,7 +2,7 @@
 description: "Модули MITM в Concord: порядок объединения и удалённые файлы."
 ---
 
-# <span class="concord-new-field">`modules`</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#merge-order}
+# <span class="concord-new-field">`modules`</span> {#merge-order}
 
 В объединённом результате модули следуют порядку `modules`.
 

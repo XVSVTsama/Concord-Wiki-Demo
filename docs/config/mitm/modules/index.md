@@ -2,7 +2,7 @@
 description: "Concord MITM 模块：Surge、Loon、Quantumult X、Stash 四种格式的识别、合并顺序与 module-policy。"
 ---
 
-# <span class="concord-new-title">模块</span> <span class="concord-new-badge">✦ Concord 新增</span> {#index}
+# <span class="concord-new-title">模块</span> {#index}
 
 ```{.yaml linenums="1"}
 mitm:

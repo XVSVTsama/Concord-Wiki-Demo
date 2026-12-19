@@ -2,7 +2,7 @@
 description: "Concord MITM 脚本运行时 API：$request、$response、$done 与全局对象。"
 ---
 
-# <span class="concord-new-title">运行时 API</span> <span class="concord-new-badge">✦ Concord 新增</span> {#runtime}
+# <span class="concord-new-title">运行时 API</span> {#runtime}
 
 一次运行中设置的全局变量在下一次运行中不出现。
 

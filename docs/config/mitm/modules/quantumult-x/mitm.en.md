@@ -1,4 +1,4 @@
-# <span class="concord-new-title">MITM keys</span> <span class="concord-new-badge">✦ New in Concord</span> {#mitm-keys}
+# <span class="concord-new-title">MITM keys</span> {#mitm-keys}
 
 ### <span class="concord-new-title">Key form</span> {#key-form}
 

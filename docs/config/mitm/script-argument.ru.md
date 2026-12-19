@@ -2,7 +2,7 @@
 description: "Параметры скриптов MITM в Concord: script-path, timeout, argument и argument-json."
 ---
 
-# <span class="concord-new-title">script-path / timeout / argument / argument-json</span> <span class="concord-new-badge">✦ Новое в Concord</span>
+# <span class="concord-new-title">script-path / timeout / argument / argument-json</span>
 
 ## <span class="concord-new-field">script-path</span> {#script-path}
 

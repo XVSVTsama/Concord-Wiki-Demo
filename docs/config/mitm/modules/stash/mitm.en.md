@@ -1,4 +1,4 @@
-# <span class="concord-new-title">mitm</span> <span class="concord-new-badge">✦ New in Concord</span> {#http-mitm}
+# <span class="concord-new-title">mitm</span> {#http-mitm}
 
 One host to decrypt per item, `*` wildcards allowed, port 443 when none is written; omitted, no host is added to the decryption list:
 

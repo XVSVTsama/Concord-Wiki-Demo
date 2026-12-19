@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Аргументы</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#argument}
+# <span class="concord-new-title">Аргументы</span> {#argument}
 
 Значения аргументов можно менять в настройках модуля:
 

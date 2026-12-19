@@ -2,7 +2,7 @@
 description: "Concord MITM script parameters: pattern, request-head, and response-head."
 ---
 
-# <span class="concord-new-title">pattern / request-head / response-head</span> <span class="concord-new-badge">✦ New in Concord</span>
+# <span class="concord-new-title">pattern / request-head / response-head</span>
 
 ## <span class="concord-new-field">pattern</span> {#pattern}
 

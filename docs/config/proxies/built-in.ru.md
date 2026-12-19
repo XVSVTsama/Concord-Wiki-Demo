@@ -54,6 +54,6 @@
 
 Глобальная группа прокси, содержащая все исходящие и группы прокси; используется режимом `global`.
 
-## <span class="concord-new-field">TAILSCALE</span> <span class="concord-new-badge">✦ Архитектура Concord</span> {#tailscale}
+## <span class="concord-new-field">TAILSCALE</span> {#tailscale}
 
 Появляется после включения `mesh.tailscale`; трафик выходит через присоединённый tailnet. Конфигурацию см. в разделе [mesh](../mesh/tailscale.md). Когда не включён, этого имени не существует.

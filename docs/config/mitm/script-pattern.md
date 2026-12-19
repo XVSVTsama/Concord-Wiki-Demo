@@ -2,7 +2,7 @@
 description: "Concord MITM 脚本参数：pattern、request-head 与 response-head。"
 ---
 
-# <span class="concord-new-title">pattern / request-head / response-head</span> <span class="concord-new-badge">✦ Concord 新增</span>
+# <span class="concord-new-title">pattern / request-head / response-head</span>
 
 ## <span class="concord-new-field">pattern</span> {#pattern}
 

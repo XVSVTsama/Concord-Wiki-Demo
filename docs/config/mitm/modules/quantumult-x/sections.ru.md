@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Разделы и голые строки</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#sections}
+# <span class="concord-new-title">Разделы и голые строки</span> {#sections}
 
 ### <span class="concord-new-title">Заголовок раздела</span> {#section-header}
 

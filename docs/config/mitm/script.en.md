@@ -2,7 +2,7 @@
 description: "Concord MITM scripts: script line parameters, the http-request/http-response/rule/dns/cron/event types, and legacy lines."
 ---
 
-# <span class="concord-new-title">Scripts</span> <span class="concord-new-badge">✦ New in Concord</span> {#script}
+# <span class="concord-new-title">Scripts</span> {#script}
 
 ```{.yaml linenums="1"}
 mitm:

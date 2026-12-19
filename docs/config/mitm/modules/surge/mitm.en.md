@@ -1,4 +1,4 @@
-# <span class="concord-new-title">HTTPS decryption</span> <span class="concord-new-badge">✦ New in Concord</span> {#mitm}
+# <span class="concord-new-title">HTTPS decryption</span> {#mitm}
 
 ```text
 [MITM]

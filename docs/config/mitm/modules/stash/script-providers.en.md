@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Script management</span> <span class="concord-new-badge">✦ New in Concord</span> {#script-providers}
+# <span class="concord-new-title">Script management</span> {#script-providers}
 
 `script-providers` gives script code by name, its keys matching the `name` of `http.script` and `cron.script` items, and one item may be referenced from several places under the same `name`:
 

@@ -2,7 +2,7 @@
 description: "Строка перезаписи url-rewrite MITM в Concord: замена URL, перенаправления и действия отклонения."
 ---
 
-# <span class="concord-new-title">url-rewrite</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#url-rewrite}
+# <span class="concord-new-title">url-rewrite</span> {#url-rewrite}
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header

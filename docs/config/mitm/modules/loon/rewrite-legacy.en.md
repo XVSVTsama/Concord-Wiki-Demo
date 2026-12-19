@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Rewrite (legacy syntax)</span> <span class="concord-new-badge">✦ New in Concord</span> {#rewrite-legacy}
+# <span class="concord-new-title">Rewrite (legacy syntax)</span> {#rewrite-legacy}
 
 ```text
 <URL regex> [-|_] <action> <values…>

@@ -1,4 +1,4 @@
-# <span class="concord-new-title">body-rewrite</span> <span class="concord-new-badge">✦ Concord 新增</span> {#http-body-rewrite}
+# <span class="concord-new-title">body-rewrite</span> {#http-body-rewrite}
 
 HTTP 正文改写按 URL 正则匹配请求，修改请求正文或响应正文。类型为列表，每项按“URL 正则、动作、表达式”书写；按配置顺序执行，后面的规则会看到前面规则产生的正文。Stash 会自动处理压缩正文。
 

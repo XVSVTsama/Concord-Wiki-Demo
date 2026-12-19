@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Rule sets</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#rule-providers}
+# <span class="concord-new-title">Rule sets</span> {#rule-providers}
 
 `rule-providers` declares rule sets by name for [`rules`](rules.md#rules) to reference, with contents written inline or given by URL:
 

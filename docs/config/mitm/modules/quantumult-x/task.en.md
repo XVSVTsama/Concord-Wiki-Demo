@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Tasks</span> <span class="concord-new-badge">✦ New in Concord</span> {#task}
+# <span class="concord-new-title">Tasks</span> {#task}
 
 ```text
 <cron expression> <script>[,parameters…]

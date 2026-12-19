@@ -2,7 +2,7 @@
 description: "Concord MITM 脚本参数：requires-body、binary-body-mode、full-header-mode 与 max-size。"
 ---
 
-# <span class="concord-new-title">requires-body / binary-body-mode / full-header-mode / max-size</span> <span class="concord-new-badge">✦ Concord 新增</span>
+# <span class="concord-new-title">requires-body / binary-body-mode / full-header-mode / max-size</span>
 
 ## <span class="concord-new-field">requires-body</span> {#requires-body}
 

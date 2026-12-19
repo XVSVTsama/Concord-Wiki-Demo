@@ -2,7 +2,7 @@
 description: "API среды выполнения MITM в Concord: объекты $request и $response."
 ---
 
-# <span class="concord-new-field">$request и $response</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#request-response}
+# <span class="concord-new-field">$request и $response</span> {#request-response}
 
 ### <span class="concord-new-field">$request</span> {#request-object}
 

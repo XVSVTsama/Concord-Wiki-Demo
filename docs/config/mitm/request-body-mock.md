@@ -2,7 +2,7 @@
 description: "Concord MITM 重写行 request-body-mock：以固定数据作为请求体发往上游。"
 ---
 
-# <span class="concord-new-title">request-body-mock</span> <span class="concord-new-badge">✦ Concord 新增</span> {#request-body-mock}
+# <span class="concord-new-title">request-body-mock</span> {#request-body-mock}
 
 ```text
 ^https://api\.example\.com/ping data-type=json data="{"ping":1}"

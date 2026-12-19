@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X rewrite: the request-header and response-header types."
 ---
 
-# <span class="concord-new-title">`request-header` / `response-header`</span> <span class="concord-new-badge">✦ New in Concord</span>
+# <span class="concord-new-title">`request-header` / `response-header`</span>
 
 ## <span class="concord-new-title">`request-header`</span> {#request-header}
 

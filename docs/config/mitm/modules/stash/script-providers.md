@@ -1,4 +1,4 @@
-# <span class="concord-new-title">管理脚本</span> <span class="concord-new-badge">✦ Concord 新增</span> {#script-providers}
+# <span class="concord-new-title">管理脚本</span> {#script-providers}
 
 `script-providers` 按脚本名给出脚本本体，键与 `http.script`、`cron.script` 的 `name` 对应；同一脚本可以被多处引用：
 

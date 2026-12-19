@@ -2,7 +2,7 @@
 description: "Строка перезаписи header-rewrite MITM в Concord: добавление, удаление и замена заголовков запроса и ответа."
 ---
 
-# <span class="concord-new-title">header-rewrite</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#header-rewrite}
+# <span class="concord-new-title">header-rewrite</span> {#header-rewrite}
 
 ```text
 ^https://api\.example\.com/ header-add X-Client concord

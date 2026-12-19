@@ -2,7 +2,7 @@
 description: "Concord MITM：modules、module-policy、decrypt-tls、ca-fingerprint 与 module-language。"
 ---
 
-# <span class="concord-new-title">modules / module-policy / decrypt-tls / ca-fingerprint / module-language</span> <span class="concord-new-badge">✦ Concord 新增</span>
+# <span class="concord-new-title">modules / module-policy / decrypt-tls / ca-fingerprint / module-language</span>
 
 ## <span class="concord-new-field">modules</span> {#modules}
 

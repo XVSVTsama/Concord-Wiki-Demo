@@ -1,4 +1,4 @@
-# <span class="concord-new-title">DNS service</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#dns}
+# <span class="concord-new-title">DNS service</span> {#dns}
 
 ```yaml
 dns:

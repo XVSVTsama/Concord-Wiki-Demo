@@ -2,7 +2,7 @@
 description: "Concord MITM 模块：#!requirement 表达式。"
 ---
 
-# <span class="concord-new-field">`#!requirement`</span> <span class="concord-new-badge">✦ Concord 新增</span> {#requirement}
+# <span class="concord-new-field">`#!requirement`</span> {#requirement}
 
 ```text
 #!requirement=SYSTEM == 'iOS' && CORE_VERSION >= 20

@@ -2,7 +2,7 @@
 description: "Перезапись Quantumult X в MITM Concord: типы script-request-header, script-request-body, script-response-header, script-response-body, script-echo-response и script-analyze-echo-response."
 ---
 
-# <span class="concord-new-title">`script-request-header` / `script-request-body` / `script-response-header` / `script-response-body` / `script-echo-response` / `script-analyze-echo-response`</span> <span class="concord-new-badge">✦ Новое в Concord</span>
+# <span class="concord-new-title">`script-request-header` / `script-request-body` / `script-response-header` / `script-response-body` / `script-echo-response` / `script-analyze-echo-response`</span>
 
 ## <span class="concord-new-title">Путь скрипта</span> {#rewrite-script-path}
 

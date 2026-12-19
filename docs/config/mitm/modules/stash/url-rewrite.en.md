@@ -1,4 +1,4 @@
-# <span class="concord-new-title">url-rewrite</span> <span class="concord-new-badge">✦ New in Concord</span> {#http-url-rewrite}
+# <span class="concord-new-title">url-rewrite</span> {#http-url-rewrite}
 
 The alias `rewrite` is the same as `url-rewrite`, entries under both keys sharing one list semantics; the type is a list of one string per item, and omitted there are no URL-rewrite entries:
 

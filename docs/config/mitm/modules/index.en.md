@@ -2,7 +2,7 @@
 description: "Concord MITM modules: recognition, merge order and module-policy for the Surge, Loon, Quantumult X and Stash formats."
 ---
 
-# <span class="concord-new-title">Modules</span> <span class="concord-new-badge">✦ New in Concord</span> {#index}
+# <span class="concord-new-title">Modules</span> {#index}
 
 ```{.yaml linenums="1"}
 mitm:

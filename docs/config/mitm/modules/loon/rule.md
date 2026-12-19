@@ -1,4 +1,4 @@
-# <span class="concord-new-title">规则</span> <span class="concord-new-badge">✦ Concord 引入</span> {#rule-remote-rule}
+# <span class="concord-new-title">规则</span> {#rule-remote-rule}
 
 Loon 规则用于选择请求使用的策略。插件规则策略限于 `DIRECT`、`REJECT` 系列与 `PROXY`，未指定策略时默认 `DIRECT`。规则来源优先级为本地规则 > 插件规则 > 订阅规则；域名目标先匹配域名规则，未命中时再解析 DNS 并匹配 IP 规则。
 

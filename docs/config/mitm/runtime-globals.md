@@ -2,7 +2,7 @@
 description: "Concord MITM 运行时 API：$script、$environment、$argument、console、$persistentStore、$notification.post、$httpClient 与工具对象。"
 ---
 
-# <span class="concord-new-title">$script / $environment / $argument / console / $persistentStore / $notification.post / $httpClient / $utils.ungzip / URL / TextEncoder / btoa / atob</span> <span class="concord-new-badge">✦ Concord 新增</span>
+# <span class="concord-new-title">$script / $environment / $argument / console / $persistentStore / $notification.post / $httpClient / $utils.ungzip / URL / TextEncoder / btoa / atob</span>
 
 ## <span class="concord-new-field">$script</span> {#runtime-script}
 

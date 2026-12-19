@@ -2,7 +2,7 @@
 description: "API времени выполнения скриптов MITM в Concord: $request, $response, $done и глобальные объекты."
 ---
 
-# <span class="concord-new-title">API времени выполнения</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#runtime}
+# <span class="concord-new-title">API времени выполнения</span> {#runtime}
 
 Глобальные переменные, установленные в одном запуске, не появляются в следующем запуске.
 

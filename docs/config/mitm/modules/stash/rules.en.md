@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Rules</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#rules}
+# <span class="concord-new-title">Rules</span> {#rules}
 
 Each `rules` item is one rule line, using Stash rule types and policy syntax; omitted, no rules are added:
 

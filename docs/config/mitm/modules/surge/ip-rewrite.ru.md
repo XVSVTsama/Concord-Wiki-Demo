@@ -1,4 +1,4 @@
-# <span class="concord-new-title">IP Rewrite</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#ip-rewrite-page}
+# <span class="concord-new-title">IP Rewrite</span> {#ip-rewrite-page}
 
 ## <span class="concord-new-title">`[IP Rewrite]`</span> {#ip-rewrite}
 

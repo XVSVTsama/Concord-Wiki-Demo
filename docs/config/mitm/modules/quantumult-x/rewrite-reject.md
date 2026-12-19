@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X 重写：reject、reject-200、reject-img、reject-dict 与 reject-array 类型。"
 ---
 
-# <span class="concord-new-title">`reject` / `reject-200` / `reject-img` / `reject-dict` / `reject-array`</span> <span class="concord-new-badge">✦ Concord 新增</span>
+# <span class="concord-new-title">`reject` / `reject-200` / `reject-img` / `reject-dict` / `reject-array`</span>
 
 ## <span class="concord-new-title">`reject`</span> {#reject}
 

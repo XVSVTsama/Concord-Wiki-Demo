@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Hosts</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#hosts-page}
+# <span class="concord-new-title">Hosts</span> {#hosts-page}
 
 `hosts` — ключ верхнего уровня рядом с `dns`, сопоставление доменов (допустим подстановочный `*`) с целями разрешения; без него `hosts` профиля не меняется:
 

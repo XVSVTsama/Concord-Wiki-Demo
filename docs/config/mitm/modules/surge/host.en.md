@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Local DNS mapping</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#host}
+# <span class="concord-new-title">Local DNS mapping</span> {#host}
 
 ```text
 [Host]

@@ -2,7 +2,7 @@
 description: "Concord MITM script parameters: requires-body, binary-body-mode, full-header-mode, and max-size."
 ---
 
-# <span class="concord-new-title">requires-body / binary-body-mode / full-header-mode / max-size</span> <span class="concord-new-badge">✦ New in Concord</span>
+# <span class="concord-new-title">requires-body / binary-body-mode / full-header-mode / max-size</span>
 
 ## <span class="concord-new-field">requires-body</span> {#requires-body}
 

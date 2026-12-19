@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Общие настройки</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#general}
+# <span class="concord-new-title">Общие настройки</span> {#general}
 
 ```text
 [General]

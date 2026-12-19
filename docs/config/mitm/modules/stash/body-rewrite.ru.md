@@ -1,4 +1,4 @@
-# <span class="concord-new-title">body-rewrite</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#http-body-rewrite}
+# <span class="concord-new-title">body-rewrite</span> {#http-body-rewrite}
 
 Тип: список, одна строка на элемент. Без него: записей перезаписи тела нет.
 

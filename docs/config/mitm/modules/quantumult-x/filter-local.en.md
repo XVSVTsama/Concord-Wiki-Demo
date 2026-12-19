@@ -1,4 +1,4 @@
-# <span class="concord-new-title">`[filter_local]`</span> <span class="concord-new-badge">✦ New in Concord</span> {#filter-local}
+# <span class="concord-new-title">`[filter_local]`</span> {#filter-local}
 
 ```text
 [filter_local]

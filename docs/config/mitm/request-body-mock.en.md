@@ -2,7 +2,7 @@
 description: "Concord MITM rewrite line request-body-mock: send fixed data upstream as the request body."
 ---
 
-# <span class="concord-new-title">request-body-mock</span> <span class="concord-new-badge">✦ New in Concord</span> {#request-body-mock}
+# <span class="concord-new-title">request-body-mock</span> {#request-body-mock}
 
 ```text
 ^https://api\.example\.com/ping data-type=json data="{"ping":1}"

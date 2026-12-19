@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X rewrite: the echo-response type."
 ---
 
-# <span class="concord-new-title">`echo-response`</span> <span class="concord-new-badge">✦ New in Concord</span> {#echo-response}
+# <span class="concord-new-title">`echo-response`</span> {#echo-response}
 
 ```text
 ^https://api\.example\.com/ping url echo-response text/plain\r\nX-From: snippet echo-response ping.txt

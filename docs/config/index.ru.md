@@ -34,11 +34,11 @@ description: "Обзор конфигурации Concord: поля верхне
 
     Вышестоящие (upstream) серверы, fake-ip, hosts
 
-- :material-shield-lock: &nbsp; __[MITM][mitm]__ <span class="concord-new-badge">✦ Новое в Concord</span>
+- :material-shield-lock: &nbsp; __[MITM][mitm]__
 
     Перехват HTTPS, перезапись, скрипты и модули
 
-- :material-lan: &nbsp; __[Mesh][mesh]__ <span class="concord-new-badge">✦ Архитектура Concord</span>
+- :material-lan: &nbsp; __[Mesh][mesh]__
 
     Подключение к tailnet и перехват маршрутизации
 

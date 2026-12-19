@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Sections and bare lines</span> <span class="concord-new-badge">✦ New in Concord</span> {#sections}
+# <span class="concord-new-title">Sections and bare lines</span> {#sections}
 
 ### <span class="concord-new-title">Section header</span> {#section-header}
 

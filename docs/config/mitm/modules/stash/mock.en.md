@@ -1,4 +1,4 @@
-# <span class="concord-new-title">mock</span> <span class="concord-new-badge">✦ New in Concord</span> {#http-mock}
+# <span class="concord-new-title">mock</span> {#http-mock}
 
 Each item is a mapping giving matching requests a static answer without sending them upstream; only the first matching item runs:
 

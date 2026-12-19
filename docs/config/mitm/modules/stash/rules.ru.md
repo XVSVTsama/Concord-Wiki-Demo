@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Правила</span> <span class="concord-new-badge">✦ Введено в Concord</span> {#rules}
+# <span class="concord-new-title">Правила</span> {#rules}
 
 Каждый элемент `rules` — одна строка правила с типами правил и синтаксисом политик Stash; без него правила не добавляются:
 

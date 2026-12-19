@@ -2,7 +2,7 @@
 description: "Concord MITM Loon 插件模块的结构、参数、规则、复写与脚本语法。"
 ---
 
-# <span class="concord-new-title">Loon 插件</span> <span class="concord-new-badge">✦ Concord 新增</span> {#loon}
+# <span class="concord-new-title">Loon 插件</span> {#loon}
 
 ```text
 #!name=Example

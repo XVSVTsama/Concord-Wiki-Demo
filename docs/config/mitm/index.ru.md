@@ -2,7 +2,7 @@
 description: "MITM в Concord: перехват и расшифровка HTTPS, строки перезаписи, Map Local, скрипты и форматы модулей Surge/Loon/Stash/Quantumult X."
 ---
 
-# <span class="concord-new-title">MITM</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#mitm}
+# <span class="concord-new-title">MITM</span> {#mitm}
 
 ```{.yaml linenums="1"}
 mitm:

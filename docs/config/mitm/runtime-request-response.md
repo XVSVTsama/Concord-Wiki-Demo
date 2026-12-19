@@ -2,7 +2,7 @@
 description: "Concord MITM 运行时 API：$request 与 $response 对象。"
 ---
 
-# <span class="concord-new-field">$request 与 $response</span> <span class="concord-new-badge">✦ Concord 新增</span> {#request-response}
+# <span class="concord-new-field">$request 与 $response</span> {#request-response}
 
 ### <span class="concord-new-field">$request</span> {#request-object}
 

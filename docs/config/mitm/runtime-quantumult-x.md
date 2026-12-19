@@ -2,7 +2,7 @@
 description: "Concord MITM 运行时 API：Quantumult X 形式的对象。"
 ---
 
-# <span class="concord-new-field">Quantumult X 兼容对象</span> <span class="concord-new-badge">✦ Concord 新增</span> {#quantumult}
+# <span class="concord-new-field">Quantumult X 兼容对象</span> {#quantumult}
 
 脚本中写有以下任一形式时，脚本中另有 Quantumult X 形式的对象：`$task.fetch`、`$prefs.`、`$notify(`。同时未写以下形式：`$httpClient`、`$persistentStore`、`$notification`
 

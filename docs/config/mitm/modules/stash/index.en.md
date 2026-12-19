@@ -2,7 +2,7 @@
 description: "Concord MITM Stash overrides (.stoverride): top-level keys, arguments, http, cron, rules, dns and hosts."
 ---
 
-# <span class="concord-new-title">Stash overrides</span> <span class="concord-new-badge">✦ New in Concord</span> {#stash}
+# <span class="concord-new-title">Stash overrides</span> {#stash}
 
 One YAML document may carry all the top-level keys below, with `arguments` values chosen when the override is enabled:
 

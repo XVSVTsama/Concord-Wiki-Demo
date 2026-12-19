@@ -2,7 +2,7 @@
 description: "Concord MITM script runtime API: $request, $response, $done, and global objects."
 ---
 
-# <span class="concord-new-title">Runtime API</span> <span class="concord-new-badge">✦ New in Concord</span> {#runtime}
+# <span class="concord-new-title">Runtime API</span> {#runtime}
 
 Global variables set in one run do not appear in the next run.
 

@@ -1,4 +1,4 @@
-# <span class="concord-new-title">url-rewrite</span> <span class="concord-new-badge">✦ Concord 新增</span> {#http-url-rewrite}
+# <span class="concord-new-title">url-rewrite</span> {#http-url-rewrite}
 
 HTTP URL 改写用正则匹配完整 URL，可透明改写、重定向或拒绝请求。`rewrite` 与 `url-rewrite` 是别名；类型为列表，每项一个字符串：
 

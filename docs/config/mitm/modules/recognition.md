@@ -2,7 +2,7 @@
 description: "Concord MITM 模块：Surge、Loon、Quantumult X 与 Stash 格式的识别。"
 ---
 
-# <span class="concord-new-field">`.sgmodule` / `[Rewrite]` / `[rewrite_local]` / `.stoverride`</span> <span class="concord-new-badge">✦ Concord 新增</span> {#recognition}
+# <span class="concord-new-field">`.sgmodule` / `[Rewrite]` / `[rewrite_local]` / `.stoverride`</span> {#recognition}
 
 ### <span class="concord-new-field">Stash</span> {#recognition-stash}
 

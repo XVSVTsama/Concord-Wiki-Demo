@@ -1,4 +1,4 @@
-# <span class="concord-new-title">远程规则集</span> <span class="concord-new-badge">✦ Concord 引入</span> {#remote-rule}
+# <span class="concord-new-title">远程规则集</span> {#remote-rule}
 
 Loon 官方插件规则的策略限于 `DIRECT`、`REJECT` 系列与 `PROXY`，未指定时默认 `DIRECT`；`PROXY` 表示用户选择的策略组。以下 URL 规则集参数是 Concord 模块接受的输入格式。
 

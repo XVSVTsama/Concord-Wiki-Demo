@@ -2,7 +2,7 @@
 description: "Concord MITM 重写行 body-rewrite：请求与响应正文的正则与 jq 替换。"
 ---
 
-# <span class="concord-new-title">body-rewrite</span> <span class="concord-new-badge">✦ Concord 新增</span> {#body-rewrite}
+# <span class="concord-new-title">body-rewrite</span> {#body-rewrite}
 
 ```text
 http-response-jq ^https://api\.example\.com/user .vip = true | .level = 9

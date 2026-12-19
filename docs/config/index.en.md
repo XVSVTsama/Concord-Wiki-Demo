@@ -36,11 +36,11 @@ Top-level fields consist of global scalars and configuration sections. Global sc
 
     Upstreams, fake-ip, hosts
 
-- :material-shield-lock: &nbsp; __[MITM][mitm]__ <span class="concord-new-badge">✦ New in Concord</span>
+- :material-shield-lock: &nbsp; __[MITM][mitm]__
 
     HTTPS interception, rewrites, scripts and modules
 
-- :material-lan: &nbsp; __[Mesh][mesh]__ <span class="concord-new-badge">✦ Concord Architecture</span>
+- :material-lan: &nbsp; __[Mesh][mesh]__
 
     Join a tailnet and take over routing
 

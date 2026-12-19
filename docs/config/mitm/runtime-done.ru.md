@@ -2,7 +2,7 @@
 description: "API среды выполнения MITM в Concord: формы результата $done."
 ---
 
-# <span class="concord-new-field">$done</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#done}
+# <span class="concord-new-field">$done</span> {#done}
 
 `$done(value)` завершает запуск и даёт результат в форме, зависящей от типа. Берётся результат первого вызова.
 

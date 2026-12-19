@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Filter rules</span> <span class="concord-new-badge">✦ Introduced in Concord</span> {#filter}
+# <span class="concord-new-title">Filter rules</span> {#filter}
 
 ```text
 host-suffix, ads.example.com, reject

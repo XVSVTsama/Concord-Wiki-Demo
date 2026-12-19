@@ -2,7 +2,7 @@
 description: "Concord MITM 重写行 map-local：以固定数据响应匹配的 URL，请求不发往上游。"
 ---
 
-# <span class="concord-new-title">map-local</span> <span class="concord-new-badge">✦ Concord 新增</span> {#map-local}
+# <span class="concord-new-title">map-local</span> {#map-local}
 
 ```text
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}" status-code=200

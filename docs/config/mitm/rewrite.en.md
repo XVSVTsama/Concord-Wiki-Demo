@@ -2,7 +2,7 @@
 description: "Concord MITM rewrite lines: url-rewrite, header-rewrite, body-rewrite, map-local, request-body-mock, $1, and request-head/response-head."
 ---
 
-# <span class="concord-new-title">Rewrite lines</span> <span class="concord-new-badge">✦ New in Concord</span> {#rewrite}
+# <span class="concord-new-title">Rewrite lines</span> {#rewrite}
 
 ```text
 ^https://ads\.example\.com/ reject-dict

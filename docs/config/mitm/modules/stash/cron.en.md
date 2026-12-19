@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Scheduled tasks</span> <span class="concord-new-badge">✦ New in Concord</span> {#cron}
+# <span class="concord-new-title">Scheduled tasks</span> {#cron}
 
 `cron` has the single key `script`, with script code given by name in top-level [`script-providers`](script-providers.md#script-providers):
 

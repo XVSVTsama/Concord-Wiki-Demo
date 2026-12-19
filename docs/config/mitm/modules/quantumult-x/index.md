@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X 片段：段与裸行、MITM 键、过滤规则、重写与任务行形。"
 ---
 
-# <span class="concord-new-title">Quantumult X 片段</span> <span class="concord-new-badge">✦ Concord 新增</span> {#quantumult-x}
+# <span class="concord-new-title">Quantumult X 片段</span> {#quantumult-x}
 
 ### <span class="concord-new-title">MITM 键</span> {#form-mitm-key}
 

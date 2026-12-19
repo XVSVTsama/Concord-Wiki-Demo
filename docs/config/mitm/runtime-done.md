@@ -2,7 +2,7 @@
 description: "Concord MITM 运行时 API：$done 结果形式。"
 ---
 
-# <span class="concord-new-field">$done</span> <span class="concord-new-badge">✦ Concord 新增</span> {#done}
+# <span class="concord-new-field">$done</span> {#done}
 
 `$done(value)` 结束运行并给出结果，形式随类型。结果取第一次调用。
 

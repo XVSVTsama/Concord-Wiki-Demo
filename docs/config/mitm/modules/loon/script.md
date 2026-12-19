@@ -1,4 +1,4 @@
-# <span class="concord-new-title">脚本（新版语法）</span> <span class="concord-new-badge">✦ Concord 新增</span> {#script-new}
+# <span class="concord-new-title">脚本（新版语法）</span> {#script-new}
 
 ```text
 request if <条件> then script("<路径>"[, <参数>]) [with <选项…>]

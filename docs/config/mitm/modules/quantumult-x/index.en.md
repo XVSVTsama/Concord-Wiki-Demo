@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X snippets: sections and bare lines, MITM keys, filter rules, rewrites and task line forms."
 ---
 
-# <span class="concord-new-title">Quantumult X snippets</span> <span class="concord-new-badge">✦ New in Concord</span> {#quantumult-x}
+# <span class="concord-new-title">Quantumult X snippets</span> {#quantumult-x}
 
 ### <span class="concord-new-title">MITM key</span> {#form-mitm-key}
 

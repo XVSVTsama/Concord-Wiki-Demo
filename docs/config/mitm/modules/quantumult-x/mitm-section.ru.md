@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Раздел MitM</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#mitm}
+# <span class="concord-new-title">Раздел MitM</span> {#mitm}
 
 ```text
 [mitm]

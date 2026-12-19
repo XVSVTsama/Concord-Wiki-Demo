@@ -2,7 +2,7 @@
 description: "Concord MITM 重写行：url-rewrite、header-rewrite、body-rewrite、map-local、request-body-mock、$1 与 request-head/response-head。"
 ---
 
-# <span class="concord-new-title">重写行</span> <span class="concord-new-badge">✦ Concord 新增</span> {#rewrite}
+# <span class="concord-new-title">重写行</span> {#rewrite}
 
 ```text
 ^https://ads\.example\.com/ reject-dict

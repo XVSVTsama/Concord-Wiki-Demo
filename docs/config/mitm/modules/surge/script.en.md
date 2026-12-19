@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Scripts</span> <span class="concord-new-badge">✦ New in Concord</span> {#script}
+# <span class="concord-new-title">Scripts</span> {#script}
 
 ```text
 [Script]

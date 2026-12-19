@@ -2,7 +2,7 @@
 description: "Concord Mesh: declaring the mesh networks this machine joins; Tailscale is currently supported."
 ---
 
-# <span class="concord-new-title">Mesh</span> <span class="concord-new-badge">✦ Concord Architecture</span> {#mesh}
+# <span class="concord-new-title">Mesh</span> {#mesh}
 
 `mesh` declares the mesh networks this machine joins. After joining, that network
 takes over its names, addresses, and routes, taking priority over the running mode

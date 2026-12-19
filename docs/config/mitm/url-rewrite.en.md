@@ -2,7 +2,7 @@
 description: "Concord MITM rewrite line url-rewrite: URL replacement, redirects, and reject actions."
 ---
 
-# <span class="concord-new-title">url-rewrite</span> <span class="concord-new-badge">✦ New in Concord</span> {#url-rewrite}
+# <span class="concord-new-title">url-rewrite</span> {#url-rewrite}
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header

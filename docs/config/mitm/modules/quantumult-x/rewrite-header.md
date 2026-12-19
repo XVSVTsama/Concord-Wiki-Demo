@@ -2,7 +2,7 @@
 description: "Concord MITM Quantumult X 重写：request-header 与 response-header 类型。"
 ---
 
-# <span class="concord-new-title">`request-header` / `response-header`</span> <span class="concord-new-badge">✦ Concord 新增</span>
+# <span class="concord-new-title">`request-header` / `response-header`</span>
 
 ## <span class="concord-new-title">`request-header`</span> {#request-header}
 

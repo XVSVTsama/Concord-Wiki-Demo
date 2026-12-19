@@ -2,7 +2,7 @@
 description: "Concord Mesh：声明本机加入的组网网络，目前支持 Tailscale。"
 ---
 
-# <span class="concord-new-title">Mesh</span> <span class="concord-new-badge">✦ Concord 架构</span> {#mesh}
+# <span class="concord-new-title">Mesh</span> {#mesh}
 
 `mesh` 声明本机加入的组网网络。加入后，该网络的名称、地址与路由由其接管，
 优先于运行模式与路由规则判断。

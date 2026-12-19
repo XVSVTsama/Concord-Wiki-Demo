@@ -1,4 +1,4 @@
-# <span class="concord-new-title">mock</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#http-mock}
+# <span class="concord-new-title">mock</span> {#http-mock}
 
 Каждый элемент — сопоставление, дающее совпавшим запросам статический ответ без отправки выше по цепочке; выполняется только первый совпавший элемент:
 

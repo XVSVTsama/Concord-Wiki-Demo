@@ -2,7 +2,7 @@
 description: "Concord MITM runtime API: $script, $environment, $argument, console, $persistentStore, $notification.post, $httpClient, and utility objects."
 ---
 
-# <span class="concord-new-title">$script / $environment / $argument / console / $persistentStore / $notification.post / $httpClient / $utils.ungzip / URL / TextEncoder / btoa / atob</span> <span class="concord-new-badge">✦ New in Concord</span>
+# <span class="concord-new-title">$script / $environment / $argument / console / $persistentStore / $notification.post / $httpClient / $utils.ungzip / URL / TextEncoder / btoa / atob</span>
 
 ## <span class="concord-new-field">$script</span> {#runtime-script}
 

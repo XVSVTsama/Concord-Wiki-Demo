@@ -2,7 +2,7 @@
 description: "API среды выполнения MITM в Concord: объекты формы Quantumult X."
 ---
 
-# <span class="concord-new-field">Объекты совместимости Quantumult X</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#quantumult}
+# <span class="concord-new-field">Объекты совместимости Quantumult X</span> {#quantumult}
 
 Когда скрипт содержит любую из этих форм, у него также есть объекты формы Quantumult X: `$task.fetch`, `$prefs.`, `$notify(`. И он не содержит этих форм: `$httpClient`, `$persistentStore`, `$notification`
 

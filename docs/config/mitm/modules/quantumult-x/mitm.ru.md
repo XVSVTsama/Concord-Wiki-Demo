@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Ключи MITM</span> <span class="concord-new-badge">✦ Новое в Concord</span> {#mitm-keys}
+# <span class="concord-new-title">Ключи MITM</span> {#mitm-keys}
 
 ### <span class="concord-new-title">Форма ключа</span> {#key-form}
 
