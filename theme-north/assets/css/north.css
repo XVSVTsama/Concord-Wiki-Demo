@@ -1304,6 +1304,7 @@ kbd {
 .footer-top {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 44px;
   margin-bottom: 34px;
 }
@@ -1327,6 +1328,12 @@ kbd {
   align-items: flex-start;
   gap: 10px;
   min-width: 0;
+}
+@media (min-width: 761px) {
+  .footer-lead {
+    align-items: flex-end;
+    text-align: right;
+  }
 }
 .footer-updated {
   display: inline-flex;
