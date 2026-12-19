@@ -116,13 +116,17 @@ try{
     const near=(a,b,t=2.5)=>Math.abs(a-b)<=t;
     const layout=()=>page.evaluate(()=>{
       const box=s=>{const e=document.querySelector(s),b=e.getBoundingClientRect();return {x:b.x,y:b.y,right:b.right,bottom:b.bottom,w:b.width,h:b.height,cx:(b.left+b.right)/2}};
-      return {mode:document.documentElement.dataset.readerMode,marker:window.__heroLayoutMarker,hero:box('.home-hero'),title:box('.hero-title'),summary:box('.hero-summary'),lead:box('.hero-lead'),actions:box('.hero-actions'),art:box('.hero-art')};
+      return {mode:document.documentElement.dataset.readerMode,marker:window.__heroLayoutMarker,hero:box('.home-hero'),title:box('.hero-title'),summary:box('.hero-summary'),lead:box('.hero-lead'),art:box('.hero-art')};
     });
     const choose=async preset=>{await openTools();await page.locator(`[data-reader-preset="${preset}"]`).click();await closeTools();await page.waitForTimeout(120);};
     await page.setViewportSize({width:1440,height:1000});
     await visit('');await page.waitForTimeout(1400);await page.evaluate(()=>{window.__heroLayoutMarker='same-document';});
     const ring=await page.evaluate(()=>{const e=document.querySelector('.ht-ring-path'),c=getComputedStyle(e);return {pathLength:e.getAttribute('pathLength'),dash:parseFloat(c.strokeDasharray),offset:parseFloat(c.strokeDashoffset)}});
     assert.equal(ring.pathLength,null);assert(ring.dash>=3200);assert(Math.abs(ring.offset)<1);
+    assert.equal(await page.locator('.home-hero .hero-actions').count(),0);
+    const heroLinks=await page.locator('.home-hero .hero-lead a.inline-link').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+    assert.deepEqual(heroLinks,['https://github.com/concord-net/concord','https://github.com/XVSVTsama/Concord-Wiki-Demo','https://github.com/chen08209/FlClash']);
+    assert.equal(await page.locator('.home-hero .hero-lead a.inline-link').first().evaluate(e=>getComputedStyle(e).fontSize),await page.locator('.home-hero .hero-lead').evaluate(e=>getComputedStyle(e).fontSize));
     await choose('standard');const standard=await layout();
     assert.equal(standard.mode,'standard');assert.equal(standard.marker,'same-document');
     assert(near(standard.title.x,standard.hero.x)&&near(standard.title.right,standard.hero.right),'standard A should keep the global left/right boundaries');
@@ -145,10 +149,10 @@ try{
     assert.equal(large.mode,'large');assert.equal(large.marker,'same-document');
     assert(near(large.title.x,large.hero.x)&&near(large.summary.x,large.hero.x)&&near(large.art.x,large.hero.x),'large A/B/C should align left');
     assert(near(large.title.right,large.hero.right)&&near(large.summary.right,large.hero.right)&&near(large.art.right,large.hero.right),'large A/B/C should keep the global right boundary');
-    assert(near(large.lead.x,large.hero.x)&&near(large.actions.right,large.hero.right),'large B content should span the global row width');
+    assert(near(large.lead.x,large.hero.x)&&near(large.lead.right,large.hero.right),'large B content should span the global row width');
     assert(near(large.title.h,large.summary.h,3)&&near(large.summary.h,large.art.h,3),'large A/B/C rows should have equal heights');
     assert(large.title.bottom<large.summary.y&&large.summary.bottom<large.art.y,'large A/B/C should stack vertically');
-    await page.setViewportSize({width:390,height:844});await visit('');await page.waitForTimeout(900);
+    await page.setViewportSize({width:390,height:844});await visit('');await page.waitForTimeout(1400);
     const mobileBoxes=[];
     for(const preset of ['standard','compact','large']){
       await choose(preset);const item=await layout();mobileBoxes.push(item);
@@ -159,6 +163,10 @@ try{
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile should not overflow');
     }
     for(const item of mobileBoxes.slice(1)){assert(near(item.title.y,mobileBoxes[0].title.y,1)&&near(item.summary.y,mobileBoxes[0].summary.y,1)&&near(item.art.y,mobileBoxes[0].art.y,1),'mobile layout should not change with presets');}
+    await visit('en/');assert.deepEqual(await page.locator('.home-hero .hero-lead a.inline-link').allTextContents().then(xs=>xs.map(x=>x.replace('↗','').trim())),['kernel','documentation','software']);
+    await visit('ru/');assert.deepEqual(await page.locator('.home-hero .hero-lead a.inline-link').allTextContents().then(xs=>xs.map(x=>x.replace('↗','').trim())),['ядро','документации','программное обеспечение']);
+    assert.equal(await page.locator('.home-hero .hero-lead a.inline-link').first().evaluate(e=>getComputedStyle(e).fontSize),await page.locator('.home-hero .hero-lead').evaluate(e=>getComputedStyle(e).fontSize));
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
     await choose('standard');await page.setViewportSize({width:1440,height:1000});
   });
   assert.deepEqual(errors,[]);await fs.writeFile(path.join(output,'tools-report.json'),JSON.stringify({base,reports,errors},null,2));process.stdout.write(JSON.stringify({passed:reports.length,reports,errors},null,2));

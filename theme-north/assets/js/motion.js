@@ -449,7 +449,7 @@
     });
     const entries = [
       ...document.querySelectorAll(
-        ".home-hero .hero-title, .home-hero .hero-lead, .home-hero .hero-actions, .hero-art, .article-head > *",
+        ".home-hero .hero-title, .home-hero .hero-lead, .hero-art, .article-head > *",
       ),
     ];
     entries.forEach((node, index) => {

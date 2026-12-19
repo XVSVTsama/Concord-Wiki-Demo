@@ -77,10 +77,6 @@
     align-items: flex-start;
     min-width: 0;
   }
-  :root[data-reader-mode="standard"] .home-hero .hero-actions {
-    margin-top: auto;
-    margin-bottom: 0;
-  }
   :root[data-reader-mode="standard"] .home-hero .hero-art {
     grid-area: c;
     width: 100%;
@@ -129,15 +125,6 @@
     font-size: clamp(24px, 2.2vw, 32px);
     line-height: 1.8;
   }
-  :root[data-reader-mode="large"] .home-hero .hero-actions {
-    width: 100%;
-    margin: 0;
-    justify-content: space-between;
-  }
-  :root[data-reader-mode="large"] .home-hero .hero-actions .button-link {
-    font-size: 14px;
-    padding: 14px 22px;
-  }
   :root[data-reader-mode="large"] .home-hero .hero-art {
     grid-area: c;
     height: 100%;
@@ -157,22 +144,10 @@
   }
   :root[data-reader-mode="compact"] .home-hero .hero-title { margin: 0; }
   :root[data-reader-mode="compact"] .home-hero .hero-summary { min-width: 0; }
-  :root[data-reader-mode="compact"] .home-hero .hero-actions {
-    margin-bottom: 0;
-  }
   :root[data-reader-mode="compact"] .home-hero .hero-art {
     width: 100%;
     min-width: 0;
     aspect-ratio: auto;
-  }
-  :root[data-reader-mode="standard"] .home-hero .hero-actions,
-  :root[data-reader-mode="compact"] .home-hero .hero-actions {
-    gap: 10px;
-  }
-  :root[data-reader-mode="standard"] .home-hero .hero-actions .button-link,
-  :root[data-reader-mode="compact"] .home-hero .hero-actions .button-link {
-    padding-inline: 15px;
-    gap: 22px;
   }
 }
 

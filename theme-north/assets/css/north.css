@@ -1027,11 +1027,34 @@ kbd {
   color: var(--soft);
   max-width: 36ch;
 }
-.hero-actions {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin: 33px 0;
+.home-hero .hero-summary .hero-lead {
+  margin: 0;
+}
+.hero-lead .inline-link {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  font-weight: 500;
+  border: 0;
+  background: none;
+}
+.hero-lead .inline-link:hover,
+.hero-lead .inline-link:focus-visible {
+  color: var(--gold-bright);
+  text-decoration-color: var(--gold-bright);
+  text-decoration-thickness: 2px;
+  outline: none;
+}
+.hero-lead .inline-link .ext {
+  display: inline-block;
+  margin-left: 0.18em;
+  color: var(--gold-bright);
+  font-family: var(--mono);
+  font-size: 0.55em;
+  vertical-align: super;
+  text-decoration: none;
 }
 .button-link {
   display: inline-flex;
@@ -1948,10 +1971,6 @@ dialog:not([open]) {
     font-size: 14px;
     line-height: 1.95;
   }
-  .hero-actions {
-    gap: 10px;
-    margin: 26px 0;
-  }
   .button-link {
     font-size: 11px;
     padding: 11px 16px;
@@ -2248,12 +2267,6 @@ dialog:not([open]) {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-}
-.button-link-quiet {
-  background: transparent;
-}
-.home-hero button.button-link {
-  background: transparent;
 }
 .home-hero figure {
   margin: 0;
