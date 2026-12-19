@@ -1,6 +1,6 @@
-# <span class="concord-new-title">Перезапись заголовков</span> {#header-rewrite-page}
+# Перезапись заголовков {#header-rewrite-page}
 
-## <span class="concord-new-title">`[Header Rewrite]`</span> {#header-rewrite}
+## `[Header Rewrite]` {#header-rewrite}
 
 ```text
 [Header Rewrite]

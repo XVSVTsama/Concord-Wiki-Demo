@@ -2,9 +2,9 @@
 description: "MITM в Concord: modules, module-policy, decrypt-tls, ca-fingerprint и module-language."
 ---
 
-# <span class="concord-new-title">modules / module-policy / decrypt-tls / ca-fingerprint / module-language</span>
+# modules / module-policy / decrypt-tls / ca-fingerprint / module-language
 
-## <span class="concord-new-field">modules</span> {#modules}
+## modules {#modules}
 
 ```yaml
 modules:
@@ -14,7 +14,7 @@ modules:
 
 Список, по умолчанию пуст. Объявление модулей, параметры и сопоставление политик см. в [обзоре модулей](modules/index.md). Surge, Loon, Quantumult X, Stash
 
-## <span class="concord-new-field">module-policy</span> {#module-policy}
+## module-policy {#module-policy}
 
 ```yaml
 module-policy:
@@ -23,7 +23,7 @@ module-policy:
 
 Словарь, по умолчанию пуст. Сопоставляет имена политик, записанные в модулях, именам исходящих подключений в конфигурации.
 
-## <span class="concord-new-field">decrypt-tls</span> {#decrypt-tls}
+## decrypt-tls {#decrypt-tls}
 
 ```yaml
 decrypt-tls: true
@@ -31,7 +31,7 @@ decrypt-tls: true
 
 Логическое значение, по умолчанию не задано. Когда выключено, HTTPS перенаправляется как есть, а обрабатывается только открытый HTTP. Хост-приложение записывает это поле по состоянию доверия к CA.
 
-## <span class="concord-new-field">ca-fingerprint</span> {#ca-fingerprint}
+## ca-fingerprint {#ca-fingerprint}
 
 ```yaml
 ca-fingerprint: "<fingerprint>"
@@ -39,7 +39,7 @@ ca-fingerprint: "<fingerprint>"
 
 Для `ca-fingerprint` строка, по умолчанию пуста. Записывает отпечаток CA, проверенного хостом; TLS расшифровывается только этим CA. Это поле записывает хост-приложение.
 
-## <span class="concord-new-field">module-language</span> {#module-language}
+## module-language {#module-language}
 
 ```yaml
 module-language: zh-Hans

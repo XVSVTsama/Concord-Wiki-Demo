@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Rules</span> {#rule}
+# Rules {#rule}
 
 ```text
 [Rule]
@@ -20,7 +20,7 @@ https://cdn.test/rules.list,REJECT
 
 A port payload may be a single port, a range (`80-90`), several values (`80/443`) or a comparison (`>=8000`, `>8000`, `<=8000`, `<8000`, with `=>` and `=<` meaning `>=` and `<=`); built-in policy names are case-insensitive, other names match `module-policy` and configuration outbounds literally, and the final outbound is the configuration outbound mapped in `module-policy`, or the outbound of the same name when there is no mapping.
 
-## <span class="concord-new-title">DIRECT</span> {#direct}
+## DIRECT {#direct}
 
 ```text
 DOMAIN-SUFFIX,example.com,DIRECT
@@ -28,7 +28,7 @@ DOMAIN-SUFFIX,example.com,DIRECT
 
 Direct connection.
 
-## <span class="concord-new-title">REJECT</span> {#reject}
+## REJECT {#reject}
 
 ```text
 DOMAIN-SUFFIX,example.com,REJECT
@@ -36,7 +36,7 @@ DOMAIN-SUFFIX,example.com,REJECT
 
 Reject.
 
-## <span class="concord-new-title">REJECT-NO-DROP</span> {#reject-no-drop}
+## REJECT-NO-DROP {#reject-no-drop}
 
 ```text
 DOMAIN-SUFFIX,example.com,REJECT-NO-DROP
@@ -44,7 +44,7 @@ DOMAIN-SUFFIX,example.com,REJECT-NO-DROP
 
 Reject.
 
-## <span class="concord-new-title">REJECT-DROP</span> {#reject-drop}
+## REJECT-DROP {#reject-drop}
 
 ```text
 DOMAIN-SUFFIX,example.com,REJECT-DROP
@@ -52,7 +52,7 @@ DOMAIN-SUFFIX,example.com,REJECT-DROP
 
 Reject, silently dropping.
 
-## <span class="concord-new-title">REJECT-TINYGIF</span> {#reject-tinygif}
+## REJECT-TINYGIF {#reject-tinygif}
 
 ```text
 DOMAIN-SUFFIX,example.com,REJECT-TINYGIF
@@ -60,7 +60,7 @@ DOMAIN-SUFFIX,example.com,REJECT-TINYGIF
 
 For `REJECT-TINYGIF`, reject; an MITM HTTP request is answered with a tiny GIF.
 
-## <span class="concord-new-title">REJECT-IMG</span> {#reject-img}
+## REJECT-IMG {#reject-img}
 
 ```text
 DOMAIN-SUFFIX,example.com,REJECT-IMG
@@ -68,7 +68,7 @@ DOMAIN-SUFFIX,example.com,REJECT-IMG
 
 For `REJECT-IMG`, reject; an MITM HTTP request is answered with a tiny GIF.
 
-## <span class="concord-new-title">REJECT-DICT</span> {#reject-dict}
+## REJECT-DICT {#reject-dict}
 
 ```text
 DOMAIN-SUFFIX,example.com,REJECT-DICT
@@ -76,7 +76,7 @@ DOMAIN-SUFFIX,example.com,REJECT-DICT
 
 Reject; an MITM HTTP request is answered with `{}`.
 
-## <span class="concord-new-title">REJECT-ARRAY</span> {#reject-array}
+## REJECT-ARRAY {#reject-array}
 
 ```text
 DOMAIN-SUFFIX,example.com,REJECT-ARRAY
@@ -84,7 +84,7 @@ DOMAIN-SUFFIX,example.com,REJECT-ARRAY
 
 Reject; an MITM HTTP request is answered with `[]`.
 
-## <span class="concord-new-title">REJECT-200</span> {#reject-200}
+## REJECT-200 {#reject-200}
 
 ```text
 DOMAIN-SUFFIX,example.com,REJECT-200
@@ -92,7 +92,7 @@ DOMAIN-SUFFIX,example.com,REJECT-200
 
 For `REJECT-200`, reject; an MITM HTTP request is answered with an empty 200 response.
 
-## <span class="concord-new-title">REJECT-VIDEO</span> {#reject-video}
+## REJECT-VIDEO {#reject-video}
 
 ```text
 DOMAIN-SUFFIX,example.com,REJECT-VIDEO
@@ -100,7 +100,7 @@ DOMAIN-SUFFIX,example.com,REJECT-VIDEO
 
 For `REJECT-VIDEO`, reject; an MITM HTTP request is answered with an empty 200 response.
 
-## <span class="concord-new-title">DOMAIN</span> {#domain}
+## DOMAIN {#domain}
 
 ```text
 DOMAIN,api.example.com,Proxy
@@ -108,7 +108,7 @@ DOMAIN,api.example.com,Proxy
 
 The payload is a full domain, matching that domain itself.
 
-## <span class="concord-new-title">DOMAIN-SUFFIX</span> {#domain-suffix}
+## DOMAIN-SUFFIX {#domain-suffix}
 
 ```text
 DOMAIN-SUFFIX,example.com,Proxy
@@ -116,7 +116,7 @@ DOMAIN-SUFFIX,example.com,Proxy
 
 The payload is a domain suffix, matching that domain and its subdomains.
 
-## <span class="concord-new-title">DOMAIN-KEYWORD</span> {#domain-keyword}
+## DOMAIN-KEYWORD {#domain-keyword}
 
 ```text
 DOMAIN-KEYWORD,example,Proxy
@@ -124,7 +124,7 @@ DOMAIN-KEYWORD,example,Proxy
 
 The payload is a keyword, matching when the domain contains that substring.
 
-## <span class="concord-new-title">DOMAIN-WILDCARD</span> {#domain-wildcard}
+## DOMAIN-WILDCARD {#domain-wildcard}
 
 ```text
 DOMAIN-WILDCARD,*.example.com,Proxy
@@ -132,7 +132,7 @@ DOMAIN-WILDCARD,*.example.com,Proxy
 
 The payload is a wildcard pattern with `*`, matching domains by the pattern.
 
-## <span class="concord-new-title">DOMAIN-REGEX</span> {#domain-regex}
+## DOMAIN-REGEX {#domain-regex}
 
 ```text
 DOMAIN-REGEX,^api\d+\.example\.com$,Proxy
@@ -140,7 +140,7 @@ DOMAIN-REGEX,^api\d+\.example\.com$,Proxy
 
 The payload is a regular expression, matching when the domain matches it.
 
-## <span class="concord-new-title">IP-CIDR</span> {#ip-cidr}
+## IP-CIDR {#ip-cidr}
 
 ```text
 IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
@@ -148,7 +148,7 @@ IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
 
 The payload is a destination address or CIDR (prefix length optional, a single address counting as a host route), and `no-resolve` applies to this type.
 
-## <span class="concord-new-title">IP-CIDR6</span> {#ip-cidr6}
+## IP-CIDR6 {#ip-cidr6}
 
 ```text
 IP-CIDR6,fd7a::/16,DIRECT,no-resolve
@@ -156,7 +156,7 @@ IP-CIDR6,fd7a::/16,DIRECT,no-resolve
 
 The payload is a destination IPv6 address or CIDR (prefix length optional, a single address counting as a host route), and `no-resolve` applies to this type.
 
-## <span class="concord-new-title">SRC-IP</span> {#src-ip}
+## SRC-IP {#src-ip}
 
 ```text
 SRC-IP,192.168.1.10,DIRECT
@@ -164,7 +164,7 @@ SRC-IP,192.168.1.10,DIRECT
 
 The payload is a source address or CIDR (prefix length optional, a single address counting as a host route), and the final rule's type is `SRC-IP-CIDR`.
 
-## <span class="concord-new-title">SRC-IP-CIDR</span> {#src-ip-cidr}
+## SRC-IP-CIDR {#src-ip-cidr}
 
 ```text
 SRC-IP-CIDR,192.168.1.0/24,DIRECT
@@ -172,7 +172,7 @@ SRC-IP-CIDR,192.168.1.0/24,DIRECT
 
 The payload is a source address or CIDR (prefix length optional, a single address counting as a host route), and the final rule's type is `SRC-IP-CIDR`, the same as `SRC-IP`.
 
-## <span class="concord-new-title">DEST-PORT</span> {#dest-port}
+## DEST-PORT {#dest-port}
 
 ```text
 DEST-PORT,>=8000,Proxy
@@ -180,7 +180,7 @@ DEST-PORT,>=8000,Proxy
 
 The payload is a destination port, and the final rule's type is `DST-PORT`.
 
-## <span class="concord-new-title">DST-PORT</span> {#dst-port}
+## DST-PORT {#dst-port}
 
 ```text
 DST-PORT,443,Proxy
@@ -188,7 +188,7 @@ DST-PORT,443,Proxy
 
 The payload is a destination port, and the final rule's type is `DST-PORT`, the same as `DEST-PORT`.
 
-## <span class="concord-new-title">SRC-PORT</span> {#src-port}
+## SRC-PORT {#src-port}
 
 ```text
 SRC-PORT,1024-65535,DIRECT
@@ -196,7 +196,7 @@ SRC-PORT,1024-65535,DIRECT
 
 The payload is a source port.
 
-## <span class="concord-new-title">IN-PORT</span> {#in-port}
+## IN-PORT {#in-port}
 
 ```text
 IN-PORT,7890,DIRECT
@@ -204,7 +204,7 @@ IN-PORT,7890,DIRECT
 
 The payload is an inbound port.
 
-## <span class="concord-new-title">PROCESS-NAME</span> {#process-name}
+## PROCESS-NAME {#process-name}
 
 ```text
 PROCESS-NAME,example-app,DIRECT
@@ -212,7 +212,7 @@ PROCESS-NAME,example-app,DIRECT
 
 The payload is a process name, matching by process name.
 
-## <span class="concord-new-title">PROCESS-PATH</span> {#process-path}
+## PROCESS-PATH {#process-path}
 
 ```text
 PROCESS-PATH,/usr/bin/example-app,DIRECT
@@ -220,7 +220,7 @@ PROCESS-PATH,/usr/bin/example-app,DIRECT
 
 The payload is a process path, matching by process path.
 
-## <span class="concord-new-title">GEOIP</span> {#geoip}
+## GEOIP {#geoip}
 
 ```text
 GEOIP,CN,DIRECT,no-resolve
@@ -228,7 +228,7 @@ GEOIP,CN,DIRECT,no-resolve
 
 The payload is a country code, matching by the GeoIP result for the destination address, and `no-resolve` applies to this type.
 
-## <span class="concord-new-title">IP-ASN</span> {#ip-asn}
+## IP-ASN {#ip-asn}
 
 ```text
 IP-ASN,13335,DIRECT,no-resolve
@@ -236,7 +236,7 @@ IP-ASN,13335,DIRECT,no-resolve
 
 The payload is an ASN number, matching by the ASN of the destination address, and `no-resolve` applies to this type.
 
-## <span class="concord-new-title">GEOSITE</span> {#geosite}
+## GEOSITE {#geosite}
 
 ```text
 GEOSITE,cn,DIRECT
@@ -244,7 +244,7 @@ GEOSITE,cn,DIRECT
 
 The payload is a geosite name, matching domains by that geosite set.
 
-## <span class="concord-new-title">NETWORK</span> {#network}
+## NETWORK {#network}
 
 ```text
 NETWORK,UDP,DIRECT
@@ -253,7 +253,7 @@ NETWORK,TCP,DIRECT
 
 The payload is `TCP` or `UDP`, matching by the connection's network type.
 
-## <span class="concord-new-title">PROTOCOL</span> {#protocol}
+## PROTOCOL {#protocol}
 
 ```text
 PROTOCOL,UDP,DIRECT
@@ -263,7 +263,7 @@ AND,((PROTOCOL,QUIC),(DEST-PORT,443)),Proxy
 
 The payload is `TCP` or `UDP`, matching by the connection's network type, the final rule's type is `NETWORK`, and inside a logical rule `PROTOCOL,QUIC` matches the same traffic as `PROTOCOL,UDP`.
 
-## <span class="concord-new-title">URL-REGEX</span> {#url-regex}
+## URL-REGEX {#url-regex}
 
 ```text
 URL-REGEX,^https://ads\.example\.com/,REJECT
@@ -271,7 +271,7 @@ URL-REGEX,^https://ads\.example\.com/,REJECT
 
 The payload is a URL regular expression, matching by the request URL, and may contain commas.
 
-## <span class="concord-new-title">USER-AGENT</span> {#user-agent}
+## USER-AGENT {#user-agent}
 
 ```text
 USER-AGENT,ExampleApp*,REJECT
@@ -279,7 +279,7 @@ USER-AGENT,ExampleApp*,REJECT
 
 The payload is a User-Agent pattern, matching by the request User-Agent, and may contain commas.
 
-## <span class="concord-new-title">SCRIPT</span> {#script}
+## SCRIPT {#script}
 
 ```text
 SCRIPT,pick,Proxy,requires-resolve
@@ -287,7 +287,7 @@ SCRIPT,pick,Proxy,requires-resolve
 
 The payload is the name of a `rule` script, which answers whether the rule matches (see [Scripts](script.md#rule)), and `requires-resolve` applies to this type.
 
-## <span class="concord-new-title">RULE-SET</span> {#rule-set}
+## RULE-SET {#rule-set}
 
 ```text
 RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400
@@ -299,7 +299,7 @@ RULE-SET,rules.list,REJECT
 
 The payload is a rule-set source (a URL is a remote rule set, `LAN` and `SYSTEM` are built-in sets, `Mine` is the inline set declared by `[Ruleset Mine]`, a relative path is a file given by `attachments`), and this line matches when a rule in the set matches; `no-resolve` and, for URL sources, `update-interval=<seconds>` apply to this type, and the final rule is a configuration rule provider plus one `RULE-SET` rule.
 
-## <span class="concord-new-title">DOMAIN-SET</span> {#domain-set}
+## DOMAIN-SET {#domain-set}
 
 ```text
 DOMAIN-SET,https://cdn.test/domains.list,REJECT
@@ -307,7 +307,7 @@ DOMAIN-SET,https://cdn.test/domains.list,REJECT
 
 The payload is a domain-set source written as in `RULE-SET`, the file holding one domain per line; `no-resolve` and, for URL sources, `update-interval=<seconds>` apply to this type, and the final rule is a domain-behavior configuration rule provider plus one `RULE-SET` rule.
 
-## <span class="concord-new-title">AND</span> {#and}
+## AND {#and}
 
 ```text
 AND,((DOMAIN-SUFFIX,example.com),(DEST-PORT,443)),Proxy
@@ -315,7 +315,7 @@ AND,((DOMAIN-SUFFIX,example.com),(DEST-PORT,443)),Proxy
 
 The payload is a group of sub-rules, this line matching when all sub-rules match, sub-rule types being those of this page and carrying no policy.
 
-## <span class="concord-new-title">OR</span> {#or}
+## OR {#or}
 
 ```text
 OR,((DOMAIN-SUFFIX,example.com),(DOMAIN-SUFFIX,example.net)),Proxy
@@ -323,7 +323,7 @@ OR,((DOMAIN-SUFFIX,example.com),(DOMAIN-SUFFIX,example.net)),Proxy
 
 The payload is a group of sub-rules, this line matching when any sub-rule matches, sub-rule types being those of this page and carrying no policy.
 
-## <span class="concord-new-title">NOT</span> {#not}
+## NOT {#not}
 
 ```text
 NOT,((DOMAIN-SUFFIX,example.com)),Proxy
@@ -331,7 +331,7 @@ NOT,((DOMAIN-SUFFIX,example.com)),Proxy
 
 The payload is one sub-rule, this line matching when that sub-rule does not match, sub-rule types being those of this page and carrying no policy.
 
-## <span class="concord-new-title">no-resolve</span> {#no-resolve}
+## no-resolve {#no-resolve}
 
 ```text
 IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
@@ -340,7 +340,7 @@ GEOIP,CN,DIRECT,no-resolve
 
 Applies to `IP-CIDR`, `IP-CIDR6`, `GEOIP`, `IP-ASN` and rule-set rules; with this option matching the line does not trigger DNS resolution, and without it resolution may be triggered.
 
-## <span class="concord-new-title">extended-matching</span> {#extended-matching}
+## extended-matching {#extended-matching}
 
 ```text
 DOMAIN-SUFFIX,example.com,Proxy,extended-matching
@@ -348,7 +348,7 @@ DOMAIN-SUFFIX,example.com,Proxy,extended-matching
 
 With this option the domain matches against both the SNI and the Host header, and without it by the usual domain matching.
 
-## <span class="concord-new-title">requires-resolve</span> {#requires-resolve}
+## requires-resolve {#requires-resolve}
 
 ```text
 SCRIPT,pick,Proxy,requires-resolve
@@ -356,7 +356,7 @@ SCRIPT,pick,Proxy,requires-resolve
 
 Applies to [`SCRIPT`](#script) rules; with this option the script can read the resolved address, and without it cannot.
 
-## <span class="concord-new-title">update-interval</span> {#update-interval}
+## update-interval {#update-interval}
 
 ```text
 RULE-SET,https://cdn.test/rules.list,REJECT,update-interval=86400

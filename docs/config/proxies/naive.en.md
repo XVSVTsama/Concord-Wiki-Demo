@@ -1,4 +1,4 @@
-# <span class="concord-new-title">NaiveProxy</span> {#naiveproxy}
+# NaiveProxy {#naiveproxy}
 
 Based on HTTP/2 CONNECT. With `quic: true` it uses HTTP/3 instead; TLS is always enabled.
 
@@ -34,7 +34,7 @@ proxies:
 
 Username and password for NaiveProxy authentication.
 
-## <span class="concord-new-field">quic</span>
+## quic
 
 When enabled, uses HTTP/3 (QUIC); otherwise HTTP/2. Disabled by default.
 
@@ -46,7 +46,7 @@ UDP is supported only when both the common field `udp: true` and `udp-over-tcp: 
 
 UDP-over-TCP protocol version: `1` or `2`. Default: `2`.
 
-## <span class="concord-new-field">insecure-concurrency</span>
+## insecure-concurrency
 
 Number of connections maintained in parallel. Default: `1`. New tunnels are distributed across these connections in turn; values below `1` are treated as `1`.
 
@@ -54,15 +54,15 @@ Number of connections maintained in parallel. Default: `1`. New tunnels are dist
 
 Additional headers for the CONNECT request; keys are header names and values are strings.
 
-## <span class="concord-new-field">stream-receive-window</span>
+## stream-receive-window
 
 Receive window per HTTP/2 stream, in bytes. `0` or unset uses the default (128 MiB).
 
-## <span class="concord-new-field">quic-session-receive-window</span>
+## quic-session-receive-window
 
 QUIC session receive window, in bytes. `0` or unset uses the default. For `quic-session-receive-window`, effective only with `quic: true`.
 
-## <span class="concord-new-field">quic-congestion-control</span>
+## quic-congestion-control
 
 QUIC congestion control algorithm: `bbr`, `cubic`, or `reno`. If unset, the default algorithm is used. For `quic-congestion-control`, effective only with `quic: true`.
 

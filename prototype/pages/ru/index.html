@@ -1,8 +1,17 @@
 <span id="concord" class="anchor-alias"></span>
 <section class="home-hero" id="proj-hero-slot" aria-labelledby="home-title">
   <div class="hero-copy">
-    <h1 id="home-title">Concord <span>Неофициальная документация</span></h1>
-    <p class="hero-lead">Concord — прокси-ядро на Rust. Оно читает конфигурацию в формате Clash. В этом справочнике собраны поля конфигурации, поведение MITM и маршрутизация Mesh со ссылками на источники.</p>
+    <h1 id="home-title" class="hero-title" aria-label="Concord Неофициальная документация">
+      <span class="ht-meta" aria-hidden="true"><span class="ht-seal">C·</span><span>Independent technical reference</span><span class="ht-meta-rule"></span><span class="ht-meta-end">Est. 2026</span></span>
+      <span class="ht-stage" aria-hidden="true">
+        <span class="ht-frame">
+          <span class="ht-word"><span class="ht-g" style="--i:0">C</span><span class="ht-g ht-outline" style="--i:1">O</span><span class="ht-g" style="--i:2">N</span><span class="ht-g ht-outline" style="--i:3">C</span><span class="ht-g" style="--i:4">O</span><span class="ht-g ht-outline" style="--i:5">R</span><span class="ht-g" style="--i:6">D</span></span>
+          <svg class="ht-orbit" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><ellipse class="ht-ring-path" pathLength="1" cx="200" cy="60" rx="196" ry="48"></ellipse><g class="ht-sat"><circle class="ht-sat-halo" cx="343" cy="29.2" r="6"></circle><circle class="ht-sat-core" cx="343" cy="29.2" r="2.2"></circle></g><circle class="ht-mini" cx="57" cy="90.8" r="1.3"></circle></svg>
+        </span>
+      </span>
+      <span class="ht-sub" aria-hidden="true"><span class="ht-square"></span><span class="ht-label"><span style="--i:0">Неофициальная</span> <span style="--i:1">документация</span></span><span class="ht-tail">Unofficial / 2026</span></span>
+    </h1>
+    <p class="hero-lead">Concord — прокси-ядро на Rust. Оно читает конфигурацию в формате Clash. В этом справочнике собраны проверяемые технические сведения о полях конфигурации, поведении и структуре.</p>
     <div class="hero-actions">
       <a class="button-link" href="config/index.md" data-doc="config/index.md">Открыть конфигурацию <span aria-hidden="true">↗</span></a>
       <a class="button-link button-link-quiet" href="handbook/example.md" data-doc="handbook/example.md">Полный пример <span aria-hidden="true">↗</span></a>
@@ -18,25 +27,19 @@
   <p>Этот сайт — <strong>сторонняя неофициальная документация</strong>, не связанная с официальным проектом <a href="https://github.com/concord-net/concord">concord-net/concord</a> и не одобренная им. Содержание может отставать или содержать ошибки; в отношении полей и поведения следует руководствоваться официальным репозиторием и исходным кодом.</p>
 </section>
 <section class="home-index" aria-labelledby="home-index-title">
-  <div class="section-heading"><p class="eyebrow">START HERE</p><h2 id="home-index-title">Выберите тему Concord</h2><p>Начните с общих настроек и переходите по реальным путям к MITM, скриптам и маршрутизации всей машины.</p></div>
+  <div class="section-heading"><p class="eyebrow">START HERE</p><h2 id="home-index-title">Выберите тему Concord</h2><p>Начните с общих настроек, затем перейдите к разделам и полному примеру.</p></div>
   <div class="index-grid">
     <article class="index-card">
       <p class="card-kicker">01 / CONFIGURATION</p>
       <h3>Конфигурация</h3>
-      <p>Общие настройки, DNS, входящие и исходящие прокси, группы прокси и правила маршрутизации; в руководстве есть полный пример.</p>
-      <div class="card-footer"><a href="config/index.md" data-doc="config/index.md">Смотреть конфигурацию <span aria-hidden="true">↗</span></a><a href="handbook/example.md" data-doc="handbook/example.md">Полный пример</a></div>
+      <p>Общие настройки, DNS, входящие и исходящие прокси, группы прокси, правила маршрутизации, MITM, Mesh и другие разделы конфигурации.</p>
+      <div class="card-footer"><a href="config/index.md" data-doc="config/index.md">Смотреть конфигурацию <span aria-hidden="true">↗</span></a></div>
     </article>
     <article class="index-card">
-      <p class="card-kicker">02 / MITM</p>
-      <h3>MITM</h3>
-      <p>Перехват HTTPS, перезапись, скрипты и совместимость с модулями. Начните с типов и параметров скриптов Surge.</p>
-      <div class="card-footer"><a href="config/mitm/index.md" data-doc="config/mitm/index.md">Смотреть MITM <span aria-hidden="true">↗</span></a><a href="config/mitm/modules/surge/script.md" data-doc="config/mitm/modules/surge/script.md">Справочник скриптов</a></div>
-    </article>
-    <article class="index-card">
-      <p class="card-kicker">03 / MESH</p>
-      <h3>Mesh</h3>
-      <p>Вся машина присоединяется к tailnet и берёт маршрутизацию на себя, задавая сетевую границу Concord.</p>
-      <div class="card-footer"><a href="config/mesh/index.md" data-doc="config/mesh/index.md">Смотреть Mesh <span aria-hidden="true">↗</span></a></div>
+      <p class="card-kicker">02 / HANDBOOK</p>
+      <h3>Руководство</h3>
+      <p>Полный пример с основными разделами конфигурации для сверки описаний полей и поведения в исходном коде.</p>
+      <div class="card-footer"><a href="handbook/example.md" data-doc="handbook/example.md">Открыть полный пример <span aria-hidden="true">↗</span></a></div>
     </article>
   </div>
 </section>

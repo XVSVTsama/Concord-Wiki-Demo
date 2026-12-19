@@ -16,23 +16,23 @@
 
 普通连接上与 `REJECT` 一样拒绝；MITM 拦截的 HTTP 请求按名字回答对应内容。`REJECT-IMG` 是 Loon 对 `REJECT-TINYGIF` 的叫法，`REJECT-VIDEO` 是 Loon 对 `REJECT-200` 的叫法。
 
-## <span class="concord-new-field">REJECT-NO-DROP</span> {#reject-no-drop}
+## REJECT-NO-DROP {#reject-no-drop}
 
 拒绝，行为与 `REJECT` 相同。
 
-## <span class="concord-new-field">REJECT-TINYGIF / REJECT-IMG</span> {#reject-tinygif-reject-img}
+## REJECT-TINYGIF / REJECT-IMG {#reject-tinygif-reject-img}
 
 拒绝，MITM 的 HTTP 请求返回一张极小的 GIF 图片。
 
-## <span class="concord-new-field">REJECT-DICT</span> {#reject-dict}
+## REJECT-DICT {#reject-dict}
 
 拒绝，MITM 的 HTTP 请求返回空 JSON 对象 `{}`。
 
-## <span class="concord-new-field">REJECT-ARRAY</span> {#reject-array}
+## REJECT-ARRAY {#reject-array}
 
 拒绝，MITM 的 HTTP 请求返回空 JSON 数组 `[]`。
 
-## <span class="concord-new-field">REJECT-200 / REJECT-VIDEO</span> {#reject-200-reject-video}
+## REJECT-200 / REJECT-VIDEO {#reject-200-reject-video}
 
 拒绝，MITM 的 HTTP 请求返回状态码 200 的空响应。
 
@@ -54,6 +54,6 @@
 
 全局策略组，包含全部出站与策略组，由 `global` 模式使用。
 
-## <span class="concord-new-field">TAILSCALE</span> {#tailscale}
+## TAILSCALE {#tailscale}
 
 启用 `mesh.tailscale` 后出现，流量经加入的 tailnet 发出，配置见 [mesh](../mesh/tailscale.md)。

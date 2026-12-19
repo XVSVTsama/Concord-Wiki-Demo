@@ -1,6 +1,6 @@
-# <span class="concord-new-title">IP Rewrite</span> {#ip-rewrite-page}
+# IP Rewrite {#ip-rewrite-page}
 
-## <span class="concord-new-title">`[IP Rewrite]`</span> {#ip-rewrite}
+## `[IP Rewrite]` {#ip-rewrite}
 
 ```text
 [IP Rewrite]
@@ -10,7 +10,7 @@
 
 The prefix length may be omitted, a single address counting as a host route, and the action is case-insensitive; lines come before the configuration's own rules as module rules together with `[Rule]` lines, and omitting this section means no such rules.
 
-## <span class="concord-new-title">reject</span> {#ip-rewrite-reject}
+## reject {#ip-rewrite-reject}
 
 ```text
 [IP Rewrite]
@@ -20,7 +20,7 @@ The prefix length may be omitted, a single address counting as a host route, and
 
 Reject, corresponding to the `REJECT` policy.
 
-## <span class="concord-new-title">drop</span> {#ip-rewrite-drop}
+## drop {#ip-rewrite-drop}
 
 ```text
 [IP Rewrite]

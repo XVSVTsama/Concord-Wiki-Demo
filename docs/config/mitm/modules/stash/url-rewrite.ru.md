@@ -1,4 +1,4 @@
-# <span class="concord-new-title">url-rewrite</span> {#http-url-rewrite}
+# url-rewrite {#http-url-rewrite}
 
 Алиас `rewrite` — то же, что `url-rewrite`, записи обоих ключей имеют общую семантику списка; тип — список по одной строке на элемент, без него записей перезаписи URL нет:
 
@@ -10,44 +10,44 @@ http:
     - ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
 ```
 
-## <span class="concord-new-title">`^http://example\.com/ https://example.com/ 302`</span> {#url-rewrite-form}
+## `^http://example\.com/ https://example.com/ 302` {#url-rewrite-form}
 
 Три части разделяются пробелами и сами пробелов не содержат; регулярное выражение ищет совпадение по полному URL, выполняется только первый совпавший элемент, а замена заменяет только совпавший участок (несовпавшие начало и конец сохраняются) и может ссылаться на группы захвата.
 
 Отказы и перенаправления отвечают сразу, последующие этапы не выполняются; после перезаписи `transparent` / `header` `mock` сопоставляется с новым URL.
 
-## <span class="concord-new-title">reject</span> {#reject}
+## reject {#reject}
 
 Замену можно опустить или записать `-`; ответ — пустой 404, выше по цепочке не отправляется.
 
-## <span class="concord-new-title">reject-200</span> {#reject-200}
+## reject-200 {#reject-200}
 
 Замену можно опустить или записать `-`; ответ — пустой 200.
 
-## <span class="concord-new-title">reject-img</span> {#reject-img}
+## reject-img {#reject-img}
 
 Замену можно опустить или записать `-`; ответ — GIF 1×1 со статусом 200.
 
-## <span class="concord-new-title">reject-dict</span> {#reject-dict}
+## reject-dict {#reject-dict}
 
 Замену можно опустить или записать `-`; ответ — `{}` со статусом 200.
 
-## <span class="concord-new-title">reject-array</span> {#reject-array}
+## reject-array {#reject-array}
 
 Замену можно опустить или записать `-`; ответ — `[]` со статусом 200.
 
-## <span class="concord-new-title">302</span> {#302}
+## 302 {#302}
 
 Замена обязательна; перенаправление 302 с `Location`, равным цели замены, и пустым телом.
 
-## <span class="concord-new-title">307</span> {#307}
+## 307 {#307}
 
 Замена обязательна; перенаправление 307 с `Location`, равным цели замены, и пустым телом.
 
-## <span class="concord-new-title">transparent</span> {#transparent}
+## transparent {#transparent}
 
 Для `transparent` замена обязательна; URL перезаписывается заменой и пересылается без уведомления клиента.
 
-## <span class="concord-new-title">header</span> {#header}
+## header {#header}
 
 Для `header` замена обязательна; URL перезаписывается заменой и пересылается без уведомления клиента.

@@ -1,4 +1,4 @@
-# <span class="concord-new-title">script</span> {#http-script}
+# script {#http-script}
 
 Каждый элемент — сопоставление, `name` которого соответствует коду одноимённого элемента [`script-providers`](script-providers.md#script-providers):
 
@@ -12,7 +12,7 @@ http:
       timeout: 10
 ```
 
-## <span class="concord-new-field">name</span> {#script-name}
+## name {#script-name}
 
 ```yaml
       name: clean
@@ -20,7 +20,7 @@ http:
 
 Тип: строка, обязательно; имя скрипта и ключ `script-providers`, код берётся из `url`, `path` или `payload` одноимённого элемента, одно `name` может встречаться в нескольких элементах с разными `match` и `type`.
 
-## <span class="concord-new-field">type</span> {#script-type}
+## type {#script-type}
 
 ```yaml
       type: response
@@ -28,7 +28,7 @@ http:
 
 Значения: `request`, `response`, обязательно; `request` выполняется перед отправкой запроса, `response` — после возврата ответа и перед передачей клиенту, в пределах одного этапа выполняется первое совпадение `match`, остальные — нет.
 
-## <span class="concord-new-field">match</span> {#script-match}
+## match {#script-match}
 
 ```yaml
       match: ^https://api\.example\.com/
@@ -36,7 +36,7 @@ http:
 
 Тип: регулярное выражение URL, обязательно; ищет совпадение по полному URL с учётом регистра, при `type: response` сопоставляется по-прежнему с URL исходного запроса.
 
-## <span class="concord-new-field">require-body</span> {#script-require-body}
+## require-body {#script-require-body}
 
 ```yaml
       require-body: true
@@ -44,7 +44,7 @@ http:
 
 Тип: логическое, без него — `false`; при `true` выполнение ждёт полного тела, тело — в `$request.body` или `$response.body`, при `false` выполнение начинается по прибытии заголовков и `body` отсутствует, `binary-mode` и `max-size` действуют только при чтении тела.
 
-## <span class="concord-new-field">binary-mode</span> {#script-binary-mode}
+## binary-mode {#script-binary-mode}
 
 ```yaml
       binary-mode: true
@@ -52,7 +52,7 @@ http:
 
 Тип: логическое, без него — `false`; задаёт форму `body`: строка при `false`, `ArrayBuffer` при `true`.
 
-## <span class="concord-new-field">max-size</span> {#script-max-size}
+## max-size {#script-max-size}
 
 ```yaml
       max-size: 1048576
@@ -60,7 +60,7 @@ http:
 
 Тип: целое число (байты); предел тела, читаемого скриптом, действует при `require-body: true`, без него или при `0` предел — `limits.max-body-size` профиля, положительное значение ограничивает им и не выше `limits.body-buffer`, `-1` берёт полный `limits.body-buffer`.
 
-## <span class="concord-new-field">timeout</span> {#script-timeout}
+## timeout {#script-timeout}
 
 ```yaml
       timeout: 10
@@ -68,7 +68,7 @@ http:
 
 Тип: число (секунды), допустимы десятичные, без него — тайм-аут скрипта по умолчанию `5` секунд; тайм-аут одного запуска, включая ожидание перед запуском, для HTTP-скриптов с пределом `60` секунд, большие значения считаются как `60`, предел скриптов по расписанию — [`timeout` в `cron`](cron.md#cron-timeout).
 
-## <span class="concord-new-field">argument</span> {#script-argument}
+## argument {#script-argument}
 
 ```yaml
       argument: "region=${args.region}"

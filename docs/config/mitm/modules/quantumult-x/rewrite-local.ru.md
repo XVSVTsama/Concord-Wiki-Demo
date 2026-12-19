@@ -1,4 +1,4 @@
-# <span class="concord-new-title">`[rewrite_local]`</span> {#rewrite-local}
+# `[rewrite_local]` {#rewrite-local}
 
 ```text
 [rewrite_local]
@@ -6,15 +6,15 @@
 host-suffix, ads.example.com, reject
 ```
 
-### <span class="concord-new-title">Чтение по форме</span> {#rewrite-local-forms}
+### Чтение по форме {#rewrite-local-forms}
 
-### <span class="concord-new-title">Если опущено</span> {#rewrite-local-omitted}
+### Если опущено {#rewrite-local-omitted}
 
 Строки перезаписей могут также стоять голыми строками или в любом из двух других разделов `_local`; действие то же.
 
-### <span class="concord-new-title">Имя не ограничивает формы</span> {#rewrite-local-name}
+### Имя не ограничивает формы {#rewrite-local-name}
 
-### <span class="concord-new-title">Строки правил фильтрации</span> {#rewrite-local-filter}
+### Строки правил фильтрации {#rewrite-local-filter}
 
 ```text
 [rewrite_local]
@@ -23,7 +23,7 @@ host-suffix, ads.example.com, reject
 
 Строка правила фильтрации попадает в таблицу правил; её место — перед правилами профиля.
 
-### <span class="concord-new-title">Строки перезаписей</span> {#rewrite-local-rewrite}
+### Строки перезаписей {#rewrite-local-rewrite}
 
 ```text
 [rewrite_local]
@@ -32,4 +32,4 @@ host-suffix, ads.example.com, reject
 
 Строка перезаписи попадает в `mitm.url-rewrite`.
 
-### <span class="concord-new-title">Строки ключей MITM</span> {#rewrite-local-mitm-key}
+### Строки ключей MITM {#rewrite-local-mitm-key}

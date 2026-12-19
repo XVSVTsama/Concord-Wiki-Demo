@@ -1,6 +1,6 @@
-# <span class="concord-new-title">Rule sets</span> {#ruleset-page}
+# Rule sets {#ruleset-page}
 
-## <span class="concord-new-title">`[Ruleset Mine]`</span> {#ruleset}
+## `[Ruleset Mine]` {#ruleset}
 
 ```text
 [Ruleset Mine]

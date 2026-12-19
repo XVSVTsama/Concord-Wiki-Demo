@@ -1,4 +1,4 @@
-# <span class="concord-new-title">本地 DNS 映射</span> {#host}
+# 本地 DNS 映射 {#host}
 
 `[Host]` 类似 `/etc/hosts`，支持固定 IP、别名、通配符、指定 DNS 服务器和 DNS 脚本。条目从上到下匹配，第一条命中生效。
 

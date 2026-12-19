@@ -1,4 +1,4 @@
-# <span class="concord-new-title">规则集</span> {#ruleset}
+# 规则集 {#ruleset}
 
 `RULE-SET` 将一组规则绑定到同一个策略。来源可以是内建集合、`[Ruleset <name>]` 内联段、本地文件或 URL。
 

@@ -2,13 +2,13 @@
 description: "API среды выполнения MITM в Concord: объекты $request и $response."
 ---
 
-# <span class="concord-new-field">$request и $response</span> {#request-response}
+# $request и $response {#request-response}
 
-### <span class="concord-new-field">$request</span> {#request-object}
+### $request {#request-object}
 
 `$request` HTTP-скрипта.
 
-#### <span class="concord-new-field">url</span> {#request-url}
+#### url {#request-url}
 
 ```javascript
 $request.url
@@ -16,7 +16,7 @@ $request.url
 
 Полный URL
 
-#### <span class="concord-new-field">method</span> {#request-method}
+#### method {#request-method}
 
 ```javascript
 $request.method
@@ -24,7 +24,7 @@ $request.method
 
 Метод запроса
 
-#### <span class="concord-new-field">headers</span> {#request-headers}
+#### headers {#request-headers}
 
 ```javascript
 $request.headers
@@ -32,7 +32,7 @@ $request.headers
 
 Заголовки запроса, форма — см. `full-header-mode`
 
-#### <span class="concord-new-field">id</span> {#request-id}
+#### id {#request-id}
 
 ```javascript
 $request.id
@@ -40,7 +40,7 @@ $request.id
 
 Идентификатор этого запроса
 
-#### <span class="concord-new-field">scheme</span> {#request-scheme}
+#### scheme {#request-scheme}
 
 ```javascript
 $request.scheme
@@ -48,7 +48,7 @@ $request.scheme
 
 Схема.
 
-#### <span class="concord-new-field">path</span> {#request-path}
+#### path {#request-path}
 
 ```javascript
 $request.path
@@ -56,7 +56,7 @@ $request.path
 
 Путь со строкой запроса.
 
-#### <span class="concord-new-field">body</span> {#request-body}
+#### body {#request-body}
 
 ```javascript
 $request.body
@@ -64,11 +64,11 @@ $request.body
 
 Тело запроса, появляется только для `http-request` при `requires-body=true` и непустом теле
 
-### <span class="concord-new-field">$response</span> {#response-object}
+### $response {#response-object}
 
 `$response` скрипта `http-response`.
 
-#### <span class="concord-new-field">status</span> {#response-status}
+#### status {#response-status}
 
 ```javascript
 $response.status
@@ -76,7 +76,7 @@ $response.status
 
 Код статуса.
 
-#### <span class="concord-new-field">statusCode</span> {#response-statuscode}
+#### statusCode {#response-statuscode}
 
 ```javascript
 $response.statusCode
@@ -84,7 +84,7 @@ $response.statusCode
 
 Код статуса, одинаковый со `status`.
 
-#### <span class="concord-new-field">headers</span> {#response-headers}
+#### headers {#response-headers}
 
 ```javascript
 $response.headers
@@ -92,7 +92,7 @@ $response.headers
 
 Заголовки ответа, форма — см. `full-header-mode`
 
-#### <span class="concord-new-field">body</span> {#response-body}
+#### body {#response-body}
 
 ```javascript
 $response.body
@@ -100,7 +100,7 @@ $response.body
 
 Тело ответа, появляется только при `requires-body=true` и непустом теле
 
-#### <span class="concord-new-field">trailers</span> {#response-trailers}
+#### trailers {#response-trailers}
 
 ```javascript
 $response.trailers
@@ -108,77 +108,77 @@ $response.trailers
 
 Хвосты ответа, появляются только когда полное тело прочитано и они есть
 
-### <span class="concord-new-field">$request</span> {#rule-request}
+### $request {#rule-request}
 
 `$request` типа `rule` — сведения о соединении. Недоступные пункты — `null`.
 
-#### <span class="concord-new-field">hostname</span> {#rule-hostname}
+#### hostname {#rule-hostname}
 
 ```javascript
 $request.hostname
 ```
 
-#### <span class="concord-new-field">destPort</span> {#rule-destport}
+#### destPort {#rule-destport}
 
 ```javascript
 $request.destPort
 ```
 
-#### <span class="concord-new-field">protocol</span> {#rule-protocol}
+#### protocol {#rule-protocol}
 
 ```javascript
 $request.protocol
 ```
 
-#### <span class="concord-new-field">sourceIP</span> {#rule-sourceip}
+#### sourceIP {#rule-sourceip}
 
 ```javascript
 $request.sourceIP
 ```
 
-#### <span class="concord-new-field">sourcePort</span> {#rule-sourceport}
+#### sourcePort {#rule-sourceport}
 
 ```javascript
 $request.sourcePort
 ```
 
-#### <span class="concord-new-field">listenPort</span> {#rule-listenport}
+#### listenPort {#rule-listenport}
 
 ```javascript
 $request.listenPort
 ```
 
-#### <span class="concord-new-field">processPath</span> {#rule-processpath}
+#### processPath {#rule-processpath}
 
 ```javascript
 $request.processPath
 ```
 
-#### <span class="concord-new-field">userAgent</span> {#rule-useragent}
+#### userAgent {#rule-useragent}
 
 ```javascript
 $request.userAgent
 ```
 
-#### <span class="concord-new-field">url</span> {#rule-url}
+#### url {#rule-url}
 
 ```javascript
 $request.url
 ```
 
-#### <span class="concord-new-field">dnsResult</span> {#rule-dnsresult}
+#### dnsResult {#rule-dnsresult}
 
 ```javascript
 $request.dnsResult
 ```
 
-#### <span class="concord-new-field">v4Addresses</span> {#rule-v4addresses}
+#### v4Addresses {#rule-v4addresses}
 
 ```javascript
 $request.dnsResult.v4Addresses
 ```
 
-#### <span class="concord-new-field">v6Addresses</span> {#rule-v6addresses}
+#### v6Addresses {#rule-v6addresses}
 
 ```javascript
 $request.dnsResult.v6Addresses

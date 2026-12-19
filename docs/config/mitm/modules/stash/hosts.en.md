@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Hosts</span> {#hosts-page}
+# Hosts {#hosts-page}
 
 `hosts` is a top-level key beside `dns`, mapping domains (`*` wildcards allowed) to resolution targets; omitted, the profile's `hosts` is unchanged:
 
@@ -11,11 +11,11 @@ hosts:
   internal.example.com: server:1.1.1.1
 ```
 
-## <span class="concord-new-field">hosts</span> {#hosts}
+## hosts {#hosts}
 
 A value is an IP, an alias domain, or a list of them in target order, landing in the profile's `hosts`.
 
-### <span class="concord-new-title">`server:1.1.1.1`</span> {#hosts-server}
+### `server:1.1.1.1` {#hosts-server}
 
 ```yaml
 hosts:
@@ -24,7 +24,7 @@ hosts:
 
 The domain's `nameserver-policy`, with server forms as in `dns`; `server:` goes in a single value, never mixed with a target list.
 
-### <span class="concord-new-title">`script:clean`</span> {#hosts-script}
+### `script:clean` {#hosts-script}
 
 ```yaml
 hosts:

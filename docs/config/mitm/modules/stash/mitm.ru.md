@@ -1,4 +1,4 @@
-# <span class="concord-new-title">mitm</span> {#http-mitm}
+# mitm {#http-mitm}
 
 Один расшифровываемый хост на элемент, допустим подстановочный `*`, без порта — 443; без него хосты в список расшифровки не добавляются:
 
@@ -12,10 +12,10 @@ http:
 
 Записи попадают в список MITM `hostname` профиля; совпавший HTTPS расшифровывается в HTTP-движок, где перезаписи, `mock` и `script` действуют на его запросы и ответы, а открытый HTTP от этого списка не зависит.
 
-## <span class="concord-new-title">`*.example.com:*`</span> {#mitm-host-all-ports}
+## `*.example.com:*` {#mitm-host-all-ports}
 
 Порт `*` — все порты; конкретный порт расшифровывается только он.
 
-## <span class="concord-new-title">`-ads.example.com`</span> {#mitm-host-exclusion}
+## `-ads.example.com` {#mitm-host-exclusion}
 
 Префикс `-` — исключающая запись; этот хост не расшифровывается.

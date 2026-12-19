@@ -2,15 +2,15 @@
 description: "Concord MITM script runtime API: $request, $response, $done, and global objects."
 ---
 
-# <span class="concord-new-title">Runtime API</span> {#runtime}
+# Runtime API {#runtime}
 
 Global variables set in one run do not appear in the next run.
 
-## <span class="concord-new-field">$done</span> {#runtime-done}
+## $done {#runtime-done}
 
 `$done(...)` gives the result and ends the run.
 
-## <span class="concord-new-field">return</span> {#runtime-return}
+## return {#runtime-return}
 
 `return` may be written at the top level of a script.
 

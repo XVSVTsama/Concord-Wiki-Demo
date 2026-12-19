@@ -1,6 +1,6 @@
-# <span class="concord-new-title">Перезапись тела</span> {#body-rewrite-page}
+# Перезапись тела {#body-rewrite-page}
 
-## <span class="concord-new-title">`[Body Rewrite]`</span> {#body-rewrite}
+## `[Body Rewrite]` {#body-rewrite}
 
 ```text
 [Body Rewrite]

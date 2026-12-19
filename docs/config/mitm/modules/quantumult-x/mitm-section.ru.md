@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Раздел MitM</span> {#mitm}
+# Раздел MitM {#mitm}
 
 ```text
 [mitm]
@@ -7,11 +7,11 @@ skip_validating_cert = true
 h2 = true
 ```
 
-### <span class="concord-new-title">Форма строки</span> {#mitm-form}
+### Форма строки {#mitm-form}
 
 Имена ключей не зависят от регистра.
 
-### <span class="concord-new-title">Если опущено</span> {#mitm-omitted}
+### Если опущено {#mitm-omitted}
 
 ```text
 hostname = *.example.com
@@ -21,14 +21,14 @@ skip_src_ip = 192.168.1.10
 
 `hostname`, `skip_validating_cert` и `skip_src_ip` могут также стоять голыми строками; остальные ключи стоят в этом разделе.
 
-### <span class="concord-new-title">Как `[MITM]` Surge</span> {#mitm-surge}
+### Как `[MITM]` Surge {#mitm-surge}
 
 `[mitm]` действует так же, как `[MITM]` Surge.
 
-### <span class="concord-new-title">Куда попадают ключи</span> {#mitm-targets}
+### Куда попадают ключи {#mitm-targets}
 
 Его ключи попадают в `mitm.hostname`, `mitm.hostname-disabled`, `mitm.h2`, `mitm.skip-server-cert-verify-hostname` и `mitm.client-source-address`; значения и умолчания — в [Ключах MITM](mitm.md).
 
-### <span class="concord-new-title">Остальные разделы</span> {#other-sections}
+### Остальные разделы {#other-sections}
 
 Остальные разделы действуют так же, как в [модулях Surge](../surge/index.md).

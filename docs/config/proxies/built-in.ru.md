@@ -16,23 +16,23 @@
 
 Следующие семь вариантов REJECT происходят от имён политик Surge и Loon. В обычных соединениях они отклоняют так же, как `REJECT`; на HTTP-запросы, перехваченные MITM, отвечают в соответствии с именем. `REJECT-IMG` — название `REJECT-TINYGIF` в Loon, а `REJECT-VIDEO` — название `REJECT-200` в Loon.
 
-## <span class="concord-new-field">REJECT-NO-DROP</span> {#reject-no-drop}
+## REJECT-NO-DROP {#reject-no-drop}
 
 Отклонение; поведение то же, что у `REJECT`.
 
-## <span class="concord-new-field">REJECT-TINYGIF / REJECT-IMG</span> {#reject-tinygif-reject-img}
+## REJECT-TINYGIF / REJECT-IMG {#reject-tinygif-reject-img}
 
 Отклонение; HTTP-запросы MITM возвращают крошечное изображение GIF.
 
-## <span class="concord-new-field">REJECT-DICT</span> {#reject-dict}
+## REJECT-DICT {#reject-dict}
 
 Отклонение; HTTP-запросы MITM возвращают пустой объект JSON `{}`.
 
-## <span class="concord-new-field">REJECT-ARRAY</span> {#reject-array}
+## REJECT-ARRAY {#reject-array}
 
 Отклонение; HTTP-запросы MITM возвращают пустой массив JSON `[]`.
 
-## <span class="concord-new-field">REJECT-200 / REJECT-VIDEO</span> {#reject-200-reject-video}
+## REJECT-200 / REJECT-VIDEO {#reject-200-reject-video}
 
 Отклонение; HTTP-запросы MITM возвращают пустой ответ с кодом состояния 200.
 
@@ -54,6 +54,6 @@
 
 Глобальная группа прокси, содержащая все исходящие и группы прокси; используется режимом `global`.
 
-## <span class="concord-new-field">TAILSCALE</span> {#tailscale}
+## TAILSCALE {#tailscale}
 
 Появляется после включения `mesh.tailscale`; трафик выходит через присоединённый tailnet. Конфигурацию см. в разделе [mesh](../mesh/tailscale.md). Когда не включён, этого имени не существует.

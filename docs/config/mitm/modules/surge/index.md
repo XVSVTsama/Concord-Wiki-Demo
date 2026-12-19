@@ -2,7 +2,7 @@
 description: "Concord 的 Surge 模块语法与常用段说明。"
 ---
 
-# <span class="concord-new-title">Surge 模块</span> {#surge}
+# Surge 模块 {#surge}
 
 Surge 模块使用 INI 风格的段和键，模块内容会合并到配置的同名段。规则、重写和脚本等有顺序的段按文件中的顺序处理。
 

@@ -1,4 +1,4 @@
-# <span class="concord-new-title">正文重写</span> {#body-rewrite}
+# 正文重写 {#body-rewrite}
 
 `[Body Rewrite]` 用正则替换文本正文，或用 jq 修改 JSON 请求和响应。
 

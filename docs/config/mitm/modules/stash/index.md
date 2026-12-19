@@ -2,7 +2,7 @@
 description: "Concord MITM Stash 覆写（.stoverride）：顶层键、arguments、http、cron、rules、dns 与 hosts 说明。"
 ---
 
-# <span class="concord-new-title">Stash 覆写</span> {#stash}
+# Stash 覆写 {#stash}
 
 Stash 覆写文件是一份 YAML。可以组合使用下列顶层键；未声明的键不覆盖现有配置，`arguments` 只用于生成当前覆写的参数表单：
 
@@ -32,7 +32,7 @@ rules:
 
 无段头行的文件，顶层含有 `http`、`script-providers`、`cron`、`rules`、`tiles`、`dns`、`hosts` 之一时，生效为 Stash 覆写；`tiles` 仅供应用界面使用，模块忽略。
 
-## <span class="concord-new-field">`arguments` / `http` / `cron` / `rule-providers` / `script-providers` / `dns` / `hosts` / `rules` / `tiles`</span> {#top-level}
+## `arguments` / `http` / `cron` / `rule-providers` / `script-providers` / `dns` / `hosts` / `rules` / `tiles` {#top-level}
 
 ```yaml
 arguments:

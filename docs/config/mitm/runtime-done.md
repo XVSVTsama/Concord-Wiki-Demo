@@ -2,7 +2,7 @@
 description: "Concord MITM 运行时 API：$done 结果形式。"
 ---
 
-# <span class="concord-new-field">$done</span> {#done}
+# $done {#done}
 
 `$done(value)` 结束运行并给出结果，形式随类型。结果取第一次调用。
 
@@ -31,9 +31,9 @@ description: "Concord MITM 运行时 API：$done 结果形式。"
 
 `$request`、`$response`、`$cronexp`、`$event`、`$trigger`，仅手动运行、`$domain`，仅 `dns`
 
-### <span class="concord-new-field">http-request</span> {#done-http-request}
+### http-request {#done-http-request}
 
-#### <span class="concord-new-field">$done({})</span> {#done-request-empty}
+#### $done({}) {#done-request-empty}
 
 ```javascript
 $done({})
@@ -41,7 +41,7 @@ $done({})
 
 不改动，请求照常发出
 
-#### <span class="concord-new-field">$done({url, headers, body})</span> {#done-request-object}
+#### $done({url, headers, body}) {#done-request-object}
 
 ```javascript
 $done({url, headers, body})
@@ -49,7 +49,7 @@ $done({url, headers, body})
 
 改 URL、请求头、请求体；`path` 可代替 `url` 只改路径
 
-#### <span class="concord-new-field">$done("body")</span> {#done-request-body}
+#### $done("body") {#done-request-body}
 
 ```javascript
 $done("body")
@@ -57,7 +57,7 @@ $done("body")
 
 只改请求体
 
-#### <span class="concord-new-field">$done({response: {status, headers, body}})</span> {#done-request-response}
+#### $done({response: {status, headers, body}}) {#done-request-response}
 
 ```javascript
 $done({response: {status, headers, body}})
@@ -65,7 +65,7 @@ $done({response: {status, headers, body}})
 
 不发请求，直接以此响应回答；也可把 `status` 等直接写在顶层
 
-#### <span class="concord-new-field">$done({abort: true})</span> {#done-request-abort}
+#### $done({abort: true}) {#done-request-abort}
 
 ```javascript
 $done({abort: true})
@@ -73,9 +73,9 @@ $done({abort: true})
 
 中止请求
 
-### <span class="concord-new-field">http-response</span> {#done-http-response}
+### http-response {#done-http-response}
 
-#### <span class="concord-new-field">$done({})</span> {#done-response-empty}
+#### $done({}) {#done-response-empty}
 
 ```javascript
 $done({})
@@ -83,7 +83,7 @@ $done({})
 
 不改动，响应照常交给客户端
 
-#### <span class="concord-new-field">$done({status, headers, body, trailers})</span> {#done-response-object}
+#### $done({status, headers, body, trailers}) {#done-response-object}
 
 ```javascript
 $done({status, headers, body, trailers})
@@ -91,7 +91,7 @@ $done({status, headers, body, trailers})
 
 改状态码、响应头、响应体、尾部；`status` 也可写 `"HTTP/1.1 404 Not Found"` 一类字符串
 
-#### <span class="concord-new-field">$done("body")</span> {#done-response-body}
+#### $done("body") {#done-response-body}
 
 ```javascript
 $done("body")
@@ -99,7 +99,7 @@ $done("body")
 
 只改响应体
 
-#### <span class="concord-new-field">$done({abort: true})</span> {#done-response-abort}
+#### $done({abort: true}) {#done-response-abort}
 
 ```javascript
 $done({abort: true})
@@ -107,7 +107,7 @@ $done({abort: true})
 
 中止响应
 
-### <span class="concord-new-field">rule</span> {#done-rule}
+### rule {#done-rule}
 
 ```javascript
 $done({matched: true})
@@ -115,45 +115,45 @@ $done({matched: true})
 
 `{matched: true/false}`
 
-### <span class="concord-new-field">dns</span> {#done-dns}
+### dns {#done-dns}
 
 ```javascript
 $done({address: "1.2.3.4"})
 ```
 
-#### <span class="concord-new-field">address</span> {#done-dns-address}
+#### address {#done-dns-address}
 
 `{address}` 给出一个地址。
 
-#### <span class="concord-new-field">addresses</span> {#done-dns-addresses}
+#### addresses {#done-dns-addresses}
 
 `{addresses: [...]}` 给出多个地址。
 
-#### <span class="concord-new-field">ttl</span> {#done-dns-ttl}
+#### ttl {#done-dns-ttl}
 
 可带 `ttl`，单位为秒。
 
-#### <span class="concord-new-field">server</span> {#done-dns-server}
+#### server {#done-dns-server}
 
 `{server}` 指定 DNS 服务器，形式为 IP 或 IP:端口。端口缺省 53。
 
-#### <span class="concord-new-field">servers</span> {#done-dns-servers}
+#### servers {#done-dns-servers}
 
 `{servers: [...]}` 指定多个 DNS 服务器，形式同 `server`。
 
-### <span class="concord-new-field">cron</span> {#done-cron}
+### cron {#done-cron}
 
 ```javascript
 $done("ok")
 ```
 
-### <span class="concord-new-field">event</span> {#done-event}
+### event {#done-event}
 
 ```javascript
 $done("ok")
 ```
 
-### <span class="concord-new-field">generic</span> {#done-generic}
+### generic {#done-generic}
 
 ```javascript
 $done("ok")

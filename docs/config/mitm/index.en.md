@@ -2,7 +2,7 @@
 description: "Concord MITM: HTTPS interception and decryption, rewrite lines, Map Local, scripts and Surge/Loon/Stash/Quantumult X module formats."
 ---
 
-# <span class="concord-new-title">MITM</span> {#mitm}
+# MITM {#mitm}
 
 ```{.yaml linenums="1"}
 mitm:
@@ -13,7 +13,7 @@ mitm:
 
 MITM inspects and modifies HTTP requests and responses.
 
-## <span class="concord-new-field">`hostname`</span> {#scope-https}
+## `hostname` {#scope-https}
 
 ```yaml
 hostname:
@@ -22,7 +22,7 @@ hostname:
 
 HTTPS hosts written into `hostname` are decrypted.
 
-## <span class="concord-new-field">`http://api.example.com/`</span> {#scope-http}
+## `http://api.example.com/` {#scope-http}
 
 ```text
 http://api.example.com/
@@ -30,7 +30,7 @@ http://api.example.com/
 
 Plaintext HTTP is handled too. When the CA is not trusted, HTTPS is forwarded as-is and only plaintext HTTP is handled (see [`decrypt-tls`](module-keys.md#decrypt-tls)).
 
-## <span class="concord-new-field">`https://other.example.com/`</span> {#scope-other}
+## `https://other.example.com/` {#scope-other}
 
 ```text
 https://other.example.com/
@@ -52,7 +52,7 @@ The switch that turns MITM on. A boolean, `true/false`, default `false`.
 - [modules / module-policy / decrypt-tls / ca-fingerprint / module-language](module-keys.md)
 - [limits](limits.md)
 
-## <span class="concord-new-field">url-rewrite</span> {#url-rewrite}
+## url-rewrite {#url-rewrite}
 
 ```yaml
 url-rewrite:
@@ -61,7 +61,7 @@ url-rewrite:
 
 A list, empty by default. URL rewriting, redirection, and request rejection. For `url-rewrite`, for the syntax, see [Rewrite lines](url-rewrite.md#url-rewrite).
 
-## <span class="concord-new-field">header-rewrite</span> {#header-rewrite}
+## header-rewrite {#header-rewrite}
 
 ```yaml
 header-rewrite:
@@ -70,7 +70,7 @@ header-rewrite:
 
 A list, empty by default. Addition, removal, and modification of request or response headers. For `header-rewrite`, for the syntax, see [Rewrite lines](header-rewrite.md#header-rewrite).
 
-## <span class="concord-new-field">body-rewrite</span> {#body-rewrite}
+## body-rewrite {#body-rewrite}
 
 ```yaml
 body-rewrite:
@@ -79,7 +79,7 @@ body-rewrite:
 
 A list, empty by default. Request or response body rewriting with regexes or jq. For `body-rewrite`, for the syntax, see [Rewrite lines](body-rewrite.md#body-rewrite).
 
-## <span class="concord-new-field">map-local</span> {#map-local}
+## map-local {#map-local}
 
 ```yaml
 map-local:
@@ -88,7 +88,7 @@ map-local:
 
 A list, empty by default. Requests are answered directly with local data, without going upstream. For `map-local`, for the syntax, see [Rewrite lines](map-local.md#map-local).
 
-## <span class="concord-new-field">request-body-mock</span> {#request-body-mock}
+## request-body-mock {#request-body-mock}
 
 ```yaml
 request-body-mock:
@@ -97,7 +97,7 @@ request-body-mock:
 
 A list, empty by default. The request body is replaced with local data, then sent upstream. Same parameters as `map-local`, but without `status-code`. For `request-body-mock`, for the syntax, see [Rewrite lines](request-body-mock.md#request-body-mock).
 
-## <span class="concord-new-field">script</span> {#script}
+## script {#script}
 
 ```yaml
 script:
@@ -106,6 +106,6 @@ script:
 
 A list, empty by default. QuickJS script lines. For the syntax and runtime API, see [Scripts](script.md).
 
-## <span class="concord-new-field">Example</span> {#example}
+## Example {#example}
 
 See the field examples above.

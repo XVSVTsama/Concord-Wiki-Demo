@@ -2,40 +2,40 @@
 description: "Concord MITM Quantumult X snippets: sections and bare lines, MITM keys, filter rules, rewrites and task line forms."
 ---
 
-# <span class="concord-new-title">Quantumult X snippets</span> {#quantumult-x}
+# Quantumult X snippets {#quantumult-x}
 
-### <span class="concord-new-title">MITM key</span> {#form-mitm-key}
+### MITM key {#form-mitm-key}
 
 ```text
 hostname = *.example.com
 ```
 
-### <span class="concord-new-title">Rewrite</span> {#form-rewrite}
+### Rewrite {#form-rewrite}
 
 ```text
 ^https://ads\.example\.com/ url reject-dict
 ```
 
-### <span class="concord-new-title">Filter rule</span> {#form-filter}
+### Filter rule {#form-filter}
 
 ```text
 host-suffix, ads.example.com, reject
 ```
 
-### <span class="concord-new-title">Task</span> {#form-task}
+### Task {#form-task}
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 ```
 
-### <span class="concord-new-title">Line form and section name</span> {#form-and-section}
+### Line form and section name {#form-and-section}
 
 ```text
 [rewrite_local]
 host-suffix, ads.example.com, reject
 ```
 
-## <span class="concord-new-title">Sections and bare lines</span> {#sections}
+## Sections and bare lines {#sections}
 
 ```text
 [rewrite_local]
@@ -46,36 +46,36 @@ host-suffix, ads.example.com, reject
 
 [Sections and bare lines](sections.md)
 
-## <span class="concord-new-title">`[rewrite_local]`</span> {#rewrite-local}
+## `[rewrite_local]` {#rewrite-local}
 
 [`[rewrite_local]`](rewrite-local.md)
 
-## <span class="concord-new-title">`[filter_local]`</span> {#filter-local}
+## `[filter_local]` {#filter-local}
 
 [`[filter_local]`](filter-local.md)
 
-## <span class="concord-new-title">`[task_local]`</span> {#task-local}
+## `[task_local]` {#task-local}
 
 [`[task_local]`](task-local.md)
 
-## <span class="concord-new-title">MitM section</span> {#mitm-section}
+## MitM section {#mitm-section}
 
 [MitM section](mitm-section.md)
 
-## <span class="concord-new-title">MitM keys</span> {#mitm-keys}
+## MitM keys {#mitm-keys}
 
 MITM keys as bare lines and inside the `[mitm]` section: `hostname`, `skip_validating_cert`, `skip_src_ip`, `hostname-disabled`, `h2`, `skip-server-cert-verify`, `client-source-address`.
 
 [MitM keys](mitm.md)
 
-## <span class="concord-new-title">Filter rules</span> {#filter}
+## Filter rules {#filter}
 
 [Filter rules](filter.md)
 
-## <span class="concord-new-title">Rewrites</span> {#rewrite}
+## Rewrites {#rewrite}
 
 [Rewrites](rewrite.md)
 
-## <span class="concord-new-title">Tasks</span> {#task}
+## Tasks {#task}
 
 [Tasks](task.md)

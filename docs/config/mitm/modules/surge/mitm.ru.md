@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Расшифровка HTTPS</span> {#mitm}
+# Расшифровка HTTPS {#mitm}
 
 ```text
 [MITM]
@@ -8,7 +8,7 @@ SKIP-SERVER-CERT-VERIFY = true
 
 `hostname` перечисляет HTTPS-хосты для расшифровки, имена ключей без учёта регистра, а пропуск ключа оставляет соответствующую настройку конфигурации без изменений.
 
-## <span class="concord-new-title">hostname</span> {#hostname}
+## hostname {#hostname}
 
 ```text
 hostname = %APPEND% *.example.com, -ads.example.com
@@ -18,7 +18,7 @@ hostname = %APPEND% cdn?.example.com, api.example.com:8443
 
 Список хостов (синтаксис хостов как у `hostname` конфигурации, [MITM](../../hostname.md#hostname-语法)), записи попадают в `mitm.hostname` конфигурации на позицию, определяемую начальным маркером, строки с одним маркером упорядочены по модулям и строкам, записи этого ключа также определяют область хостов `skip-server-cert-verify`.
 
-### <span class="concord-new-title">%INSERT%</span> {#insert}
+### %INSERT% {#insert}
 
 ```text
 hostname = %INSERT% api.example.com
@@ -26,7 +26,7 @@ hostname = %INSERT% api.example.com
 
 Записи стоят после `hostname` конфигурации и перед добавленными строками других модулей.
 
-### <span class="concord-new-title">%APPEND%</span> {#append}
+### %APPEND% {#append}
 
 ```text
 hostname = %APPEND% *.example.com, -ads.example.com
@@ -35,7 +35,7 @@ hostname = cdn.example.com
 
 Записи `%APPEND%` или без маркера стоят после `hostname` конфигурации и всех строк `%INSERT%`.
 
-## <span class="concord-new-title">hostname-disabled</span> {#hostname-disabled}
+## hostname-disabled {#hostname-disabled}
 
 ```text
 hostname-disabled = %INSERT% ads.example.com
@@ -45,7 +45,7 @@ hostname-disabled = cdn.example.com
 
 Список хостов (синтаксис хостов как у [`hostname`](#hostname)), записи идут после `mitm.hostname-disabled` конфигурации, начальный маркер позицию не меняет, несколько строк накапливаются по порядку строк; запись, полностью одинаковая с записью итогового `hostname`, включая маркер исключения `-` и порт, больше не действует.
 
-## <span class="concord-new-title">h2</span> {#h2}
+## h2 {#h2}
 
 ```text
 h2 = true
@@ -68,7 +68,7 @@ skip-server-cert-verify = true
 
 Область охватывает только записи `hostname` этого модуля, а сам `mitm.skip-server-cert-verify` конфигурации не меняется.
 
-## <span class="concord-new-title">client-source-address</span> {#client-source-address}
+## client-source-address {#client-source-address}
 
 ```text
 client-source-address = %INSERT% 192.168.1.0/24

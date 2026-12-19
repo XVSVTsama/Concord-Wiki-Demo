@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Служба DNS</span> {#dns}
+# Служба DNS {#dns}
 
 ```yaml
 dns:
@@ -12,7 +12,7 @@ dns:
 
 Незаявленные ключи не изменяют существующую конфигурацию.
 
-## <span class="concord-new-title">`1.1.1.1` / `system` / `tls://dns.example.com`</span> {#server-forms}
+## `1.1.1.1` / `system` / `tls://dns.example.com` {#server-forms}
 
 Адреса серверов поддерживают системный DNS, UDP, TCP, TLS, HTTPS, HTTP/3, QUIC, DHCP и локальные коды ответа:
 
@@ -37,7 +37,7 @@ dns:
 
 `system` использует системный DNS; DoH3 использует адрес HTTPS с добавленным в конце `#h3=true` (в YAML его нужно заключать в кавычки). `rcode://<code>` напрямую возвращает код ответа DNS и может перехватывать домены в `nameserver-policy`.
 
-## <span class="concord-new-title">`#!append` / `#!replace`</span> {#list-order}
+## `#!append` / `#!replace` {#list-order}
 
 Для трёх ключей-списков (`nameserver`, `default-nameserver`, `fake-ip-filter`) порядок относительно соответствующего списка профиля задаёт завершающий комментарий-маркер в строке ключа, порядок внутри списка — как записано:
 
@@ -49,7 +49,7 @@ dns:
 
 Без маркера этот список первый, список профиля после; с `#!append` список профиля первый, этот после; с `#!replace` остаётся только этот список. У `nameserver-policy` такой семантики маркера нет.
 
-## <span class="concord-new-field">nameserver</span> {#nameserver}
+## nameserver {#nameserver}
 
 ```yaml
 dns:
@@ -60,7 +60,7 @@ dns:
 
 Тип: список серверов или одно значение, без него `dns.nameserver` профиля не меняется; попадает в `dns.nameserver` профиля, порядок задаёт маркер в строке ключа, см. выше.
 
-## <span class="concord-new-field">default-nameserver</span> {#default-nameserver}
+## default-nameserver {#default-nameserver}
 
 ```yaml
 dns:
@@ -70,7 +70,7 @@ dns:
 
 Тип: список серверов или одно значение, без него `dns.default-nameserver` профиля не меняется; попадает в `dns.default-nameserver` профиля как серверы по умолчанию для разрешения доменов других DNS-серверов, семантика маркера и порядка — как у `nameserver`.
 
-## <span class="concord-new-field">fake-ip-filter</span> {#fake-ip-filter}
+## fake-ip-filter {#fake-ip-filter}
 
 ```yaml
 dns:
@@ -80,7 +80,7 @@ dns:
 
 Тип: список или одно значение, один шаблон домена на элемент, без него `dns.fake-ip-filter` профиля не меняется; попадает в `dns.fake-ip-filter` профиля, совпавшие домены идут мимо fake-ip, каждый элемент входит в список как записан, в форме записей профиля, семантика маркера и порядка — как у `nameserver`.
 
-## <span class="concord-new-field">nameserver-policy</span> {#nameserver-policy}
+## nameserver-policy {#nameserver-policy}
 
 ```yaml
 dns:

@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Smart</span> {#smart}
+# Smart {#smart}
 
 ```{.yaml linenums="1"}
 proxy-groups:
@@ -21,13 +21,13 @@ proxy-groups:
 
 См. [Общие поля](./index.md).
 
-## <span class="concord-new-field">tolerance</span>
+## tolerance
 
 Допуск (tolerance) при переключении узлов, в миллисекундах, по умолчанию `0`, максимум `65535`; значения выше трактуются как `65535`.
 
 Пока оценка текущего участника находится в пределах лучшей оценки плюс допуск, переключения не происходит. Это предотвращает частые переходы между участниками с близкими показателями.
 
-## <span class="concord-new-field">policy-priority</span>
+## policy-priority
 
 Настраивает приоритет по имени участника. Состоит из пар `pattern:factor`, несколько пар разделяются символом `;`, например `'^East$:1.5; (?i)jp:0.5'`.
 

@@ -1,6 +1,6 @@
 # Сторожевой таймер памяти
 
-## <span class="concord-new-field">memory-watchdog</span> {#_10}
+## memory-watchdog {#_10}
 
 Сторожевой таймер памяти на уровне процесса. По умолчанию отключён.
 

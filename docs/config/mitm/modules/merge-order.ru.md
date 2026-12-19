@@ -2,7 +2,7 @@
 description: "Модули MITM в Concord: порядок объединения и удалённые файлы."
 ---
 
-# <span class="concord-new-field">`modules`</span> {#merge-order}
+# `modules` {#merge-order}
 
 В объединённом результате модули следуют порядку `modules`.
 
@@ -26,10 +26,10 @@ description: "Модули MITM в Concord: порядок объединени�
 
 скрипты, файлы Map Local, файлы jq
 
-## <span class="concord-new-field">Когда готов</span> {#remote-files-ready}
+## Когда готов {#remote-files-ready}
 
 Когда удалённый файл готов, ссылающаяся на него строка действует.
 
-## <span class="concord-new-field">Когда MITM выключен</span> {#remote-files-mitm-off}
+## Когда MITM выключен {#remote-files-mitm-off}
 
 Когда MITM выключен, удалённые файлы не загружаются.

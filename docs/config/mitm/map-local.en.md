@@ -2,7 +2,7 @@
 description: "Concord MITM rewrite line map-local: answer a matching URL with fixed data without sending the request upstream."
 ---
 
-# <span class="concord-new-title">map-local</span> {#map-local}
+# map-local {#map-local}
 
 ```text
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}" status-code=200
@@ -13,11 +13,11 @@ Only the first matching line runs, and the request does not go upstream.
 
 Parameters may be in any order, and parameter names are case-insensitive.
 
-## <span class="concord-new-field">Same parameter several times</span> {#map-local-duplicate-parameter}
+## Same parameter several times {#map-local-duplicate-parameter}
 
 When the same parameter appears several times, the last one is the one that takes effect.
 
-## <span class="concord-new-field">data-type</span> {#data-type}
+## data-type {#data-type}
 
 ```text
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}"
@@ -25,7 +25,7 @@ When the same parameter appears several times, the last one is the one that take
 
 `text`, `json`, `base64`, `tiny-gif`, `file`, lowercase only; default `file`
 
-### <span class="concord-new-field">text</span> {#data-type-text}
+### text {#data-type-text}
 
 ```text
 ^https://api\.example\.com/notice data-type=text data="hello world"
@@ -33,7 +33,7 @@ When the same parameter appears several times, the last one is the one that take
 
 For `text`, a text body, answered as written. Default `Content-Type`: `text/plain; charset=utf-8`.
 
-### <span class="concord-new-field">json</span> {#data-type-json}
+### json {#data-type-json}
 
 ```text
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}"
@@ -41,7 +41,7 @@ For `text`, a text body, answered as written. Default `Content-Type`: `text/plai
 
 For `json`, a text body, answered as written. Default `Content-Type`: `application/json`.
 
-### <span class="concord-new-field">base64</span> {#data-type-base64}
+### base64 {#data-type-base64}
 
 ```text
 ^https://api\.example\.com/blob data-type=base64 data=aGVsbG8=
@@ -49,7 +49,7 @@ For `json`, a text body, answered as written. Default `Content-Type`: `applicati
 
 A base64-encoded body, decoded before answering. Default `Content-Type`: `application/octet-stream`.
 
-### <span class="concord-new-field">tiny-gif</span> {#data-type-tiny-gif}
+### tiny-gif {#data-type-tiny-gif}
 
 ```text
 ^https://ads\.example\.com/banner data-type=tiny-gif
@@ -57,7 +57,7 @@ A base64-encoded body, decoded before answering. Default `Content-Type`: `applic
 
 `data` does not affect the answer; always answers a 1×1 GIF. Default `Content-Type`: `image/gif`.
 
-### <span class="concord-new-field">file</span> {#data-type-file}
+### file {#data-type-file}
 
 ```text
 ^https://cdn\.example\.com/app\.js data=app.js
@@ -69,15 +69,15 @@ The default `Content-Type` depends on the extension; other extensions give `appl
 
 The extension-based default `Content-Type` for `file` covers these extensions: `avif`, `css`, `gif`, `htm`, `html`, `jpeg`, `jpg`, `js`, `mjs`, `json`, `pdf`, `png`, `svg`, `wasm`, `webp`, `xml`, `txt`
 
-## <span class="concord-new-field">data</span> {#data}
+## data {#data}
 
 The body data; what it means depends on `data-type`. With `tiny-gif` this parameter does not affect the answer and may be omitted; otherwise it defaults to empty
 
-## <span class="concord-new-field">status-code</span> {#status-code}
+## status-code {#status-code}
 
 An integer from 200 to 999, default 200
 
-## <span class="concord-new-field">header</span> {#map-local-header}
+## header {#map-local-header}
 
 ```text
 ^https://api\.example\.com/notice data-type=text data="hello world" header="X-Source: local|Cache-Control: no-store"

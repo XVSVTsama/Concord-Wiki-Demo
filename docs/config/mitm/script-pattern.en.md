@@ -2,9 +2,9 @@
 description: "Concord MITM script parameters: pattern, request-head, and response-head."
 ---
 
-# <span class="concord-new-title">pattern / request-head / response-head</span>
+# pattern / request-head / response-head
 
-## <span class="concord-new-field">pattern</span> {#pattern}
+## pattern {#pattern}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/v1/,script-path=clean.js
@@ -12,19 +12,19 @@ clean = type=http-response,pattern=^https://api\.example\.com/v1/,script-path=cl
 
 The URL pattern of HTTP scripts, required.
 
-### <span class="concord-new-field">Search matching</span> {#pattern-search}
+### Search matching {#pattern-search}
 
 It search-matches the complete URL. `^` and `$` are the pattern's own anchors.
 
-### <span class="concord-new-field">Case</span> {#pattern-case}
+### Case {#pattern-case}
 
 Matching is case-sensitive. `(?i)` makes it case-insensitive.
 
-### <span class="concord-new-field">Legacy lines</span> {#pattern-legacy}
+### Legacy lines {#pattern-legacy}
 
 Legacy lines in modules are the exception; see [Legacy lines](script-legacy.md#legacy).
 
-## <span class="concord-new-field">request-head</span> {#request-head}
+## request-head {#request-head}
 
 ```text
 clean = type=http-request,pattern=^https://api\.example\.com/,request-head="^POST ",script-path=clean.js
@@ -32,19 +32,19 @@ clean = type=http-request,pattern=^https://api\.example\.com/,request-head="^POS
 
 A condition pattern for the request head, optional.
 
-### <span class="concord-new-field">Match condition</span> {#request-head-match}
+### Match condition {#request-head-match}
 
 For `request-head`, the line runs when both `pattern` and it match. It matches the request head text.
 
-### <span class="concord-new-field">No match</span> {#request-head-no-match}
+### No match {#request-head-no-match}
 
 When it does not match, the next script continues matching.
 
-### <span class="concord-new-field">Both HTTP types</span> {#request-head-http-types}
+### Both HTTP types {#request-head-http-types}
 
 Both HTTP types may write it. In `http-response` it matches the original request's head.
 
-### <span class="concord-new-field">Request head text</span> {#request-head-text}
+### Request head text {#request-head-text}
 
 ```text
 POST /api/list HTTP/1.1
@@ -55,7 +55,7 @@ Content-Type: application/json
 
 For `request-head`, CRLF line endings, and a final blank line.
 
-## <span class="concord-new-field">response-head</span> {#response-head}
+## response-head {#response-head}
 
 ```text
 clean = type=http-response,pattern=^https://api\.example\.com/,response-head=" 200\r\n",script-path=clean.js
@@ -63,11 +63,11 @@ clean = type=http-response,pattern=^https://api\.example\.com/,response-head=" 2
 
 A condition pattern for the response head, optional, used by `http-response`.
 
-### <span class="concord-new-field">Match condition</span> {#response-head-match}
+### Match condition {#response-head-match}
 
 For `response-head`, the line runs when both `pattern` and it match.
 
-### <span class="concord-new-field">Response head text</span> {#response-head-text}
+### Response head text {#response-head-text}
 
 ```text
 HTTP/1.1 200 OK

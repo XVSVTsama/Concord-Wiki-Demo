@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Задачи</span> {#task}
+# Задачи {#task}
 
 ```text
 <выражение cron> <скрипт>[,параметры…]
@@ -6,11 +6,11 @@ event-network <скрипт>[,параметры…]
 event-interaction <скрипт>[,параметры…]
 ```
 
-### <span class="concord-new-title">Скрипт</span> {#script}
+### Скрипт {#script}
 
 Скрипт — удалённый URL или относительный путь (вложение модуля); он берётся как часть до первой запятой.
 
-### <span class="concord-new-title">Параметры</span> {#parameters}
+### Параметры {#parameters}
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily, enabled=false
@@ -18,38 +18,38 @@ event-interaction <скрипт>[,параметры…]
 
 Параметры после скрипта — пары `имя=значение` через запятую; имена параметров не зависят от регистра и оцениваются в порядке появления.
 
-### <span class="concord-new-title">`mitm.script`</span> {#task-target}
+### `mitm.script` {#task-target}
 
 Задачи попадают в `mitm.script`; тайм-аут выполнения — 60 секунд.
 
-## <span class="concord-new-title">`cron`</span> {#cron}
+## `cron` {#cron}
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 0 0 9 * * mon-fri https://cdn.test/weekday.js
 ```
 
-### <span class="concord-new-title">Выражение из пяти полей</span> {#cron-five}
+### Выражение из пяти полей {#cron-five}
 
 ```text
 <минута> <час> <день> <месяц> <день недели> <скрипт>
 ```
 
-### <span class="concord-new-title">Выражение из шести полей</span> {#cron-six}
+### Выражение из шести полей {#cron-six}
 
 ```text
 <секунда> <минута> <час> <день> <месяц> <день недели> <скрипт>
 ```
 
-### <span class="concord-new-title">Символы полей</span> {#cron-chars}
+### Символы полей {#cron-chars}
 
 Поля состоят только из букв, цифр и `*?/,-#`.
 
-### <span class="concord-new-title">Формы полей</span> {#cron-forms}
+### Формы полей {#cron-forms}
 
 Поле может быть `*`, `?`, одним значением, списком через запятую, диапазоном `a-b` или шагом `/шаг`.
 
-### <span class="concord-new-title">Имена месяцев и дней недели</span> {#cron-names}
+### Имена месяцев и дней недели {#cron-names}
 
 ```text
 0 9 * jan * https://cdn.test/daily.js
@@ -58,139 +58,139 @@ event-interaction <скрипт>[,параметры…]
 
 Месяцы можно писать от `jan` до `dec`; дни недели можно писать от `sun` до `sat`.
 
-### <span class="concord-new-title">`0` и `7` дня недели</span> {#cron-sunday}
+### `0` и `7` дня недели {#cron-sunday}
 
 `0` и `7` дня недели — оба воскресенье.
 
-### <span class="concord-new-title">Форма скрипта</span> {#cron-script}
+### Форма скрипта {#cron-script}
 
 Скрипт содержит `.js` или `://`.
 
-### <span class="concord-new-title">Если опущено</span> {#cron-omitted}
+### Если опущено {#cron-omitted}
 
 Выражение и скрипт обязательны; времени по умолчанию нет.
 
-### <span class="concord-new-title">Вид `cron`</span> {#cron-kind}
+### Вид `cron` {#cron-kind}
 
 Попадает в вид `cron` в `mitm.script`; выполняется по расписанию в местном времени устройства.
 
-### <span class="concord-new-title">Ограничены день и день недели</span> {#cron-day-weekday}
+### Ограничены день и день недели {#cron-day-weekday}
 
 Когда ограничены и день, и день недели, совпадение любого запускает задачу.
 
-### <span class="concord-new-title">Пока устройство спало</span> {#cron-sleep}
+### Пока устройство спало {#cron-sleep}
 
 Если устройство проспало несколько моментов, при пробуждении задача выполняется один раз.
 
-### <span class="concord-new-title">Предыдущий запуск не закончился</span> {#cron-overlap}
+### Предыдущий запуск не закончился {#cron-overlap}
 
 Если предыдущий запуск не закончился, этот пропускается.
 
-### <span class="concord-new-title">`$cronexp`</span> {#cron-cronexp}
+### `$cronexp` {#cron-cronexp}
 
 В скрипте `$cronexp` — выражение cron этой строки как записано.
 
-### <span class="concord-new-title">Ручной запуск</span> {#cron-manual}
+### Ручной запуск {#cron-manual}
 
 Задачи этого вида можно также запускать вручную.
 
-## <span class="concord-new-title">`event-network`</span> {#event-network}
+## `event-network` {#event-network}
 
 ```text
 event-network https://cdn.test/on-network.js, tag=Network
 ```
 
-### <span class="concord-new-title">Начало строки</span> {#event-network-head}
+### Начало строки {#event-network-head}
 
 `event-network` без учёта регистра.
 
-### <span class="concord-new-title">Если опущено</span> {#event-network-omitted}
+### Если опущено {#event-network-omitted}
 
 Для `event-network` скрипт обязателен.
 
-### <span class="concord-new-title">Вид `event`</span> {#event-network-kind}
+### Вид `event` {#event-network-kind}
 
 Попадает в вид `event` в `mitm.script`; событие — `network-changed`.
 
-### <span class="concord-new-title">При изменении сети</span> {#event-network-run}
+### При изменении сети {#event-network-run}
 
 Выполняется при изменении сети; `$event.name` в скрипте — имя события.
 
-### <span class="concord-new-title">Ручной запуск</span> {#event-network-manual}
+### Ручной запуск {#event-network-manual}
 
 Задачи этого вида можно также запускать вручную; при ручном запуске `$event.name` равен `"manually"`.
 
-## <span class="concord-new-title">`event-interaction`</span> {#event-interaction}
+## `event-interaction` {#event-interaction}
 
 ```text
 event-interaction https://cdn.test/manual.js, tag=Manual
 ```
 
-### <span class="concord-new-title">Начало строки</span> {#event-interaction-head}
+### Начало строки {#event-interaction-head}
 
 `event-interaction` без учёта регистра.
 
-### <span class="concord-new-title">Если опущено</span> {#event-interaction-omitted}
+### Если опущено {#event-interaction-omitted}
 
 Для `event-interaction` скрипт обязателен.
 
-### <span class="concord-new-title">Вид `generic`</span> {#event-interaction-kind}
+### Вид `generic` {#event-interaction-kind}
 
 Попадает в вид `generic` в `mitm.script`.
 
-### <span class="concord-new-title">Ручной запуск</span> {#event-interaction-run}
+### Ручной запуск {#event-interaction-run}
 
 Выполняется при ручном запуске по имени задачи; при ручном запуске `$trigger` равен `"button"`.
 
-### <span class="concord-new-title">Имя задачи</span> {#event-interaction-name}
+### Имя задачи {#event-interaction-name}
 
 Имя задачи даёт параметр `tag`; без него — имя файла скрипта.
 
-## <span class="concord-new-title">`tag`</span> {#tag}
+## `tag` {#tag}
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 ```
 
-### <span class="concord-new-title">Значение</span> {#tag-value}
+### Значение {#tag-value}
 
 Значение — отображаемое имя задачи, текст после `tag=` до следующей запятой; значение может содержать `=`.
 
-### <span class="concord-new-title">По умолчанию</span> {#tag-default}
+### По умолчанию {#tag-default}
 
 По умолчанию — имя файла скрипта, часть пути скрипта с именем файла; всё после `?` или `#` в пути в имя не входит.
 
-### <span class="concord-new-title">Использование имени</span> {#tag-use}
+### Использование имени {#tag-use}
 
-### <span class="concord-new-title">Записан пустым</span> {#tag-empty}
+### Записан пустым {#tag-empty}
 
 Пустой `tag` оставляет именем имя файла скрипта.
 
-### <span class="concord-new-title">Записан несколько раз</span> {#tag-repeated}
+### Записан несколько раз {#tag-repeated}
 
 При нескольких записях действует последнее непустое значение.
 
-### <span class="concord-new-title">Регистр имени параметра</span> {#tag-case}
+### Регистр имени параметра {#tag-case}
 
-## <span class="concord-new-title">`enabled`</span> {#enabled}
+## `enabled` {#enabled}
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily, enabled=false
 ```
 
-### <span class="concord-new-title">`false`</span> {#enabled-false}
+### `false` {#enabled-false}
 
 `false` без учёта регистра выключает; другие значения соответствуют включённому состоянию.
 
-### <span class="concord-new-title">По умолчанию</span> {#enabled-default}
+### По умолчанию {#enabled-default}
 
 По умолчанию включено.
 
-### <span class="concord-new-title">Когда выключено</span> {#enabled-disabled}
+### Когда выключено {#enabled-disabled}
 
 При `enabled=false` задача этой строки выключена; она не входит в список выполнения `mitm.script`.
 
-### <span class="concord-new-title">Позиция относительно `tag`</span> {#enabled-position}
+### Позиция относительно `tag` {#enabled-position}
 
 ```text
 0 9 * * * https://cdn.test/daily.js, enabled=false, tag=Daily
@@ -199,4 +199,4 @@ event-interaction https://cdn.test/manual.js, tag=Manual
 
 Параметры оцениваются в порядке появления; этот параметр действует одинаково до или после `tag`.
 
-### <span class="concord-new-title">Регистр имени параметра</span> {#enabled-case}
+### Регистр имени параметра {#enabled-case}

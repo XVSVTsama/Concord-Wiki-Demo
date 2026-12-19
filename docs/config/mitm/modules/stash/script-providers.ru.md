@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Управление скриптами</span> {#script-providers}
+# Управление скриптами {#script-providers}
 
 `script-providers` задаёт код скриптов по именам, ключи соответствуют `name` элементов `http.script` и `cron.script`, и один элемент может упоминаться из нескольких мест под тем же `name`:
 
@@ -13,7 +13,7 @@ script-providers:
 
 Код берётся из `url`, `path` или `payload` элемента, в этом порядке приоритета.
 
-## <span class="concord-new-field">url</span> {#url}
+## url {#url}
 
 ```yaml
     url: https://cdn.test/clean.js
@@ -21,7 +21,7 @@ script-providers:
 
 Тип: строка. Без него используется `path` элемента, а при его отсутствии — `payload`.
 
-## <span class="concord-new-field">path</span> {#path}
+## path {#path}
 
 ```yaml
     path: clean.js
@@ -29,7 +29,7 @@ script-providers:
 
 Тип: строка. Без него используется `payload` элемента; если задан `url`, побеждает `url`.
 
-## <span class="concord-new-field">payload</span> {#payload}
+## payload {#payload}
 
 ```yaml
     payload: |

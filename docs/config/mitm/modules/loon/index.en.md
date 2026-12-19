@@ -2,7 +2,7 @@
 description: "Concord MITM Loon plugins: [Argument] declarations, legacy and new-style [Rewrite] lines, new-style script lines."
 ---
 
-# <span class="concord-new-title">Loon plugins</span> {#loon}
+# Loon plugins {#loon}
 
 ```text
 #!name=Example
@@ -23,30 +23,30 @@ hostname = api.example.com, ads.example.com
 
 A Loon plugin is a collection of configuration for rules, rewrites, and scripts. It can contain `[General]`, `[Rule]`, `[Rewrite]`, `[Host]`, `[Script]`, and `[MITM]`. A plugin rule without a policy defaults to `DIRECT`; plugin rules can use `DIRECT`, the `REJECT` family, and `PROXY`, where `PROXY` means the policy group selected by the user.
 
-## <span class="concord-new-title">Arguments</span> {#argument}
+## Arguments {#argument}
 
 See [Arguments](argument.md).
 
-## <span class="concord-new-title">General aliases and differences</span> {#general-aliases}
+## General aliases and differences {#general-aliases}
 
 See [General aliases and differences](general.md).
 
-## <span class="concord-new-title">Rules</span> {#rule-remote-rule}
+## Rules {#rule-remote-rule}
 
 See [Rules](rule.md).
 
-## <span class="concord-new-title">Remote rule sets</span> {#remote-rule}
+## Remote rule sets {#remote-rule}
 
 See [Remote rule sets](remote-rule.md).
 
-## <span class="concord-new-title">Rewrite (legacy syntax)</span> {#rewrite-legacy}
+## Rewrite (legacy syntax) {#rewrite-legacy}
 
 See [Rewrite (legacy syntax)](rewrite-legacy.md).
 
-## <span class="concord-new-title">Rewrite (new syntax)</span> {#rewrite-new}
+## Rewrite (new syntax) {#rewrite-new}
 
 See [Rewrite (new syntax)](rewrite-new.md).
 
-## <span class="concord-new-title">Scripts (new syntax)</span> {#script-new}
+## Scripts (new syntax) {#script-new}
 
 See [Scripts (new syntax)](script.md).

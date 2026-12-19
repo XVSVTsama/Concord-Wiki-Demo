@@ -1,4 +1,4 @@
-# <span class="concord-new-title">General settings</span> {#general}
+# General settings {#general}
 
 ```text
 [General]
@@ -19,7 +19,7 @@ Exceptions: `force-http-engine-hosts`, `tun-included-routes`.
 
 For repeated lines of one key, a later `%INSERT%` line's entries come before earlier ones, a later `%APPEND%` line's after, and a later unmarked line becomes the final list.
 
-## <span class="concord-new-title">%INSERT%</span> {#insert}
+## %INSERT% {#insert}
 
 ```text
 skip-proxy = %INSERT% localhost, *.local
@@ -27,7 +27,7 @@ skip-proxy = %INSERT% localhost, *.local
 
 Entries come before the corresponding configuration list.
 
-## <span class="concord-new-title">%APPEND%</span> {#append}
+## %APPEND% {#append}
 
 ```text
 always-real-ip = %APPEND% *.example.com
@@ -35,7 +35,7 @@ always-real-ip = %APPEND% *.example.com
 
 Entries come after the corresponding configuration list.
 
-## <span class="concord-new-title">force-http-engine-hosts</span> {#force-http-engine-hosts}
+## force-http-engine-hosts {#force-http-engine-hosts}
 
 ```text
 force-http-engine-hosts = *.example.com, -ads.example.com
@@ -44,7 +44,7 @@ force-http-engine-hosts = %APPEND% cdn?.example.com, api.example.com:8080
 
 A host list (host syntax as in the configuration's `hostname`, [MITM](../../hostname.md#hostname-语法), a separate list from `[MITM]` `hostname`); matching plain HTTP goes through the HTTP engine and TLS is not decrypted, the leading marker does not change the position, entries accumulate in line order, and when omitted no host goes through the HTTP engine on this account.
 
-## <span class="concord-new-title">dns-server</span> {#dns-server}
+## dns-server {#dns-server}
 
 ```text
 dns-server = 223.5.5.5
@@ -64,7 +64,7 @@ This key's plain-IP and `system` entries go into `dns.default-nameserver` by the
 
 Both lists are unchanged when omitted.
 
-## <span class="concord-new-title">encrypted-dns-server</span> {#encrypted-dns-server}
+## encrypted-dns-server {#encrypted-dns-server}
 
 ```text
 encrypted-dns-server = https://dns.example.com/dns-query
@@ -72,7 +72,7 @@ encrypted-dns-server = https://dns.example.com/dns-query
 
 A list of DNS servers, each entry written as in [`dns-server`](#dns-server), entries going into the configuration `dns.nameserver` by their leading marker.
 
-## <span class="concord-new-title">skip-proxy</span> {#skip-proxy}
+## skip-proxy {#skip-proxy}
 
 ```text
 skip-proxy = %INSERT% localhost, *.local
@@ -80,7 +80,7 @@ skip-proxy = %INSERT% localhost, *.local
 
 A list of domains, entries of the proxy bypass list, a separate list from `always-real-ip`.
 
-## <span class="concord-new-title">tun-excluded-routes</span> {#tun-excluded-routes}
+## tun-excluded-routes {#tun-excluded-routes}
 
 ```text
 tun-excluded-routes = %APPEND% 192.168.0.0/16, 10.0.0.1
@@ -88,7 +88,7 @@ tun-excluded-routes = %APPEND% 192.168.0.0/16, 10.0.0.1
 
 A CIDR list (each item a CIDR or a single IP, a single IP counting as a host route), entries going into the configuration `tun.route-exclude-address`.
 
-## <span class="concord-new-title">tun-included-routes</span> {#tun-included-routes}
+## tun-included-routes {#tun-included-routes}
 
 ```text
 tun-included-routes = 192.168.1.100/32
@@ -97,7 +97,7 @@ tun-included-routes = %APPEND% 192.168.2.10
 
 A CIDR list (each item a CIDR or a single IP, a single IP counting as a host route), entries coming after the configuration `tun.route-address`, the leading marker not changing the position, repeated lines accumulating in line order.
 
-## <span class="concord-new-title">always-real-ip</span> {#always-real-ip}
+## always-real-ip {#always-real-ip}
 
 ```text
 always-real-ip = %APPEND% *.example.com

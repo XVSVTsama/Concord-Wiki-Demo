@@ -2,7 +2,7 @@
 description: "Concord MITM runtime API: $done result forms."
 ---
 
-# <span class="concord-new-field">$done</span> {#done}
+# $done {#done}
 
 `$done(value)` ends the run and gives the result, in a form depending on the type. The first call's result is taken.
 
@@ -31,9 +31,9 @@ All script types have these objects:
 
 `$request`, `$response`, `$cronexp`, `$event`, `$trigger`, manual runs only, `$domain`, `dns` only
 
-### <span class="concord-new-field">http-request</span> {#done-http-request}
+### http-request {#done-http-request}
 
-#### <span class="concord-new-field">$done({})</span> {#done-request-empty}
+#### $done({}) {#done-request-empty}
 
 ```javascript
 $done({})
@@ -41,7 +41,7 @@ $done({})
 
 No change; the request is sent as usual
 
-#### <span class="concord-new-field">$done({url, headers, body})</span> {#done-request-object}
+#### $done({url, headers, body}) {#done-request-object}
 
 ```javascript
 $done({url, headers, body})
@@ -49,7 +49,7 @@ $done({url, headers, body})
 
 Changes the URL, request headers, and request body; `path` may replace `url` to change only the path
 
-#### <span class="concord-new-field">$done("body")</span> {#done-request-body}
+#### $done("body") {#done-request-body}
 
 ```javascript
 $done("body")
@@ -57,7 +57,7 @@ $done("body")
 
 Changes only the request body
 
-#### <span class="concord-new-field">$done({response: {status, headers, body}})</span> {#done-request-response}
+#### $done({response: {status, headers, body}}) {#done-request-response}
 
 ```javascript
 $done({response: {status, headers, body}})
@@ -65,7 +65,7 @@ $done({response: {status, headers, body}})
 
 Answers with this response without sending the request; `status` and the rest may also stand directly at the top level
 
-#### <span class="concord-new-field">$done({abort: true})</span> {#done-request-abort}
+#### $done({abort: true}) {#done-request-abort}
 
 ```javascript
 $done({abort: true})
@@ -73,9 +73,9 @@ $done({abort: true})
 
 Aborts the request
 
-### <span class="concord-new-field">http-response</span> {#done-http-response}
+### http-response {#done-http-response}
 
-#### <span class="concord-new-field">$done({})</span> {#done-response-empty}
+#### $done({}) {#done-response-empty}
 
 ```javascript
 $done({})
@@ -83,7 +83,7 @@ $done({})
 
 No change; the response reaches the client as usual
 
-#### <span class="concord-new-field">$done({status, headers, body, trailers})</span> {#done-response-object}
+#### $done({status, headers, body, trailers}) {#done-response-object}
 
 ```javascript
 $done({status, headers, body, trailers})
@@ -91,7 +91,7 @@ $done({status, headers, body, trailers})
 
 Changes the status code, response headers, response body, and trailers; `status` may also be a string such as `"HTTP/1.1 404 Not Found"`
 
-#### <span class="concord-new-field">$done("body")</span> {#done-response-body}
+#### $done("body") {#done-response-body}
 
 ```javascript
 $done("body")
@@ -99,7 +99,7 @@ $done("body")
 
 Changes only the response body
 
-#### <span class="concord-new-field">$done({abort: true})</span> {#done-response-abort}
+#### $done({abort: true}) {#done-response-abort}
 
 ```javascript
 $done({abort: true})
@@ -107,7 +107,7 @@ $done({abort: true})
 
 Aborts the response
 
-### <span class="concord-new-field">rule</span> {#done-rule}
+### rule {#done-rule}
 
 ```javascript
 $done({matched: true})
@@ -115,45 +115,45 @@ $done({matched: true})
 
 `{matched: true/false}`
 
-### <span class="concord-new-field">dns</span> {#done-dns}
+### dns {#done-dns}
 
 ```javascript
 $done({address: "1.2.3.4"})
 ```
 
-#### <span class="concord-new-field">address</span> {#done-dns-address}
+#### address {#done-dns-address}
 
 `{address}` gives one address.
 
-#### <span class="concord-new-field">addresses</span> {#done-dns-addresses}
+#### addresses {#done-dns-addresses}
 
 `{addresses: [...]}` gives several addresses.
 
-#### <span class="concord-new-field">ttl</span> {#done-dns-ttl}
+#### ttl {#done-dns-ttl}
 
 A `ttl` may be included, in seconds.
 
-#### <span class="concord-new-field">server</span> {#done-dns-server}
+#### server {#done-dns-server}
 
 `{server}` names a DNS server, as an IP or IP:port. The port defaults to 53.
 
-#### <span class="concord-new-field">servers</span> {#done-dns-servers}
+#### servers {#done-dns-servers}
 
 `{servers: [...]}` names several DNS servers, in the same form as `server`.
 
-### <span class="concord-new-field">cron</span> {#done-cron}
+### cron {#done-cron}
 
 ```javascript
 $done("ok")
 ```
 
-### <span class="concord-new-field">event</span> {#done-event}
+### event {#done-event}
 
 ```javascript
 $done("ok")
 ```
 
-### <span class="concord-new-field">generic</span> {#done-generic}
+### generic {#done-generic}
 
 ```javascript
 $done("ok")

@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Scripts (new syntax)</span> {#script-new}
+# Scripts (new syntax) {#script-new}
 
 ```text
 request if <condition> then script("<path>"[, <argument>]) [with <options…>]
@@ -10,7 +10,7 @@ network-changed then script("<path>"[, <argument>]) [with <options…>]
 
 Conditions are written as in [Rewrite, new syntax](rewrite-new.md).
 
-### <span class="concord-new-title">request</span> {#request}
+### request {#request}
 
 ```text
 request if ${url} ~= /^https:\/\/api\.example\.com\// then script("clean.js")
@@ -19,7 +19,7 @@ request if ${url} ~= /api/ then script("clean.js") with requires_body=true, bina
 
 The condition objects are the URL, the request method, request headers, and arguments.
 
-### <span class="concord-new-title">response</span> {#response}
+### response {#response}
 
 ```text
 response if ${url} ~= /^https:\/\/api\.example\.com\// && ${response.status} == 200 then script("clean.js")
@@ -28,7 +28,7 @@ response if ${url} ~= /api/ then script("clean.js") with requires_body=true, bin
 
 The condition objects also include the response status and response headers besides the URL, the request method, request headers, and arguments; the condition contains a URL test.
 
-### <span class="concord-new-title">cron</span> {#cron}
+### cron {#cron}
 
 ```text
 cron "0 9 * * *" then script("daily.js")
@@ -37,7 +37,7 @@ cron ${schedule} then script("daily.js")
 
 Runs the script on schedule by the cron expression.
 
-### <span class="concord-new-title">generic</span> {#generic}
+### generic {#generic}
 
 ```text
 generic then script("tool.js")
@@ -45,7 +45,7 @@ generic then script("tool.js")
 
 Run manually from the interface, not automatically by condition or time.
 
-### <span class="concord-new-title">network-changed</span> {#network-changed}
+### network-changed {#network-changed}
 
 ```text
 network-changed then script("on-network.js")
@@ -53,13 +53,13 @@ network-changed then script("on-network.js")
 
 `network-changed` runs the script when the network changes.
 
-### <span class="concord-new-title">script</span> {#script}
+### script {#script}
 
 ```text
 cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
 ```
 
-### <span class="concord-new-title">"daily.js"</span> {#script-path}
+### "daily.js" {#script-path}
 
 ```text
 cron "0 9 * * *" then script("daily.js")
@@ -67,7 +67,7 @@ cron "0 9 * * *" then script("daily.js")
 
 The script path content is used literally.
 
-### <span class="concord-new-title">{${host}, ${enabled}}</span> {#script-argument}
+### {${host}, ${enabled}} {#script-argument}
 
 ```text
 cron "0 9 * * *" then script("daily.js", {${host}, ${enabled}})
@@ -86,7 +86,7 @@ cron "0 9 * * *" then script("daily.js") with tag="Daily", enable=${enabled}
 
 `enable` takes `true`/`false` or a switch argument `${name}`, defaults to `true`, and when false the line is not enabled and the script does not enter the script list; a valueless switch argument counts as `true`, and its order relative to the other options is unrestricted.
 
-### <span class="concord-new-title">debug</span> {#debug}
+### debug {#debug}
 
 ```text
 generic then script("tool.js") with debug=true
@@ -94,7 +94,7 @@ generic then script("tool.js") with debug=true
 
 `debug` takes `true`/`false` or a switch argument `${name}`, defaults to `false`, and a valueless switch argument counts as `false`.
 
-### <span class="concord-new-title">tag</span> {#tag}
+### tag {#tag}
 
 ```text
 cron "0 9 * * *" then script("daily.js") with tag="Daily"
@@ -102,7 +102,7 @@ cron "0 9 * * *" then script("daily.js") with tag="Daily"
 
 `tag` is the script name, its content is used literally, and omitted the name is the filename part of the script path.
 
-### <span class="concord-new-title">img_url</span> {#img-url}
+### img_url {#img-url}
 
 ```text
 generic then script("tool.js") with img_url="icon.png"
@@ -110,7 +110,7 @@ generic then script("tool.js") with img_url="icon.png"
 
 The content of `img_url` is used literally, and omitted there is none.
 
-### <span class="concord-new-title">timeout</span> {#timeout}
+### timeout {#timeout}
 
 ```text
 request if ${url} ~= /api/ then script("clean.js") with timeout=10
@@ -119,7 +119,7 @@ cron "0 9 * * *" then script("daily.js") with timeout=300
 
 `timeout` is the timeout in seconds, a positive number, or a number argument or numeric-string argument `${name}`; the default follows the trigger, 20 seconds for HTTP scripts (`request`, `response`) and 300 seconds for task scripts (`cron`, `generic`, `network-changed`), and a valueless argument keeps the default.
 
-### <span class="concord-new-title">requires_body</span> {#requires-body}
+### requires_body {#requires-body}
 
 ```text
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true
@@ -127,7 +127,7 @@ response if ${url} ~= /api/ then script("clean.js") with requires_body=true
 
 `requires_body` takes `true`/`false`, defaults to `false`, and is for HTTP scripts; `true` means the script needs the body, and the body is handed to the script together with the request or response.
 
-### <span class="concord-new-title">binary_body_mode</span> {#binary-body-mode}
+### binary_body_mode {#binary-body-mode}
 
 ```text
 response if ${url} ~= /api/ then script("clean.js") with requires_body=true, binary_body_mode=true
@@ -135,11 +135,11 @@ response if ${url} ~= /api/ then script("clean.js") with requires_body=true, bin
 
 `binary_body_mode` takes `true`/`false`, defaults to `false`, and is for HTTP scripts; `true` means the body is passed in binary, and written together with `requires_body` the body is handed to the script in binary form.
 
-### <span class="concord-new-title">Legacy script lines</span>
+### Legacy script lines
 
 Legacy script lines are as in the Loon legacy lines of [Scripts](../../script.md).
 
-### <span class="concord-new-title">argument=[{host},{enabled}] / argument={host,enabled}</span>
+### argument=[{host},{enabled}] / argument={host,enabled}
 
 ```text
 argument=[{host},{enabled}]
@@ -148,7 +148,7 @@ argument={host,enabled}
 
 Arguments correspond by name and keep their type, and a valueless argument is `null`.
 
-## <span class="concord-new-title">Matching and execution</span> {#matching}
+## Matching and execution {#matching}
 
 Request and Response scripts each select at most one rule, using the first rule in configuration order whose condition fully matches; Cron, Network Changed, and Generic do not use the HTTP scripts' first-match rule. A Response Script must include a URL regular-expression test as a necessary condition and cannot use `as` named captures.
 
@@ -156,7 +156,7 @@ HTTP conditions support `==` (type-consistent exact comparison), `~=` (regular-e
 
 Conditions cannot read the Request or Response Body; use `requires_body` when the body is needed, then process `$request.body` or `$response.body` in JavaScript.
 
-## <span class="concord-new-title">Legacy syntax</span> {#legacy}
+## Legacy syntax {#legacy}
 
 Legacy Script lines remain supported; new or saved configurations use the new format. A common conversion is:
 

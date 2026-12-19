@@ -1,4 +1,4 @@
-# <span class="concord-new-title">force-http-engine</span> {#http-force-http-engine}
+# force-http-engine {#http-force-http-engine}
 
 Один хост на элемент, запись как `force-http-engine-hosts` в `[General]` Surge, с необязательным портом и подстановочным `*`; без него хосты не добавляются:
 

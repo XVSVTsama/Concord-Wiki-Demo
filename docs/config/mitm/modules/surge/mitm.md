@@ -1,4 +1,4 @@
-# <span class="concord-new-title">HTTPS 解密</span> {#mitm}
+# HTTPS 解密 {#mitm}
 
 `[MITM]` 为指定主机启用 HTTPS 解密，使 URL、头部、正文重写和 HTTP 脚本可以处理 HTTPS。使用前必须让客户端信任 Surge 的 CA 证书。
 

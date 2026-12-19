@@ -1,4 +1,4 @@
-# <span class="concord-new-title">`[task_local]`</span> {#task-local}
+# `[task_local]` {#task-local}
 
 ```text
 [task_local]
@@ -6,18 +6,18 @@
 event-network https://cdn.test/on-network.js, tag=Network
 ```
 
-### <span class="concord-new-title">行形判定</span> {#task-local-forms}
+### 行形判定 {#task-local-forms}
 
-### <span class="concord-new-title">省略时</span> {#task-local-omitted}
+### 省略时 {#task-local-omitted}
 
 任务行也可以写成裸行，或写在另外两个 `_local` 段内，作用相同。
 
-### <span class="concord-new-title">任务行</span> {#task-local-task}
+### 任务行 {#task-local-task}
 
 任务行进入 `mitm.script`，触发方式为 cron 表达式、网络变化或手动触发，见[任务](task.md)。
 
-### <span class="concord-new-title">过滤规则行与重写行</span> {#task-local-other}
+### 过滤规则行与重写行 {#task-local-other}
 
 段内的过滤规则行进入规则表，重写行进入重写列表。
 
-### <span class="concord-new-title">MITM 键行</span> {#task-local-mitm-key}
+### MITM 键行 {#task-local-mitm-key}

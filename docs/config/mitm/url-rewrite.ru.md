@@ -2,7 +2,7 @@
 description: "Строка перезаписи url-rewrite MITM в Concord: замена URL, перенаправления и действия отклонения."
 ---
 
-# <span class="concord-new-title">url-rewrite</span> {#url-rewrite}
+# url-rewrite {#url-rewrite}
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
@@ -17,7 +17,7 @@ description: "Строка перезаписи url-rewrite MITM в Concord: з�
 
 Выполняется только первая совпавшая строка. Имена действий признаются только в нижнем регистре. Действие по умолчанию `header`, переписать URL и продолжать отправку `_` — заполнитель на месте URL замены, эффект тот же. Выполняется, когда совпадают и URL, и текст заголовков запроса
 
-## <span class="concord-new-field">Область замены</span> {#url-rewrite-replacement-scope}
+## Область замены {#url-rewrite-replacement-scope}
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ header
@@ -25,23 +25,23 @@ description: "Строка перезаписи url-rewrite MITM в Concord: з�
 
 URL замены заменяет только совпавшую часть, несовпавший текст до и после сохраняется. Могут использоваться ссылки на группы захвата.
 
-## <span class="concord-new-field">`header` / `302` / `307`</span> {#url-rewrite-with-replacement}
+## `header` / `302` / `307` {#url-rewrite-with-replacement}
 
 `header`, `302`, `307` URL замены обязателен и не равен `_`.
 
-## <span class="concord-new-field">`reject` / `reject-200` / `reject-img` / `reject-tinygif` / `reject-dict` / `reject-array`</span> {#url-rewrite-reject-actions}
+## `reject` / `reject-200` / `reject-img` / `reject-tinygif` / `reject-dict` / `reject-array` {#url-rewrite-reject-actions}
 
 Эти действия не несут URL замены.
 
-## <span class="concord-new-field">После header</span> {#after-header-action}
+## После header {#after-header-action}
 
 После перезаписи `header` совпадение Map Local проверяется по новому URL. `url-rewrite` повторно не выполняется.
 
-## <span class="concord-new-field">После отклонения или перенаправления</span> {#after-reject-or-redirect}
+## После отклонения или перенаправления {#after-reject-or-redirect}
 
 Отклонения и перенаправления отвечают напрямую. Map Local и последующие этапы больше не выполняются.
 
-## <span class="concord-new-field">header</span> {#header}
+## header {#header}
 
 ```text
 ^https://old\.example\.com/(.*)$ https://new.example.com/$1 header
@@ -49,7 +49,7 @@ URL замены заменяет только совпавшую часть, н
 
 Переписать URL запроса и продолжать отправку, не уведомляя клиента
 
-## <span class="concord-new-field">302</span> {#302}
+## 302 {#302}
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 302
@@ -57,7 +57,7 @@ URL замены заменяет только совпавшую часть, н
 
 Ответить 302, `Location` — URL замены, тело пустое
 
-## <span class="concord-new-field">307</span> {#307}
+## 307 {#307}
 
 ```text
 ^https://api\.example\.com/v1/ https://api.example.com/v2/ 307
@@ -65,7 +65,7 @@ URL замены заменяет только совпавшую часть, н
 
 Ответить 307, в остальном как `302`
 
-## <span class="concord-new-field">reject</span> {#reject}
+## reject {#reject}
 
 ```text
 ^https://tracker\.example\.com/ _ reject
@@ -73,7 +73,7 @@ URL замены заменяет только совпавшую часть, н
 
 Ответить пустым ответом 404, наверх не отправлять
 
-## <span class="concord-new-field">reject-200</span> {#reject-200}
+## reject-200 {#reject-200}
 
 ```text
 ^https://api\.example\.com/ _ reject-200
@@ -81,7 +81,7 @@ URL замены заменяет только совпавшую часть, н
 
 Ответить пустым ответом 200
 
-## <span class="concord-new-field">reject-img</span> {#reject-img}
+## reject-img {#reject-img}
 
 ```text
 ^https://ads\.example\.com/banner reject-img
@@ -89,7 +89,7 @@ URL замены заменяет только совпавшую часть, н
 
 Для `reject-img` ответить 200 с GIF 1×1, `Content-Type: image/gif`
 
-## <span class="concord-new-field">reject-tinygif</span> {#reject-tinygif}
+## reject-tinygif {#reject-tinygif}
 
 ```text
 ^https://ads\.example\.com/banner reject-tinygif
@@ -97,7 +97,7 @@ URL замены заменяет только совпавшую часть, н
 
 Для `reject-tinygif` ответить 200 с GIF 1×1, `Content-Type: image/gif`
 
-## <span class="concord-new-field">reject-dict</span> {#reject-dict}
+## reject-dict {#reject-dict}
 
 ```text
 ^https://ads\.example\.com/ reject-dict
@@ -105,7 +105,7 @@ URL замены заменяет только совпавшую часть, н
 
 Ответить 200 с `{}`, `Content-Type: application/json`
 
-## <span class="concord-new-field">reject-array</span> {#reject-array}
+## reject-array {#reject-array}
 
 ```text
 ^https://ads\.example\.com/list reject-array

@@ -2,40 +2,40 @@
 description: "Фрагменты Quantumult X MITM в Concord: разделы и голые строки, ключи MITM, правила фильтрации, формы строк перезаписи и задач."
 ---
 
-# <span class="concord-new-title">Фрагменты Quantumult X</span> {#quantumult-x}
+# Фрагменты Quantumult X {#quantumult-x}
 
-### <span class="concord-new-title">Ключ MITM</span> {#form-mitm-key}
+### Ключ MITM {#form-mitm-key}
 
 ```text
 hostname = *.example.com
 ```
 
-### <span class="concord-new-title">Перезапись</span> {#form-rewrite}
+### Перезапись {#form-rewrite}
 
 ```text
 ^https://ads\.example\.com/ url reject-dict
 ```
 
-### <span class="concord-new-title">Правило фильтрации</span> {#form-filter}
+### Правило фильтрации {#form-filter}
 
 ```text
 host-suffix, ads.example.com, reject
 ```
 
-### <span class="concord-new-title">Задача</span> {#form-task}
+### Задача {#form-task}
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 ```
 
-### <span class="concord-new-title">Форма строки и имя раздела</span> {#form-and-section}
+### Форма строки и имя раздела {#form-and-section}
 
 ```text
 [rewrite_local]
 host-suffix, ads.example.com, reject
 ```
 
-## <span class="concord-new-title">Разделы и голые строки</span> {#sections}
+## Разделы и голые строки {#sections}
 
 ```text
 [rewrite_local]
@@ -46,36 +46,36 @@ host-suffix, ads.example.com, reject
 
 [Разделы и голые строки](sections.md)
 
-## <span class="concord-new-title">`[rewrite_local]`</span> {#rewrite-local}
+## `[rewrite_local]` {#rewrite-local}
 
 [`[rewrite_local]`](rewrite-local.md)
 
-## <span class="concord-new-title">`[filter_local]`</span> {#filter-local}
+## `[filter_local]` {#filter-local}
 
 [`[filter_local]`](filter-local.md)
 
-## <span class="concord-new-title">`[task_local]`</span> {#task-local}
+## `[task_local]` {#task-local}
 
 [`[task_local]`](task-local.md)
 
-## <span class="concord-new-title">Раздел MitM</span> {#mitm-section}
+## Раздел MitM {#mitm-section}
 
 [Раздел MitM](mitm-section.md)
 
-## <span class="concord-new-title">Ключи MitM</span> {#mitm-keys}
+## Ключи MitM {#mitm-keys}
 
 Ключи MITM голых строк и внутри раздела `[mitm]`: `hostname`, `skip_validating_cert`, `skip_src_ip`, `hostname-disabled`, `h2`, `skip-server-cert-verify`, `client-source-address`.
 
 [Ключи MitM](mitm.md)
 
-## <span class="concord-new-title">Правила filter</span> {#filter}
+## Правила filter {#filter}
 
 [Правила filter](filter.md)
 
-## <span class="concord-new-title">Перезаписи rewrite</span> {#rewrite}
+## Перезаписи rewrite {#rewrite}
 
 [Перезаписи rewrite](rewrite.md)
 
-## <span class="concord-new-title">Задачи task</span> {#task}
+## Задачи task {#task}
 
 [Задачи task](task.md)

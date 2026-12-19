@@ -2,15 +2,15 @@
 description: "Concord MITM 脚本运行时 API：$request、$response、$done 与全局对象。"
 ---
 
-# <span class="concord-new-title">运行时 API</span> {#runtime}
+# 运行时 API {#runtime}
 
 一次运行中设置的全局变量在下一次运行中不出现。
 
-## <span class="concord-new-field">$done</span> {#runtime-done}
+## $done {#runtime-done}
 
 `$done(...)` 给出结果并结束本次运行。
 
-## <span class="concord-new-field">return</span> {#runtime-return}
+## return {#runtime-return}
 
 脚本顶层可写 `return`。
 

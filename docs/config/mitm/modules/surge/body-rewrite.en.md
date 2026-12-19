@@ -1,6 +1,6 @@
-# <span class="concord-new-title">Body Rewrite</span> {#body-rewrite-page}
+# Body Rewrite {#body-rewrite-page}
 
-## <span class="concord-new-title">`[Body Rewrite]`</span> {#body-rewrite}
+## `[Body Rewrite]` {#body-rewrite}
 
 ```text
 [Body Rewrite]

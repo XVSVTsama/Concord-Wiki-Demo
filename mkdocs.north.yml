@@ -298,8 +298,9 @@ nav:
     - 出站代理:
       - 通用字段: config/proxies/index.md
       - TLS配置: config/proxies/tls.md
-      - 传输层配置: config/proxies/transport.md
-      - xhttp: config/proxies/transport/xhttp.md
+      - 传输层配置:
+        - 传输层配置: config/proxies/transport.md
+        - xhttp: config/proxies/transport/xhttp.md
       - dialer-proxy: config/proxies/dialer-proxy.md
       - 内置代理策略: config/proxies/built-in.md
       - DIRECT: config/proxies/direct.md

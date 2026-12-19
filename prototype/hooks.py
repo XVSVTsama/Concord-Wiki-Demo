@@ -20,9 +20,9 @@ from mkdocs.structure.toc import AnchorLink, TableOfContents
 LANGUAGES = ("zh", "en", "ru")
 LANGUAGE_LABELS = {"zh": "简体中文", "en": "English", "ru": "Русский"}
 SECTIONS = {
-    "zh": {"01": "简介", "02": "手册", "03": "配置", "04": "MITM", "05": "Mesh"},
-    "en": {"01": "Introduction", "02": "Handbook", "03": "Configuration", "04": "MITM", "05": "Mesh"},
-    "ru": {"01": "Введение", "02": "Руководство", "03": "Конфигурация", "04": "MITM", "05": "Mesh"},
+    "zh": {"01": "简介", "02": "手册", "03": "配置"},
+    "en": {"01": "Introduction", "02": "Handbook", "03": "Configuration"},
+    "ru": {"01": "Введение", "02": "Руководство", "03": "Конфигурация"},
 }
 PROTOTYPES = {
     "index.md",
@@ -357,10 +357,6 @@ def _section(logical: str, lang: str) -> tuple[str, str]:
         number = "01"
     elif logical.startswith("handbook/"):
         number = "02"
-    elif logical.startswith("config/mitm/"):
-        number = "04"
-    elif logical.startswith("config/mesh/"):
-        number = "05"
     else:
         number = "03"
     return number, SECTIONS[lang][number]

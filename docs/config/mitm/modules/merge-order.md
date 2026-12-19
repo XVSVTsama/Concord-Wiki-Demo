@@ -2,7 +2,7 @@
 description: "Concord MITM 模块：合并顺序与远程文件。"
 ---
 
-# <span class="concord-new-field">`modules`</span> {#merge-order}
+# `modules` {#merge-order}
 
 合并结果中，模块之间按 `modules` 的顺序。
 
@@ -26,10 +26,10 @@ DNS 列表（`nameserver` 等）排在配置列表之前、之后，或替换它
 
 脚本、Map Local 文件、jq 文件
 
-## <span class="concord-new-field">就绪后</span> {#remote-files-ready}
+## 就绪后 {#remote-files-ready}
 
 远程文件就绪后，引用它的行生效。
 
-## <span class="concord-new-field">MITM 关闭时</span> {#remote-files-mitm-off}
+## MITM 关闭时 {#remote-files-mitm-off}
 
 MITM 关闭时不抓取远程文件。

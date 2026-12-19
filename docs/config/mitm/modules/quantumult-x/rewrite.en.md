@@ -1,23 +1,23 @@
-# <span class="concord-new-title">Rewrites</span> {#rewrite}
+# Rewrites {#rewrite}
 
 ```text
 <URL regex> url <type> …
 <URL regex> <request-header regex> url-and-header <type> …
 ```
 
-### <span class="concord-new-title">Type case</span> {#type-case}
+### Type case {#type-case}
 
 Types are case-insensitive.
 
-### <span class="concord-new-title">URL regex</span> {#url-regex}
+### URL regex {#url-regex}
 
 The URL regex contains no spaces; it matches when it matches any part of the full URL.
 
-### <span class="concord-new-title">Regex case</span> {#regex-case}
+### Regex case {#regex-case}
 
 Regexes are case-sensitive by default; `(?i)` makes one case-insensitive.
 
-### <span class="concord-new-title">Where the types land</span> {#rewrite-targets}
+### Where the types land {#rewrite-targets}
 
 The types land in `mitm.url-rewrite`, `mitm.header-rewrite`, `mitm.body-rewrite`, `mitm.map-local`, and `mitm.script`.
 
@@ -27,11 +27,11 @@ The types land in `mitm.url-rewrite`, `mitm.header-rewrite`, `mitm.body-rewrite`
 
 The processing order is as for the profile's own lines.
 
-### <span class="concord-new-title">Only the first runs</span> {#first-only}
+### Only the first runs {#first-only}
 
 `url-rewrite` and `map-local` run only the first matching line.
 
-### <span class="concord-new-title">All run</span> {#all-run}
+### All run {#all-run}
 
 `header-rewrite` and `body-rewrite` run all matching lines in list order; later lines see what earlier ones changed.
 

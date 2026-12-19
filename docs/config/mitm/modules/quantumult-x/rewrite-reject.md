@@ -2,84 +2,84 @@
 description: "Concord MITM Quantumult X 重写：reject、reject-200、reject-img、reject-dict 与 reject-array 类型。"
 ---
 
-# <span class="concord-new-title">`reject` / `reject-200` / `reject-img` / `reject-dict` / `reject-array`</span>
+# `reject` / `reject-200` / `reject-img` / `reject-dict` / `reject-array`
 
-## <span class="concord-new-title">`reject`</span> {#reject}
+## `reject` {#reject}
 
 ```text
 ^https://ads\.example\.com/ url reject
 ```
 
-### <span class="concord-new-title">参数</span> {#reject-params}
+### 参数 {#reject-params}
 
 无参数，类型段必填；`reject-200`、`reject-img`、`reject-dict`、`reject-array` 同。
 
-### <span class="concord-new-title">`mitm.url-rewrite`</span> {#reject-target}
+### `mitm.url-rewrite` {#reject-target}
 
 落入 `mitm.url-rewrite`。
 
-### <span class="concord-new-title">应答</span> {#reject-response}
+### 应答 {#reject-response}
 
 命中时以 404 空响应直接应答，不发往上游。
 
-### <span class="concord-new-title">后续阶段</span> {#reject-later}
+### 后续阶段 {#reject-later}
 
 Map Local 与后续阶段不再执行。
 
-### <span class="concord-new-title">第一条命中</span> {#reject-first}
+### 第一条命中 {#reject-first}
 
-## <span class="concord-new-title">`reject-200`</span> {#reject-200}
+## `reject-200` {#reject-200}
 
 ```text
 ^https://ads\.example\.com/ url reject-200
 ```
 
-### <span class="concord-new-title">参数</span> {#reject-200-params}
+### 参数 {#reject-200-params}
 
-### <span class="concord-new-title">`mitm.url-rewrite`</span> {#reject-200-target}
+### `mitm.url-rewrite` {#reject-200-target}
 
-### <span class="concord-new-title">应答</span> {#reject-200-response}
+### 应答 {#reject-200-response}
 
 命中时以 200 空响应直接应答，不发往上游，其余同 `reject`。
 
-## <span class="concord-new-title">`reject-img`</span> {#reject-img}
+## `reject-img` {#reject-img}
 
 ```text
 ^https://ads\.example\.com/banner url reject-img
 ```
 
-### <span class="concord-new-title">参数</span> {#reject-img-params}
+### 参数 {#reject-img-params}
 
-### <span class="concord-new-title">`mitm.url-rewrite`</span> {#reject-img-target}
+### `mitm.url-rewrite` {#reject-img-target}
 
-### <span class="concord-new-title">应答</span> {#reject-img-response}
+### 应答 {#reject-img-response}
 
 命中时以 200 应答 1×1 GIF，`Content-Type: image/gif`，不发往上游，其余同 `reject`。
 
-## <span class="concord-new-title">`reject-dict`</span> {#reject-dict}
+## `reject-dict` {#reject-dict}
 
 ```text
 ^https://ads\.example\.com/ url reject-dict
 ```
 
-### <span class="concord-new-title">参数</span> {#reject-dict-params}
+### 参数 {#reject-dict-params}
 
-### <span class="concord-new-title">`mitm.url-rewrite`</span> {#reject-dict-target}
+### `mitm.url-rewrite` {#reject-dict-target}
 
-### <span class="concord-new-title">应答</span> {#reject-dict-response}
+### 应答 {#reject-dict-response}
 
 命中时以 200 应答 `{}`，`Content-Type: application/json`，不发往上游，其余同 `reject`。
 
-## <span class="concord-new-title">`reject-array`</span> {#reject-array}
+## `reject-array` {#reject-array}
 
 ```text
 ^https://ads\.example\.com/list url reject-array
 ```
 
-### <span class="concord-new-title">参数</span> {#reject-array-params}
+### 参数 {#reject-array-params}
 
-### <span class="concord-new-title">`mitm.url-rewrite`</span> {#reject-array-target}
+### `mitm.url-rewrite` {#reject-array-target}
 
-### <span class="concord-new-title">应答</span> {#reject-array-response}
+### 应答 {#reject-array-response}
 
 命中时以 200 应答 `[]`，`Content-Type: application/json`，不发往上游，其余同 `reject`。

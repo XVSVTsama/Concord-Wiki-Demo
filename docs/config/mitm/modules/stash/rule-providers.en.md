@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Rule sets</span> {#rule-providers}
+# Rule sets {#rule-providers}
 
 `rule-providers` declares rule sets by name for [`rules`](rules.md#rules) to reference, with contents written inline or given by URL:
 
@@ -17,7 +17,7 @@ rule-providers:
     interval: 86400
 ```
 
-## <span class="concord-new-field">behavior</span> {#behavior}
+## behavior {#behavior}
 
 ```yaml
     behavior: domain
@@ -27,7 +27,7 @@ Values: `domain`, `ipcidr`, `classical`, required; it declares the contents' for
 
 Each `classical` item is a policy-less rule written like a `rules` line without its policy, the outbound on a match being decided by the referencing `RULE-SET` line's policy.
 
-## <span class="concord-new-field">format</span> {#format}
+## format {#format}
 
 ```yaml
     format: mrs
@@ -35,7 +35,7 @@ Each `classical` item is a policy-less rule written like a `rules` line without 
 
 Values: `yaml`, `text`, `mrs`, omitted meaning `yaml`; it applies equally to remote contents from `url` and inline contents, and with `behavior: classical` the format is `yaml` or `text`.
 
-## <span class="concord-new-field">type</span> {#type}
+## type {#type}
 
 ```yaml
     type: inline
@@ -43,7 +43,7 @@ Values: `yaml`, `text`, `mrs`, omitted meaning `yaml`; it applies equally to rem
 
 Values: `inline`, `http`, omitted meaning `http`; `inline` contents are written in the item's `payload`, `http` contents given by its `url`.
 
-## <span class="concord-new-field">payload</span> {#payload}
+## payload {#payload}
 
 ```yaml
     payload:
@@ -53,7 +53,7 @@ Values: `inline`, `http`, omitted meaning `http`; `inline` contents are written 
 
 Type: list; the rule-set contents under `type: inline`, each item in the `behavior` form, omitted meaning the set has no inline contents.
 
-## <span class="concord-new-field">url</span> {#url}
+## url {#url}
 
 ```yaml
     url: https://cdn.test/remote.mrs
@@ -61,7 +61,7 @@ Type: list; the rule-set contents under `type: inline`, each item in the `behavi
 
 Type: string; contents are read per `format` and interpreted per `behavior`, the update interval given by the item's [`interval`](#interval), required under `type: http` or omitted `type`, and omitted meaning the set has no remote contents.
 
-## <span class="concord-new-field">interval</span> {#interval}
+## interval {#interval}
 
 ```yaml
     interval: 86400

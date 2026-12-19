@@ -1,8 +1,8 @@
-# <span class="concord-new-title">Rules</span> {#rule-remote-rule}
+# Rules {#rule-remote-rule}
 
 The basic form of `[Rule]` is as in Surge, and the lines sit before the configuration's own rules.
 
-### <span class="concord-new-title">DOMAIN-SUFFIX,example.com,no-resolve</span> {#payload-form}
+### DOMAIN-SUFFIX,example.com,no-resolve {#payload-form}
 
 ```text
 DOMAIN-SUFFIX,example.com,no-resolve
@@ -11,7 +11,7 @@ DOMAIN-SUFFIX,example.com
 
 The third segment holds an option or is left empty.
 
-### <span class="concord-new-title">https://cdn.test/rules.txt,Proxy</span> {#url-form}
+### https://cdn.test/rules.txt,Proxy {#url-form}
 
 ```text
 https://cdn.test/rules.txt,Proxy
@@ -21,7 +21,7 @@ https://cdn.test/rules.txt,Proxy,tag=Example
 
 References a remote rule set.
 
-### <span class="concord-new-title">DIRECT</span> {#direct}
+### DIRECT {#direct}
 
 ```text
 DOMAIN-SUFFIX,example.com
@@ -30,7 +30,7 @@ https://cdn.test/rules.txt
 
 With the policy omitted, the policy is `DIRECT`.
 
-### <span class="concord-new-title">update-interval</span> {#update-interval}
+### update-interval {#update-interval}
 
 ```text
 https://cdn.test/rules.txt,Proxy,update-interval=86400

@@ -2,7 +2,7 @@
 description: "Concord MITM 重写行 map-local：以固定数据响应匹配的 URL，请求不发往上游。"
 ---
 
-# <span class="concord-new-title">map-local</span> {#map-local}
+# map-local {#map-local}
 
 ```text
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}" status-code=200
@@ -13,11 +13,11 @@ description: "Concord MITM 重写行 map-local：以固定数据响应匹配的 
 
 参数顺序任意，参数名不区分大小写。
 
-## <span class="concord-new-field">同一参数出现多次</span> {#map-local-duplicate-parameter}
+## 同一参数出现多次 {#map-local-duplicate-parameter}
 
 同一参数出现多次时，最终生效的是最后一个。
 
-## <span class="concord-new-field">data-type</span> {#data-type}
+## data-type {#data-type}
 
 ```text
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}"
@@ -25,7 +25,7 @@ description: "Concord MITM 重写行 map-local：以固定数据响应匹配的 
 
 `text`、`json`、`base64`、`tiny-gif`、`file`，只认小写；缺省 `file`
 
-### <span class="concord-new-field">text</span> {#data-type-text}
+### text {#data-type-text}
 
 ```text
 ^https://api\.example\.com/notice data-type=text data="hello world"
@@ -33,7 +33,7 @@ description: "Concord MITM 重写行 map-local：以固定数据响应匹配的 
 
 `text`：文本正文原样应答。缺省 `Content-Type`：`text/plain; charset=utf-8`。
 
-### <span class="concord-new-field">json</span> {#data-type-json}
+### json {#data-type-json}
 
 ```text
 ^https://api\.example\.com/config data-type=json data="{"maintenance":false}"
@@ -41,7 +41,7 @@ description: "Concord MITM 重写行 map-local：以固定数据响应匹配的 
 
 `json`：文本正文原样应答。缺省 `Content-Type`：`application/json`。
 
-### <span class="concord-new-field">base64</span> {#data-type-base64}
+### base64 {#data-type-base64}
 
 ```text
 ^https://api\.example\.com/blob data-type=base64 data=aGVsbG8=
@@ -49,7 +49,7 @@ description: "Concord MITM 重写行 map-local：以固定数据响应匹配的 
 
 base64 编码的正文，解码后应答。缺省 `Content-Type`：`application/octet-stream`。
 
-### <span class="concord-new-field">tiny-gif</span> {#data-type-tiny-gif}
+### tiny-gif {#data-type-tiny-gif}
 
 ```text
 ^https://ads\.example\.com/banner data-type=tiny-gif
@@ -57,7 +57,7 @@ base64 编码的正文，解码后应答。缺省 `Content-Type`：`application/
 
 `data` 不影响应答，固定应答 1×1 GIF。缺省 `Content-Type`：`image/gif`。
 
-### <span class="concord-new-field">file</span> {#data-type-file}
+### file {#data-type-file}
 
 ```text
 ^https://cdn\.example\.com/app\.js data=app.js
@@ -69,15 +69,15 @@ base64 编码的正文，解码后应答。缺省 `Content-Type`：`application/
 
 按扩展名确定的缺省 `Content-Type` 覆盖以下扩展名：`avif`、`css`、`gif`、`htm`、`html`、`jpeg`、`jpg`、`js`、`mjs`、`json`、`pdf`、`png`、`svg`、`wasm`、`webp`、`xml`、`txt`
 
-## <span class="concord-new-field">data</span> {#data}
+## data {#data}
 
 正文数据，含义随 `data-type` 而定。`tiny-gif` 时该参数不影响应答，可省略；其余缺省为空
 
-## <span class="concord-new-field">status-code</span> {#status-code}
+## status-code {#status-code}
 
 200–999 的整数，缺省 200
 
-## <span class="concord-new-field">header</span> {#map-local-header}
+## header {#map-local-header}
 
 ```text
 ^https://api\.example\.com/notice data-type=text data="hello world" header="X-Source: local|Cache-Control: no-store"

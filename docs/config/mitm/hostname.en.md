@@ -2,9 +2,9 @@
 description: "Concord MITM: hostname, hostname-disabled, skip-server-cert-verify, skip-server-cert-verify-hostname, client-source-address, auto-quic-block, and h2."
 ---
 
-# <span class="concord-new-title">hostname / hostname-disabled / skip-server-cert-verify / skip-server-cert-verify-hostname / client-source-address / auto-quic-block / h2</span>
+# hostname / hostname-disabled / skip-server-cert-verify / skip-server-cert-verify-hostname / client-source-address / auto-quic-block / h2
 
-## <span class="concord-new-field">hostname</span> {#hostname}
+## hostname {#hostname}
 
 ```{.yaml linenums="1"}
 mitm:
@@ -15,7 +15,7 @@ mitm:
 
 The list of hosts to decrypt, empty by default. HTTPS hosts not written here are not decrypted.
 
-### <span class="concord-new-field">`*.example.com, api.example.com`</span> {#hostname-语法}
+### `*.example.com, api.example.com` {#hostname-语法}
 
 ```yaml
 hostname:
@@ -25,7 +25,7 @@ hostname:
 
 Entries differing only in case are equivalent. Token entries carry no port.
 
-#### <span class="concord-new-field">-</span> {#hostname-exclude}
+#### - {#hostname-exclude}
 
 ```yaml
 - "-ads.example.com"
@@ -33,7 +33,7 @@ Entries differing only in case are equivalent. Token entries carry no port.
 
 Exclusion.
 
-#### <span class="concord-new-field">:8443</span> {#hostname-port}
+#### :8443 {#hostname-port}
 
 ```yaml
 - "api.example.com:8443"
@@ -42,7 +42,7 @@ Exclusion.
 
 Restricts the entry to that port.
 
-#### <span class="concord-new-field">&lt;ip-address&gt;</span> {#hostname-ip-address}
+#### &lt;ip-address&gt; {#hostname-ip-address}
 
 ```yaml
 - "<ip-address>"
@@ -51,7 +51,7 @@ Restricts the entry to that port.
 
 `<ip-address>` means servers connected to directly by IP address, with no SNI name.
 
-#### <span class="concord-new-field">&lt;ipv4-address&gt;</span> {#hostname-ipv4-address}
+#### &lt;ipv4-address&gt; {#hostname-ipv4-address}
 
 ```yaml
 - "<ipv4-address>"
@@ -60,7 +60,7 @@ Restricts the entry to that port.
 
 `<ipv4-address>` means servers connected to directly by IPv4 address, with no SNI name.
 
-#### <span class="concord-new-field">&lt;ipv6-address&gt;</span> {#hostname-ipv6-address}
+#### &lt;ipv6-address&gt; {#hostname-ipv6-address}
 
 ```yaml
 - "<ipv6-address>"
@@ -69,7 +69,7 @@ Restricts the entry to that port.
 
 `<ipv6-address>` means servers connected to directly by IPv6 address, with no SNI name.
 
-#### <span class="concord-new-field">&lt;simple-hostname&gt;</span> {#hostname-simple-hostname}
+#### &lt;simple-hostname&gt; {#hostname-simple-hostname}
 
 ```yaml
 - "<simple-hostname>"
@@ -78,7 +78,7 @@ Restricts the entry to that port.
 
 `<simple-hostname>` means a name without a dot.
 
-#### <span class="concord-new-field">api.example.com.</span> {#hostname-trailing-dot}
+#### api.example.com. {#hostname-trailing-dot}
 
 ```yaml
 - "api.example.com."
@@ -87,7 +87,7 @@ Restricts the entry to that port.
 
 Equivalent to no trailing `.`.
 
-#### <span class="concord-new-field">fd7a::1</span> {#hostname-bare-ipv6}
+#### fd7a::1 {#hostname-bare-ipv6}
 
 ```yaml
 - "fd7a::1"
@@ -96,11 +96,11 @@ Equivalent to no trailing `.`.
 
 Does not restrict the port.
 
-## <span class="concord-new-field">hostname-disabled</span> {#hostname-disabled}
+## hostname-disabled {#hostname-disabled}
 
 A list, empty by default.
 
-### <span class="concord-new-field">Entries identical to hostname</span> {#hostname-disabled-identical}
+### Entries identical to hostname {#hostname-disabled-identical}
 
 ```yaml
 hostname:
@@ -111,7 +111,7 @@ hostname-disabled:
 
 Entries identical to an entry in `hostname` no longer take effect. Identity includes the `-` exclusion marker and port.
 
-### <span class="concord-new-field">Entries written differently</span> {#hostname-disabled-different}
+### Entries written differently {#hostname-disabled-different}
 
 ```yaml
 hostname:
@@ -130,7 +130,7 @@ skip-server-cert-verify: true
 
 A boolean, `true/false`, default `false`. When on, upstream server certificates are not verified.
 
-## <span class="concord-new-field">skip-server-cert-verify-hostname</span> {#skip-server-cert-verify-hostname}
+## skip-server-cert-verify-hostname {#skip-server-cert-verify-hostname}
 
 ```yaml
 skip-server-cert-verify-hostname:
@@ -139,11 +139,11 @@ skip-server-cert-verify-hostname:
 
 A list, empty by default. When `skip-server-cert-verify` is off, this lists hosts individually exempted from verification.
 
-## <span class="concord-new-field">client-source-address</span> {#client-source-address}
+## client-source-address {#client-source-address}
 
 A list, empty by default.
 
-### <span class="concord-new-field">Empty list</span> {#client-source-address-empty}
+### Empty list {#client-source-address-empty}
 
 ```yaml
 client-source-address: []
@@ -151,7 +151,7 @@ client-source-address: []
 
 An empty list means all clients.
 
-### <span class="concord-new-field">Source addresses and CIDRs</span> {#client-source-address-cidr}
+### Source addresses and CIDRs {#client-source-address-cidr}
 
 ```yaml
 client-source-address:
@@ -161,11 +161,11 @@ client-source-address:
 
 Once filled in, only clients from these source addresses or CIDRs are decrypted for.
 
-### <span class="concord-new-field">TUN source</span> {#client-source-address-tun}
+### TUN source {#client-source-address-tun}
 
 Under TUN, local applications have the TUN address as their source. When only other clients are listed, local traffic is not decrypted.
 
-## <span class="concord-new-field">auto-quic-block</span> {#auto-quic-block}
+## auto-quic-block {#auto-quic-block}
 
 ```yaml
 auto-quic-block: true
@@ -173,15 +173,15 @@ auto-quic-block: true
 
 A boolean, default `true`.
 
-### <span class="concord-new-field">true</span> {#auto-quic-block-true}
+### true {#auto-quic-block-true}
 
 When TLS can be decrypted and the source satisfies `client-source-address`, all new UDP flows to the hosts and ports matched by `hostname` are dropped. Whether or not the payload is QUIC, clients then use decryptable TCP/TLS.
 
-### <span class="concord-new-field">hostname entries without a port</span> {#auto-quic-block-no-port}
+### hostname entries without a port {#auto-quic-block-no-port}
 
 `hostname` entries without a port cover only ports 80 and 443.
 
-## <span class="concord-new-field">h2</span> {#h2}
+## h2 {#h2}
 
 ```yaml
 h2: true

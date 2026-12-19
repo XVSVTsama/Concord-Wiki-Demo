@@ -1,4 +1,4 @@
-# <span class="concord-new-title">规则</span> {#rule}
+# 规则 {#rule}
 
 `[Rule]` 中的规则按从上到下的顺序匹配，第一条命中的规则决定策略。把更具体的规则放在更通用的规则前，并以 `FINAL` 作为默认策略。
 

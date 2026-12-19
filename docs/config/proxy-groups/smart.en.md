@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Smart</span> {#smart}
+# Smart {#smart}
 
 ```{.yaml linenums="1"}
 proxy-groups:
@@ -21,13 +21,13 @@ The `now` shown in dashboards is the preferred member for new sites.
 
 See [Common Fields](./index.md).
 
-## <span class="concord-new-field">tolerance</span>
+## tolerance
 
 The tolerance for switching nodes, in milliseconds. The default is `0` and the maximum is `65535`; values above that are treated as `65535`.
 
 While the current member's score is within the best score plus the tolerance, no switch occurs. This avoids frequent hopping between members with similar performance.
 
-## <span class="concord-new-field">policy-priority</span>
+## policy-priority
 
 Adjusts priority by member name. It consists of `pattern:factor` pairs separated by `;`, for example `'^East$:1.5; (?i)jp:0.5'`.
 

@@ -2,9 +2,9 @@
 description: "MITM в Concord: hostname, hostname-disabled, skip-server-cert-verify, skip-server-cert-verify-hostname, client-source-address, auto-quic-block и h2."
 ---
 
-# <span class="concord-new-title">hostname / hostname-disabled / skip-server-cert-verify / skip-server-cert-verify-hostname / client-source-address / auto-quic-block / h2</span>
+# hostname / hostname-disabled / skip-server-cert-verify / skip-server-cert-verify-hostname / client-source-address / auto-quic-block / h2
 
-## <span class="concord-new-field">hostname</span> {#hostname}
+## hostname {#hostname}
 
 ```{.yaml linenums="1"}
 mitm:
@@ -15,7 +15,7 @@ mitm:
 
 Список хостов для расшифровки, по умолчанию пуст. HTTPS-хосты, не записанные сюда, не расшифровываются.
 
-### <span class="concord-new-field">`*.example.com, api.example.com`</span> {#hostname-语法}
+### `*.example.com, api.example.com` {#hostname-语法}
 
 ```yaml
 hostname:
@@ -25,7 +25,7 @@ hostname:
 
 Записи, различающиеся только регистром, эквивалентны. Записи-токены не несут порта.
 
-#### <span class="concord-new-field">-</span> {#hostname-exclude}
+#### - {#hostname-exclude}
 
 ```yaml
 - "-ads.example.com"
@@ -33,7 +33,7 @@ hostname:
 
 Исключение.
 
-#### <span class="concord-new-field">:8443</span> {#hostname-port}
+#### :8443 {#hostname-port}
 
 ```yaml
 - "api.example.com:8443"
@@ -42,7 +42,7 @@ hostname:
 
 Ограничивает запись этим портом.
 
-#### <span class="concord-new-field">&lt;ip-address&gt;</span> {#hostname-ip-address}
+#### &lt;ip-address&gt; {#hostname-ip-address}
 
 ```yaml
 - "<ip-address>"
@@ -51,7 +51,7 @@ hostname:
 
 `<ip-address>` означает серверы, к которым подключаются напрямую по IP-адресу, без имени SNI.
 
-#### <span class="concord-new-field">&lt;ipv4-address&gt;</span> {#hostname-ipv4-address}
+#### &lt;ipv4-address&gt; {#hostname-ipv4-address}
 
 ```yaml
 - "<ipv4-address>"
@@ -60,7 +60,7 @@ hostname:
 
 `<ipv4-address>` означает серверы, к которым подключаются напрямую по IPv4-адресу, без имени SNI.
 
-#### <span class="concord-new-field">&lt;ipv6-address&gt;</span> {#hostname-ipv6-address}
+#### &lt;ipv6-address&gt; {#hostname-ipv6-address}
 
 ```yaml
 - "<ipv6-address>"
@@ -69,7 +69,7 @@ hostname:
 
 `<ipv6-address>` означает серверы, к которым подключаются напрямую по IPv6-адресу, без имени SNI.
 
-#### <span class="concord-new-field">&lt;simple-hostname&gt;</span> {#hostname-simple-hostname}
+#### &lt;simple-hostname&gt; {#hostname-simple-hostname}
 
 ```yaml
 - "<simple-hostname>"
@@ -78,7 +78,7 @@ hostname:
 
 `<simple-hostname>` означает имя без точки.
 
-#### <span class="concord-new-field">api.example.com.</span> {#hostname-trailing-dot}
+#### api.example.com. {#hostname-trailing-dot}
 
 ```yaml
 - "api.example.com."
@@ -87,7 +87,7 @@ hostname:
 
 Завершающая `.` эквивалентна её отсутствию.
 
-#### <span class="concord-new-field">fd7a::1</span> {#hostname-bare-ipv6}
+#### fd7a::1 {#hostname-bare-ipv6}
 
 ```yaml
 - "fd7a::1"
@@ -96,11 +96,11 @@ hostname:
 
 Не ограничивает порт.
 
-## <span class="concord-new-field">hostname-disabled</span> {#hostname-disabled}
+## hostname-disabled {#hostname-disabled}
 
 Список, по умолчанию пуст.
 
-### <span class="concord-new-field">Записи, одинаковые с hostname</span> {#hostname-disabled-identical}
+### Записи, одинаковые с hostname {#hostname-disabled-identical}
 
 ```yaml
 hostname:
@@ -111,7 +111,7 @@ hostname-disabled:
 
 Записи, одинаковые с записью в `hostname`, больше не действуют. Одинаковость включает маркер исключения `-` и порт.
 
-### <span class="concord-new-field">Записи с другой записью</span> {#hostname-disabled-different}
+### Записи с другой записью {#hostname-disabled-different}
 
 ```yaml
 hostname:
@@ -130,7 +130,7 @@ skip-server-cert-verify: true
 
 Логическое значение, допустимы `true/false`, по умолчанию `false`. Когда включено, сертификаты вышестоящих серверов не проверяются.
 
-## <span class="concord-new-field">skip-server-cert-verify-hostname</span> {#skip-server-cert-verify-hostname}
+## skip-server-cert-verify-hostname {#skip-server-cert-verify-hostname}
 
 ```yaml
 skip-server-cert-verify-hostname:
@@ -139,11 +139,11 @@ skip-server-cert-verify-hostname:
 
 Список, по умолчанию пуст. Когда `skip-server-cert-verify` выключен, здесь отдельно перечисляются хосты, освобождённые от проверки.
 
-## <span class="concord-new-field">client-source-address</span> {#client-source-address}
+## client-source-address {#client-source-address}
 
 Список, по умолчанию пуст.
 
-### <span class="concord-new-field">Пустой список</span> {#client-source-address-empty}
+### Пустой список {#client-source-address-empty}
 
 ```yaml
 client-source-address: []
@@ -151,7 +151,7 @@ client-source-address: []
 
 Пустой список означает всех клиентов.
 
-### <span class="concord-new-field">Адреса источника и CIDR</span> {#client-source-address-cidr}
+### Адреса источника и CIDR {#client-source-address-cidr}
 
 ```yaml
 client-source-address:
@@ -161,11 +161,11 @@ client-source-address:
 
 После заполнения расшифровка выполняется только для клиентов с этих адресов источника или CIDR.
 
-### <span class="concord-new-field">Источник в TUN</span> {#client-source-address-tun}
+### Источник в TUN {#client-source-address-tun}
 
 В TUN источником локальных приложений является адрес TUN. Если перечислены только другие клиенты, локальный трафик не расшифровывается.
 
-## <span class="concord-new-field">auto-quic-block</span> {#auto-quic-block}
+## auto-quic-block {#auto-quic-block}
 
 ```yaml
 auto-quic-block: true
@@ -173,15 +173,15 @@ auto-quic-block: true
 
 Логическое значение, по умолчанию `true`.
 
-### <span class="concord-new-field">true</span> {#auto-quic-block-true}
+### true {#auto-quic-block-true}
 
 Когда TLS можно расшифровать и источник удовлетворяет `client-source-address`, все новые потоки UDP к хостам и портам, совпавшим с `hostname`, отбрасываются. Независимо от того, является ли полезная нагрузка QUIC, клиенты затем используют расшифровываемый TCP/TLS.
 
-### <span class="concord-new-field">Записи hostname без порта</span> {#auto-quic-block-no-port}
+### Записи hostname без порта {#auto-quic-block-no-port}
 
 Записи `hostname` без порта покрывают только порты 80 и 443.
 
-## <span class="concord-new-field">h2</span> {#h2}
+## h2 {#h2}
 
 ```yaml
 h2: true

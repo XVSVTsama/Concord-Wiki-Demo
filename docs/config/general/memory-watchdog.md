@@ -1,6 +1,6 @@
 # 内存看门狗
 
-## <span class="concord-new-field">memory-watchdog</span> {#_10}
+## memory-watchdog {#_10}
 
 进程级内存看门狗，默认关闭。
 

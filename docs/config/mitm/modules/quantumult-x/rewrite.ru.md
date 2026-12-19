@@ -1,23 +1,23 @@
-# <span class="concord-new-title">Перезаписи</span> {#rewrite}
+# Перезаписи {#rewrite}
 
 ```text
 <регулярное выражение URL> url <тип> …
 <регулярное выражение URL> <регулярное выражение заголовков запроса> url-and-header <тип> …
 ```
 
-### <span class="concord-new-title">Регистр типов</span> {#type-case}
+### Регистр типов {#type-case}
 
 Типы не зависят от регистра.
 
-### <span class="concord-new-title">Регулярное выражение URL</span> {#url-regex}
+### Регулярное выражение URL {#url-regex}
 
 Регулярное выражение URL не содержит пробелов; оно совпадает, когда совпадает с любой частью полного URL.
 
-### <span class="concord-new-title">Регистр выражений</span> {#regex-case}
+### Регистр выражений {#regex-case}
 
 Выражения по умолчанию учитывают регистр; `(?i)` делает выражение независимым от регистра.
 
-### <span class="concord-new-title">Куда попадают типы</span> {#rewrite-targets}
+### Куда попадают типы {#rewrite-targets}
 
 Типы попадают в `mitm.url-rewrite`, `mitm.header-rewrite`, `mitm.body-rewrite`, `mitm.map-local` и `mitm.script`.
 
@@ -27,11 +27,11 @@
 
 Порядок обработки — как у собственных строк профиля.
 
-### <span class="concord-new-title">Выполняется только первая</span> {#first-only}
+### Выполняется только первая {#first-only}
 
 `url-rewrite` и `map-local` выполняют только первую совпавшую строку.
 
-### <span class="concord-new-title">Выполняются все</span> {#all-run}
+### Выполняются все {#all-run}
 
 `header-rewrite` и `body-rewrite` выполняют все совпавшие строки в порядке списка; поздние строки видят то, что изменили ранние.
 

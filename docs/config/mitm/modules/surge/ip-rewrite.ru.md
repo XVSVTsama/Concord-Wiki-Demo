@@ -1,6 +1,6 @@
-# <span class="concord-new-title">IP Rewrite</span> {#ip-rewrite-page}
+# IP Rewrite {#ip-rewrite-page}
 
-## <span class="concord-new-title">`[IP Rewrite]`</span> {#ip-rewrite}
+## `[IP Rewrite]` {#ip-rewrite}
 
 ```text
 [IP Rewrite]
@@ -10,7 +10,7 @@
 
 Длина префикса может пропускаться, отдельный адрес считается хост-маршрутом, действие без учёта регистра; строки стоят перед собственными правилами конфигурации как правила модуля вместе со строками `[Rule]`, а пропуск раздела означает отсутствие таких правил.
 
-## <span class="concord-new-title">reject</span> {#ip-rewrite-reject}
+## reject {#ip-rewrite-reject}
 
 ```text
 [IP Rewrite]
@@ -20,7 +20,7 @@
 
 Отклонить, соответствует политике `REJECT`.
 
-## <span class="concord-new-title">drop</span> {#ip-rewrite-drop}
+## drop {#ip-rewrite-drop}
 
 ```text
 [IP Rewrite]

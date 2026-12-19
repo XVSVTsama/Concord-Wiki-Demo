@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Hosts</span> {#hosts-page}
+# Hosts {#hosts-page}
 
 `hosts` — ключ верхнего уровня рядом с `dns`, сопоставление доменов (допустим подстановочный `*`) с целями разрешения; без него `hosts` профиля не меняется:
 
@@ -11,11 +11,11 @@ hosts:
   internal.example.com: server:1.1.1.1
 ```
 
-## <span class="concord-new-field">hosts</span> {#hosts}
+## hosts {#hosts}
 
 Значение — IP, домен-алиас или их список в порядке целей, попадает в `hosts` профиля.
 
-### <span class="concord-new-title">`server:1.1.1.1`</span> {#hosts-server}
+### `server:1.1.1.1` {#hosts-server}
 
 ```yaml
 hosts:
@@ -24,7 +24,7 @@ hosts:
 
 `nameserver-policy` этого домена, формы серверов как в `dns`; `server:` пишется в одном значении, не вперемешку со списком целей.
 
-### <span class="concord-new-title">`script:clean`</span> {#hosts-script}
+### `script:clean` {#hosts-script}
 
 ```yaml
 hosts:

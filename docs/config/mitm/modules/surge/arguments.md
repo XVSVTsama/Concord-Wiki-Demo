@@ -1,4 +1,4 @@
-# <span class="concord-new-title">参数声明</span> {#arguments}
+# 参数声明 {#arguments}
 
 Concord 模块可以用 `#!arguments` 声明可替换参数，并在任意段中用 `{{{name}}}` 引用。
 

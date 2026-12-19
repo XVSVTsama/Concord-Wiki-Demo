@@ -1,11 +1,11 @@
-# <span class="concord-new-title">Filter rules</span> {#filter}
+# Filter rules {#filter}
 
 ```text
 host-suffix, ads.example.com, reject
 ip-cidr, 203.0.113.0/24, proxy, no-resolve
 ```
 
-### <span class="concord-new-title">Full form</span> {#full-form}
+### Full form {#full-form}
 
 ```text
 <type>,<payload>,<policy>[,options…]
@@ -13,11 +13,11 @@ ip-cidr, 203.0.113.0/24, proxy, no-resolve
 
 Spaces around each part do not count.
 
-### <span class="concord-new-title">Type and policy</span> {#type-and-policy}
+### Type and policy {#type-and-policy}
 
 Types are case-insensitive with no default; the policy is required, with no default policy.
 
-### <span class="concord-new-title">Judging order</span> {#judging-order}
+### Judging order {#judging-order}
 
 ```text
 host-suffix, ads.example.com, reject
@@ -26,52 +26,52 @@ host-suffix, example.com, direct
 
 Module rules go before the profile's rules, keeping their order in the snippet; a connection is judged in order, and the first matching rule decides the policy.
 
-### <span class="concord-new-title">Policy part</span> {#policy-part}
+### Policy part {#policy-part}
 
 The policy part's values are in the policy sections below; any other name is mapped as written, through `module-policy`, to an outbound name in the profile.
 
-### <span class="concord-new-title">Options part</span> {#options-part}
+### Options part {#options-part}
 
 ```text
 ip-cidr, 203.0.113.0/24, proxy, no-resolve
 host-suffix, example.com, proxy, extended-matching
 ```
 
-## <span class="concord-new-title">`host`</span> {#host}
+## `host` {#host}
 
 ```text
 host, www.example.com, proxy
 ```
 
-### <span class="concord-new-title">Payload</span> {#host-payload}
+### Payload {#host-payload}
 
-### <span class="concord-new-title">When omitted</span> {#host-omitted}
+### When omitted {#host-omitted}
 
-### <span class="concord-new-title">`DOMAIN` matching</span> {#host-matching}
+### `DOMAIN` matching {#host-matching}
 
 Matches as Surge's `DOMAIN`; the target domain must equal the payload exactly; subdomains do not match.
 
-### <span class="concord-new-title">`extended-matching`</span> {#host-extended-matching}
+### `extended-matching` {#host-extended-matching}
 
 ```text
 host, www.example.com, proxy, extended-matching
 ```
 
-## <span class="concord-new-title">`host-suffix`</span> {#host-suffix}
+## `host-suffix` {#host-suffix}
 
 ```text
 host-suffix, example.com, reject
 ```
 
-### <span class="concord-new-title">Payload</span> {#host-suffix-payload}
+### Payload {#host-suffix-payload}
 
-### <span class="concord-new-title">When omitted</span> {#host-suffix-omitted}
+### When omitted {#host-suffix-omitted}
 
-### <span class="concord-new-title">`DOMAIN-SUFFIX` matching</span> {#host-suffix-matching}
+### `DOMAIN-SUFFIX` matching {#host-suffix-matching}
 
 Matches as Surge's `DOMAIN-SUFFIX`; the target domain equals the payload or is a subdomain of it.
 
-### <span class="concord-new-title">Matching and not matching</span> {#host-suffix-examples}
+### Matching and not matching {#host-suffix-examples}
 
 ```text
 example.com
@@ -81,239 +81,239 @@ badexample.com
 
 The example matches `example.com` and `ads.example.com`; it does not match `badexample.com`.
 
-### <span class="concord-new-title">`extended-matching`</span> {#host-suffix-extended-matching}
+### `extended-matching` {#host-suffix-extended-matching}
 
-## <span class="concord-new-title">`host-keyword`</span> {#host-keyword}
+## `host-keyword` {#host-keyword}
 
 ```text
 host-keyword, ads, reject
 ```
 
-### <span class="concord-new-title">Payload</span> {#host-keyword-payload}
+### Payload {#host-keyword-payload}
 
 The payload is a piece of text appearing in the domain.
 
-### <span class="concord-new-title">When omitted</span> {#host-keyword-omitted}
+### When omitted {#host-keyword-omitted}
 
-### <span class="concord-new-title">`DOMAIN-KEYWORD` matching</span> {#host-keyword-matching}
+### `DOMAIN-KEYWORD` matching {#host-keyword-matching}
 
 Matches as Surge's `DOMAIN-KEYWORD`; the target domain contains the payload text; it need not sit on a label boundary.
 
-### <span class="concord-new-title">`extended-matching`</span> {#host-keyword-extended-matching}
+### `extended-matching` {#host-keyword-extended-matching}
 
-## <span class="concord-new-title">`host-wildcard`</span> {#host-wildcard}
+## `host-wildcard` {#host-wildcard}
 
 ```text
 host-wildcard, *.example.com, proxy
 ```
 
-### <span class="concord-new-title">Payload</span> {#host-wildcard-payload}
+### Payload {#host-wildcard-payload}
 
-### <span class="concord-new-title">`*` and `?`</span> {#host-wildcard-chars}
+### `*` and `?` {#host-wildcard-chars}
 
 `*` matches zero or more characters; `?` matches one character.
 
-### <span class="concord-new-title">When omitted</span> {#host-wildcard-omitted}
+### When omitted {#host-wildcard-omitted}
 
-### <span class="concord-new-title">`DOMAIN-WILDCARD` matching</span> {#host-wildcard-matching}
+### `DOMAIN-WILDCARD` matching {#host-wildcard-matching}
 
 Matches as Surge's `DOMAIN-WILDCARD`; `*` can match across `.`.
 
-### <span class="concord-new-title">`extended-matching`</span> {#host-wildcard-extended-matching}
+### `extended-matching` {#host-wildcard-extended-matching}
 
-## <span class="concord-new-title">`ip-cidr`</span> {#ip-cidr}
+## `ip-cidr` {#ip-cidr}
 
 ```text
 ip-cidr, 203.0.113.0/24, proxy, no-resolve
 ip-cidr, 203.0.113.10, direct
 ```
 
-### <span class="concord-new-title">Payload</span> {#ip-cidr-payload}
+### Payload {#ip-cidr-payload}
 
 The payload is an IPv4 CIDR, or a single IPv4 address; a single address counts as `/32`.
 
-### <span class="concord-new-title">Without `no-resolve`</span> {#ip-cidr-omitted}
+### Without `no-resolve` {#ip-cidr-omitted}
 
-### <span class="concord-new-title">`IP-CIDR` matching</span> {#ip-cidr-matching}
+### `IP-CIDR` matching {#ip-cidr-matching}
 
 Matches the target IP as Surge's `IP-CIDR`.
 
-### <span class="concord-new-title">`no-resolve` option</span> {#ip-cidr-no-resolve}
+### `no-resolve` option {#ip-cidr-no-resolve}
 
-## <span class="concord-new-title">`ip6-cidr`</span> {#ip6-cidr}
+## `ip6-cidr` {#ip6-cidr}
 
 ```text
 ip6-cidr, 2001:db8::/32, direct
 ip6-cidr, 2001:db8::1, direct
 ```
 
-### <span class="concord-new-title">Payload</span> {#ip6-cidr-payload}
+### Payload {#ip6-cidr-payload}
 
 The payload is an IPv6 CIDR, or a single IPv6 address; a single address counts as `/128`.
 
-### <span class="concord-new-title">Without `no-resolve`</span> {#ip6-cidr-omitted}
+### Without `no-resolve` {#ip6-cidr-omitted}
 
-### <span class="concord-new-title">`IP-CIDR6` matching</span> {#ip6-cidr-matching}
+### `IP-CIDR6` matching {#ip6-cidr-matching}
 
 Matches the target IPv6 address as Surge's `IP-CIDR6`.
 
-### <span class="concord-new-title">`no-resolve` option</span> {#ip6-cidr-no-resolve}
+### `no-resolve` option {#ip6-cidr-no-resolve}
 
-## <span class="concord-new-title">`geoip`</span> {#geoip}
+## `geoip` {#geoip}
 
 ```text
 geoip, CN, direct
 ```
 
-### <span class="concord-new-title">Payload</span> {#geoip-payload}
+### Payload {#geoip-payload}
 
 The payload is a country code.
 
-### <span class="concord-new-title">Without `no-resolve`</span> {#geoip-omitted}
+### Without `no-resolve` {#geoip-omitted}
 
-### <span class="concord-new-title">`GEOIP` matching</span> {#geoip-matching}
+### `GEOIP` matching {#geoip-matching}
 
 Matches as Surge's `GEOIP`; the target IP's country equals the payload.
 
-### <span class="concord-new-title">`no-resolve` option</span> {#geoip-no-resolve}
+### `no-resolve` option {#geoip-no-resolve}
 
-## <span class="concord-new-title">`ip-asn`</span> {#ip-asn}
+## `ip-asn` {#ip-asn}
 
 ```text
 ip-asn, 13335, proxy
 ```
 
-### <span class="concord-new-title">Payload</span> {#ip-asn-payload}
+### Payload {#ip-asn-payload}
 
 The payload is an ASN number.
 
-### <span class="concord-new-title">Without `no-resolve`</span> {#ip-asn-omitted}
+### Without `no-resolve` {#ip-asn-omitted}
 
-### <span class="concord-new-title">`IP-ASN` matching</span> {#ip-asn-matching}
+### `IP-ASN` matching {#ip-asn-matching}
 
 Matches the target IP's ASN as Surge's `IP-ASN`; it is based on `ASN.mmdb`.
 
-### <span class="concord-new-title">While `ASN.mmdb` is not loaded</span> {#ip-asn-not-loaded}
+### While `ASN.mmdb` is not loaded {#ip-asn-not-loaded}
 
 While that file is not yet loaded, the line does not match.
 
-### <span class="concord-new-title">`no-resolve` option</span> {#ip-asn-no-resolve}
+### `no-resolve` option {#ip-asn-no-resolve}
 
-## <span class="concord-new-title">`user-agent`</span> {#user-agent}
+## `user-agent` {#user-agent}
 
 ```text
 user-agent, *HttpDNS*, reject
 ```
 
-### <span class="concord-new-title">Payload</span> {#user-agent-payload}
+### Payload {#user-agent-payload}
 
 The payload is a User-Agent match string; matching is case-sensitive, and `*`/`?` wildcards work as in `host-wildcard`.
 
-### <span class="concord-new-title">`*` and `?`</span> {#user-agent-chars}
+### `*` and `?` {#user-agent-chars}
 
-### <span class="concord-new-title">When omitted</span> {#user-agent-omitted}
+### When omitted {#user-agent-omitted}
 
-### <span class="concord-new-title">`USER-AGENT` matching</span> {#user-agent-matching}
+### `USER-AGENT` matching {#user-agent-matching}
 
 Matches the HTTP request's `User-Agent` header as Surge's `USER-AGENT`.
 
-### <span class="concord-new-title">Place in the rule table</span> {#user-agent-position}
+### Place in the rule table {#user-agent-position}
 
-## <span class="concord-new-title">`no-resolve`</span> {#no-resolve}
+## `no-resolve` {#no-resolve}
 
 ```text
 ip-cidr, 203.0.113.0/24, proxy, no-resolve
 ```
 
-### <span class="concord-new-title">Position</span> {#no-resolve-position}
+### Position {#no-resolve-position}
 
-### <span class="concord-new-title">When omitted</span> {#no-resolve-omitted}
+### When omitted {#no-resolve-omitted}
 
 When omitted, the four types `ip-cidr`, `ip6-cidr`, `geoip`, and `ip-asn` resolve a domain target and judge by the resolved IP.
 
-### <span class="concord-new-title">A domain target</span> {#no-resolve-domain}
+### A domain target {#no-resolve-domain}
 
 With this option, a domain target is not resolved for this line; a target that is itself an IP is judged as usual.
 
-### <span class="concord-new-title">When an earlier rule resolved</span> {#no-resolve-earlier}
+### When an earlier rule resolved {#no-resolve-earlier}
 
 If an earlier rule already triggered resolution, this line still judges by the result.
 
-### <span class="concord-new-title">Scope</span> {#no-resolve-scope}
+### Scope {#no-resolve-scope}
 
-## <span class="concord-new-title">`extended-matching`</span> {#extended-matching}
+## `extended-matching` {#extended-matching}
 
 ```text
 host-suffix, example.com, proxy, extended-matching
 ```
 
-### <span class="concord-new-title">Position</span> {#extended-matching-position}
+### Position {#extended-matching-position}
 
-### <span class="concord-new-title">When omitted</span> {#extended-matching-omitted}
+### When omitted {#extended-matching-omitted}
 
 When omitted, the domain condition is judged by the target domain only.
 
-### <span class="concord-new-title">The four types</span> {#extended-matching-types}
+### The four types {#extended-matching-types}
 
 With this option, the domain condition of `host`, `host-suffix`, `host-keyword`, and `host-wildcard` also matches the names in the next section.
 
-### <span class="concord-new-title">Names matched</span> {#extended-matching-names}
+### Names matched {#extended-matching-names}
 
 Besides the target domain, it matches the name used for dialing, the sniffed name (SNI needs sniffing on), and the request's `Host` header (when the MITM engine routes requests one by one); a match on any of them matches the line.
 
-## <span class="concord-new-title">Policies</span> {#policy}
+## Policies {#policy}
 
 Policies such as `direct` and `reject` are case-insensitive and act as the policies of the same name in Surge's `[Rule]`; `proxy` has the same effect as `PROXY`.
 
-### <span class="concord-new-title">`proxy`</span> {#proxy}
+### `proxy` {#proxy}
 
 ```text
 ip-cidr, 203.0.113.0/24, proxy
 ```
 
-### <span class="concord-new-title">`direct`</span> {#direct}
+### `direct` {#direct}
 
 ```text
 host-suffix, example.com, direct
 ```
 
-### <span class="concord-new-title">`reject`</span> {#reject}
+### `reject` {#reject}
 
 ```text
 host-suffix, ads.example.com, reject
 ```
 
-### <span class="concord-new-title">`reject-drop`</span> {#reject-drop}
+### `reject-drop` {#reject-drop}
 
 ```text
 host-suffix, ads.example.com, reject-drop
 ```
 
-### <span class="concord-new-title">`reject-no-drop`</span> {#reject-no-drop}
+### `reject-no-drop` {#reject-no-drop}
 
 ```text
 host-suffix, ads.example.com, reject-no-drop
 ```
 
-### <span class="concord-new-title">`reject-tinygif`</span> {#reject-tinygif}
+### `reject-tinygif` {#reject-tinygif}
 
 ```text
 host-suffix, ads.example.com, reject-tinygif
 ```
 
-### <span class="concord-new-title">`reject-dict`</span> {#reject-dict}
+### `reject-dict` {#reject-dict}
 
 ```text
 host-suffix, ads.example.com, reject-dict
 ```
 
-### <span class="concord-new-title">`reject-array`</span> {#reject-array}
+### `reject-array` {#reject-array}
 
 ```text
 host-suffix, ads.example.com, reject-array
 ```
 
-### <span class="concord-new-title">`reject-200`</span> {#reject-200}
+### `reject-200` {#reject-200}
 
 ```text
 host-suffix, ads.example.com, reject-200

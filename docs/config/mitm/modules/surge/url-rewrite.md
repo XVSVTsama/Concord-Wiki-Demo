@@ -1,4 +1,4 @@
-# <span class="concord-new-title">URL 重写</span> {#url-rewrite}
+# URL 重写 {#url-rewrite}
 
 `[URL Rewrite]` 用正则匹配完整请求 URL，可原地改写、返回重定向，或拒绝请求。
 

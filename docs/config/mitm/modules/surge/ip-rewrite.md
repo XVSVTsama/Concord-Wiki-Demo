@@ -1,4 +1,4 @@
-# <span class="concord-new-title">IP 重写</span> {#ip-rewrite}
+# IP 重写 {#ip-rewrite}
 
 `[IP Rewrite]` 在 IP 层处理进入 Surge VIF 的数据包，根据目标地址拒绝或丢弃数据包。它发生在 TCP/UDP 栈、规则和策略之前，因此不会生成请求记录。
 

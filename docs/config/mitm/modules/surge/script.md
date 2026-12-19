@@ -1,4 +1,4 @@
-# <span class="concord-new-title">脚本</span> {#script}
+# 脚本 {#script}
 
 `[Script]` 中每行声明一个 JavaScript 脚本。脚本可以由 HTTP 请求/响应、规则、DNS、系统事件、定时器或手动调用触发。
 

@@ -1,4 +1,4 @@
-# <span class="concord-new-title">头部重写</span> {#header-rewrite}
+# 头部重写 {#header-rewrite}
 
 `[Header Rewrite]` 在请求转发前或响应返回前修改 HTTP 头部。
 

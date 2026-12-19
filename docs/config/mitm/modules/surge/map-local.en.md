@@ -1,6 +1,6 @@
-# <span class="concord-new-title">Map Local</span> {#map-local-page}
+# Map Local {#map-local-page}
 
-## <span class="concord-new-title">`[Map Local]`</span> {#map-local}
+## `[Map Local]` {#map-local}
 
 ```text
 [Map Local]

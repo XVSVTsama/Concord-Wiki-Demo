@@ -16,23 +16,23 @@ Reject. Unlike `REJECT`, this policy silently drops the request.
 
 The following seven REJECT variants come from Surge and Loon policy names. On ordinary connections they reject just like `REJECT`; HTTP requests intercepted by MITM are answered according to the name. `REJECT-IMG` is Loon's name for `REJECT-TINYGIF`, and `REJECT-VIDEO` is Loon's name for `REJECT-200`.
 
-## <span class="concord-new-field">REJECT-NO-DROP</span> {#reject-no-drop}
+## REJECT-NO-DROP {#reject-no-drop}
 
 Reject; behaves the same as `REJECT`.
 
-## <span class="concord-new-field">REJECT-TINYGIF / REJECT-IMG</span> {#reject-tinygif-reject-img}
+## REJECT-TINYGIF / REJECT-IMG {#reject-tinygif-reject-img}
 
 Reject; MITM HTTP requests return a tiny GIF image.
 
-## <span class="concord-new-field">REJECT-DICT</span> {#reject-dict}
+## REJECT-DICT {#reject-dict}
 
 Reject; MITM HTTP requests return an empty JSON object `{}`.
 
-## <span class="concord-new-field">REJECT-ARRAY</span> {#reject-array}
+## REJECT-ARRAY {#reject-array}
 
 Reject; MITM HTTP requests return an empty JSON array `[]`.
 
-## <span class="concord-new-field">REJECT-200 / REJECT-VIDEO</span> {#reject-200-reject-video}
+## REJECT-200 / REJECT-VIDEO {#reject-200-reject-video}
 
 Reject; MITM HTTP requests return an empty response with status code 200.
 
@@ -54,6 +54,6 @@ Compatible; appears when a proxy group cannot select any node, equivalent to `DI
 
 The global proxy group, containing all outbounds and proxy groups, used by the `global` mode.
 
-## <span class="concord-new-field">TAILSCALE</span> {#tailscale}
+## TAILSCALE {#tailscale}
 
 Appears after `mesh.tailscale` is enabled; traffic goes out through the joined tailnet. For configuration, see [mesh](../mesh/tailscale.md). When not enabled, this name does not exist.

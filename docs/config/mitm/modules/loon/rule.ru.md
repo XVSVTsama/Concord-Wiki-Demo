@@ -1,8 +1,8 @@
-# <span class="concord-new-title">Правила</span> {#rule-remote-rule}
+# Правила {#rule-remote-rule}
 
 Базовая форма `[Rule]` — как в Surge, а строки находятся перед собственными правилами конфигурации.
 
-### <span class="concord-new-title">DOMAIN-SUFFIX,example.com,no-resolve</span> {#payload-form}
+### DOMAIN-SUFFIX,example.com,no-resolve {#payload-form}
 
 ```text
 DOMAIN-SUFFIX,example.com,no-resolve
@@ -11,7 +11,7 @@ DOMAIN-SUFFIX,example.com
 
 В третьем сегменте записан параметр или он оставлен пустым.
 
-### <span class="concord-new-title">https://cdn.test/rules.txt,Proxy</span> {#url-form}
+### https://cdn.test/rules.txt,Proxy {#url-form}
 
 ```text
 https://cdn.test/rules.txt,Proxy
@@ -21,7 +21,7 @@ https://cdn.test/rules.txt,Proxy,tag=Пример
 
 Ссылается на удалённый набор правил.
 
-### <span class="concord-new-title">DIRECT</span> {#direct}
+### DIRECT {#direct}
 
 ```text
 DOMAIN-SUFFIX,example.com
@@ -30,7 +30,7 @@ https://cdn.test/rules.txt
 
 При пропущенной политике политика — `DIRECT`.
 
-### <span class="concord-new-title">update-interval</span> {#update-interval}
+### update-interval {#update-interval}
 
 ```text
 https://cdn.test/rules.txt,Proxy,update-interval=86400

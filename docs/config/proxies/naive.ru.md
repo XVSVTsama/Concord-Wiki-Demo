@@ -1,4 +1,4 @@
-# <span class="concord-new-title">NaiveProxy</span> {#naiveproxy}
+# NaiveProxy {#naiveproxy}
 
 Основан на HTTP/2 CONNECT. При `quic: true` используется HTTP/3; TLS включён всегда.
 
@@ -34,7 +34,7 @@ proxies:
 
 Имя пользователя и пароль для аутентификации NaiveProxy.
 
-## <span class="concord-new-field">quic</span>
+## quic
 
 Когда включено, используется HTTP/3 (QUIC), иначе — HTTP/2. По умолчанию отключено.
 
@@ -46,7 +46,7 @@ UDP поддерживается только при одновременной 
 
 Версия протокола UDP-over-TCP: `1` или `2`. По умолчанию: `2`.
 
-## <span class="concord-new-field">insecure-concurrency</span>
+## insecure-concurrency
 
 Количество параллельно поддерживаемых соединений. По умолчанию: `1`. Новые туннели по очереди распределяются по этим соединениям; значения меньше `1` обрабатываются как `1`.
 
@@ -54,15 +54,15 @@ UDP поддерживается только при одновременной 
 
 Дополнительные заголовки запроса CONNECT; ключи — имена заголовков, значения — строки.
 
-## <span class="concord-new-field">stream-receive-window</span>
+## stream-receive-window
 
 Окно приёма для каждого потока HTTP/2, в байтах. Значение `0` или отсутствие поля означает значение по умолчанию (128 MiB).
 
-## <span class="concord-new-field">quic-session-receive-window</span>
+## quic-session-receive-window
 
 Окно приёма сессии QUIC, в байтах. Значение `0` или отсутствие поля означает значение по умолчанию. Для `quic-session-receive-window` действует только при `quic: true`.
 
-## <span class="concord-new-field">quic-congestion-control</span>
+## quic-congestion-control
 
 Алгоритм контроля перегрузки QUIC: `bbr`, `cubic` или `reno`. Если поле не указано, используется алгоритм по умолчанию. Для `quic-congestion-control` действует только при `quic: true`.
 

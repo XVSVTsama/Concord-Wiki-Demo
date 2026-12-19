@@ -1,6 +1,6 @@
-# <span class="concord-new-title">Header Rewrite</span> {#header-rewrite-page}
+# Header Rewrite {#header-rewrite-page}
 
-## <span class="concord-new-title">`[Header Rewrite]`</span> {#header-rewrite}
+## `[Header Rewrite]` {#header-rewrite}
 
 ```text
 [Header Rewrite]

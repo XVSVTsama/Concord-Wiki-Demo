@@ -1,4 +1,4 @@
-# <span class="concord-new-title">通用设置</span> {#general}
+# 通用设置 {#general}
 
 `[General]` 保存 DNS、代理绕过和 Surge VIF 等全局设置。键名不区分大小写；未写出的键沿用配置原值。
 

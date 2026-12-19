@@ -1,6 +1,6 @@
-# <span class="concord-new-title">URL Rewrite</span> {#url-rewrite-page}
+# URL Rewrite {#url-rewrite-page}
 
-## <span class="concord-new-title">`[URL Rewrite]`</span> {#url-rewrite}
+## `[URL Rewrite]` {#url-rewrite}
 
 ```text
 [URL Rewrite]

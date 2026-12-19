@@ -2103,7 +2103,7 @@ dialog:not([open]) {
 }
 .index-grid {
   display: grid;
-  grid-template-columns: 1.15fr 1fr 1fr;
+  grid-template-columns: 1.15fr 1fr;
   gap: 18px;
 }
 .home-index > .section-heading,
@@ -2219,10 +2219,6 @@ dialog:not([open]) {
   .index-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .index-grid .index-card:last-child {
-    grid-column: 1/-1;
-    min-height: 200px;
-  }
   .home-content > .feature-row {
     gap: 35px;
   }
@@ -2235,9 +2231,6 @@ dialog:not([open]) {
   .index-grid {
     grid-template-columns: 1fr;
     gap: 15px;
-  }
-  .index-grid .index-card:last-child {
-    grid-column: auto;
   }
   .index-grid .index-card {
     min-height: 240px;

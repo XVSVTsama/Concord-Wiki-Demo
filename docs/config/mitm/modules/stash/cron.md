@@ -1,4 +1,4 @@
-# <span class="concord-new-title">定时任务</span> {#cron}
+# 定时任务 {#cron}
 
 `cron` 下只有 `script` 一个键，脚本本体由顶层 [`script-providers`](script-providers.md#script-providers) 按名给出：
 
@@ -13,11 +13,11 @@ script-providers:
     url: https://cdn.test/daily.js
 ```
 
-## <span class="concord-new-field">script</span> {#cron-script}
+## script {#cron-script}
 
 类型：列表，每项是一个映射，省略时无定时脚本。每项通过 `name` 引用 `script-providers` 中的脚本，使用五段或六段 cron 表达式触发；列表顺序即声明顺序，各项独立计时。
 
-### <span class="concord-new-field">name</span> {#cron-name}
+### name {#cron-name}
 
 ```yaml
     - name: daily
@@ -25,7 +25,7 @@ script-providers:
 
 类型：字符串，必填；脚本名，也是 `script-providers` 的键，运行的本体取同名项的 `url`、`path` 或 `payload`。
 
-### <span class="concord-new-field">cron</span> {#script-cron}
+### cron {#script-cron}
 
 ```yaml
       cron: "0 9 * * *"
@@ -37,7 +37,7 @@ script-providers:
 
 设备休眠错过多个时刻时醒来只补跑一次；上一次还没跑完时本次跳过。
 
-### <span class="concord-new-field">timeout</span> {#cron-timeout}
+### timeout {#cron-timeout}
 
 ```yaml
       timeout: 10
@@ -45,7 +45,7 @@ script-providers:
 
 类型：数字（秒），可带小数，省略时脚本默认超时 `5` 秒；单次运行的超时秒数，上限 `3600` 秒、写得更大按 `3600` 计，含义与 [`http.script` 的 `timeout`](script.md#script-timeout) 相同。
 
-### <span class="concord-new-field">argument</span> {#cron-argument}
+### argument {#cron-argument}
 
 ```yaml
       argument: "region=${args.region}"

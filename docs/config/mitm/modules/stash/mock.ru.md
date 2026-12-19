@@ -1,4 +1,4 @@
-# <span class="concord-new-title">mock</span> {#http-mock}
+# mock {#http-mock}
 
 Каждый элемент — сопоставление, дающее совпавшим запросам статический ответ без отправки выше по цепочке; выполняется только первый совпавший элемент:
 
@@ -12,7 +12,7 @@ http:
         Content-Type: application/json
 ```
 
-## <span class="concord-new-field">match</span> {#mock-match}
+## match {#mock-match}
 
 ```yaml
     - match: ^https://api\.example\.com/ping
@@ -20,7 +20,7 @@ http:
 
 Тип: регулярное выражение URL, обязательно. Оно ищет совпадение по полному URL с учётом регистра, определяя, на какие запросы отвечает элемент.
 
-## <span class="concord-new-field">text</span> {#mock-text}
+## text {#mock-text}
 
 ```yaml
       text: '{"ok":true}'
@@ -28,7 +28,7 @@ http:
 
 Тип: строка. Тело ответа в виде текста, `Content-Type` по умолчанию — `text/plain; charset=utf-8`; без него и без `base64` в элементе тело пустое.
 
-## <span class="concord-new-field">base64</span> {#mock-base64}
+## base64 {#mock-base64}
 
 ```yaml
       base64: 'CgVUZXJyeQ=='
@@ -36,7 +36,7 @@ http:
 
 Тип: строка в кодировке base64. После декодирования — тело ответа, `Content-Type` по умолчанию — `application/octet-stream`; вместе с `text` побеждает `base64`.
 
-## <span class="concord-new-field">status-code</span> {#mock-status-code}
+## status-code {#mock-status-code}
 
 ```yaml
       status-code: 201
@@ -44,7 +44,7 @@ http:
 
 Тип: целое число. Без него: `200`.
 
-## <span class="concord-new-field">headers</span> {#mock-headers}
+## headers {#mock-headers}
 
 ```yaml
       headers:

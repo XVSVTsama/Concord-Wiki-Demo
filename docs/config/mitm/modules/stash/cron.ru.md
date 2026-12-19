@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Задачи по расписанию</span> {#cron}
+# Задачи по расписанию {#cron}
 
 Под `cron` только ключ `script`, код скриптов задаётся по именам в [`script-providers`](script-providers.md#script-providers) верхнего уровня:
 
@@ -13,11 +13,11 @@ script-providers:
     url: https://cdn.test/daily.js
 ```
 
-## <span class="concord-new-field">script</span> {#cron-script}
+## script {#cron-script}
 
 Тип: список сопоставлений, без него скриптов по расписанию нет; каждый элемент пишется как одноимённые поля [`http.script`](script.md#http-script) с условием запуска в виде выражения `cron`, порядок списка — порядок объявления, элементы отсчитывают время независимо.
 
-### <span class="concord-new-field">name</span> {#cron-name}
+### name {#cron-name}
 
 ```yaml
     - name: daily
@@ -25,7 +25,7 @@ script-providers:
 
 Тип: строка, обязательно; имя скрипта и ключ `script-providers`, код берётся из `url`, `path` или `payload` одноимённого элемента.
 
-### <span class="concord-new-field">cron</span> {#script-cron}
+### cron {#script-cron}
 
 ```yaml
       cron: "0 9 * * *"
@@ -37,7 +37,7 @@ script-providers:
 
 Моменты, пропущенные во сне устройства, при пробуждении выполняются один раз; запуск пропускается, пока предыдущий ещё выполняется.
 
-### <span class="concord-new-field">timeout</span> {#cron-timeout}
+### timeout {#cron-timeout}
 
 ```yaml
       timeout: 10
@@ -45,7 +45,7 @@ script-providers:
 
 Тип: число (секунды), допустимы десятичные, без него — тайм-аут скрипта по умолчанию `5` секунд; тайм-аут одного запуска с пределом `3600` секунд, большие значения считаются как `3600`, как у [`timeout` в `http.script`](script.md#script-timeout).
 
-### <span class="concord-new-field">argument</span> {#cron-argument}
+### argument {#cron-argument}
 
 ```yaml
       argument: "region=${args.region}"

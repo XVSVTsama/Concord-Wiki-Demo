@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Arguments</span> {#arguments}
+# Arguments {#arguments}
 
 ```text
 #!arguments=host:api.example.com,on:true,note:"a, b"
@@ -8,7 +8,7 @@ DOMAIN-SUFFIX,{{{host}}},Proxy
 
 Parameters declared on multiple `#!arguments` lines take effect together, a reference line may precede the declaration, and a value given in the configuration `arguments` takes precedence over the default (see [Modules](../index.md#arguments)).
 
-## <span class="concord-new-title">`#!arguments=host`</span> {#name}
+## `#!arguments=host` {#name}
 
 ```text
 #!arguments=host
@@ -18,7 +18,7 @@ hostname = %APPEND% {{{host}}}
 
 A declaration item with only a name is a text parameter with an empty default (spaces around the name are not part of it); when the configuration `arguments` does not give it, the final content of `{{{host}}}` is the empty string, and when given, it is the given value.
 
-## <span class="concord-new-title">`#!arguments=host:api.example.com`</span> {#name-default}
+## `#!arguments=host:api.example.com` {#name-default}
 
 ```text
 #!arguments=host:api.example.com,path:/v1
@@ -29,7 +29,7 @@ DOMAIN-SUFFIX,{{{host}}},Proxy
 
 A text parameter whose default is the part after the first colon (later colons belong to the default, spaces around it are not part of it); when the configuration `arguments` does not give it, the reference is the default, and when given, it is the given value without changing the text type.
 
-## <span class="concord-new-title">`#!arguments=on:true`, `#!arguments=on:false`</span> {#name-true-false}
+## `#!arguments=on:true`, `#!arguments=on:false` {#name-true-false}
 
 ```text
 #!arguments=on:true
@@ -39,7 +39,7 @@ hostname = %APPEND% {{{on}}}
 
 When the default is exactly `true` or `false` it is a switch parameter and the default is that value, and a value given in the configuration `arguments` is likewise filled into the reference as text; any other default makes it a text parameter (see [`#!arguments=host:api.example.com`](#name-default)).
 
-## <span class="concord-new-title">`#!arguments=note:"a, b"`</span> {#name-quoted-default}
+## `#!arguments=note:"a, b"` {#name-quoted-default}
 
 ```text
 #!arguments=note:"a, b",host:api.example.com
@@ -49,7 +49,7 @@ When the default is exactly `true` or `false` it is a switch parameter and the d
 
 In a double-quoted default a comma does not separate declaration items, in a single-quoted default it still does, and in both cases the final content excludes the outer quotes; a quoted default of exactly `true` or `false` makes it a switch parameter.
 
-## <span class="concord-new-title">`{{{host}}}`</span> {#argument-reference}
+## `{{{host}}}` {#argument-reference}
 
 ```text
 #!arguments=host:api.example.com

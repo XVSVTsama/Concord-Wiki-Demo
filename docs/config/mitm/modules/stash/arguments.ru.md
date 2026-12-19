@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Параметры переопределения</span> {#arguments}
+# Параметры переопределения {#arguments}
 
 `arguments` — сопоставление имён параметров с объявлениями, каждое имя — ключ, значение которого — сопоставление ключей ниже, значения выбираются при включении переопределения, ссылки пишутся как [`${args.region}`](#args-fill):
 
@@ -20,7 +20,7 @@ arguments:
     type: switch
 ```
 
-## <span class="concord-new-field">type</span> {#type}
+## type {#type}
 
 ```yaml
     type: select
@@ -28,7 +28,7 @@ arguments:
 
 Значения: `input`, `select`, `switch`, без него — `input`; значение `switch` логическое, `switch` и числовые параметры в ссылках на всю строку сохраняют логический/числовой тип, остальные параметры — строки, см. [заполнение](#args-fill).
 
-## <span class="concord-new-field">title</span> {#title}
+## title {#title}
 
 ```yaml
     title: Region
@@ -36,7 +36,7 @@ arguments:
 
 Тип: строка, без него пустая; заголовок параметра, независимый от его имени, в ссылках пишется имя, `title` в сопоставлении `${args.<имя>}` не участвует.
 
-## <span class="concord-new-field">description</span> {#description}
+## description {#description}
 
 ```yaml
     description: Регион
@@ -44,7 +44,7 @@ arguments:
 
 Тип: строка, без него пустая; не меняет ни значение параметра, ни сопоставление ссылок.
 
-## <span class="concord-new-field">default</span> {#default}
+## default {#default}
 
 ```yaml
     default: HK
@@ -52,7 +52,7 @@ arguments:
 
 Тип: любой скаляр (строка, число, логическое), без него пустой, при `type: switch` — `false`; значение параметра, когда ничего не выбрано, выбранное значение имеет приоритет.
 
-## <span class="concord-new-field">options</span> {#options}
+## options {#options}
 
 ```yaml
     options:
@@ -63,7 +63,7 @@ arguments:
 
 Тип: список, без него пустой; задаёт варианты `type: select` в порядке вариантов, каждый элемент — скаляр или `{value, label}`, а когда все варианты целые, значение параметра — число, числового типа в ссылках на всю строку.
 
-## <span class="concord-new-field">value-type</span> {#value-type}
+## value-type {#value-type}
 
 ```yaml
     value-type: integer
@@ -71,7 +71,7 @@ arguments:
 
 Значения: `integer`, без него значение параметра — строка (кроме `select`, все `options` которого целые); `value-type: integer` делает значение числом: числом в ссылках на всю строку и текстом числа внутри строки.
 
-## <span class="concord-new-field">${args.region}</span> {#args-fill}
+## ${args.region} {#args-fill}
 
 Ссылка `${args.<имя>}` в итоге — выбранное значение, а когда ничего не выбрано — объявленный `default`; ссылки встречаются в строках в значениях сопоставлений и элементах списков, вложенные сопоставления и списки заполняются так же, имена ключей сопоставлений не заполняются, одна строка может содержать несколько ссылок, подставляемых по очереди:
 
@@ -85,7 +85,7 @@ http:
       argument: "region=${args.region}"
 ```
 
-### <span class="concord-new-title">Ссылки на всю строку</span> {#args-whole-string}
+### Ссылки на всю строку {#args-whole-string}
 
 ```yaml
       timeout: "${args.retries}"
@@ -93,7 +93,7 @@ http:
 
 Итоговое значение сохраняет тип параметра: логическое для `switch`, число для числовых параметров, иначе строка.
 
-### <span class="concord-new-title">Ссылки внутри строки</span> {#args-in-string}
+### Ссылки внутри строки {#args-in-string}
 
 ```yaml
       argument: "region=${args.region}"
@@ -101,7 +101,7 @@ http:
 
 Это место — текст значения.
 
-### <span class="concord-new-title">`${args.region|json}`</span> {#args-json}
+### `${args.region|json}` {#args-json}
 
 ```yaml
       argument: "${args.region|json}"
@@ -109,7 +109,7 @@ http:
 
 Это место — форма значения в JSON: строки в кавычках, логические и числа — в их форме JSON.
 
-### <span class="concord-new-title">`$${args.region}`</span> {#args-escaped}
+### `$${args.region}` {#args-escaped}
 
 ```yaml
       argument: "$${args.region}"
@@ -117,7 +117,7 @@ http:
 
 В итоге — буквальный текст `${args.region}`.
 
-### <span class="concord-new-title">`${args.undeclared}`</span> {#args-undeclared}
+### `${args.undeclared}` {#args-undeclared}
 
 ```yaml
       argument: "${args.undeclared}"

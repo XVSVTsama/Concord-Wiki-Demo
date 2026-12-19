@@ -2,7 +2,7 @@
 description: "Concord MITM Stash overrides (.stoverride): top-level keys, arguments, http, cron, rules, dns and hosts."
 ---
 
-# <span class="concord-new-title">Stash overrides</span> {#stash}
+# Stash overrides {#stash}
 
 One YAML document may carry all the top-level keys below, with `arguments` values chosen when the override is enabled:
 
@@ -32,7 +32,7 @@ rules:
 
 A file without section-header lines takes effect as a Stash override when its top level contains one of `http`, `script-providers`, `cron`, `rules`, `tiles`, `dns`, `hosts`.
 
-## <span class="concord-new-field">`arguments` / `http` / `cron` / `rule-providers` / `script-providers` / `dns` / `hosts` / `rules`</span> {#top-level}
+## `arguments` / `http` / `cron` / `rule-providers` / `script-providers` / `dns` / `hosts` / `rules` {#top-level}
 
 ```yaml
 arguments:

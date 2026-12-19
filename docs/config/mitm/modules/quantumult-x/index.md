@@ -2,40 +2,40 @@
 description: "Concord MITM Quantumult X 片段：段与裸行、MITM 键、过滤规则、重写与任务行形。"
 ---
 
-# <span class="concord-new-title">Quantumult X 片段</span> {#quantumult-x}
+# Quantumult X 片段 {#quantumult-x}
 
-### <span class="concord-new-title">MITM 键</span> {#form-mitm-key}
+### MITM 键 {#form-mitm-key}
 
 ```text
 hostname = *.example.com
 ```
 
-### <span class="concord-new-title">重写</span> {#form-rewrite}
+### 重写 {#form-rewrite}
 
 ```text
 ^https://ads\.example\.com/ url reject-dict
 ```
 
-### <span class="concord-new-title">过滤规则</span> {#form-filter}
+### 过滤规则 {#form-filter}
 
 ```text
 host-suffix, ads.example.com, reject
 ```
 
-### <span class="concord-new-title">任务</span> {#form-task}
+### 任务 {#form-task}
 
 ```text
 0 9 * * * https://cdn.test/daily.js, tag=Daily
 ```
 
-### <span class="concord-new-title">行形与段名</span> {#form-and-section}
+### 行形与段名 {#form-and-section}
 
 ```text
 [rewrite_local]
 host-suffix, ads.example.com, reject
 ```
 
-## <span class="concord-new-title">段与裸行</span> {#sections}
+## 段与裸行 {#sections}
 
 ```text
 [rewrite_local]
@@ -46,36 +46,36 @@ host-suffix, ads.example.com, reject
 
 [段与裸行](sections.md)
 
-## <span class="concord-new-title">`[rewrite_local]`</span> {#rewrite-local}
+## `[rewrite_local]` {#rewrite-local}
 
 [`[rewrite_local]`](rewrite-local.md)
 
-## <span class="concord-new-title">`[filter_local]`</span> {#filter-local}
+## `[filter_local]` {#filter-local}
 
 [`[filter_local]`](filter-local.md)
 
-## <span class="concord-new-title">`[task_local]`</span> {#task-local}
+## `[task_local]` {#task-local}
 
 [`[task_local]`](task-local.md)
 
-## <span class="concord-new-title">MitM 段</span> {#mitm-section}
+## MitM 段 {#mitm-section}
 
 [MitM 段](mitm-section.md)
 
-## <span class="concord-new-title">MitM 解密键</span> {#mitm-keys}
+## MitM 解密键 {#mitm-keys}
 
 裸行或 `[mitm]` 段均可写：`hostname`、`skip_validating_cert`、`skip_src_ip`；仅 `[mitm]` 段可写：`hostname-disabled`、`h2`、`skip-server-cert-verify`、`client-source-address`。
 
 [MitM 解密键](mitm.md)
 
-## <span class="concord-new-title">filter 过滤规则</span> {#filter}
+## filter 过滤规则 {#filter}
 
 [filter 过滤规则](filter.md)
 
-## <span class="concord-new-title">rewrite 重写</span> {#rewrite}
+## rewrite 重写 {#rewrite}
 
 [rewrite 重写](rewrite.md)
 
-## <span class="concord-new-title">task 任务</span> {#task}
+## task 任务 {#task}
 
 [task 任务](task.md)

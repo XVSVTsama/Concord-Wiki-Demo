@@ -1,4 +1,4 @@
-# <span class="concord-new-title">Наборы правил</span> {#rule-providers}
+# Наборы правил {#rule-providers}
 
 `rule-providers` объявляет наборы правил по именам для ссылок из [`rules`](rules.md#rules), содержимое пишется встроенно или задаётся по URL:
 
@@ -17,7 +17,7 @@ rule-providers:
     interval: 86400
 ```
 
-## <span class="concord-new-field">behavior</span> {#behavior}
+## behavior {#behavior}
 
 ```yaml
     behavior: domain
@@ -27,7 +27,7 @@ rule-providers:
 
 Каждый элемент `classical` — правило без политики, записанное как строка `rules` без политики, исходящий при совпадении задаёт политика ссылающейся строки `RULE-SET`.
 
-## <span class="concord-new-field">format</span> {#format}
+## format {#format}
 
 ```yaml
     format: mrs
@@ -35,7 +35,7 @@ rule-providers:
 
 Значения: `yaml`, `text`, `mrs`, без него — `yaml`; применяется одинаково к удалённому содержимому по `url` и встроенному, при `behavior: classical` формат — `yaml` или `text`.
 
-## <span class="concord-new-field">type</span> {#type}
+## type {#type}
 
 ```yaml
     type: inline
@@ -43,7 +43,7 @@ rule-providers:
 
 Значения: `inline`, `http`, без него — `http`; содержимое `inline` пишется в `payload` элемента, содержимое `http` задаётся его `url`.
 
-## <span class="concord-new-field">payload</span> {#payload}
+## payload {#payload}
 
 ```yaml
     payload:
@@ -53,7 +53,7 @@ rule-providers:
 
 Тип: список; содержимое набора правил при `type: inline`, каждый элемент в форме `behavior`, без него встроенного содержимого у набора нет.
 
-## <span class="concord-new-field">url</span> {#url}
+## url {#url}
 
 ```yaml
     url: https://cdn.test/remote.mrs
@@ -61,7 +61,7 @@ rule-providers:
 
 Тип: строка; содержимое читается по `format` и толкуется по `behavior`, интервал обновления задаёт [`interval`](#interval) элемента, обязательно при `type: http` или опущенном `type`, без него удалённого содержимого у набора нет.
 
-## <span class="concord-new-field">interval</span> {#interval}
+## interval {#interval}
 
 ```yaml
     interval: 86400

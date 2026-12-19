@@ -2,7 +2,7 @@
 description: "Скрипты MITM в Concord: устаревшие строки http-request, cron и network-changed."
 ---
 
-# <span class="concord-new-field">`http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true`</span> {#legacy}
+# `http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true` {#legacy}
 
 ```text
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean,requires-body=true
@@ -12,23 +12,23 @@ network-changed script-path=net.js,tag=net
 
 `tag` даёт имя, а параметры те же, что в именованных строках.
 
-### <span class="concord-new-field">Значение HTTP-типа</span> {#legacy-http-value}
+### Значение HTTP-типа {#legacy-http-value}
 
 Значение HTTP-типов — `pattern`.
 
-### <span class="concord-new-field">Значение cron</span> {#legacy-cron-value}
+### Значение cron {#legacy-cron-value}
 
 Несколько полей значения `cron` вместе образуют `cronexp`.
 
-### <span class="concord-new-field">Значение event</span> {#legacy-event-value}
+### Значение event {#legacy-event-value}
 
 Значение `event` — имя события.
 
-### <span class="concord-new-field">network-changed</span> {#legacy-network-changed}
+### network-changed {#legacy-network-changed}
 
 `network-changed` в начале строки равен событию `network-changed` типа `event`.
 
-### <span class="concord-new-field">Регистр шаблона URL</span> {#legacy-pattern-case}
+### Регистр шаблона URL {#legacy-pattern-case}
 
 ```text
 http-request ^https://api\.example\.com/ script-path=clean.js,tag=clean

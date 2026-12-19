@@ -1,4 +1,4 @@
-# <span class="concord-new-title">本地文件映射</span> {#map-local}
+# 本地文件映射 {#map-local}
 
 `[Map Local]` 在 URL 命中时直接生成 HTTP 响应，不向上游发送请求。
 

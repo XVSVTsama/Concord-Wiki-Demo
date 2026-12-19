@@ -1,4 +1,4 @@
-# <span class="concord-new-title">HTTPS decryption</span> {#mitm}
+# HTTPS decryption {#mitm}
 
 ```text
 [MITM]
@@ -8,7 +8,7 @@ SKIP-SERVER-CERT-VERIFY = true
 
 `hostname` lists the HTTPS hosts to decrypt, key names are case-insensitive, and an omitted key leaves the corresponding configuration setting unchanged.
 
-## <span class="concord-new-title">hostname</span> {#hostname}
+## hostname {#hostname}
 
 ```text
 hostname = %APPEND% *.example.com, -ads.example.com
@@ -18,7 +18,7 @@ hostname = %APPEND% cdn?.example.com, api.example.com:8443
 
 A host list (host syntax as in the configuration's `hostname`, [MITM](../../hostname.md#hostname-语法)), entries entering the configuration `mitm.hostname` at the position their leading marker decides, lines with the same marker ordered by module and line order, this key's entries also deciding the host scope of `skip-server-cert-verify`.
 
-### <span class="concord-new-title">%INSERT%</span> {#insert}
+### %INSERT% {#insert}
 
 ```text
 hostname = %INSERT% api.example.com
@@ -26,7 +26,7 @@ hostname = %INSERT% api.example.com
 
 Entries come after the configuration `hostname` and before other modules' appended lines.
 
-### <span class="concord-new-title">%APPEND%</span> {#append}
+### %APPEND% {#append}
 
 ```text
 hostname = %APPEND% *.example.com, -ads.example.com
@@ -35,7 +35,7 @@ hostname = cdn.example.com
 
 `%APPEND%` or unmarked entries come after the configuration `hostname` and all `%INSERT%` lines.
 
-## <span class="concord-new-title">hostname-disabled</span> {#hostname-disabled}
+## hostname-disabled {#hostname-disabled}
 
 ```text
 hostname-disabled = %INSERT% ads.example.com
@@ -45,7 +45,7 @@ hostname-disabled = cdn.example.com
 
 A host list (host syntax as in [`hostname`](#hostname)), entries following the configuration `mitm.hostname-disabled`, the leading marker not changing the position, repeated lines accumulating in line order; an entry identical to one in the final `hostname`, including the `-` exclusion marker and port, no longer takes effect.
 
-## <span class="concord-new-title">h2</span> {#h2}
+## h2 {#h2}
 
 ```text
 h2 = true
@@ -68,7 +68,7 @@ Any other value or omission adds no such hosts.
 
 The scope covers only this module's `hostname` entries, and the configuration `mitm.skip-server-cert-verify` itself is unchanged.
 
-## <span class="concord-new-title">client-source-address</span> {#client-source-address}
+## client-source-address {#client-source-address}
 
 ```text
 client-source-address = %INSERT% 192.168.1.0/24

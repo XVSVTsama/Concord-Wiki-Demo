@@ -1,4 +1,4 @@
-# <span class="concord-new-title">mock</span> {#http-mock}
+# mock {#http-mock}
 
 Each item is a mapping giving matching requests a static answer without sending them upstream; only the first matching item runs:
 
@@ -12,7 +12,7 @@ http:
         Content-Type: application/json
 ```
 
-## <span class="concord-new-field">match</span> {#mock-match}
+## match {#mock-match}
 
 ```yaml
     - match: ^https://api\.example\.com/ping
@@ -20,7 +20,7 @@ http:
 
 Type: URL regex, required. The regex search-matches the full URL, case-sensitively, deciding which requests the item answers.
 
-## <span class="concord-new-field">text</span> {#mock-text}
+## text {#mock-text}
 
 ```yaml
       text: '{"ok":true}'
@@ -28,7 +28,7 @@ Type: URL regex, required. The regex search-matches the full URL, case-sensitive
 
 Type: string. The answer body as text, with default `Content-Type` `text/plain; charset=utf-8`; omitted with no `base64` in the item, the body is empty.
 
-## <span class="concord-new-field">base64</span> {#mock-base64}
+## base64 {#mock-base64}
 
 ```yaml
       base64: 'CgVUZXJyeQ=='
@@ -36,7 +36,7 @@ Type: string. The answer body as text, with default `Content-Type` `text/plain; 
 
 Type: string, base64-encoded. Decoded, it is the answer body, with default `Content-Type` `application/octet-stream`; given together with `text`, `base64` wins.
 
-## <span class="concord-new-field">status-code</span> {#mock-status-code}
+## status-code {#mock-status-code}
 
 ```yaml
       status-code: 201
@@ -44,7 +44,7 @@ Type: string, base64-encoded. Decoded, it is the answer body, with default `Cont
 
 Type: integer. Omitted: `200`.
 
-## <span class="concord-new-field">headers</span> {#mock-headers}
+## headers {#mock-headers}
 
 ```yaml
       headers:

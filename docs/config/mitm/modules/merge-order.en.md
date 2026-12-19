@@ -2,7 +2,7 @@
 description: "Concord MITM modules: merge order and remote files."
 ---
 
-# <span class="concord-new-field">`modules`</span> {#merge-order}
+# `modules` {#merge-order}
 
 In the merged result, modules follow `modules` order.
 
@@ -26,10 +26,10 @@ If any module turns on `h2`, the merged `h2` is on.
 
 scripts, Map Local files, jq files
 
-## <span class="concord-new-field">Once ready</span> {#remote-files-ready}
+## Once ready {#remote-files-ready}
 
 Once a remote file is ready, the line referencing it takes effect.
 
-## <span class="concord-new-field">When MITM is off</span> {#remote-files-mitm-off}
+## When MITM is off {#remote-files-mitm-off}
 
 When MITM is off, remote files are not fetched.

@@ -1,4 +1,4 @@
-# <span class="concord-new-title">DNS service</span> {#dns}
+# DNS service {#dns}
 
 ```yaml
 dns:
@@ -12,7 +12,7 @@ dns:
 
 Undeclared keys leave the existing configuration unchanged.
 
-## <span class="concord-new-title">`1.1.1.1` / `system` / `tls://dns.example.com`</span> {#server-forms}
+## `1.1.1.1` / `system` / `tls://dns.example.com` {#server-forms}
 
 Server addresses support system DNS, UDP, TCP, TLS, HTTPS, HTTP/3, QUIC, DHCP, and local response codes:
 
@@ -37,7 +37,7 @@ dns:
 
 `system` uses the system DNS; DoH3 uses an HTTPS address with `#h3=true` appended (quote it in YAML). `rcode://<code>` returns a DNS response code directly and can intercept domains in `nameserver-policy`.
 
-## <span class="concord-new-title">`#!append` / `#!replace`</span> {#list-order}
+## `#!append` / `#!replace` {#list-order}
 
 For the three list keys (`nameserver`, `default-nameserver`, `fake-ip-filter`), order against the profile's corresponding list is decided by a trailing comment marker on the key line, and order within the list is the written order:
 
@@ -49,7 +49,7 @@ dns:
 
 Unmarked, this list comes first and the profile's list after; with `#!append` the profile's list comes first and this list after; with `#!replace` only this list remains. `nameserver-policy` carries no such marker semantics.
 
-## <span class="concord-new-field">nameserver</span> {#nameserver}
+## nameserver {#nameserver}
 
 ```yaml
 dns:
@@ -60,7 +60,7 @@ dns:
 
 Type: server list or single value, omitted leaving the profile's `dns.nameserver` unchanged; it lands in the profile's `dns.nameserver`, order decided by the key-line marker, above.
 
-## <span class="concord-new-field">default-nameserver</span> {#default-nameserver}
+## default-nameserver {#default-nameserver}
 
 ```yaml
 dns:
@@ -70,7 +70,7 @@ dns:
 
 Type: server list or single value, omitted leaving the profile's `dns.default-nameserver` unchanged; it lands in the profile's `dns.default-nameserver` as the default servers used to resolve other DNS server domains, marker and order semantics as for `nameserver`.
 
-## <span class="concord-new-field">fake-ip-filter</span> {#fake-ip-filter}
+## fake-ip-filter {#fake-ip-filter}
 
 ```yaml
 dns:
@@ -80,7 +80,7 @@ dns:
 
 Type: list or single value, one domain pattern per item, omitted leaving the profile's `dns.fake-ip-filter` unchanged; it lands in the profile's `dns.fake-ip-filter`, matching domains bypassing fake-ip, each item entering the list as written in the profile's entry form, marker and order semantics as for `nameserver`.
 
-## <span class="concord-new-field">nameserver-policy</span> {#nameserver-policy}
+## nameserver-policy {#nameserver-policy}
 
 ```yaml
 dns:
