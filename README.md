@@ -16,10 +16,10 @@ A documentation site for [Concord](https://github.com/concord-net/concord), obje
 ## Provenance and version anchors
 
 - This site's documentation is adapted and rewritten from the `/config/` part of [MetaCubeX/Meta-Docs](https://github.com/MetaCubeX/Meta-Docs), based on commit `ae1be0ea31418552f79529cd54d3f7333b3cf7bf`.
-- The documentation corresponds to Concord commit `62ba5f98e7de41dc517dc0166fa4b15f241a26c4` (2026-12-16). As Concord evolves, its source code prevails for fields and behaviour; this site is updated incrementally and this anchor is revised accordingly.
+- The documentation's Concord source baseline is pinned to commit `08d5aa526c2826c1912b568f7b355cf3b318fb0e` (2026-12-17), the core recorded by FlClash's latest successful Actions build (`v0.9.7-pre.1+1`, run #501). It changes only on an explicit maintainer decision; see [CONCORD_BASELINE.md](CONCORD_BASELINE.md) for provenance and rules. As Concord evolves, its source code prevails for fields and behaviour.
 - The Handbook section (`docs/handbook/`) is written by this site: the configuration syntax follows YAML and Concord's validation behaviour, and the complete example is a scenario-based configuration written by this site, with field semantics checked against the Concord source code.
 - The English and Russian versions (`docs/**/*.en.md`, `docs/**/*.ru.md`) are translations of this site's Chinese originals, with consistent terminology throughout; they are not copied from the English/Russian versions of Meta-Docs.
-- The homepage (`docs/index.md`) is adapted from concord-net/concord's `README.md` and `docs/usage.md` (same commit), translated and adapted on 2026-12-16.
+- The homepage (`docs/index.md`) is adapted from concord-net/concord's `README.md` and `docs/usage.md`, translated and adapted on 2026-12-16.
 
 ## Local build
 
