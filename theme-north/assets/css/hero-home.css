@@ -46,7 +46,7 @@
 /* Desktop hero layout follows the reading preset without a reload. */
 @media (min-width: 801px) {
   :root[data-reader-mode="standard"] .home-hero {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
       "a a"
       "b c";
@@ -129,6 +129,36 @@
   :root[data-reader-mode="large"] .home-hero .hero-art {
     grid-area: c;
     aspect-ratio: 2.15 / 1;
+  }
+  :root[data-reader-mode="compact"] .home-hero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  :root[data-reader-mode="compact"] .home-hero .hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 30px;
+    min-width: 0;
+  }
+  :root[data-reader-mode="compact"] .home-hero .hero-title { margin: 0; }
+  :root[data-reader-mode="compact"] .home-hero .hero-summary { min-width: 0; }
+  :root[data-reader-mode="compact"] .home-hero .hero-actions {
+    margin-bottom: 0;
+  }
+  :root[data-reader-mode="compact"] .home-hero .hero-art {
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: auto;
+  }
+  :root[data-reader-mode="standard"] .home-hero .hero-actions,
+  :root[data-reader-mode="compact"] .home-hero .hero-actions {
+    gap: 10px;
+  }
+  :root[data-reader-mode="standard"] .home-hero .hero-actions .button-link,
+  :root[data-reader-mode="compact"] .home-hero .hero-actions .button-link {
+    padding-inline: 15px;
+    gap: 22px;
   }
 }
 

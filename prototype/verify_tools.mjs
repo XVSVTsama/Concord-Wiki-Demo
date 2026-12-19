@@ -126,6 +126,7 @@ try{
     assert(near(standard.title.x,standard.hero.x)&&near(standard.title.right,standard.hero.right),'standard A should keep the global left/right boundaries');
     assert(near(standard.summary.x,standard.hero.x),'standard B should align to the global left edge');
     assert(near(standard.art.right,standard.hero.right),'standard C should align to the global right edge');
+    assert(near(standard.summary.right-standard.summary.x,standard.art.right-standard.art.x),'standard B and C should have equal widths');
     assert(near(standard.summary.y,standard.art.y,3),'standard B and C should share a row');
     assert(near(standard.summary.bottom,standard.art.bottom,3),'standard B and C should share the same bottom boundary');
     assert(standard.title.bottom<standard.summary.y,'standard A should sit above B and C');
@@ -134,6 +135,8 @@ try{
     assert(near(compact.title.x,compact.hero.x)&&near(compact.summary.x,compact.hero.x),'compact A and B should align left');
     assert(near(compact.title.right,compact.summary.right),'compact A and B should share the left column');
     assert(near(compact.art.right,compact.hero.right)&&compact.art.x>compact.title.right,'compact C should sit in the right column');
+    assert(near(compact.title.right-compact.title.x,compact.art.right-compact.art.x),'compact columns should have equal widths');
+    assert(near(compact.title.y,compact.art.y,3)&&near(compact.summary.bottom,compact.art.bottom,3),'compact columns should share top and bottom boundaries');
     assert(compact.title.bottom<compact.summary.y,'compact A should sit above B');
     await choose('large');const large=await layout();
     assert.equal(large.mode,'large');assert.equal(large.marker,'same-document');
