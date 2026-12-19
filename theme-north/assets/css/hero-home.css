@@ -478,3 +478,42 @@
   max-width: none !important;
   pointer-events: none !important;
 }
+
+/* The hero wordmark choreography always runs, including reduced-motion systems. */
+.home-hero h1.hero-title .ht-meta {
+  animation: north-title-fade-down calc(var(--duration) * 2.222222) var(--ease) both !important;
+  animation-delay: calc(var(--duration) * 0.177778) !important;
+}
+.home-hero h1.hero-title .ht-word .ht-g {
+  animation: north-title-rise calc(var(--duration) * 3.466667) var(--ease) both !important;
+  animation-delay: calc(var(--duration) * (0.533333 + var(--i) * 0.222222)) !important;
+}
+.home-hero h1.hero-title .ht-word .ht-outline {
+  animation-name: north-title-wipe !important;
+  animation-duration: calc(var(--duration) * 3.555556) !important;
+  animation-delay: calc(var(--duration) * (1.511111 + var(--i) * 0.222222)) !important;
+}
+.home-hero h1.hero-title .ht-ring-path {
+  animation: north-title-draw calc(var(--duration) * 4.888889) var(--ease) both !important;
+  animation-delay: calc(var(--duration) * 0.444444) !important;
+}
+.home-hero h1.hero-title .ht-sat {
+  animation: north-title-sat calc(var(--duration) * 2.444444) var(--ease) both !important;
+  animation-delay: calc(var(--duration) * 4.622222) !important;
+}
+.home-hero h1.hero-title .ht-mini {
+  animation: north-title-pop calc(var(--duration) * 2) var(--ease) both !important;
+  animation-delay: calc(var(--duration) * 5.244444) !important;
+}
+.home-hero h1.hero-title .ht-sub .ht-square {
+  animation: north-title-pop calc(var(--duration) * 2.222222) var(--ease) both !important;
+  animation-delay: calc(var(--duration) * 3.288889) !important;
+}
+.home-hero h1.hero-title .ht-sub .ht-label > span {
+  animation: north-title-char calc(var(--duration) * 2.044444) var(--ease) both !important;
+  animation-delay: calc(var(--duration) * (3.377778 + var(--i) * 0.222222)) !important;
+}
+.home-hero h1.hero-title .ht-tail {
+  animation: north-title-fade calc(var(--duration) * 2.222222) var(--ease) both !important;
+  animation-delay: calc(var(--duration) * 4.8) !important;
+}

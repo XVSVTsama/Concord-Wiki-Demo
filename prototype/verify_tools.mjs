@@ -173,5 +173,29 @@ try{
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
     await choose('standard');await page.setViewportSize({width:1440,height:1000});
   });
+  await check('Hero transition ignores reduced motion and falls back without View Transitions',async()=>{
+    const run=async(options,setup,preset)=>{
+      const context=await browser.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:1,...options});
+      await context.route('https://api.github.com/**',route=>route.abort());
+      await context.addInitScript(()=>{localStorage.setItem('concord-theme','light');localStorage.setItem('concord-reader',JSON.stringify({preset:'standard',tone:'brass'}));});
+      if(setup)await context.addInitScript(setup);
+      const p=await context.newPage();const errors=[];p.on('pageerror',error=>errors.push(error.message));
+      await p.goto(new URL('',base).href);await p.waitForTimeout(1500);await p.evaluate(()=>document.fonts.ready);
+      await p.locator('.header-actions [data-open-tools]').click();await p.waitForSelector('#tools-dialog[open]');
+      await p.locator(`[data-reader-preset="${preset}"]`).click();
+      await p.waitForFunction(mode=>document.documentElement.dataset.readerMode===mode,preset);
+      return {context,p,errors};
+    };
+    const reduced=await run({reducedMotion:'reduce'},null,'compact');
+    assert.equal(await reduced.p.locator('#tools-dialog').evaluate(e=>e.open),false);
+    await reduced.p.waitForSelector('.hero-clone-host .hero-title',{timeout:2500});
+    assert.equal(await reduced.p.locator('.hero-clone-host .hero-title .ht-g').first().evaluate(e=>e.getAnimations().some(a=>a.playState==='running')),true);
+    assert.deepEqual(reduced.errors,[]);await reduced.context.close();
+    const fallback=await run({},()=>{try{Object.defineProperty(Document.prototype,'startViewTransition',{value:undefined,configurable:true});}catch{}try{Object.defineProperty(HTMLElement.prototype,'showPopover',{value:undefined,configurable:true});}catch{}},'compact');
+    assert.equal(await fallback.p.locator('#tools-dialog').evaluate(e=>e.open),false);
+    assert.equal(await fallback.p.locator('.hero-title').evaluate(el=>el.getAnimations().some(a=>a.playState==='running'&&a.effect.getKeyframes().some(k=>String(k.transform).includes('translate')))),true);
+    assert.equal(await fallback.p.locator('.hero-title .ht-g').first().evaluate(e=>e.getAnimations().some(a=>a.playState==='running')),true);
+    assert.deepEqual(fallback.errors,[]);await fallback.context.close();
+  });
   assert.deepEqual(errors,[]);await fs.writeFile(path.join(output,'tools-report.json'),JSON.stringify({base,reports,errors},null,2));process.stdout.write(JSON.stringify({passed:reports.length,reports,errors},null,2));
 }catch(error){await fs.writeFile(path.join(output,'tools-report.json'),JSON.stringify({base,reports,errors,failure:String(error)},null,2));throw error;}finally{await browser.close();}

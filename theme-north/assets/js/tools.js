@@ -135,11 +135,13 @@
     ghostGeneration = 0,
     activeHeroTransition,
     presetRequest = 0,
-    dialogClosing;
+    dialogClosing,
+    flipAnimations = [];
   function heroTitle() {
     return document.querySelector(".home-hero .hero-title");
   }
   function ensureGhostLayer() {
+    if (typeof document.body.showPopover !== "function") return null;
     if (!ghostLayer) {
       ghostLayer = document.createElement("div");
       ghostLayer.className = "hero-ghost-layer";
@@ -149,10 +151,11 @@
         "position:fixed;inset:0 auto auto 0;margin:0;padding:0;border:0;background:transparent;width:0;height:0;overflow:visible;pointer-events:none;max-width:none;max-height:none";
       document.body.append(ghostLayer);
     }
-    if (
-      typeof ghostLayer.showPopover === "function" &&
-      !ghostLayer.matches(":popover-open")
-    ) {
+    let open = false;
+    try {
+      open = ghostLayer.matches(":popover-open");
+    } catch {}
+    if (!open) {
       try {
         ghostLayer.showPopover();
       } catch {}
@@ -162,6 +165,14 @@
   function clearGhost() {
     ghostGeneration += 1;
     if (ghostLayer) ghostLayer.replaceChildren();
+  }
+  function clearFlipAnimations() {
+    for (const animation of flipAnimations) {
+      try {
+        animation.cancel();
+      } catch {}
+    }
+    flipAnimations = [];
   }
   function replayTitleIntro(title) {
     if (!title) return;
@@ -188,17 +199,57 @@
     });
     return dialogClosing;
   }
-  function canMorphHero() {
+  function heroLayoutElements(title) {
+    return [
+      title,
+      document.querySelector(".home-hero .hero-summary"),
+      document.querySelector(".home-hero .hero-art"),
+    ].filter(Boolean);
+  }
+  function hasNativeHeroMorph() {
     return (
       typeof document.startViewTransition === "function" &&
-      typeof document.body.showPopover === "function" &&
-      heroDesktop.matches &&
-      !!heroTitle() &&
-      (!motion || motion.enabled())
+      typeof document.body.showPopover === "function"
     );
+  }
+  function animateHeroFlip(elements, oldRects) {
+    if (
+      !heroDesktop.matches ||
+      typeof Element.prototype.animate !== "function" ||
+      !elements.length
+    )
+      return;
+    const newRects = elements.map((element) => element.getBoundingClientRect());
+    elements.forEach((element, index) => {
+      const oldRect = oldRects[index],
+        newRect = newRects[index];
+      if (
+        Math.abs(oldRect.left - newRect.left) < 0.5 &&
+        Math.abs(oldRect.top - newRect.top) < 0.5 &&
+        Math.abs(oldRect.width - newRect.width) < 0.5 &&
+        Math.abs(oldRect.height - newRect.height) < 0.5
+      )
+        return;
+      const animation = element.animate(
+        [
+          {
+            transform: `translate(${oldRect.left - newRect.left}px,${oldRect.top - newRect.top}px) scale(${oldRect.width / newRect.width},${oldRect.height / newRect.height})`,
+            transformOrigin: "top left",
+          },
+          { transform: "none", transformOrigin: "top left" },
+        ],
+        {
+          duration: 560,
+          easing: "cubic-bezier(.22,.8,.22,1)",
+          fill: "both",
+        },
+      );
+      flipAnimations.push(animation);
+    });
   }
   function showTitleGhost(title, oldRect, newRect, generation) {
     const layer = ensureGhostLayer();
+    if (!layer) return;
     const host = document.createElement("div");
     host.className = "home-hero hero-clone-host";
     host.style.left = oldRect.left + "px";
@@ -251,26 +302,13 @@
       return;
     }
     const title = heroTitle();
-    if (!title || !motion?.enabled()) {
+    if (!title) {
       apply();
       return;
     }
     const request = ++presetRequest;
     if (dialog.open) await closeReaderPanel();
     if (request !== presetRequest) return;
-    if (!canMorphHero()) {
-      if (activeHeroTransition) {
-        try {
-          activeHeroTransition.skipTransition();
-        } catch {}
-        activeHeroTransition = null;
-      }
-      clearGhost();
-      root.removeAttribute("data-hero-transition");
-      apply();
-      replayTitleIntro(title);
-      return;
-    }
     if (activeHeroTransition) {
       try {
         activeHeroTransition.skipTransition();
@@ -278,10 +316,35 @@
       activeHeroTransition = null;
     }
     clearGhost();
+    clearFlipAnimations();
+    root.removeAttribute("data-hero-transition");
+    if (!heroTitle()) {
+      apply();
+      return;
+    }
+    if (!heroDesktop.matches || !hasNativeHeroMorph()) {
+      const elements = heroLayoutElements(title);
+      const oldRects = elements.map((element) =>
+        element.getBoundingClientRect(),
+      );
+      apply();
+      replayTitleIntro(title);
+      animateHeroFlip(elements, oldRects);
+      return;
+    }
     const generation = ghostGeneration;
     root.dataset.heroTransition = "on";
-    const oldRect = title.getBoundingClientRect();
-    ensureGhostLayer();
+    const elements = heroLayoutElements(title);
+    const oldRects = elements.map((element) => element.getBoundingClientRect());
+    const oldRect = oldRects[0];
+    const layer = ensureGhostLayer();
+    if (!layer) {
+      root.removeAttribute("data-hero-transition");
+      apply();
+      replayTitleIntro(title);
+      animateHeroFlip(elements, oldRects);
+      return;
+    }
     let transition;
     try {
       transition = document.startViewTransition(() => apply());
@@ -289,6 +352,7 @@
       root.removeAttribute("data-hero-transition");
       apply();
       replayTitleIntro(title);
+      animateHeroFlip(elements, oldRects);
       return;
     }
     activeHeroTransition = transition;
@@ -320,7 +384,8 @@
   apply();
   function open(trigger) {
     lastTrigger = trigger || document.activeElement;
-    if (heroTitle()) ensureGhostLayer();
+    if (heroTitle() && heroDesktop.matches && hasNativeHeroMorph())
+      ensureGhostLayer();
     showModal(dialog);
     const section = $("tool-" + trigger?.dataset.toolFocus);
     if (section) {
