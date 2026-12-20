@@ -45,7 +45,7 @@ The baseline is recorded in [CONCORD_BASELINE.md][baseline] and changes only whe
 
 The site and README come in Simplified Chinese, English, and Russian, with the same sections and page structure in each. Each README is a separate file, and the site has a language switcher at the top of every page.
 
-<img align="right" width="48%" src="assets/readme/kernel-starmap.gif" alt="Concord kernel star map interaction">
+<img align="right" width="60%" src="assets/readme/kernel-starmap.gif" alt="Concord kernel star map interaction">
 
 ## NORTH design
 

@@ -45,7 +45,7 @@
 
 Сайт и README есть на упрощённом китайском, английском и русском; разделы и структура страниц везде одинаковые. README — три отдельных файла, а на сайте переключатель языка стоит вверху каждой страницы.
 
-<img align="right" width="48%" src="assets/readme/kernel-starmap.gif" alt="Звёздная карта ядра Concord: вращение, масштаб и нажатия">
+<img align="right" width="60%" src="assets/readme/kernel-starmap.gif" alt="Звёздная карта ядра Concord: вращение, масштаб и нажатия">
 
 ## Дизайн NORTH
 

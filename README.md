@@ -45,7 +45,7 @@
 
 站点和 README 都提供简体中文、English、Русский 三个版本，章节和页面结构保持一致。README 是三份独立文件，站点每页顶部可以切换语言。
 
-<img align="right" width="48%" src="assets/readme/kernel-starmap.gif" alt="Concord 内核星图交互实录">
+<img align="right" width="60%" src="assets/readme/kernel-starmap.gif" alt="Concord 内核星图交互实录">
 
 ## NORTH 设计
 
