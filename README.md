@@ -1,3 +1,5 @@
+![Concord Wiki 首页入场动画实录](assets/readme/concord-entry.gif)
+
 # Concord Wiki
 
 [![License](https://img.shields.io/github/license/XVSVTsama/Concord-Wiki-Demo?style=flat-square&label=License&color=informational)](LICENSE)
@@ -43,6 +45,8 @@
 
 站点和 README 都提供简体中文、English、Русский 三个版本，章节和页面结构保持一致。README 是三份独立文件，站点每页顶部可以切换语言。
 
+<img align="right" width="48%" src="assets/readme/kernel-starmap.gif" alt="Concord 内核星图交互实录">
+
 ## NORTH 设计
 
 NORTH 是本仓库独立设计的编辑设计系统（Editorial Design System），以轻奢与杂志风的融合为核心，用来统一文档站的颜色、字体、间距、组件状态与动效；这个名字只在仓库内部使用。界面用暖炭黑、象牙白和少量黄铜色做出低调的质感，不靠大面积装饰；排版借用杂志的做法，用衬线标题、清楚的栅格、宽裕的留白和细分隔线，让长文读起来有翻页的节奏。
@@ -55,6 +59,8 @@ NORTH 是本仓库独立设计的编辑设计系统（Editorial Design System）
 * **陶土**：暖褐中性色配赭陶强调；浅色为米砂与陶土色。
 
 颜色按用途命名，深浅主题分别核对对比度；标题用衬线、正文和控件用无衬线、代码用等宽，字号取固定比例。页面靠留白、对齐和细线分层，表格少用竖线和阴影；顶栏、侧栏、面包屑共用一套栅格，窄屏时顶栏收成移动底栏。控件补齐默认、悬停、聚焦、按下和禁用状态，主题、折叠与页面切换保持短而连续；发布前按同一份清单核对颜色、字体、间距、对比度和状态。
+
+<br clear="all">
 
 ## 仓库内容
 

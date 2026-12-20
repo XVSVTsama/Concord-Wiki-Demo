@@ -1,3 +1,5 @@
+![Concord Wiki homepage entrance animation](assets/readme/concord-entry.gif)
+
 # Concord Wiki
 
 [![License](https://img.shields.io/github/license/XVSVTsama/Concord-Wiki-Demo?style=flat-square&label=License&color=informational)](LICENSE)
@@ -43,6 +45,8 @@ The baseline is recorded in [CONCORD_BASELINE.md][baseline] and changes only whe
 
 The site and README come in Simplified Chinese, English, and Russian, with the same sections and page structure in each. Each README is a separate file, and the site has a language switcher at the top of every page.
 
+<img align="right" width="48%" src="assets/readme/kernel-starmap.gif" alt="Concord kernel star map interaction">
+
 ## NORTH design
 
 NORTH is an independently designed editorial design system for this repository, built around a blend of understated luxury and magazine-style design. It keeps the documentation site consistent across color, typography, spacing, component states, and motion; the name is kept internal to the repository. The interface uses warm charcoal, ivory, and a small amount of brass for a quiet, tactile feel without heavy decoration; the layout borrows from print magazines, with serif headings, a clear grid, generous white space, and fine dividers that give long reads the rhythm of turning pages.
@@ -55,6 +59,8 @@ The reader tools offer four color tones: the default Brass always maps to the cu
 * **Terracotta**: Warm umber neutrals with a terracotta accent; sand and clay in light mode.
 
 Colors are named by role and checked for contrast in both themes. Headings use serif, body text and controls sans-serif, and code monospace, with sizes from a fixed scale. White space, alignment, and thin rules carry the hierarchy; tables avoid extra vertical rules and shadows. Top bars, sidebars, and breadcrumbs share one grid, and the top bar becomes mobile navigation on narrow screens. Controls cover default, hover, focus, pressed, and disabled states, while theme, folding, and page transitions stay short and continuous. Before release, one checklist covers color, type, spacing, contrast, and state coverage.
+
+<br clear="all">
 
 ## Repository contents
 
