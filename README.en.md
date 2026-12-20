@@ -51,6 +51,8 @@ The site and README come in Simplified Chinese, English, and Russian, with the s
 
 NORTH is an independently designed editorial design system for this repository, built around a blend of understated luxury and magazine-style design. It keeps the documentation site consistent across color, typography, spacing, component states, and motion; the name is kept internal to the repository. The interface uses warm charcoal, ivory, and a small amount of brass for a quiet, tactile feel without heavy decoration; the layout borrows from print magazines, with serif headings, a clear grid, generous white space, and fine dividers that give long reads the rhythm of turning pages.
 
+NORTH also emphasizes motion. The homepage opens with an entrance animation and introduces an interactive **“kernel star map”**: drag to orbit, zoom in and out, click a planet or the sun to change the observation origin, and click empty space to trigger an MITM interception demo. Switching reading size, color tone, code folding, or pages also stays short and continuous.
+
 The reader tools offer four color tones: the default Brass always maps to the current palette; other tones apply across light, dark and every page.
 
 * **Brass (default)**: Warm charcoal, ivory and a brass accent — the current reading character.
@@ -58,7 +60,7 @@ The reader tools offer four color tones: the default Brass always maps to the cu
 * **Dusk blue**: Ink-blue neutrals with a silver-blue accent; pale mist blue-grey in light mode.
 * **Terracotta**: Warm umber neutrals with a terracotta accent; sand and clay in light mode.
 
-Colors are named by role and checked for contrast in both themes. Headings use serif, body text and controls sans-serif, and code monospace, with sizes from a fixed scale. White space, alignment, and thin rules carry the hierarchy; tables avoid extra vertical rules and shadows. Top bars, sidebars, and breadcrumbs share one grid, and the top bar becomes mobile navigation on narrow screens. Controls cover default, hover, focus, pressed, and disabled states, while theme, folding, and page transitions stay short and continuous. Before release, one checklist covers color, type, spacing, contrast, and state coverage.
+Colors are named by role and checked for contrast in both themes. Headings use serif, body text and controls sans-serif, and code monospace, with sizes from a fixed scale. White space, alignment, and thin rules carry the hierarchy; tables avoid extra vertical rules and shadows. Top bars, sidebars, and breadcrumbs share one grid, and the top bar becomes mobile navigation on narrow screens. Controls cover default, hover, focus, pressed, and disabled states. Before release, one checklist covers color, type, spacing, contrast, state coverage, and motion.
 
 <br clear="all">
 
