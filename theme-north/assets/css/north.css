@@ -951,9 +951,8 @@ kbd {
   border-left-color: var(--gold-bright);
   background: var(--gold-tint);
 }
-.toc-link:hover {
+.toc-link:not([aria-current]):hover {
   color: var(--fg);
-  background: var(--gold-tint);
 }
 .page-toc .eyebrow {
   margin: 0 0 16px 10px;
