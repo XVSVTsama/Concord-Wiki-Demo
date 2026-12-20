@@ -51,7 +51,7 @@ The site and README come in Simplified Chinese, English, and Russian, with the s
 
 NORTH is an independently designed editorial design system for this repository, built around a blend of understated luxury and magazine-style design. It keeps the documentation site consistent across color, typography, spacing, component states, and motion; the name is kept internal to the repository. The interface uses warm charcoal, ivory, and a small amount of brass for a quiet, tactile feel without heavy decoration; the layout borrows from print magazines, with serif headings, a clear grid, generous white space, and fine dividers that give long reads the rhythm of turning pages.
 
-NORTH also emphasizes motion. The homepage opens with an entrance animation and introduces an interactive **“kernel star map”**: drag to orbit, zoom in and out, click a planet or the sun to change the observation origin, and click empty space to trigger an MITM interception demo. Switching reading size, color tone, code folding, or pages also stays short and continuous.
+Motion is a signature feature of NORTH. The homepage opens with an entrance animation and introduces an interactive **“kernel star map”**: drag to orbit, zoom in and out, click a planet or the sun to change the observation origin, and click empty space to trigger an MITM interception demo. Switching reading size, color tone, code folding, or pages also follows NORTH’s short, continuous transition rhythm.
 
 The reader tools offer four color tones: the default Brass always maps to the current palette; other tones apply across light, dark and every page.
 
