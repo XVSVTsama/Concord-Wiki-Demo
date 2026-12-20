@@ -96,7 +96,7 @@ TLS 握手中的服务器名称指示（SNI）。使用 `sni` 的协议有 `troj
 
 ## reality-opts {#reality-opts}
 
-REALITY 相关设置。只要配置了这一项且其中 `public-key` 不为空，REALITY 就会启用；它适用于 `vmess`、`vless`、`trojan`，但不能和 `ws`、`httpupgrade` 传输方式一起使用。
+REALITY 相关设置。只要配置了这一项且其中 `public-key` 不为空，REALITY 就会启用；它适用于 `vmess`、`vless`、`trojan`。当节点使用 `ws` 或 `httpupgrade` 传输并启用 TLS（且未配置 `shadow-tls-opts` 或 `jls-opts`）时，`reality-opts` 会像 mihomo 一样被忽略并记录 info，节点按普通 TLS 连接；未启用 TLS 或同时配置了 `shadow-tls-opts`/`jls-opts` 时，节点构建会失败。
 
 ### reality-opts.public-key
 
@@ -122,9 +122,9 @@ Encrypted Client Hello 相关的配置。
 
 ### ech-opts.config
 
-以 base64 编码的 ECH 配置。留空时会通过 DNS 的 HTTPS 记录向外部查询。
+以 base64 编码的 ECH 配置，按 Go `StdEncoding` 规则解码（忽略 `\r`、`\n`，允许非零的尾部填充位）。留空时会通过 DNS 的 HTTPS 记录向外部查询。
 
-如果服务端拒绝 ECH 并给出 `retry_configs`，TCP 连接会带上该列表再尝试一次。
+如果服务端拒绝 ECH 并给出 `retry_configs`，客户端会带上该列表再尝试一次，TCP 与 QUIC 都支持，且对拨号的每个服务器地址分别进行。采纳该列表前，会用默认根证书按 ECH 配置的 `public_name` 校验服务端的外层证书；`skip-cert-verify`、`name-cert-verify` 与 `fingerprint` 不适用于这次被拒绝的握手。Hysteria2 的 realm-opts 节点在下一次拨号时使用该列表。
 
 ### ech-opts.query-server-name
 

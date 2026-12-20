@@ -24,6 +24,8 @@ Here `*` can cross `.`, unlike the wildcard rules for `domain` entries in rule c
 
 Matches domains with a regular expression, case-insensitive by default. Commas can appear inside the regular expression; when parsing, the field after the last comma is taken as the target.
 
+The expression matches with Rust `regex` semantics; `.NET`-only syntax (such as the `(?n)` option or a `\cA` control-character escape) is not supported, and such a pattern fails profile loading.
+
 ### GEOSITE
 
 Queries the domains contained in a category of the GeoSite data, for example `GEOSITE,youtube,PROXY`.

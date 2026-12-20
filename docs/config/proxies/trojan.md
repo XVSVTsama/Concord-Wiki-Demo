@@ -63,6 +63,8 @@ proxies:
 
 指定加密算法；留空时使用 `aes-128-gcm`。可用值为 `dummy`、`aes-128-gcm`、`aes-256-gcm`、`aes-128-ccm`、`aes-256-ccm`、`chacha20-ietf-poly1305`、`xchacha20-ietf-poly1305`、`rc4-md5`、`aes-128-ctr`、`aes-192-ctr`、`aes-256-ctr`、`aes-128-cfb`、`aes-192-cfb`、`aes-256-cfb`、`chacha20-ietf`、`chacha20`、`xchacha20`；AEAD 算法也可以换成 `aead_aes_128_gcm` 这类 `aead_...` 写法，大小写不敏感。
 
+需要留意：`AES-192-GCM`、`AES-192-CCM`、`CHACHA8-IETF-POLY1305` 与 `XCHACHA8-IETF-POLY1305` 不受支持，比较时不区分大小写。
+
 ### ss-opts.password
 
 Shadowsocks 加密层使用的密码。
@@ -70,3 +72,5 @@ Shadowsocks 加密层使用的密码。
 ## network
 
 指定传输层，默认 `tcp`，可填 `tcp`、`ws`、`httpupgrade`、`grpc`、`xhttp`，详见[传输层配置](./transport.md)。
+
+当 `network` 为 `ws`，且配置了非 `none` 的 `client-fingerprint`、`jls-opts` 或 `shadow-tls-opts` 时，客户端 TLS ClientHello 的 ALPN 会固定包含 `http/1.1`，即使填写了 `alpn`。

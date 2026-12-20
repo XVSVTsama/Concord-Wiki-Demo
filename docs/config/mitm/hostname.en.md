@@ -175,11 +175,11 @@ A boolean, default `true`; prevents matched hosts from bypassing decryption via 
 
 ### true {#auto-quic-block-true}
 
-When TLS decryption is available and the source satisfies `client-source-address`, new UDP flows whose target host and port match `hostname` are dropped, prompting the client to fall back to decryptable TCP/TLS. This decision looks only at the target address and port and does not check whether the UDP payload is QUIC.
+When TLS decryption is available and the source satisfies `client-source-address`, new UDP flows whose target host and port match `hostname` are dropped, prompting the client to fall back to decryptable TCP/TLS. The decision is made after QUIC sniffing finishes: it uses the sniffed hostname when one is read and otherwise the target address, together with the destination port. It does not require the flow to be QUIC; any new UDP flow matching the target is dropped.
 
 ### hostname entries without a port {#auto-quic-block-no-port}
 
-The `auto-quic-block` check uses ordinary `hostname` matching and does not apply the sniffed-name or ClientHello SNI relaxation, so bare include entries cover only ports 80 and 443.
+The `auto-quic-block` check uses ordinary `hostname` matching and does not widen bare entries to other ports for sniffed names, so bare include entries cover only ports 80 and 443.
 
 ## h2 {#h2}
 

@@ -48,6 +48,8 @@ Within the same stage, each subsequent step continues from the result modified b
 
 Whether to enable MITM. Boolean, default `false`; only when set to `true` are the capabilities listed in this section loaded and executed.
 
+In an iOS Packet Tunnel host the core does not run MITM: the profile's `mitm` section is applied as off, and its scripts do not run.
+
 - [hostname](hostname.md)
 - [modules](module-keys.md)
 - [limits](limits.md)

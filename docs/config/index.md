@@ -75,7 +75,9 @@ rules:
 
 需要包含订阅、`smart` 策略组与注释开关的完整配置时，可参考[完整示例](../handbook/example.md)。
 
-节点不受支持或无法构建时会被搁置并附带警告，其余部分照常加载；规则格式错误、非法字段或引用不存在的对象则会使整个配置被拒绝。使用 `concord -t -c <file>` 可只加载配置并输出警告，不启动监听，也不构建出站。
+需要用脚本与补丁把没有直接编辑的订阅等来源配置组合成 profile 时，可使用[配置配方](compose.md)。
+
+节点不受支持或无法构建时会被搁置并附带警告，其余部分照常加载。规则格式错误、非法字段或引用不存在的对象会使整个配置被拒绝：独立运行且已有配置在运行时，当前运行的配置保持不变；由宿主驱动或尚无配置运行时，核心退回内置的空配置并拒绝所有连接，直到应用新的 profile（被劫持的 DNS 查询仍会应答，核心自身的下载与探测仍会发出）。使用 `concord -t -c <file>` 可只加载配置并输出警告，不启动监听，也不构建出站。
 
 ## 顶层结构
 
@@ -171,6 +173,10 @@ Linux 出站连接使用的默认路由标记。[全局配置](general.md)
 
 下载外部资源时使用的 User-Agent。[全局配置](general.md)
 
+### `etag-support`
+
+HTTP 代理集合与规则集合是否使用 ETag 条件更新，默认 `true`。[全局配置](general.md)
+
 ### `external-controller`
 
 控制 API 的监听地址。[全局配置](general.md)
@@ -182,6 +188,14 @@ Linux 出站连接使用的默认路由标记。[全局配置](general.md)
 ### `external-controller-cors`
 
 控制 API 的跨域配置。[全局配置](general.md)
+
+### `external-ui`
+
+独立运行时由外部控制服务在 `/ui/` 下提供的仪表盘静态文件目录，须位于主目录内；默认空（不提供）。[外部控制](general/external-controller.md)
+
+### `external-ui-name`
+
+校验为 `external-ui` 目录内的相对名称，不改变实际提供的目录；默认空。[外部控制](general/external-controller.md)
 
 ### `dns`
 

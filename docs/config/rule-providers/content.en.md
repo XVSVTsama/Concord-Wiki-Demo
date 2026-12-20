@@ -10,6 +10,8 @@ Each item in a `classical` collection is the condition part of a [routing rule](
 
 Entries may carry the `no-resolve`, `src`, and `extended-matching` parameters; when written inside a logic rule, only `no-resolve` and `src` are recognized.
 
+Regular expressions in conditions match with Rust `regex` semantics; an entry whose regular expression fails to compile is skipped with a warning, and the remaining entries stay in effect.
+
 Available rule types are the same as in `rules`, but `MATCH`, `SUB-RULE`, and `SCRIPT` must not appear, and are likewise not allowed inside logic rules.
 
 `RULE-SET` cannot appear as a top-level entry on its own; it can only appear inside `AND` / `OR` / `NOT`, and the referenced collection must explicitly declare `behavior: domain` or `ipcidr`.

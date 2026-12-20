@@ -48,6 +48,8 @@ https://other.example.com/
 
 是否启用 MITM。布尔值，默认 `false`；设为 `true` 后才会加载并执行本节列出的能力。
 
+在 iOS Packet Tunnel 宿主中，核心不运行 MITM，配置里的 `mitm` 段会被按关闭处理，脚本也不会运行。
+
 - [hostname](hostname.md)
 - [modules](module-keys.md)
 - [limits](limits.md)

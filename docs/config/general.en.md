@@ -125,14 +125,14 @@ ipv6: true
 
 These options apply to actively dialed and inbound-accepted TCP connections.
 
-`keep-alive-idle` and `keep-alive-interval` default to `0`, and `0` is treated as 15 seconds; `disable-keep-alive` defaults to `false`. TCP Keep Alive is always disabled on Android.
+`keep-alive-idle` and `keep-alive-interval` default to `0`; when unset or `0`, the idle time is 5 minutes (300 seconds) and the probe interval is 75 seconds. Positive values are used as given; `disable-keep-alive` defaults to `false`. TCP Keep Alive is always disabled on Android.
 
 ### keep-alive-idle
 
 TCP Keep Alive idle time, in seconds:
 
 ```{.yaml linenums="1"}
-keep-alive-idle: 15
+keep-alive-idle: 300
 ```
 
 ### keep-alive-interval
@@ -140,7 +140,7 @@ keep-alive-idle: 15
 Sending interval for TCP Keep Alive probes, in seconds:
 
 ```{.yaml linenums="1"}
-keep-alive-interval: 15
+keep-alive-interval: 75
 ```
 
 ### disable-keep-alive
@@ -162,6 +162,14 @@ Controls whether to look up the process associated with a connection.
 ```{.yaml linenums="1"}
 find-process-mode: strict
 ```
+
+## etag-support
+
+Whether HTTP proxy and rule provider updates use ETag conditional requests; default `true`.
+
+When enabled, an update request carries `If-None-Match` only while the cache file still holds the body that the ETag was recorded for; a `304 Not Modified` keeps the content and updates only the time when the cache file, read again once the answer is in, still holds the body loaded, and otherwise the core downloads the body again in full. ETags and their body digests are kept under `etag-cache/` in the home directory, so a provider `path` cannot be inside that directory. Geo database updates send no `If-None-Match`.
+
+With `false`, no conditional request is sent and no ETag is kept.
 
 - [External control](./general/external-controller.md)
 - [Cache](./general/profile.md)

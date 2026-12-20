@@ -123,6 +123,8 @@ Automatically includes all [proxy providers](../proxy-providers/index.md). The d
 
 Filters members by name; the value can be a keyword or a regular expression. It applies to provider nodes introduced via `use` and to nodes brought in by `include-all-proxies`; members written explicitly in `proxies` are not removed by it.
 
+Regular expressions in `filter` and `exclude-filter` match with Rust `regex` semantics; `.NET`-only syntax (such as the `(?n)` option or a `\cA` control-character escape) is not supported, and such a pattern fails profile loading.
+
 Multiple regular expressions can be separated with `` ` ``. For each provider, matching results are ordered by segment order, and the same name is kept only once. If `filter` consists of multiple segments and more than one source section participates in the concatenation (explicit `proxies` counts as one section, and each `use` provider also counts as one), all members are reordered once more by segment order: explicit `proxies` also take part in the reordering, and members matching no segment are placed at the end.
 
 ## exclude-filter

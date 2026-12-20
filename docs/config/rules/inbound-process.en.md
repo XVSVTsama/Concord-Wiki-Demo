@@ -42,6 +42,8 @@ Compares by wildcard pattern of the process path, case-insensitively: `*` matche
 
 Matches the process path with a regular expression, case-insensitive by default. The regular expression itself may contain commas; when parsing, the content after the last comma is taken as the target.
 
+The expression matches with Rust `regex` semantics; `.NET`-only syntax (such as `(?n)` or `\cA`) is not supported, and such a pattern fails profile loading.
+
 ### PROCESS-NAME
 
 Compares by process name, case-insensitively. On the Android platform it can match application package names.
@@ -53,6 +55,8 @@ Compares by wildcard pattern of the process name, case-insensitively; on Android
 ### PROCESS-NAME-REGEX
 
 Matches the process name with a regular expression, case-insensitive by default; on Android it can likewise be used for package names. Commas may appear in the regular expression, and the target is taken from the field after the last comma.
+
+The expression matches with Rust `regex` semantics; `.NET`-only syntax (such as `(?n)` or `\cA`) is not supported, and such a pattern fails profile loading.
 
 ### UID
 

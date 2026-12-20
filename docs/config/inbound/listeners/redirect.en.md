@@ -1,7 +1,7 @@
 # Redirect
 
 `redir` is a transparent proxy inbound that handles TCP only and does not proxy UDP.
-It can be used on Linux, Android and macOS; the original destination address of a connection is obtained by querying the system.
+It can be used on Linux, Android and macOS (Windows has no `redir`); the original destination address of a connection is obtained by querying the system, and on macOS IPv6 connections have their original destination read too.
 
 ```{.yaml linenums="1"}
 listeners:

@@ -40,8 +40,8 @@ Passphrase needed to unlock the private key.
 
 ## host-key
 
-Pre-agreed server host public keys, given as a string array with each entry in `algorithm base64` format. If left empty, host keys are not restricted.
+Pre-agreed server host public keys, given as a string array. Each entry is read as `authorized_keys`-style text: blank lines and lines starting with `#` are skipped, leading options or a `known_hosts` prefix are dropped, the first parseable public key is taken, and its base64 key field is decoded with Go's `StdEncoding` rules. If left empty, host keys are not restricted.
 
 ## host-key-algorithms
 
-List of allowed host key algorithms (string array), e.g. `ssh-ed25519`.
+List of allowed host key algorithms (string array), e.g. `ssh-ed25519`. RSA algorithm names and unknown names rejected by the algorithm parser are ignored and noted at `info`; names with a domain suffix (such as vendor extensions or certificate types) stay in the list for handshake negotiation. The list is rejected only when nothing remains after filtering; a list of only RSA names still reports RSA as unsupported. SSH RSA host keys are not supported (modern servers offer ed25519); RSA client keys are still supported.

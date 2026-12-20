@@ -43,7 +43,7 @@ Required; specifies the encryption algorithm. The allowed values are listed by c
 
 ## password
 
-Required; the Shadowsocks password. When using the 2022 Blake3 family of algorithms, this should be a base64-encoded key.
+Required; the Shadowsocks password. When using the 2022 Blake3 family of algorithms, this should be a base64-encoded key. An empty string is refused.
 
 ## udp-over-tcp
 
@@ -64,6 +64,8 @@ Specifies the plugin to load; can be `obfs`, `v2ray-plugin`, `gost-plugin`, `sha
 ## plugin-opts
 
 The concrete settings passed to the plugin, whose contents depend on the selected `plugin`. For the field descriptions of `ech-opts`, see [TLS Configuration](./tls.md#ech-opts).
+
+`ech-opts` for `v2ray-plugin` and `gost-plugin` is parsed and takes effect only with `tls: true`; without TLS `v2ray-plugin` treats it as unset (omitted or `null` is accepted, while any other non-mapping value is refused) and `gost-plugin` does not apply its contents either.
 
 === "obfs"
     ```{.yaml linenums="1"}

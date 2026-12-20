@@ -74,11 +74,13 @@ Required when `type: http`; the URL from which subscription content is downloade
 
 ## path
 
-Required when `type: file`, specifying the file path to read; optional when `type: http`, serving as the cache path for downloaded content, with `proxies/<MD5 of the url>` under the home directory used when omitted. The path must fall inside the home directory and must not pass through a symbolic link.
+Required when `type: file`, specifying the file path to read; optional when `type: http`, serving as the cache path for downloaded content, with `proxies/<MD5 of the url>` under the home directory used when omitted. The path must fall inside the home directory, must not pass through a symbolic link, and must not be inside `etag-cache/`.
 
 ## interval
 
 Only meaningful for `type: http`; the interval for scheduled updates, in seconds. With `0` or omitted, there are no scheduled updates and a failed first load is not retried; with a positive number, a failed first load is retried continuously until it succeeds.
+
+An update of `type: http` uses ETag conditional requests controlled by [`etag-support`](../general.md#etag-support) (on by default).
 
 ## proxy
 
@@ -207,6 +209,8 @@ Overrides the [ip-version](../proxies/index.md#ip-version) option of the node.
 Filters nodes by name; either keywords or regular expressions are accepted, and multiple regular expressions are separated by backticks.
 
 Each segment is processed in the original order of the provider, and matching uses the name of the node at that time; within the same segment, the same name is output only once. Because `override` renames nodes in place, a later segment may match a new name produced by renaming, so the same original node is output and renamed again; as a result, multiple copies may appear in the final list.
+
+Regular expressions in `filter`, `exclude-filter`, and `override.proxy-name` match with Rust `regex` semantics; `.NET`-only syntax (such as the `(?n)` option or a `\cA` control-character escape) is not supported, and such a pattern fails profile loading.
 
 ## exclude-filter
 

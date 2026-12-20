@@ -43,7 +43,7 @@ proxies:
 
 ## password
 
-必填，Shadowsocks 密码。使用 2022 Blake3 系列算法时，这里应填写 base64 编码的密钥。
+必填，Shadowsocks 密码。使用 2022 Blake3 系列算法时，这里应填写 base64 编码的密钥。空字符串会被拒绝。
 
 ## udp-over-tcp
 
@@ -64,6 +64,8 @@ UDP over TCP 的协议版本，可取 `1` 或 `2`，默认 `1`。
 ## plugin-opts
 
 传给插件的具体设置，内容取决于所选的 `plugin`。其中 `ech-opts` 的字段说明见 [TLS 配置](./tls.md#ech-opts)。
+
+`v2ray-plugin` 与 `gost-plugin` 的 `ech-opts` 只在 `tls: true` 时解析并生效；未启用 TLS 时 `v2ray-plugin` 将其视为未设置（省略或写 `null` 都合法，其他非映射值仍会被拒绝），`gost-plugin` 也不应用其内容。
 
 === "obfs"
     ```{.yaml linenums="1"}

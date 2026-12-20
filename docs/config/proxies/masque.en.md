@@ -107,7 +107,7 @@ When enabled, destination domain names are resolved by the tunnel's `dns` list; 
 
 List of DNS servers used for remote resolution (string array); used when `remote-dns-resolve: true`.
 
-UDP or TCP server addresses can be written directly; in `h3-l4proxy` mode, addresses must use the `tcp://` prefix.
+UDP or TCP server addresses can be written directly; in `h3-l4proxy` mode, addresses must use the `tcp://` prefix. Any entry that is not a literal UDP/TCP server address fails to build the node.
 
 ## congestion-controller
 

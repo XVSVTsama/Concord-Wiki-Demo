@@ -45,7 +45,7 @@ Whether to enable TUN; default `false`.
 
 ## device
 
-Name of the TUN network interface; the system names it when unspecified. macOS accepts only names of `utun` followed by a number, for example `utun0`.
+Name of the TUN network interface; the system names it when unspecified. macOS accepts only names of `utun` followed by a number, for example `utun0`. On Windows the adapter's GUID is derived from its name as in mihomo and sing-box, so Windows keeps one network profile for it across restarts; profiles older Concord builds left behind with a random GUID each time (`Network 2`, `Network 3`, and so on) are not removed.
 
 ## mtu
 
@@ -55,6 +55,7 @@ Maximum transmission unit used by TUN; when unset or set to `0`, it takes `9000`
 
 Automatically configure global routes so that all system traffic enters the TUN interface; default `true`.
 When enabled, system DNS on desktop platforms is also handled through TUN.
+Starting and stopping `auto-route` also works on a Linux kernel built or booted without IPv6.
 
 ## auto-detect-interface
 
@@ -95,13 +96,13 @@ The legacy `inet4-route-address`, `inet6-route-address`, `inet4-route-exclude-ad
 
 Effective only on desktop Linux, disabled by default (`false`), and requires `auto-route` to be enabled as well. When enabled, TCP connections that would originally be captured by TUN are redirected by the kernel to a listening port of the core and then routed by their original destination address; in the TUN inbound they appear as `Redir` traffic. UDP and ICMP still go through TUN.
 
-Rules are implemented with nftables first, stored in the `inet concord` table: if the kernel supports owned tables (Linux 5.12 and later), the rules are removed automatically when the process exits; otherwise they are cleaned up the next time a TUN with `auto-route` is started on desktop Linux. In nftables mode, OpenWrt's fw4 allows the device through `/etc/nftables.d/0-concord-auto-redirect.nft`, and the change takes effect after running `fw4 reload`; Docker inserts the allow rule at the head of the `DOCKER-USER` chain and re-inserts it after the chain is rebuilt.
+Rules are implemented with nftables first, stored in the `inet concord` table: where the kernel supports owned tables (Linux 5.12 and later), the rules are removed automatically when the process exits; older kernels that refuse the owner flag (such as 5.10 and 5.11) fall back to an unowned table and depend on the later cleanup. In nftables mode, OpenWrt's fw4 accepts the device in the `input` and `forward` chains through `/etc/nftables.d/0-concord-auto-redirect.nft`, and the change takes effect after running `fw4 reload`; Docker inserts the allow rules at the head of the `DOCKER-USER` chain and re-inserts them after the chain is rebuilt.
 
-When the system has no nftables, or the environment variable `DISABLE_NFTABLES` is true, `iptables-restore` is used instead to create `concord-*` chains; in that case `iptables` and `iptables-restore` must be located in `/usr/sbin`, `/usr/bin`, `/sbin` or `/bin`. Only the nftables backend supports `route-address-set` and `route-exclude-address-set`. If neither backend is available, or iptables rejects the rules, TUN still starts, only without redirection, and logs a warning without setting any mark.
+When the system has no nftables, or the environment variable `DISABLE_NFTABLES` is true, `iptables-restore` is used instead to create `concord-*` chains; in that case `iptables` and `iptables-restore` must be located in `/usr/sbin`, `/usr/bin`, `/sbin` or `/bin`. Only the nftables backend supports `route-address-set` and `route-exclude-address-set`. The iptables backend likewise accepts the device's traffic through its `concord-input` and `concord-forward` chains in the filter table. If neither backend is available, or iptables rejects the rules, TUN still starts, only without redirection, and logs a warning without setting any mark.
 
-iptables rules, the fw4 file and Docker allow entries do not disappear automatically when the process exits. They are cleared when TUN stops normally; if the core is killed, they wait for the next core running as root that initializes or starts a TUN with `auto-route` to clean them up, and only if no other core's `auto-redirect` is running at that time. Until they are cleaned up the rules remain: with the iptables backend, redirected TCP and hijacked DNS both fail until the core starts again.
+iptables rules, the fw4 file and Docker allow entries do not disappear automatically when the process exits. They are cleared when TUN stops normally; after a core that was killed, they are removed by the next core that starts a TUN with `auto-route`, with or without `auto-redirect`, or that initializes for the first time running as root; iptables rules and the fw4 file are removed only by a core running as root. Either entry also removes the rules of another core still running in the namespace. Until then the rules stay: with the iptables backend, redirected TCP and hijacked DNS fail until the core runs again.
 
-A network namespace can have only one `auto-redirect`, regardless of which backend is used. While one core holds it, a TUN of another core requesting `auto-redirect` fails to start and does not change the existing state.
+A network namespace runs one set of `auto-redirect` rules, whichever backend is used, since the rules have fixed names, but a second core there is not detected as a conflict: below Linux 5.12 or with iptables, the later core's TUN replaces the earlier one's rules and either one stopping removes them; with nftables on Linux 5.12 or later, the later core's TUN fails to start while the table of the same name still has its owner.
 
 ## auto-redirect-input-mark
 
@@ -129,7 +130,7 @@ Congestion control algorithm of the TCP stack inside TUN; `cubic`, `reno` or `bb
 
 ## udp-timeout
 
-Expiry time of UDP NAT entries, in seconds; default `300`.
+Expiry time of UDP NAT entries, in seconds; default `300`. This sets only the NAT entries in the TUN's own UDP stack; the idle lifetime of outbound UDP flows cannot be configured: a flow whose first datagram is a DTLS record or that the QUIC sniffer identifies stays 30 seconds, and others follow the destination port — 53, 123 and 3478 stay 10 seconds, 443 stays 30 seconds, and any other port stays 5 minutes. When flows share one outbound session, the session keeps the longest timeout of any flow bound to it.
 
 ## disable-icmp-forwarding
 

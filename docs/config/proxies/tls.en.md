@@ -96,7 +96,7 @@ This setting applies to `vmess`, `vless`, `trojan`, `anytls`, and `gost-relay`, 
 
 ## reality-opts {#reality-opts}
 
-REALITY-related settings. As long as this item is configured and its `public-key` is non-empty, REALITY is enabled; it applies to `vmess`, `vless`, and `trojan`, but cannot be used together with the `ws` and `httpupgrade` transports.
+REALITY-related settings. As long as this item is configured and its `public-key` is non-empty, REALITY is enabled; it applies to `vmess`, `vless`, and `trojan`. When a node uses the `ws` or `httpupgrade` transport with TLS enabled and neither `shadow-tls-opts` nor `jls-opts` set, `reality-opts` is ignored as in mihomo and noted at `info`, and the node connects with plain TLS; without TLS, or with `shadow-tls-opts` or `jls-opts` set as well, the node fails to build.
 
 ### reality-opts.public-key
 
@@ -122,9 +122,9 @@ Whether to perform ECH; disabled by default.
 
 ### ech-opts.config
 
-Base64-encoded ECH configuration. When left empty, it is queried externally through HTTPS records in DNS.
+Base64-encoded ECH configuration, decoded with Go's `StdEncoding` rules (ignoring `\r` and `\n` and allowing non-zero trailing padding bits). When left empty, it is queried externally through HTTPS records in DNS.
 
-If the server rejects ECH and provides `retry_configs`, the TCP connection tries again once with that list.
+If the server rejects ECH and provides `retry_configs`, the client tries once more with that list, over both TCP and QUIC and for each server address dialed. The list is adopted only if the server's outer certificate verifies for the ECH config's `public_name` with the default roots; `skip-cert-verify`, `name-cert-verify` and `fingerprint` do not apply to that rejected handshake. A Hysteria2 `realm-opts` node uses the list from its next dial.
 
 ### ech-opts.query-server-name
 

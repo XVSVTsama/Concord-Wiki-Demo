@@ -10,6 +10,8 @@
 
 条目可以附带 `no-resolve`、`src`、`extended-matching` 参数；写在逻辑规则内部时，只识别 `no-resolve` 与 `src`。
 
+条件中的正则表达式按 Rust `regex` 语义匹配；无法编译的正则条目会被跳过并记录警告，其余条目继续生效。
+
 可用的规则类型与 `rules` 一致，但 `MATCH`、`SUB-RULE`、`SCRIPT` 不能出现，放在逻辑规则里同样不允许。
 
 `RULE-SET` 不能作为顶层条目单独出现；它只能出现在 `AND` / `OR` / `NOT` 内，并且被引用的集合必须显式声明 `behavior: domain` 或 `ipcidr`。

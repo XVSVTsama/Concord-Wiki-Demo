@@ -74,11 +74,13 @@ proxy-providers:
 
 ## path
 
-`type: file` 时必填，表示要读取的文件路径；`type: http` 时可选，作为下载内容的缓存路径，省略后使用主目录下的 `proxies/<url 的 MD5>`。路径必须落在主目录内，不能经过符号链接。
+`type: file` 时必填，表示要读取的文件路径；`type: http` 时可选，作为下载内容的缓存路径，省略后使用主目录下的 `proxies/<url 的 MD5>`。路径必须落在主目录内，不能经过符号链接，也不能位于 `etag-cache/` 内。
 
 ## interval
 
 仅对 `type: http` 有意义，是定时更新的间隔，单位秒。填 `0` 或省略时不会定时更新，首次加载失败也不会重试；填正数时，首次加载失败会持续重试直到成功。
+
+`type: http` 的更新使用由 [`etag-support`](../general.md#etag-support)（默认 `true`）控制的 ETag 条件请求。
 
 ## proxy
 
@@ -207,6 +209,8 @@ proxy-providers:
 按名称筛选节点，关键词或正则表达式均可，多个正则以反引号分隔。
 
 每个分段按集合中的原始顺序处理，匹配时以节点当时的名称为准；同一分段内，同一个名称只会输出一次。由于 `override` 会原地改名，后续分段可能命中改名后的新名称，于是同一原始节点再次输出并再次改名，所以最终列表里可能出现多个副本。
+
+`filter`、`exclude-filter` 与 `override.proxy-name` 中的正则按 Rust `regex` 语义匹配；不支持 `.NET` 专有语法（例如 `(?n)` 选项或 `\cA` 控制字符转义），这类模式会让配置加载失败。
 
 ## exclude-filter
 

@@ -103,14 +103,14 @@
 <section class="field-block">
   <h2 id="tcp-keep-alive-settings">TCP Keep Alive settings</h2>
   <p>Covers both outbound dials and accepted inbound TCP connections.</p>
-  <p><code>keep-alive-idle</code> and <code>keep-alive-interval</code> start at <code>0</code>; <code>0</code> is interpreted as a 15-second value. <code>disable-keep-alive</code> has a default of <code>false</code>. Android always keeps keep-alive turned off.</p>
+  <p><code>keep-alive-idle</code> and <code>keep-alive-interval</code> default to <code>0</code>; when unset or <code>0</code>, the idle time is 5 minutes (300 seconds) and the probe interval is 75 seconds. Positive values are used as given; <code>disable-keep-alive</code> defaults to <code>false</code>. Android always keeps keep-alive turned off.</p>
 </section>
 <section class="field-block">
   <h3 id="keep-alive-idle">keep-alive-idle</h3>
   <p>How long a TCP connection may remain idle before probing starts, in seconds:</p>
   <div class="codebox">
   <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
-<pre><code class="language-yaml"><span id="__codelineno-10-1"></span>keep-alive-idle: 15</code></pre>
+<pre><code class="language-yaml"><span id="__codelineno-10-1"></span>keep-alive-idle: 300</code></pre>
   </div>
 </section>
 <section class="field-block">
@@ -118,7 +118,7 @@
   <p>Time between successive keep-alive probes, in seconds:</p>
   <div class="codebox">
   <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
-<pre><code class="language-yaml"><span id="__codelineno-11-1"></span>keep-alive-interval: 15</code></pre>
+<pre><code class="language-yaml"><span id="__codelineno-11-1"></span>keep-alive-interval: 75</code></pre>
   </div>
 </section>
 <section class="field-block">
@@ -138,4 +138,15 @@
 <pre><code class="language-yaml"><span id="__codelineno-13-1"></span>find-process-mode: strict</code></pre>
   </div>
 </section>
+<section class="field-block">
+  <h2 id="etag-support">etag-support</h2>
+  <p>Whether HTTP proxy and rule provider updates use ETag conditional requests; default <code>true</code>.</p>
+  <p>When enabled, an update request carries <code>If-None-Match</code> only while the cache file still holds the body that the ETag was recorded for; a <code>304 Not Modified</code> keeps the content and updates only the time when the cache file, read again once the answer is in, still holds the body loaded, and otherwise the core downloads the body again in full. ETags and their body digests are kept under <code>etag-cache/</code> in the home directory, so a provider <code>path</code> cannot be inside that directory. Geo database updates send no <code>If-None-Match</code>.</p>
+  <p>With <code>false</code>, no conditional request is sent and no ETag is kept.</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-14-1"></span>etag-support: true</code></pre>
+  </div>
+</section>
+
 <nav class="related-links" aria-label="Related pages"><ul><li><a href="./general/external-controller.md" data-doc="config/general/external-controller.md">External Controller</a></li><li><a href="./general/profile.md" data-doc="config/general/profile.md">Profile</a></li><li><a href="./general/outbound.md" data-doc="config/general/outbound.md">Outbound</a></li><li><a href="./general/tls.md" data-doc="config/general/tls.md">TLS</a></li><li><a href="./general/geo.md" data-doc="config/general/geo.md">Geo Data</a></li><li><a href="./general/memory-watchdog.md" data-doc="config/general/memory-watchdog.md">Memory Watchdog</a></li></ul></nav>

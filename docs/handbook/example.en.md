@@ -28,8 +28,8 @@ skip-auth-prefixes: []  # Networks that skip authentication; each item must carr
 mode: rule              # rule (rule matching) / global (global proxy) / direct (global direct), default rule
 log-level: info         # silent/error/warning/info/debug, default info
 ipv6: true              # Accept IPv6 traffic, default true
-keep-alive-idle: 0      # Maximum TCP Keep Alive idle seconds, default 0 (treated as 15 seconds)
-keep-alive-interval: 0  # Keep Alive packet interval in seconds, default 0 (treated as 15 seconds)
+keep-alive-idle: 0      # Maximum TCP Keep Alive idle seconds, default 0 (treated as 300 seconds)
+keep-alive-interval: 0  # Keep Alive packet interval in seconds, default 0 (treated as 75 seconds)
 disable-keep-alive: false # Disable Keep Alive, default false; fixed off on Android
 find-process-mode: strict # always/strict/off process matching, default strict
 unified-delay: false    # Unified delay (counts RTT to remove handshake differences), default false
@@ -37,6 +37,7 @@ tcp-concurrent: false   # TCP concurrent connections to all resolved IPs, fastes
 interface-name: ''      # Outbound interface name, default empty (system chooses)
 routing-mark: 0         # Linux outbound routing mark, default 0
 global-ua: clash.meta/1.10.0 # User-Agent for downloading external resources, default clash.meta/1.10.0
+etag-support: true      # HTTP updates of proxy and rule providers use ETag conditional requests, default true
 
 # ===== External control (API) =====
 external-controller: 127.0.0.1:9090 # API listen address, default empty (not listening)
@@ -44,6 +45,8 @@ secret: ''              # API access secret (Bearer), default empty; replace wit
 external-controller-cors:
   allow-origins: ['*']  # CORS allowed origins, default ['*']
   allow-private-network: true # Allow private-network origins, default true
+# external-ui: ''       # Optional dashboard static directory inside the home directory, default empty (not served)
+# external-ui-name: ''  # A relative name checked to stay inside external-ui; does not move the served directory
 
 # ===== Cache =====
 profile:
@@ -373,3 +376,4 @@ mesh:
 
 - Replace placeholder values (`example.com`, the subscription URL, username and password, secrets) with your own.
 - Sections you do not need can simply be deleted whole; adjust the groups and rules that referenced them accordingly. For field details see the pages under [Configuration](../config/index.md).
+- A configuration recipe (`compose`) is a separate file format and cannot be written beside other top-level profile keys; see [Configuration Recipes](../config/compose.md).

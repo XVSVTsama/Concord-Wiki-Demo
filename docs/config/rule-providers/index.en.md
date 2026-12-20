@@ -36,7 +36,7 @@ Required for the `http` type; collection content is downloaded from this URL.
 
 ## path
 
-The collection file path, which must be inside the home directory; paths pointing outside the home directory or passing through a symbolic link are rejected.
+The collection file path, which must be inside the home directory and must not be inside `etag-cache/`; paths pointing outside the home directory or passing through a symbolic link are rejected.
 
 Required for the `file` type; the program reads content from this file and reloads it automatically when the file changes.
 
@@ -47,6 +47,8 @@ The `inline` type does not read this field.
 ## interval
 
 The update interval for the `http` type, in seconds. Writing `0` or omitting it means no interval-based updates; with a positive number, a failed first load is retried continuously until it succeeds.
+
+An update of the `http` type uses ETag conditional requests controlled by [`etag-support`](../general.md#etag-support) (on by default).
 
 ## proxy
 

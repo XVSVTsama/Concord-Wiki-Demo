@@ -175,11 +175,11 @@ auto-quic-block: true
 
 ### true {#auto-quic-block-true}
 
-当 TLS 解密可用且来源满足 `client-source-address` 时，目标主机与端口命中 `hostname` 的新 UDP 流会被丢弃，促使客户端回退到可解密的 TCP/TLS。这里的判断只看目标地址与端口，不检查 UDP 载荷是不是 QUIC。
+当 TLS 解密可用且来源满足 `client-source-address` 时，目标主机与端口命中 `hostname` 的新 UDP 流会被丢弃，促使客户端回退到可解密的 TCP/TLS。判断在 QUIC 嗅探流程结束后进行：嗅探出主机名时用该名称与目标端口匹配，否则用目标地址与端口匹配；它并不要求该流确实是 QUIC，命中目标的新 UDP 流都会被丢弃。
 
 ### 无端口的 hostname 条目 {#auto-quic-block-no-port}
 
-`auto-quic-block` 按普通 `hostname` 匹配判断，不采用嗅探名或 ClientHello SNI 的放宽规则；因此不带端口的包含条目只覆盖 80 和 443 端口。
+`auto-quic-block` 使用普通 `hostname` 匹配规则，不采用嗅探名在端口上的放宽；因此不带端口的包含条目只覆盖 80 和 443 端口。
 
 ## h2 {#h2}
 

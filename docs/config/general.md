@@ -125,14 +125,14 @@ ipv6: true
 
 这些选项作用于主动拨出和入站接受的 TCP 连接。
 
-`keep-alive-idle` 与 `keep-alive-interval` 默认为 `0`，`0` 按 15 秒处理；`disable-keep-alive` 默认为 `false`。Android 平台固定关闭 TCP Keep Alive。
+`keep-alive-idle` 与 `keep-alive-interval` 默认为 `0`；未填写或为 `0` 时，空闲时长按 5 分钟（300 秒）、探测间隔按 75 秒处理。填写正数时使用填写值；`disable-keep-alive` 默认为 `false`。Android 平台固定关闭 TCP Keep Alive。
 
 ### keep-alive-idle
 
 TCP Keep Alive 的空闲时长，单位秒：
 
 ```{.yaml linenums="1"}
-keep-alive-idle: 15
+keep-alive-idle: 300
 ```
 
 ### keep-alive-interval
@@ -140,7 +140,7 @@ keep-alive-idle: 15
 TCP Keep Alive 探测包的发送间隔，单位秒：
 
 ```{.yaml linenums="1"}
-keep-alive-interval: 15
+keep-alive-interval: 75
 ```
 
 ### disable-keep-alive
@@ -162,6 +162,14 @@ disable-keep-alive: false
 ```{.yaml linenums="1"}
 find-process-mode: strict
 ```
+
+## etag-support
+
+是否让 HTTP 代理集合与规则集合的更新使用 ETag 条件请求，默认 `true`。
+
+开启时，只有缓存文件仍保存着与该 ETag 对应的正文，更新请求才会带上 `If-None-Match`；服务端返回 `304 Not Modified` 且重新读取的缓存文件仍是当前已加载的正文时，核心沿用内容并只更新时间，否则重新完整下载。ETag 及其正文摘要保存在主目录的 `etag-cache/` 中，集合的 `path` 不能位于该目录内。Geo 数据库更新不发送 `If-None-Match`。
+
+设为 `false` 时不发送条件请求，也不保存 ETag。
 
 - [外部控制](./general/external-controller.md)
 - [缓存](./general/profile.md)

@@ -75,7 +75,9 @@ rules:
 
 For a complete configuration including subscriptions, a `smart` proxy group, and commented switches, see the [complete example](../handbook/example.md).
 
-Unsupported nodes or nodes that cannot be built are set aside with a warning, and the rest loads as usual; malformed rules, invalid fields, or references to non-existent objects reject the entire configuration. `concord -t -c <file>` only loads the configuration and outputs warnings, without starting listeners or building outbounds.
+To turn a source profile you do not edit directly, such as a subscription, into a profile with a script and patches, use a [configuration recipe](compose.md).
+
+Unsupported nodes or nodes that cannot be built are set aside with a warning, and the rest loads as usual. Malformed rules, invalid fields, or references to non-existent objects reject the entire configuration: a core running its own profile keeps the configuration it is running; under a host, or with nothing running, the core falls back to its built-in empty configuration and refuses every connection until a profile is applied (hijacked DNS queries are still answered, and the core's own downloads and probes still go out). `concord -t -c <file>` only loads the configuration and outputs warnings, without starting listeners or building outbounds.
 
 ## Top-level structure
 
@@ -171,6 +173,10 @@ Default routing mark used by outbound connections on Linux. [General settings](g
 
 User-Agent used when downloading external resources. [General settings](general.md)
 
+### `etag-support`
+
+Whether HTTP proxy and rule provider updates use ETag conditional requests; default `true`. [General settings](general.md)
+
 ### `external-controller`
 
 Listen address of the control API. [General settings](general.md)
@@ -182,6 +188,14 @@ Access secret for the control API. [General settings](general.md)
 ### `external-controller-cors`
 
 Cross-origin configuration for the control API. [General settings](general.md)
+
+### `external-ui`
+
+Static directory of a dashboard served under `/ui/` by the external controller when Concord runs on its own; it must be inside the home directory. Empty by default (nothing is served). [External control](general/external-controller.md)
+
+### `external-ui-name`
+
+A relative name checked to stay inside the `external-ui` directory; it does not move the directory served. Empty by default. [External control](general/external-controller.md)
 
 ### `dns`
 

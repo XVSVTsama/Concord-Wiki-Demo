@@ -104,14 +104,14 @@
 <section class="field-block">
   <h2 id="tcp-keep-alive">Настройки TCP Keep Alive</h2>
   <p>Действует для исходящих соединений и для принимаемых TCP-соединений.</p>
-  <p><code>keep-alive-idle</code> и <code>keep-alive-interval</code> имеют значение по умолчанию <code>0</code>; <code>0</code> означает 15 секунд. <code>disable-keep-alive</code> по умолчанию равно <code>false</code>. На Android keep-alive принудительно выключен.</p>
+  <p><code>keep-alive-idle</code> и <code>keep-alive-interval</code> имеют значение по умолчанию <code>0</code>; если они не заданы или равны <code>0</code>, время простоя составляет 5 минут (300 секунд), а интервал проверок — 75 секунд. Положительные значения используются как есть; <code>disable-keep-alive</code> по умолчанию равно <code>false</code>. На Android keep-alive принудительно выключен.</p>
 </section>
 <section class="field-block">
   <h3 id="keep-alive-idle">keep-alive-idle</h3>
   <p>Сколько секунд соединение может простаивать до начала проверок, в секундах:</p>
   <div class="codebox">
   <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
-<pre><code class="language-yaml"><span id="__codelineno-10-1"></span>keep-alive-idle: 15</code></pre>
+<pre><code class="language-yaml"><span id="__codelineno-10-1"></span>keep-alive-idle: 300</code></pre>
   </div>
 </section>
 <section class="field-block">
@@ -119,7 +119,7 @@
   <p>Промежуток между пакетами TCP Keep Alive, в секундах:</p>
   <div class="codebox">
   <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
-<pre><code class="language-yaml"><span id="__codelineno-11-1"></span>keep-alive-interval: 15</code></pre>
+<pre><code class="language-yaml"><span id="__codelineno-11-1"></span>keep-alive-interval: 75</code></pre>
   </div>
 </section>
 <section class="field-block">
@@ -139,4 +139,15 @@
 <pre><code class="language-yaml"><span id="__codelineno-13-1"></span>find-process-mode: strict</code></pre>
   </div>
 </section>
+<section class="field-block">
+  <h2 id="etag-support">etag-support</h2>
+  <p>Использовать ли ETag-условные запросы при обновлении HTTP-провайдеров прокси и правил; по умолчанию <code>true</code>.</p>
+  <p>Если параметр включён, запрос обновления содержит <code>If-None-Match</code> только пока файл кэша по-прежнему хранит тело, для которого был записан этот ETag; ответ <code>304 Not Modified</code> сохраняет содержимое и обновляет только время, если повторно прочитанный после ответа файл кэша всё ещё содержит загруженное тело, иначе ядро загружает тело целиком заново. ETag и дайджесты их тел хранятся в каталоге <code>etag-cache/</code> в домашнем каталоге, поэтому <code>path</code> провайдера не может находиться внутри этого каталога. Обновления баз Geo не отправляют <code>If-None-Match</code>.</p>
+  <p>При <code>false</code> условный запрос не отправляется и ETag не сохраняется.</p>
+  <div class="codebox">
+  <div class="codehead"><span>YAML</span><span class="code-language">YAML</span></div>
+<pre><code class="language-yaml"><span id="__codelineno-14-1"></span>etag-support: true</code></pre>
+  </div>
+</section>
+
 <nav class="related-links" aria-label="Связанные страницы"><ul><li><a href="./general/external-controller.md" data-doc="config/general/external-controller.md">Внешнее управление</a></li><li><a href="./general/profile.md" data-doc="config/general/profile.md">Профиль</a></li><li><a href="./general/outbound.md" data-doc="config/general/outbound.md">Исходящие</a></li><li><a href="./general/tls.md" data-doc="config/general/tls.md">TLS</a></li><li><a href="./general/geo.md" data-doc="config/general/geo.md">Данные Geo</a></li><li><a href="./general/memory-watchdog.md" data-doc="config/general/memory-watchdog.md">Сторожевой таймер памяти</a></li></ul></nav>

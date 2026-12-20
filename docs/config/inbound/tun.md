@@ -45,7 +45,7 @@ tun:
 
 ## device
 
-TUN 网卡的名称；不指定时由系统命名。macOS 只接受 `utun` 后接数字的名称，例如 `utun0`。
+TUN 网卡的名称；不指定时由系统命名。macOS 只接受 `utun` 后接数字的名称，例如 `utun0`。在 Windows 上，适配器的 GUID 由名称按 mihomo 与 sing-box 的规则推导，因此重启后继续沿用同一网络配置文件；旧版 Concord 以每次随机 GUID 创建的配置文件（如 `Network 2`、`Network 3`）不会被删除。
 
 ## mtu
 
@@ -55,6 +55,7 @@ TUN 使用的最大传输单元；不设置或写 `0` 时取 `9000`。
 
 自动配置全局路由，让系统流量都进入 TUN 网卡，缺省为 `true`。
 开启后，桌面平台的系统 DNS 也会改由 TUN 处理。
+在未启用 IPv6 的 Linux 内核上，`auto-route` 的启停同样正常。
 
 ## auto-detect-interface
 
@@ -95,13 +96,13 @@ TUN 使用的最大传输单元；不设置或写 `0` 时取 `9000`。
 
 只在桌面 Linux 上生效，默认关闭（`false`），且要求同时启用 `auto-route`。打开后，原本会被 TUN 捕获的 TCP 连接由内核重定向到核心的监听端口，再按原始目标地址路由，在 TUN 入站中表现为 `Redir` 流量；UDP 与 ICMP 依然走 TUN。
 
-规则优先用 nftables 实现，存放在 `inet concord` 表里：如果内核支持拥有表（Linux 5.12 及以上），进程退出时规则会自动删除；否则要等到下一次在桌面 Linux 上启动带 `auto-route` 的 TUN 时才清理。nftables 模式下，OpenWrt 的 fw4 通过 `/etc/nftables.d/0-concord-auto-redirect.nft` 放行该设备，随后执行 `fw4 reload` 生效；Docker 则把放行规则插到 `DOCKER-USER` 链首，链被重建后会重新插入。
+规则优先用 nftables 实现，存放在 `inet concord` 表里：内核支持属主表（Linux 5.12 及以上）时，进程退出后规则自动删除；不支持属主表的旧内核（如 5.10/5.11，会拒绝属主标志）会退回无属主表，并依赖后续清理。nftables 模式下，OpenWrt 的 fw4 通过 `/etc/nftables.d/0-concord-auto-redirect.nft` 在 `input` 与 `forward` 链放行该设备的进出流量，随后执行 `fw4 reload` 生效；Docker 则把放行规则插到 `DOCKER-USER` 链首，链被重建后会重新插入。
 
-系统没有 nftables，或者环境变量 `DISABLE_NFTABLES` 为真时，改用 `iptables-restore` 创建 `concord-*` 链；此时 `iptables` 与 `iptables-restore` 必须位于 `/usr/sbin`、`/usr/bin`、`/sbin` 或 `/bin`。`route-address-set` 和 `route-exclude-address-set` 只有 nftables 后端支持。若两个后端都不可用，或 iptables 拒绝了规则，TUN 仍会启动，只是不做重定向，并记录警告、不设置任何 mark。
+系统没有 nftables，或者环境变量 `DISABLE_NFTABLES` 为真时，改用 `iptables-restore` 创建 `concord-*` 链；此时 `iptables` 与 `iptables-restore` 必须位于 `/usr/sbin`、`/usr/bin`、`/sbin` 或 `/bin`。`route-address-set` 和 `route-exclude-address-set` 只有 nftables 后端支持。iptables 后端也会通过其 `concord-input` 与 `concord-forward` 链在 filter 表放行该设备的进出流量。若两个后端都不可用，或 iptables 拒绝了规则，TUN 仍会启动，只是不做重定向，并记录警告、不设置任何 mark。
 
-iptables 规则、fw4 文件与 Docker 放行项不会随进程退出自动消失。TUN 正常停止时它们会被清除；若核心被杀死，则等下一位以 root 运行、初始化或启动带 `auto-route` 的 TUN 的核心来清理，而且要求当时另一个核心的 `auto-redirect` 没有在运行。在清理之前规则会一直保留：使用 iptables 后端时，被重定向的 TCP 和被劫持的 DNS 在核心再次启动前都会失败。
+iptables 规则、fw4 文件与 Docker 放行项不会随进程退出自动消失。TUN 正常停止时它们会被清除；若核心被杀死，它们会由下一个启动带 `auto-route` 的 TUN（不论是否启用 `auto-redirect`）的核心，或以 root 身份首次初始化的核心清除；其中 iptables 规则与 fw4 文件只有以 root 运行的核心才能清除。这两种入口也会删除同一网络命名空间中另一个仍在运行的核心的规则。在清理之前规则会一直保留：使用 iptables 后端时，被重定向的 TCP 和被劫持的 DNS 在核心再次启动前都会失败。
 
-同一个网络命名空间只能有一个 `auto-redirect`，无论使用哪个后端。已有一个核心持有时，其他核心请求 `auto-redirect` 的 TUN 会启动失败，且不会改变已有状态。
+同一个网络命名空间只有一套 `auto-redirect` 规则（各后端名字固定），但第二个核心不会被检测为冲突：Linux 5.12 以下或使用 iptables 时，后启动核心的 TUN 会替换前一个核心的规则，任意一个停止都会删除这些规则；使用 nftables 且 Linux 5.12 及以上时，只要同名表仍由原属主持有，后启动核心的 TUN 就会启动失败。
 
 ## auto-redirect-input-mark
 
@@ -129,7 +130,7 @@ TUN 内部 TCP 栈的拥塞控制算法，可填 `cubic`、`reno` 或 `bbr`，�
 
 ## udp-timeout
 
-UDP NAT 条目的过期时间，单位为秒，默认 `300`。
+UDP NAT 条目的过期时间，单位为秒，默认 `300`。该项只设置 TUN 自身 UDP 栈的 NAT 条目；出站 UDP 流的空闲保留时间不能由配置修改：首包是 DTLS 记录或被 QUIC 嗅探识别的流为 30 秒，其余按目标端口，53、123、3478 为 10 秒，443 为 30 秒，其他端口为 5 分钟。多个流共享同一出站会话时，会话保留其中最长的时间。
 
 ## disable-icmp-forwarding
 

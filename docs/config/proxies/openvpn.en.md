@@ -190,4 +190,4 @@ When enabled, destination domain names are resolved by the tunnel's `dns` server
 
 List of DNS servers used for remote resolution (string array); effective when `remote-dns-resolve: true`.
 
-Accepts bare IPs, `IP:port`, and addresses prefixed with `udp://` or `tcp://`; unrecognized entries are silently ignored, and the remaining servers are used as usual.
+Accepts bare IPs, `IP:port`, and addresses prefixed with `udp://` or `tcp://`; unrecognized entries are skipped with a warning, and the node is rejected if no usable server remains.

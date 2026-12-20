@@ -151,5 +151,4 @@ When enabled, destination domain names are resolved by the `dns` servers inside 
 
 DNS servers used for remote resolution (string array), effective when `remote-dns-resolve: true`.
 
-Supports regular UDP/TCP server addresses, including bare IPs, `IP:port`, and addresses in the form `udp://` or `tcp://`.
-
+Only plain UDP/TCP server addresses are accepted (a bare IP, `IP:port`, `udp://` and `tcp://`); other entries are skipped with a warning, and the node is rejected if no usable server remains.

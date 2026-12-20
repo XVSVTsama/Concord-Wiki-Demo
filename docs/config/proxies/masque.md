@@ -107,7 +107,7 @@ proxies:
 
 用于远程解析的 DNS 服务器列表（字符串数组），需在 `remote-dns-resolve: true` 时使用。
 
-支持直接写 UDP 或 TCP 服务器地址；在 `h3-l4proxy` 模式下必须使用 `tcp://` 前缀的地址。
+支持直接写 UDP 或 TCP 服务器地址；在 `h3-l4proxy` 模式下必须使用 `tcp://` 前缀的地址。任何不是字面 UDP/TCP 服务器地址的条目都会导致节点构建失败。
 
 ## congestion-controller
 

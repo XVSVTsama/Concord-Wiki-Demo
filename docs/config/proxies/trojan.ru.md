@@ -63,6 +63,8 @@ proxies:
 
 Задаёт алгоритм шифрования; если оставить пустым, используется `aes-128-gcm`. Допустимые значения: `dummy`, `aes-128-gcm`, `aes-256-gcm`, `aes-128-ccm`, `aes-256-ccm`, `chacha20-ietf-poly1305`, `xchacha20-ietf-poly1305`, `rc4-md5`, `aes-128-ctr`, `aes-192-ctr`, `aes-256-ctr`, `aes-128-cfb`, `aes-192-cfb`, `aes-256-cfb`, `chacha20-ietf`, `chacha20`, `xchacha20`; для AEAD-алгоритмов можно также использовать запись вида `aead_aes_128_gcm` (`aead_...`), регистр не важен.
 
+Учтите: `AES-192-GCM`, `AES-192-CCM`, `CHACHA8-IETF-POLY1305` и `XCHACHA8-IETF-POLY1305` не поддерживаются; сравнение выполняется без учёта регистра.
+
 ### ss-opts.password
 
 Пароль для слоя шифрования Shadowsocks.
@@ -70,3 +72,5 @@ proxies:
 ## network
 
 Задаёт транспортный уровень, по умолчанию `tcp`; допустимые значения `tcp`, `ws`, `httpupgrade`, `grpc`, `xhttp`; подробнее см. в разделе [Конфигурация транспортного уровня](./transport.md).
+
+Когда `network` равен `ws` и заданы `client-fingerprint` (кроме `none`), `jls-opts` или `shadow-tls-opts`, TLS ClientHello клиента всегда включает `http/1.1` в ALPN, даже если задан `alpn`.

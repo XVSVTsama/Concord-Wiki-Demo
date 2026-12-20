@@ -28,8 +28,8 @@ skip-auth-prefixes: []  # 跳过验证的网段，每项须带前缀长度，默
 mode: rule              # rule 规则匹配 / global 全局代理 / direct 全局直连，默认 rule
 log-level: info         # silent/error/warning/info/debug，默认 info
 ipv6: true              # 接受 IPv6 流量，默认 true
-keep-alive-idle: 0      # TCP Keep Alive 最大空闲秒数，默认 0（按 15 秒）
-keep-alive-interval: 0  # Keep Alive 包间隔秒数，默认 0（按 15 秒）
+keep-alive-idle: 0      # TCP Keep Alive 最大空闲秒数，默认 0（按 300 秒）
+keep-alive-interval: 0  # Keep Alive 包间隔秒数，默认 0（按 75 秒）
 disable-keep-alive: false # 禁用 Keep Alive，默认 false；Android 固定关闭
 find-process-mode: strict # always/strict/off 进程匹配，默认 strict
 unified-delay: false    # 统一延迟（计 RTT 消除握手差异），默认 false
@@ -37,6 +37,7 @@ tcp-concurrent: false   # TCP 并发连接全部解析 IP 取最快，默认 fal
 interface-name: ''      # 出站接口名，默认空（系统选择）
 routing-mark: 0         # Linux 出站路由标记，默认 0
 global-ua: clash.meta/1.10.0 # 外部资源下载 UA，默认 clash.meta/1.10.0
+etag-support: true      # 代理集合与规则集合的 HTTP 更新使用 ETag 条件请求，默认 true
 
 # ===== 外部控制（API）=====
 external-controller: 127.0.0.1:9090 # API 监听地址，默认空（不监听）
@@ -44,6 +45,8 @@ secret: ''              # API 访问密钥（Bearer），默认空，换成自�
 external-controller-cors:
   allow-origins: ['*']  # CORS 允许来源，默认 ['*']
   allow-private-network: true # 允许私有网络来源，默认 true
+# external-ui: ''       # 可选仪表盘静态目录，须在主目录内，默认空（不提供）
+# external-ui-name: ''  # 校验为 external-ui 内的相对名称，不改变实际提供的目录
 
 # ===== 缓存 =====
 profile:
@@ -373,3 +376,4 @@ mesh:
 
 - 占位值（`example.com`、订阅地址、用户名密码、密钥）换成自己的。
 - 不需要的段整段删除即可，删除后引用它的组与规则一并调整。字段细节见[配置](../config/index.md)各页。
+- 配置配方（`compose`）是单独的文件格式，不能与 profile 的其他顶层键写在一起，见[配置配方](../config/compose.md)。
