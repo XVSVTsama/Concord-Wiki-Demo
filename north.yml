@@ -260,6 +260,14 @@ prototype_pages:
   - index.md
   - config/general.md
   - config/mitm/modules/surge/script.md
+nav_marks:
+  pages:
+  - config/compose.md
+  - config/general/memory-watchdog.md
+  - config/proxy-groups/smart.md
+  sections:
+  - MITM
+  - Mesh
 nav:
 - 简介: index.md
 - 手册:

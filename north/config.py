@@ -26,6 +26,12 @@ class Language:
 
 
 @dataclass
+class NavMarks:
+    pages: list[str] = field(default_factory=list)
+    sections: list[str] = field(default_factory=list)
+
+
+@dataclass
 class SiteConfig:
     config_path: Path
     project_root: Path
@@ -44,6 +50,7 @@ class SiteConfig:
     languages: list[Language]
     fallback_to_default: bool
     nav: list[Any]
+    nav_marks: NavMarks
     markdown_extensions: list[str]
     markdown_extension_configs: dict[str, dict[str, Any]]
     prototype_pages_root: Path
@@ -98,6 +105,27 @@ def _markdown_extensions(raw: Any) -> tuple[list[str], dict[str, dict[str, Any]]
         else:
             raise ConfigError("markdown_extensions entries must be strings or single-key mappings")
     return names, configs
+
+
+def _nav_marks(raw: Any) -> NavMarks:
+    if raw is None:
+        return NavMarks()
+    if not isinstance(raw, dict):
+        raise ConfigError("nav_marks must be a mapping")
+    unknown = sorted(str(key) for key in set(raw) - {"pages", "sections"})
+    if unknown:
+        raise ConfigError(f"Unknown nav_marks keys: {', '.join(unknown)}")
+
+    def entries(key: str) -> list[str]:
+        value = raw.get(key) or []
+        if not isinstance(value, list) or any(
+            not isinstance(item, str) or not item.strip() for item in value
+        ):
+            raise ConfigError(f"nav_marks.{key} must be a list of non-empty strings")
+        return [item.strip() for item in value]
+
+    pages = [posixpath.normpath(item.replace("\\", "/").lstrip("/")) for item in entries("pages")]
+    return NavMarks(pages=list(dict.fromkeys(pages)), sections=list(dict.fromkeys(entries("sections"))))
 
 
 def load_config(config_path: str | Path, site_dir_override: str | Path | None = None) -> SiteConfig:
@@ -169,6 +197,7 @@ def load_config(config_path: str | Path, site_dir_override: str | Path | None = 
     nav = raw.get("nav") or []
     if not isinstance(nav, list):
         raise ConfigError("nav must be a list")
+    nav_marks = _nav_marks(raw.get("nav_marks"))
     extensions, extension_configs = _markdown_extensions(raw.get("markdown_extensions", []))
     use_directory_urls = bool(raw.get("use_directory_urls", True))
     if not use_directory_urls:
@@ -214,6 +243,7 @@ def load_config(config_path: str | Path, site_dir_override: str | Path | None = 
         languages=languages,
         fallback_to_default=bool(raw.get("fallback_to_default", True)),
         nav=nav,
+        nav_marks=nav_marks,
         markdown_extensions=extensions,
         markdown_extension_configs=extension_configs,
         prototype_pages_root=prototype_root.resolve(),

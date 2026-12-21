@@ -124,6 +124,11 @@ def _build_nav(config, language, pages: dict[str, Page], warnings: list[str]) ->
     def translate(title: str) -> str:
         return language.nav_translations.get(title, title)
 
+    marked_pages = set(config.nav_marks.pages)
+    marked_sections = set(config.nav_marks.sections)
+    found_pages: set[str] = set()
+    found_sections: set[str] = set()
+
     def page_for(path, title):
         raw_path = str(path).strip()
         normalized = raw_path.replace("\\", "/").lstrip("/")
@@ -137,6 +142,9 @@ def _build_nav(config, language, pages: dict[str, Page], warnings: list[str]) ->
         if title is not None:
             page.title = title
             page.explicit_title = True
+        if lookup in marked_pages:
+            page.starred = True
+            found_pages.add(lookup)
         return page
 
     def node(item):
@@ -150,7 +158,11 @@ def _build_nav(config, language, pages: dict[str, Page], warnings: list[str]) ->
                     return page_for(value, title)
                 if isinstance(value, list):
                     children = [node(child) for child in value]
-                    return Section(title, [child for child in children if child is not None])
+                    section = Section(title, [child for child in children if child is not None])
+                    if str(key) in marked_sections:
+                        section.starred = True
+                        found_sections.add(str(key))
+                    return section
                 if isinstance(value, dict):
                     children = []
                     for subkey, subvalue in value.items():
@@ -194,6 +206,15 @@ def _build_nav(config, language, pages: dict[str, Page], warnings: list[str]) ->
             if found is not None:
                 return found
         return None
+
+    for missing in sorted(marked_pages - found_pages):
+        warnings.append(
+            f"Navigation mark page {missing!r} was not found for locale {language.locale!r}"
+        )
+    for missing in sorted(marked_sections - found_sections):
+        warnings.append(
+            f"Navigation mark section {missing!r} was not found for locale {language.locale!r}"
+        )
 
     homepage = find_home(items) or pages.get("index.md")
     return Nav(items, list(flatten(items)), homepage)

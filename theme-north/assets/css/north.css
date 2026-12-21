@@ -358,16 +358,29 @@ kbd {
 }
 .nav-tree a,
 .nav-tree summary {
-  display: flex;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
+  column-gap: 4px;
   min-height: 34px;
   min-width: 0;
-  padding: 7px 10px;
+  padding: 7px 10px 7px 2px;
   border-left: 2px solid transparent;
   border-radius: 0 2px 2px 0;
   color: var(--soft);
   font: 400 12.5px/1.5 var(--sans);
+}
+.nav-star {
+  display: inline-block;
+  width: 16px;
+  color: var(--gold-bright);
+  font: 500 20px/1 var(--mono);
+  text-align: center;
+  transform: translateY(2px);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  user-select: none;
+  transition: transform var(--duration) var(--ease), color var(--duration) var(--ease);
 }
 .nav-tree a:hover,
 .nav-tree summary:hover {
@@ -379,11 +392,17 @@ kbd {
   background: var(--gold-tint);
   border-left-color: var(--gold-bright);
 }
+.nav-tree a:hover .nav-star,
+.nav-tree a:focus-visible .nav-star,
+.nav-tree a[aria-current="page"] .nav-star,
+.nav-tree summary:hover .nav-star,
+.nav-tree summary:focus-visible .nav-star {
+  transform: translateY(2px) scale(1.06);
+}
 .nav-tree details {
   margin: 2px 0;
 }
 .nav-tree summary {
-  justify-content: space-between;
   font-weight: 500;
 }
 .nav-tree details:has([aria-current="page"]) > summary {
@@ -392,6 +411,7 @@ kbd {
 .nav-toggle-icon {
   color: var(--muted);
   flex-shrink: 0;
+  justify-self: end;
 }
 .nav-tree details[open] > summary .nav-toggle-icon {
   transform: rotate(180deg);

@@ -57,6 +57,7 @@ class Page:
         self.canonical_url = ""
         self.edit_url = self._make_edit_url(config)
         self.active = False
+        self.starred = False
         self.parent = None
 
     @property
@@ -88,6 +89,7 @@ class Section:
         self.title = title
         self.children = children
         self.active = False
+        self.starred = False
         self.file = None
         self.parent = None
 
@@ -102,6 +104,7 @@ class Link:
         self.title = title
         self.url = url
         self.active = False
+        self.starred = False
         self.file = None
         self.parent = None
 
