@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import gzip
+import hashlib
 import json
 import posixpath
 import re
@@ -254,6 +255,17 @@ def _fallback_title(page: Page) -> str:
     return value.capitalize() if value.lower() == value else value
 
 
+def _asset_version(assets_dir: Path) -> str:
+    digest = hashlib.sha256()
+    if assets_dir.is_dir():
+        for path in sorted(assets_dir.rglob("*")):
+            if path.is_file():
+                digest.update(path.relative_to(assets_dir).as_posix().encode("utf-8"))
+                digest.update(b"\0")
+                digest.update(path.read_bytes())
+    return digest.hexdigest()[:12]
+
+
 def _prepare_site_dir(config) -> None:
     site_dir = config.site_dir.resolve()
     project_root = config.project_root.resolve()
@@ -358,6 +370,7 @@ def build_site(config_path, site_dir_override=None, strict: bool = False) -> int
     try:
         _prepare_site_dir(config)
         env = get_env(config.templates_dir)
+        asset_version = _asset_version(config.templates_dir / "assets")
         for language in build_languages:
             locale = language.locale
             config_context = config_view(config, language)
@@ -374,6 +387,7 @@ def build_site(config_path, site_dir_override=None, strict: bool = False) -> int
                     "config": config_context,
                     "page": page,
                     "north": north,
+                    "asset_version": asset_version,
                 }
                 template_name = "main.html"
                 if isinstance(page.meta, dict) and page.meta.get("template"):
@@ -397,6 +411,7 @@ def build_site(config_path, site_dir_override=None, strict: bool = False) -> int
                 "base_url": base_url,
                 "config": default_config,
                 "page": None,
+                "asset_version": asset_version,
             }
             output = template.render(context)
             destination = config.site_dir / template_name

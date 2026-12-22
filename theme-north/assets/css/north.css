@@ -760,16 +760,6 @@ kbd {
   border: 0;
   background: transparent;
 }
-.codehead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 18px;
-  border-bottom: 1px solid var(--edge);
-  color: var(--muted);
-  font: 10px var(--mono);
-}
 .prose table {
   width: 100%;
   border-collapse: collapse;

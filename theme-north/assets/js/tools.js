@@ -29,48 +29,7 @@
       preset: readerPresets[stored.preset] ? stored.preset : "standard",
       tone: tones.includes(stored.tone) ? stored.tone : "brass",
     },
-    lastTrigger,
-    toastTimer;
-  function toast(text) {
-    $("reader-toast").textContent = text;
-    if (motion) motion.visibility($("reader-toast"), true);
-    else $("reader-toast").hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      if (motion) motion.visibility($("reader-toast"), false);
-      else $("reader-toast").hidden = true;
-    }, 2500);
-  }
-  function copyFallback(text) {
-    const area = document.createElement("textarea"),
-      previousFocus = document.activeElement;
-    area.value = text;
-    area.className = "reader-copy-buffer";
-    (document.querySelector("dialog[open]") || document.body).append(area);
-    try {
-      area.select();
-      if (!document.execCommand("copy")) throw Error("copy");
-    } finally {
-      area.remove();
-      previousFocus?.focus({ preventScroll: true });
-    }
-  }
-  async function copy(text) {
-    try {
-      if (navigator.clipboard?.writeText) {
-        try {
-          await navigator.clipboard.writeText(text);
-        } catch {
-          copyFallback(text);
-        }
-      } else copyFallback(text);
-      toast(t.copied);
-      return true;
-    } catch {
-      toast(t.copyFailed);
-      return false;
-    }
-  }
+    lastTrigger;
   function apply() {
     root.dataset.readerMode = prefs.preset;
     root.dataset.density = readerPresets[prefs.preset] || "comfortable";
@@ -385,7 +344,7 @@
     )
       closeModal(dialog);
   });
-  window.ConcordCode?.setup({ copy, t, motion });
+  window.ConcordCode?.setup({ t, motion });
   document.querySelectorAll(".prose table").forEach((table) => {
     let wrap = table.closest(".table-wrap, .table-scroll-wrapper");
     if (!wrap) {
