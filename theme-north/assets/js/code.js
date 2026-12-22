@@ -24,12 +24,17 @@
         anchors.set(line, [...(anchors.get(line) || []), node.id]);
       }
     }
+    const originalLines = raw.split(newline);
+    let firstLine = 0, lastLine = originalLines.length;
+    while (firstLine < lastLine - 1 && originalLines[firstLine].trim() === "") firstLine++;
+    while (lastLine > firstLine + 1 && originalLines[lastLine - 1].trim() === "") lastLine--;
+    const lines = originalLines.slice(firstLine, lastLine);
     const content = document.createDocumentFragment();
-    raw.split(newline).forEach((text, index) => {
+    lines.forEach((text, index) => {
       if (index) content.append(document.createTextNode(newline));
       const line = document.createElement("span"), number = document.createElement("span"), body = document.createElement("span");
       line.className = "code-line"; number.className = "code-ln"; number.dataset.line = String(index + 1); number.setAttribute("aria-hidden", "true"); body.className = "code-txt";
-      for (const id of anchors.get(index) || []) { const anchor = document.createElement("span"); anchor.id = id; body.append(anchor); }
+      for (const id of anchors.get(index + firstLine) || []) { const anchor = document.createElement("span"); anchor.id = id; body.append(anchor); }
       body.append(paint(text)); line.append(number, body); content.append(line);
     });
     code.replaceChildren(content); code.classList.add("code-source");
