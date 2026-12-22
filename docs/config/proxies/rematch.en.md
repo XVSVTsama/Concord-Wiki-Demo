@@ -14,7 +14,7 @@ proxies:
 
 ## target-rematch-name
 
-Rewrites the original rematch-name in the incoming metadata, which can then be matched with the [REMATCH-NAME](../rules/inbound-process.md#rematch-name) rule; setting it to an empty string clears any existing rematch-name.
+Rewrites the original rematch-name in the incoming metadata, which can then be matched with the [REMATCH-NAME](../rules/index.md#rematch-name) rule; setting it to an empty string clears any existing rematch-name.
 
 ## target-sub-rule
 

@@ -36,7 +36,7 @@ proxy-groups:
 
 哈希策略计算 key 时使用的字段。`strategy` 为 `consistent-hashing` 或 `sticky-sessions` 时可以填写，与 `round-robin` 同时出现会导致加载失败。目前可取的值只有：
 
-* `in-user`：使用入站认证的用户名作为 key，和 [`IN-USER`](../rules/inbound-process.md#in-user) 规则读取的是同一个字段。这样同一用户访问不同域名时也不会中途换成员或换出口 IP。对于没有用户名的连接，仍按该策略原本的 key 计算。
+* `in-user`：使用入站认证的用户名作为 key，和 [`IN-USER`](../rules/index.md#in-user) 规则读取的是同一个字段。这样同一用户访问不同域名时也不会中途换成员或换出口 IP。对于没有用户名的连接，仍按该策略原本的 key 计算。
 * 省略时，`consistent-hashing` 使用目标地址作 key，`sticky-sessions` 使用来源地址加目标地址。
 
 !!! note ""

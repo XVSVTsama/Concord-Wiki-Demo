@@ -14,7 +14,7 @@ proxies:
 
 ## target-rematch-name
 
-Перезаписывает rematch-name из входящих metadata, после чего его можно сопоставлять правилом [REMATCH-NAME](../rules/inbound-process.md#rematch-name); пустая строка очищает ранее установленный rematch-name.
+Перезаписывает rematch-name из входящих metadata, после чего его можно сопоставлять правилом [REMATCH-NAME](../rules/index.md#rematch-name); пустая строка очищает ранее установленный rematch-name.
 
 ## target-sub-rule
 

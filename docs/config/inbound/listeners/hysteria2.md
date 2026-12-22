@@ -55,7 +55,7 @@ TLS 字段见[通用字段](./index.md#tls)。若 `certificate` 和 `private-key
 ### users
 
 用户名到密码的映射，写作 `用户名: 密码`。
-用户名不参与认证，只用于[入站规则](../../rules/inbound-process.md#in-user)的匹配。
+用户名不参与认证，只用于[入站规则](../../rules/index.md#in-user)的匹配。
 
 ### up
 

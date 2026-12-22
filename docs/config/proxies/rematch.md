@@ -14,7 +14,7 @@ proxies:
 
 ## target-rematch-name
 
-改写传入的 metadata 里原有的 rematch-name，之后就能用 [REMATCH-NAME](../rules/inbound-process.md#rematch-name) 规则去匹配它；把它设为空字符串会清掉之前带有的 rematch-name。
+改写传入的 metadata 里原有的 rematch-name，之后就能用 [REMATCH-NAME](../rules/index.md#rematch-name) 规则去匹配它；把它设为空字符串会清掉之前带有的 rematch-name。
 
 ## target-sub-rule
 

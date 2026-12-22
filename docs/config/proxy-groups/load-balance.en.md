@@ -36,7 +36,7 @@ The distribution strategy. The default is `consistent-hashing`. The following va
 
 The field used by hashing strategies to compute the key. It can be set when `strategy` is `consistent-hashing` or `sticky-sessions`; appearing together with `round-robin` causes loading to fail. Currently the only supported value is:
 
-* `in-user`: uses the username from inbound authentication as the key, the same field read by the [`IN-USER`](../rules/inbound-process.md#in-user) rule. This way the same user accessing different domains does not switch members or exit IPs midway. Connections without a username still use the original key of the strategy.
+* `in-user`: uses the username from inbound authentication as the key, the same field read by the [`IN-USER`](../rules/index.md#in-user) rule. This way the same user accessing different domains does not switch members or exit IPs midway. Connections without a username still use the original key of the strategy.
 * When omitted, `consistent-hashing` uses the destination address as the key, and `sticky-sessions` uses the source address plus the destination address.
 
 !!! note ""

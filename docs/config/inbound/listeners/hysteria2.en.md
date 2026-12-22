@@ -55,7 +55,7 @@ See [Common Fields](./index.md#tls) for the TLS fields. If neither `certificate`
 ### users
 
 Mapping from usernames to passwords, written as `username: password`.
-The username does not participate in authentication; it is used only for matching in [inbound rules](../../rules/inbound-process.md#in-user).
+The username does not participate in authentication; it is used only for matching in [inbound rules](../../rules/index.md#in-user).
 
 ### up
 

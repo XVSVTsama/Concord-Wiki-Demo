@@ -51,9 +51,6 @@ languages:
     出站: Outbound
     Geo 数据: Geo Data
     内存看门狗: Memory Watchdog
-    域名与 IP 规则: Domain and IP Rules
-    入站与进程规则: Inbound and Process Rules
-    HTTP 与逻辑规则: HTTP and Logic Rules
     配置: Configuration
     配置配方: Configuration Recipes
     配置架构总览: Configuration Architecture Overview
@@ -153,9 +150,6 @@ languages:
     出站: Исходящие
     Geo 数据: Данные Geo
     内存看门狗: Сторожевой таймер памяти
-    域名与 IP 规则: Правила доменов и IP
-    入站与进程规则: Правила входящих и процессов
-    HTTP 与逻辑规则: Правила HTTP и логики
     配置: Конфигурация
     配置配方: Рецепты конфигурации
     配置架构总览: Обзор архитектуры конфигурации
@@ -355,11 +349,7 @@ nav:
     - 自动回退: config/proxy-groups/fallback.md
     - 负载均衡: config/proxy-groups/load-balance.md
     - Smart: config/proxy-groups/smart.md
-  - 路由规则:
-    - 路由规则: config/rules/index.md
-    - 域名与 IP 规则: config/rules/domain-ip.md
-    - 入站与进程规则: config/rules/inbound-process.md
-    - HTTP 与逻辑规则: config/rules/http-logic.md
+  - 路由规则: config/rules/index.md
   - 规则集合:
     - 规则集合: config/rule-providers/index.md
     - 规则集合内容: config/rule-providers/content.md

@@ -16,7 +16,7 @@ listeners:
 
 ## name
 
-入站的名称，必填且在同一份配置中不能重复。规则可以用 `IN-NAME` 匹配它（见[入站规则](../../rules/inbound-process.md#in-name)）；此外，`IN-TYPE`、`IN-USER` 和 `IN-PORT` 分别匹配入站类型、用户名和端口。
+入站的名称，必填且在同一份配置中不能重复。规则可以用 `IN-NAME` 匹配它（见[入站规则](../../rules/index.md#in-name)）；此外，`IN-TYPE`、`IN-USER` 和 `IN-PORT` 分别匹配入站类型、用户名和端口。
 
 ## type
 

@@ -16,7 +16,7 @@ listeners:
 
 ## name
 
-Inbound name; required and must not repeat within the same configuration. Rules can match it with `IN-NAME` (see [inbound rules](../../rules/inbound-process.md#in-name)); in addition, `IN-TYPE`, `IN-USER` and `IN-PORT` match the inbound type, username and port respectively.
+Inbound name; required and must not repeat within the same configuration. Rules can match it with `IN-NAME` (see [inbound rules](../../rules/index.md#in-name)); in addition, `IN-TYPE`, `IN-USER` and `IN-PORT` match the inbound type, username and port respectively.
 
 ## type
 
