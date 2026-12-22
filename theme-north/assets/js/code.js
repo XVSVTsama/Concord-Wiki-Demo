@@ -32,10 +32,10 @@
     const content = document.createDocumentFragment();
     lines.forEach((text, index) => {
       if (index) content.append(document.createTextNode(newline));
-      const line = document.createElement("span"), number = document.createElement("span"), body = document.createElement("span");
-      line.className = "code-line"; number.className = "code-ln"; number.dataset.line = String(index + 1); number.setAttribute("aria-hidden", "true"); body.className = "code-txt";
-      for (const id of anchors.get(index + firstLine) || []) { const anchor = document.createElement("span"); anchor.id = id; body.append(anchor); }
-      body.append(paint(text)); line.append(number, body); content.append(line);
+      const line = document.createElement("span"), number = document.createElement("span"), body = document.createElement("span"), source = document.createElement("span");
+      line.className = "code-line"; number.className = "code-ln"; number.dataset.line = String(index + 1); number.setAttribute("aria-hidden", "true"); body.className = "code-txt"; source.className = "code-text";
+      for (const id of anchors.get(index + firstLine) || []) { const anchor = document.createElement("span"); anchor.id = id; source.append(anchor); }
+      source.append(paint(text)); body.append(source); line.append(number, body); content.append(line);
     });
     code.replaceChildren(content); code.classList.add("code-source");
     code.addEventListener("copy", event => {
@@ -165,7 +165,7 @@
       }
       function onBlank(target) {
         if (!(target instanceof Element) || !box.contains(target)) return false;
-        return !target.closest("a, button, .code-tabs, .code-tab, .code-txt, .code-ln, .codefold");
+        return !target.closest("a, button, .code-tabs, .code-tab, .code-text, .code-ln, .codefold");
       }
       function onScrollbar(target, x, y) {
         const pre = target instanceof Element ? target.closest("pre") : null;
