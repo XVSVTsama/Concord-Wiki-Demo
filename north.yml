@@ -122,6 +122,12 @@ languages:
     DNS 服务: DNS service
     Hosts: Hosts
     实验性配置: Experimental Settings
+    API 总览: API Overview
+    运行配置: Runtime Configuration
+    策略组与代理: Proxy Groups and Proxies
+    规则与规则集合: Rules and Rule Providers
+    连接与域名查询: Connections and DNS Queries
+    实时信息: Live Information
 - locale: ru
   name: Русский
   build: true
@@ -221,6 +227,12 @@ languages:
     DNS 服务: Служба DNS
     Hosts: Hosts
     实验性配置: Экспериментальные настройки
+    API 总览: Обзор API
+    运行配置: Рабочая конфигурация
+    策略组与代理: Группы прокси и прокси
+    规则与规则集合: Правила и провайдеры правил
+    连接与域名查询: Соединения и DNS-запросы
+    实时信息: Данные в реальном времени
 markdown_extensions:
 - toc:
     permalink: true
@@ -446,3 +458,10 @@ nav:
     - Tailscale: config/mesh/tailscale.md
   - NTP: config/ntp/index.md
   - 实验性配置: config/experimental.md
+- API:
+  - API 总览: api/index.md
+  - 运行配置: api/config.md
+  - 策略组与代理: api/proxies.md
+  - 规则与规则集合: api/rules.md
+  - 连接与域名查询: api/connections.md
+  - 实时信息: api/live.md

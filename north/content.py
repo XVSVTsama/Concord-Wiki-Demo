@@ -20,9 +20,9 @@ from .urls import get_relative_url
 LANGUAGES = ("zh", "en", "ru")
 LANGUAGE_LABELS = {"zh": "简体中文", "en": "English", "ru": "Русский"}
 SECTIONS = {
-    "zh": {"01": "简介", "02": "手册", "03": "配置"},
-    "en": {"01": "Introduction", "02": "Handbook", "03": "Configuration"},
-    "ru": {"01": "Введение", "02": "Руководство", "03": "Конфигурация"},
+    "zh": {"01": "简介", "02": "手册", "03": "配置", "04": "API"},
+    "en": {"01": "Introduction", "02": "Handbook", "03": "Configuration", "04": "API"},
+    "ru": {"01": "Введение", "02": "Руководство", "03": "Конфигурация", "04": "API"},
 }
 ICON_SHORTCODE = re.compile(r":(?:material|octicons|fontawesome|simple)-[A-Za-z0-9-]+(?:@[0-9]+)?:")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
@@ -351,6 +351,8 @@ def _section(logical: str, lang: str) -> tuple[str, str]:
         number = "01"
     elif logical.startswith("handbook/"):
         number = "02"
+    elif logical.startswith("api/"):
+        number = "04"
     else:
         number = "03"
     return number, SECTIONS[lang][number]
