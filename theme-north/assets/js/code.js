@@ -96,15 +96,42 @@
       foldButton.tabIndex = -1;
       foldButton.inert = true;
       const labelFor = panel => panels.length > 1 ? panel.label : language;
-      const state = { box, drawer, panels, active: 0, expanded: true, sequence: 0, tabs: [], foldButton, foldLabel, labelFor, suppressClick: false };
+      const state = { box, drawer, panels, active: 0, expanded: true, sequence: 0, tabs: [], foldButton, foldLabel, labelFor, suppressClick: false, revealPending: false };
       states.set(box, state);
+      function foldLimit() {
+        const header = document.querySelector(".masthead");
+        const bottom = header ? header.getBoundingClientRect().bottom : 0;
+        return Math.max(0, bottom) + 12;
+      }
+      function jumpBy(delta) {
+        if (!delta) return;
+        const root = document.documentElement;
+        const previous = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        window.scrollBy(0, delta);
+        root.style.scrollBehavior = previous;
+      }
+      function revealFold() {
+        const limit = foldLimit();
+        const rect = foldButton.getBoundingClientRect();
+        if (rect.top < limit) jumpBy(rect.top - limit);
+        else if (rect.bottom > window.innerHeight - 12) jumpBy(rect.bottom - (window.innerHeight - 12));
+      }
+      function anchorFoldTop() {
+        const limit = foldLimit();
+        const top = box.getBoundingClientRect().top;
+        if (top < limit) jumpBy(top - limit);
+      }
       function settle(open, sequence) {
         if (state.sequence !== sequence) return;
         panels.forEach((panel, n) => { panel.pre.hidden = !open || n !== state.active; panel.pre.dataset.visibilityState = open && n === state.active ? "visible" : "hidden"; });
         drawer.dataset.visibilityState = open ? "visible" : "hidden"; box.dataset.codeExpanded = String(open);
+        if (!open && state.revealPending) { state.revealPending = false; revealFold(); }
       }
       function expand(open, immediate = false) {
         const sequence = ++state.sequence; state.expanded = open;
+        state.revealPending = !open && !immediate;
+        if (!open && !immediate) anchorFoldTop();
         if (open) panels[state.active].pre.hidden = false;
         drawer.getBoundingClientRect(); foldButton.getBoundingClientRect();
         drawer.inert = !open; box.classList.toggle("collapsed", !open);
