@@ -2,7 +2,6 @@
 <p class="lead"><code>[Script]</code> 用来逐行声明 JavaScript 脚本；触发来源可以是 HTTP 请求与响应、规则判断、DNS 查询、系统事件、定时任务或手动调用。</p>
 <p>每行语法为 <code>名称 = 逗号分隔的 key=value</code>，其中 <code>script-path</code> 不可省略：填 HTTP(S) URL 时脚本由宿主下载并缓存，其他写法必须是本模块 attachments 里的附件键；找不到对应附件时整行会被忽略。</p>
 <div class="codebox">
-<div class="codehead"><span>Surge / Script</span><span class="code-language">TEXT</span></div>
 <pre><code class="language-text">[Script]
 clean = type=http-response,pattern=^https://api\.example\.com/,requires-body=true,script-path=clean.js
 daily = type=cron,cronexp="0 9 * * *",script-path=daily.js

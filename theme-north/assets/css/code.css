@@ -1,8 +1,5 @@
-/* NORTH reference code viewer: toolbar, optional real variants, grid drawer and line gutter. */
-/* Code blocks keep the VS Code editor syntax structure (dark palette from Dark+,
-   light palette from Light Modern) but use warm, lower-saturation palettes
-   derived from NORTH's surfaces. The base brass palette is defined here; the
-   other data-tone presets override matching code palettes in tones.css. */
+/* NORTH reference code viewer: no toolbar, blank-area fold, optional real variants and line gutter. */
+/* Syntax colors stay derived from NORTH surfaces; tone presets override matching variables in tones.css. */
 .codebox {
   --code-bg:#000000;
   --code-fg:#e6dfd0;
@@ -51,16 +48,16 @@
   --code-selection-fg:#292a24;
   --code-shadow:0 10px 26px rgba(66,57,40,.12);
 }
-.prose .codebox { background:var(--code-bg); border:1px solid var(--code-border); border-radius:3px; overflow:hidden; box-shadow:var(--code-shadow); margin:24px 0; color:var(--code-fg); }
-.codebox > .codehead { min-height:32px; padding:4px 8px; gap:8px; flex-wrap:nowrap; align-items:center; justify-content:flex-end; background:var(--code-head-bg); border-bottom:1px solid var(--code-edge); color:var(--code-muted); font:10px var(--mono); letter-spacing:.06em; }
-.codehead-left { display:none; }
-.codehead-file { min-width:0; color:var(--code-fg); white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:anywhere; }
-.codehead-sub { color:var(--code-muted); white-space:normal; overflow-wrap:anywhere; font-size:9px; }
-.codebuttons.reader-code-actions { display:flex; max-width:100%; align-items:center; justify-content:flex-end; flex-wrap:nowrap; gap:4px; flex:0 1 auto; min-width:0; margin-left:auto; }
-.codebuttons button { display:inline-flex; align-items:center; justify-content:center; height:24px; padding:0 8px; color:var(--code-fg); background:transparent; border:1px solid var(--code-edge); border-radius:3px; font:10px/1 var(--mono); letter-spacing:.025em; white-space:nowrap; flex-shrink:0; }
-.codebuttons button:hover,.codebuttons button[aria-pressed="true"] { color:var(--code-accent-bright); border-color:var(--code-accent); background:var(--code-hover-bg); }
-.codebuttons button:focus-visible,.code-tab:focus-visible { outline:2px solid var(--code-accent-bright); outline-offset:2px; }
-.code-tabs { display:flex; align-items:center; gap:2px; padding:0 12px; border-bottom:1px solid var(--code-tabs-line); background:var(--code-tabs-bg); overflow-x:auto; }
+.prose .codebox { background:var(--code-bg); border:1px solid var(--code-border); border-radius:3px; overflow:hidden; box-shadow:var(--code-shadow); margin:24px 0; color:var(--code-fg); cursor:pointer; -webkit-user-select:none; user-select:none; }
+.codebox > .codehead { display:none; }
+.codefold { height:0; overflow:hidden; opacity:0; width:100%; padding:0; border:0; border-radius:0; background:transparent; color:var(--code-muted); font:10px var(--mono); letter-spacing:.06em; text-align:left; pointer-events:none; transition:height calc(var(--duration) * 1.866667) var(--ease),opacity calc(var(--duration) * 1.333333) var(--ease),color var(--duration) var(--ease); }
+.codefold-inner { display:flex; align-items:center; justify-content:space-between; gap:12px; height:28px; padding:0 12px; overflow:hidden; min-height:0; background:var(--code-bg); }
+.codebox.collapsed .codefold { height:28px; opacity:1; pointer-events:auto; }
+.codefold-lang { font:10px/1 var(--mono); letter-spacing:.08em; }
+.codefold-chevron { width:5px; height:5px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg) translateY(-1px); }
+.codefold:hover,.codefold:active { color:var(--code-accent-bright); }
+.codefold:focus-visible,.code-tab:focus-visible { outline:2px solid var(--code-accent-bright); outline-offset:-2px; }
+.code-tabs { display:flex; align-items:center; gap:2px; padding:0 12px; border-bottom:1px solid var(--code-tabs-line); background:var(--code-tabs-bg); overflow-x:auto; cursor:default; }
 .code-tab { background:transparent; border:0; border-bottom:2px solid transparent; color:var(--code-muted); padding:10px 12px; font:10px var(--mono); letter-spacing:.06em; white-space:nowrap; transition:color var(--duration) var(--ease),border-color var(--duration) var(--ease); }
 .code-tab.active { color:var(--code-fg); border-bottom-color:var(--code-accent); }
 .code-drawer { display:grid; grid-template-rows:1fr; opacity:1; transition:grid-template-rows calc(var(--duration) * 1.866667) var(--ease),opacity calc(var(--duration) * 1.333333) var(--ease); }
@@ -72,17 +69,15 @@
 .prose .codebox pre code.code-source { display:block; width:max-content; min-width:100%; white-space:normal; font-size:0; line-height:0; }
 .code-line { display:flex; min-width:max-content; padding-right:20px; min-height:1.88em; font:calc(var(--reader-size) * 0.71875)/1.88 "DM Mono","Noto Sans SC","Noto Sans",monospace; }
 .code-line:hover { background:var(--code-line-hover); }
-.code-ln { width:44px; padding-right:14px; text-align:right; color:var(--code-line-no); user-select:none; flex-shrink:0; font-variant-numeric:tabular-nums; }
+.code-ln { width:44px; padding-right:14px; text-align:right; color:var(--code-line-no); user-select:none; -webkit-user-select:none; flex-shrink:0; font-variant-numeric:tabular-nums; cursor:default; }
 .code-ln::before { content:attr(data-line); }
-.code-txt { flex:1; white-space:pre; }
-.codebox.no-ln .code-ln { display:none; }
-.codebox.no-ln .code-line { padding-left:20px; }
+.code-txt { flex:0 0 auto; white-space:pre; cursor:text; -webkit-user-select:text; user-select:text; }
+.code-txt * { -webkit-user-select:text; user-select:text; }
 .codebox .tok-com { color:var(--code-comment); font-style:normal; }
 .codebox .tok-key { color:var(--code-key); }
 .codebox .tok-val { color:var(--code-val); }
 .codebox .tok-str { color:var(--code-str); }
 .codebox .tok-num { color:var(--code-num); }
 .codebox ::selection { background:var(--code-selection); color:var(--code-selection-fg); }
-@media(max-width:580px) { .codehead-sub { display:none; } .code-ln { width:34px; padding-right:10px; } }
-@media(max-width:400px) { .codebuttons [data-code-action="lines"] { display:none; } }
-@media print { .codebuttons,.code-tabs { display:none; } .codebox .code-drawer { display:block; opacity:1; } .prose .codebox pre { max-height:none; } }
+@media(max-width:580px) { .code-ln { width:34px; padding-right:10px; } .codefold-inner { padding:0 10px; } }
+@media print { .codefold,.code-tabs { display:none; } .codebox .code-drawer { display:block; opacity:1; } .prose .codebox pre { max-height:none; } }

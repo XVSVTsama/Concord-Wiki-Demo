@@ -45,7 +45,7 @@
     const title = section?.querySelector("h2,h3,h4")?.textContent.trim();
     return title || document.querySelector(".article-head h1,h1")?.textContent.trim() || "Concord";
   }
-  function setup({ copy, t, motion }) {
+  function setup({ t, motion }) {
     const preIds = new Map([...document.querySelectorAll(".prose pre")].map((pre, index) => [pre, index]));
     for (const pre of preIds.keys()) {
       if (!pre.querySelector("code")) continue;
@@ -58,6 +58,7 @@
     }
     document.querySelectorAll(".prose .codebox").forEach((box, index) => {
       if (states.has(box)) return;
+      box.querySelectorAll(":scope > .codehead").forEach(node => node.remove());
       const panels = [...box.querySelectorAll("pre")].filter(pre => pre.querySelector("code")).map(pre => {
         const code = pre.querySelector("code"), raw = code.textContent;
         pre.id ||= "reader-code-" + preIds.get(pre);
@@ -66,23 +67,31 @@
         return { pre, code, raw, label: pre.dataset.codeLabel || "YAML" };
       });
       if (!panels.length) return;
-      let head = box.querySelector(":scope > .codehead");
-      if (!head) { head = document.createElement("div"); head.className = "codehead"; box.prepend(head); }
-      const title = head.querySelector(".codehead-file")?.textContent.trim() || heading(box);
+      const title = heading(box);
       const language = box.dataset.codeFormat || (panels[0].code.className.split(" ").find(name => name.startsWith("language-")) || "language-code").slice(9).toUpperCase();
-      const left = document.createElement("div"), caption = document.createElement("span"), sub = document.createElement("span"), actions = document.createElement("div");
-      left.className = "codehead-left"; caption.className = "codehead-file"; caption.id = "code-caption-" + index; caption.textContent = title; caption.title = title; sub.className = "codehead-sub"; sub.textContent = language; left.append(caption, sub);
-      actions.className = "reader-code-actions codebuttons";
-      head.replaceChildren(left, actions); box.setAttribute("role", "group"); box.setAttribute("aria-labelledby", caption.id);
+      box.setAttribute("role", "group");
+      box.setAttribute("aria-label", title + " / " + language);
       let drawer = box.querySelector(":scope > .code-drawer"), inner = drawer?.firstElementChild;
       if (!drawer) { drawer = document.createElement("div"); drawer.className = "code-drawer"; inner = document.createElement("div"); inner.className = "code-drawer-inner"; drawer.append(inner); box.append(drawer); }
       drawer.id ||= "code-drawer-" + index;
       panels.forEach(panel => { inner.append(panel.pre); panel.pre.setAttribute("aria-label", title + " / " + language); });
-      const lineButton = document.createElement("button"), foldButton = document.createElement("button"), copyButton = document.createElement("button");
-      for (const [button, action, label] of [[lineButton,"lines",t.lines],[foldButton,"collapse",t.collapse],[copyButton,"copy",t.codeCopy]]) { button.type = "button"; button.dataset.codeAction = action; button.textContent = label; button.title = label; button.setAttribute("aria-label", label); }
-      lineButton.setAttribute("aria-pressed", "true"); foldButton.setAttribute("aria-expanded", "true"); foldButton.setAttribute("aria-controls", drawer.id);
-      actions.append(lineButton, foldButton, copyButton);
-      const state = { box, drawer, panels, active: 0, expanded: true, sequence: 0, tabs: [] };
+      let foldButton = box.querySelector(":scope > .codefold"), foldLabel = foldButton?.querySelector(".codefold-lang");
+      if (!foldButton) {
+        foldButton = document.createElement("button");
+        foldButton.type = "button"; foldButton.className = "codefold";
+        const foldInner = document.createElement("span"); foldInner.className = "codefold-inner";
+        foldLabel = document.createElement("span"); foldLabel.className = "codefold-lang";
+        const chevron = document.createElement("span"); chevron.className = "codefold-chevron"; chevron.setAttribute("aria-hidden", "true");
+        foldInner.append(foldLabel, chevron); foldButton.append(foldInner); box.prepend(foldButton);
+      }
+      foldButton.setAttribute("aria-controls", drawer.id);
+      foldButton.setAttribute("aria-expanded", "true");
+      foldButton.setAttribute("aria-label", t.collapse);
+      foldButton.setAttribute("aria-hidden", "true");
+      foldButton.tabIndex = -1;
+      foldButton.inert = true;
+      const labelFor = panel => panels.length > 1 ? panel.label : language;
+      const state = { box, drawer, panels, active: 0, expanded: true, sequence: 0, tabs: [], foldButton, foldLabel, labelFor, suppressClick: false };
       states.set(box, state);
       function settle(open, sequence) {
         if (state.sequence !== sequence) return;
@@ -92,11 +101,12 @@
       function expand(open, immediate = false) {
         const sequence = ++state.sequence; state.expanded = open;
         if (open) panels[state.active].pre.hidden = false;
-        drawer.getBoundingClientRect();
+        drawer.getBoundingClientRect(); foldButton.getBoundingClientRect();
         drawer.inert = !open; box.classList.toggle("collapsed", !open);
-        foldButton.textContent = open ? t.collapse : t.expand; foldButton.setAttribute("aria-expanded", String(open)); foldButton.setAttribute("aria-label", open ? t.collapse : t.expand);
+        foldButton.setAttribute("aria-expanded", String(open)); foldButton.setAttribute("aria-label", open ? t.collapse : t.expand);
+        foldButton.setAttribute("aria-hidden", String(open)); foldButton.tabIndex = open ? -1 : 0; foldButton.inert = open;
         drawer.dataset.visibilityState = open ? "entering" : "closing"; panels[state.active].pre.dataset.visibilityState = drawer.dataset.visibilityState;
-        const animations = drawer.getAnimations();
+        const animations = [...drawer.getAnimations(), ...foldButton.getAnimations()];
         if (immediate || !motion?.enabled()) { animations.forEach(animation => animation.finish()); settle(open, sequence); }
         else Promise.all(animations.map(animation => animation.finished.catch(() => {}))).then(() => settle(open, sequence));
       }
@@ -105,13 +115,12 @@
         drawer.getAnimations().forEach(animation => animation.finish());
         panels.forEach((panel, index) => { panel.pre.hidden = index !== n || !state.expanded; });
         state.tabs.forEach((tab, index) => { tab.tabIndex = index === n ? 0 : -1; tab.setAttribute("aria-selected", String(index === n)); tab.classList.toggle("active", index === n); });
+        foldLabel.textContent = labelFor(panels[n]);
         if (animate && state.expanded) motion?.pulse(panels[n].pre);
         settle(state.expanded, state.sequence);
       }
       state.expand = expand; state.activate = activate;
-      lineButton.addEventListener("click", () => { const on = lineButton.getAttribute("aria-pressed") !== "true"; lineButton.setAttribute("aria-pressed", String(on)); box.classList.toggle("no-ln", !on); panels.forEach(panel => panel.pre.classList.toggle("reader-code-numbered", on)); });
-      foldButton.addEventListener("click", () => expand(!state.expanded));
-      copyButton.addEventListener("click", async () => { if (await copy(panels[state.active].raw)) { copyButton.textContent = t.copied; setTimeout(() => { copyButton.textContent = t.codeCopy; }, 1500); } });
+      foldButton.addEventListener("click", event => { if (state.suppressClick) { event.preventDefault(); return; } if (!state.expanded) expand(true); });
       if (panels.length > 1) {
         const tabs = document.createElement("div"); tabs.className = "code-tabs"; tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", title);
         panels.forEach((panel, n) => {
@@ -120,8 +129,61 @@
           tab.addEventListener("keydown", event => { let next; if (event.key === "ArrowRight") next = (n + 1) % panels.length; else if (event.key === "ArrowLeft") next = (n + panels.length - 1) % panels.length; else if (event.key === "Home") next = 0; else if (event.key === "End") next = panels.length - 1; else return; event.preventDefault(); activate(next); state.tabs[next].focus(); });
           state.tabs.push(tab); tabs.append(tab);
         });
-        head.after(tabs);
+        inner.prepend(tabs);
       }
+      function onBlank(target) {
+        if (!(target instanceof Element) || !box.contains(target)) return false;
+        return !target.closest("a, button, .code-tabs, .code-tab, .code-txt, .code-ln, .codefold");
+      }
+      function onScrollbar(target, x, y) {
+        const pre = target instanceof Element ? target.closest("pre") : null;
+        if (!pre) return false;
+        const rect = pre.getBoundingClientRect();
+        return x > rect.left + pre.clientWidth || y > rect.top + pre.clientHeight;
+      }
+      function blankPoint(event) {
+        return state.expanded && onBlank(event.target) && !onScrollbar(event.target, event.clientX, event.clientY);
+      }
+      function suppressNextClick() {
+        state.suppressClick = true;
+        const clear = () => setTimeout(() => { state.suppressClick = false; }, 0);
+        addEventListener("pointerup", clear, { once: true, capture: true });
+        addEventListener("pointercancel", clear, { once: true, capture: true });
+      }
+      box.addEventListener("pointerdown", event => {
+        if (!event.isPrimary || !blankPoint(event)) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        if (event.pointerType === "touch") {
+          const pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+          let done = false;
+          const cleanup = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", cancel); removeEventListener("pointercancel", cancel); clearTimeout(timer); };
+          const cancel = () => { if (done) return; done = true; cleanup(); };
+          const move = e => { if (e.pointerId !== pointer.id) return; if (Math.hypot(e.clientX - pointer.x, e.clientY - pointer.y) > 8) cancel(); };
+          const timer = setTimeout(() => {
+            if (done || !state.expanded) return;
+            done = true; cleanup(); suppressNextClick(); expand(false);
+          }, 500);
+          addEventListener("pointermove", move, { passive: true });
+          addEventListener("pointerup", cancel, { passive: true });
+          addEventListener("pointercancel", cancel, { passive: true });
+        } else {
+          const pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+          let done = false;
+          const cleanup = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", cancel); };
+          const cancel = () => { if (done) return; done = true; cleanup(); };
+          const move = e => { if (e.pointerId !== pointer.id) return; if (Math.hypot(e.clientX - pointer.x, e.clientY - pointer.y) > 4) cancel(); };
+          const up = e => {
+            if (e.pointerId !== pointer.id) return;
+            const fire = !done && state.expanded && box.contains(e.target);
+            cleanup();
+            if (fire) expand(false);
+          };
+          addEventListener("pointermove", move, { passive: true });
+          addEventListener("pointerup", up, { passive: true });
+          addEventListener("pointercancel", cancel, { passive: true });
+        }
+      });
+      box.addEventListener("contextmenu", event => { if (onBlank(event.target)) event.preventDefault(); });
       activate(0, false);
     });
     revealHash();
@@ -134,7 +196,7 @@
     if (index >= 0) { state.activate(index, false); state.expand(true, true); anchor.scrollIntoView({ block: "center", behavior: "instant" }); }
   }
   addEventListener("hashchange", revealHash);
-  addEventListener("beforeprint", () => { for (const state of states.values()) { state.box.classList.remove("collapsed"); state.panels.forEach(panel => { panel.pre.hidden = false; }); } });
+  addEventListener("beforeprint", () => { for (const state of states.values()) { state.box.classList.remove("collapsed"); state.drawer.inert = false; state.foldButton.inert = true; state.foldButton.tabIndex = -1; state.foldButton.setAttribute("aria-hidden", "true"); state.panels.forEach(panel => { panel.pre.hidden = false; }); } });
   addEventListener("afterprint", () => { for (const state of states.values()) state.expand(state.expanded, true); });
   window.ConcordCode = { setup };
 })();
