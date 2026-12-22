@@ -68,8 +68,6 @@ rules:
 - MATCH,auto
 ```
 
-## Domain and IP Rules {#domain-ip}
-
 ### DOMAIN
 
 Matches when the domain in the rule is exactly the same as the requested domain.
@@ -137,8 +135,6 @@ Matches whether the source IP is within the given network range.
 ### SRC-IP-SUFFIX
 
 Matches the source IP address by the number of trailing bits.
-
-## Inbound and Process Rules {#inbound-process}
 
 ### DST-PORT
 
@@ -210,8 +206,6 @@ Matches the network type; the value is `tcp` or `udp`.
 
 Matches the DSCP mark of IP packets, with values 0–63; a single value, a `start-end` range, or multiple values and ranges separated by `/` can be written. Only the TProxy UDP inbound reads DSCP from raw packets; for other inbounds the value is 0.
 
-## HTTP and Logic Rules {#http-logic}
-
 ### URL-REGEX {#url-regex}
 
 Checks the full URL of an HTTP request with a regular expression; a successful match anywhere counts; case-sensitive by default. When parsing, only control-character escapes in the form `\cX` are normalized.
@@ -240,6 +234,10 @@ Scripts run only when `mitm` is enabled; if no corresponding declaration is foun
 
 With `requires-resolve`, the hostname is resolved first, and all discovered addresses are passed to the script via `dnsResult`, for example `SCRIPT,ad-check,REJECT,requires-resolve`.
 
+### RULE-SET
+
+Use `RULE-SET` to reference a named rule collection; the collection itself must be declared in [rule-providers](../rule-providers/index.md).
+
 ### Logic rules
 
 `LOGIC_TYPE,((payload1),(payload2)),Proxy`
@@ -262,54 +260,10 @@ Rules are strictly tried from top to bottom in list order; the first match takes
 If the matched target cannot handle the current request (for example, a UDP request selects an outbound that does not support UDP), matching skips this rule and continues trying later rules.
 
 When no rule matches, `DIRECT` is used by default.
-### RULE-SET
-
-Use `RULE-SET` to reference a named rule collection; the collection itself must be declared in [rule-providers](../rule-providers/index.md).
-
 
 ## Built-in policies {#内置策略}
 
-The following names can be used directly as rule targets without being defined in the configuration; see [built-in outbounds](../proxies/built-in.md) for behavior: `DIRECT`, `REJECT`, `REJECT-DROP`, `PASS`, `PASS-RULE`, `COMPATIBLE`, `GLOBAL`, and the `REJECT` variants `REJECT-NO-DROP`, `REJECT-TINYGIF`, `REJECT-IMG`, `REJECT-DICT`, `REJECT-ARRAY`, `REJECT-200`, `REJECT-VIDEO`. After `mesh.tailscale` is enabled, `TAILSCALE` can also be used.
-
-`PASS` makes the current rule ineffective and directly continues matching the next rule; if it appears in a sub-rule, it exits the sub-rule. `PASS-RULE` in a sub-rule skips only the current entry and then tries subsequent entries in the sub-rule; when encountered in main rules, it is ultimately handled as `REJECT`.
-
-Each `REJECT` variant rejects connections just like `REJECT` and retains its own name in the connection chain. The specific responses listed below are returned only when the MITM engine routes requests one by one; ordinary connections send no response, and reads immediately get EOF. `REJECT-DROP` is not one of these variants: ordinary TCP connections stay silent for 60 seconds before ending, MITM per-request routing drops them directly, and it likewise retains its own name in the connection chain.
-
-#### REJECT
-
-Under MITM per-request routing, returns an empty response with status code 404.
-
-#### REJECT-NO-DROP
-
-Like `REJECT`, returns an empty 404 response under MITM per-request routing.
-
-#### REJECT-TINYGIF
-
-Under MITM per-request routing, returns GIF content with status code 200 and type `image/gif`.
-
-#### REJECT-IMG
-
-Equivalent to `REJECT-TINYGIF`; under MITM per-request routing, returns a GIF with status 200 and `image/gif`.
-
-#### REJECT-DICT
-
-Under MITM per-request routing, returns status code 200, type `application/json`, with body `{}`.
-
-#### REJECT-ARRAY
-
-Under MITM per-request routing, returns status code 200, type `application/json`, with body `[]`.
-
-#### REJECT-200
-
-Under MITM per-request routing, returns an empty response with status code 200.
-
-#### REJECT-VIDEO
-
-Like `REJECT-200`, returns an empty 200 response under MITM per-request routing.
-
-#### REJECT-DROP
-
-Returns no response at all: ordinary TCP connections hang silently for 60 seconds and then end, and MITM per-request routing drops them directly.
+Built-in policies such as `DIRECT` and `REJECT` can be used directly as rule targets; see [Built-in Outbounds](../proxies/built-in.md) for full behavior.
 
 ## Additional parameters
 

@@ -68,8 +68,6 @@ rules:
 - MATCH,auto
 ```
 
-## 域名与 IP 规则 {#domain-ip}
-
 ### DOMAIN
 
 规则中的域名与请求域名完全一致时命中。
@@ -137,8 +135,6 @@ rules:
 ### SRC-IP-SUFFIX
 
 按末尾位数匹配来源 IP 地址。
-
-## 入站与进程规则 {#inbound-process}
 
 ### DST-PORT
 
@@ -210,8 +206,6 @@ rules:
 
 匹配 IP 报文的 DSCP 标记，取值为 0–63，可以写单个值、`起始-结束` 范围，或用 `/` 分隔的多个值与范围。只有 TProxy UDP 入站会从原始报文读取 DSCP；其他入站的该值为 0。
 
-## HTTP 与逻辑规则 {#http-logic}
-
 ### URL-REGEX {#url-regex}
 
 用正则表达式检查 HTTP 请求的完整 URL，只要在任意位置匹配成功就算命中；默认区分大小写，解析时只对 `\cX` 形式的控制字符转义做规范化。
@@ -240,6 +234,10 @@ rules:
 
 加上 `requires-resolve` 后，会先解析主机名，并把发现的全部地址通过 `dnsResult` 传给脚本，例如 `SCRIPT,ad-check,REJECT,requires-resolve`。
 
+### RULE-SET
+
+用 `RULE-SET` 引用命名规则集合，集合本身要在 [rule-providers](../rule-providers/index.md) 中声明。
+
 ### 逻辑规则
 
 `LOGIC_TYPE,((payload1),(payload2)),Proxy`
@@ -262,54 +260,10 @@ rules:
 如果命中的目标无法承载当前请求（例如 UDP 请求选中了一个不支持 UDP 的出站），匹配会跳过这条规则，继续尝试后面的规则。
 
 所有规则都未命中时，默认走 `DIRECT`。
-### RULE-SET
-
-用 `RULE-SET` 引用命名规则集合，集合本身要在 [rule-providers](../rule-providers/index.md) 中声明。
-
 
 ## 内置策略 {#内置策略}
 
-下面这些名称不必在配置里定义，就能直接写成规则目标，行为见[预置出站](../proxies/built-in.md)：`DIRECT`、`REJECT`、`REJECT-DROP`、`PASS`、`PASS-RULE`、`COMPATIBLE`、`GLOBAL`，以及 `REJECT` 变体 `REJECT-NO-DROP`、`REJECT-TINYGIF`、`REJECT-IMG`、`REJECT-DICT`、`REJECT-ARRAY`、`REJECT-200`、`REJECT-VIDEO`。开启 `mesh.tailscale` 后还可以使用 `TAILSCALE`。
-
-`PASS` 会让当前这条规则不生效，直接继续匹配下一条；若它出现在子规则中，则退出子规则。`PASS-RULE` 在子规则里只跳过当前这一条，接着尝试子规则中的后续条目；在主规则里遇到时，最终按 `REJECT` 处理。
-
-各个 `REJECT` 变体都像 `REJECT` 一样拒绝连接，并在连接链中保留自己的名称。下面列出的具体应答只在 MITM 引擎按请求逐个路由时才会返回；普通连接不发送应答，读取会立即得到 EOF。`REJECT-DROP` 不属于这组变体：普通 TCP 连接会静默保持 60 秒才结束，MITM 逐请求路由时直接丢弃，连接链中同样保留它自己的名称。
-
-#### REJECT
-
-MITM 逐请求路由时返回状态码 404 的空响应。
-
-#### REJECT-NO-DROP
-
-和 `REJECT` 一样，在 MITM 逐请求路由时返回 404 空响应。
-
-#### REJECT-TINYGIF
-
-在 MITM 逐请求路由时返回状态码 200、类型为 `image/gif` 的 GIF 内容。
-
-#### REJECT-IMG
-
-与 `REJECT-TINYGIF` 等价，在 MITM 逐请求路由时返回 200 与 `image/gif` 的 GIF。
-
-#### REJECT-DICT
-
-在 MITM 逐请求路由时返回状态码 200、类型 `application/json`，正文为 `{}`。
-
-#### REJECT-ARRAY
-
-在 MITM 逐请求路由时返回状态码 200、类型 `application/json`，正文为 `[]`。
-
-#### REJECT-200
-
-在 MITM 逐请求路由时返回状态码 200 的空响应。
-
-#### REJECT-VIDEO
-
-与 `REJECT-200` 一样，在 MITM 逐请求路由时返回 200 空响应。
-
-#### REJECT-DROP
-
-不返回任何应答：普通 TCP 连接静默挂起 60 秒后结束，MITM 逐请求路由时直接 Drop。
+内置策略（`DIRECT`、`REJECT` 等）可以直接写成规则目标，完整行为见[预置出站](../proxies/built-in.md)。
 
 ## 附加参数
 

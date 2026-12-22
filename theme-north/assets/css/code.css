@@ -35,7 +35,7 @@
 .code-drawer { display:grid; grid-template-rows:1fr; opacity:1; transition:grid-template-rows calc(var(--duration) * 1.866667) var(--ease),opacity calc(var(--duration) * 1.333333) var(--ease); }
 .code-drawer-inner { overflow:hidden; min-height:0; }
 .codebox.collapsed .code-drawer { grid-template-rows:0fr; opacity:0; }
-.prose .codebox pre { margin:0; border:0; background:transparent; padding:16px 0; max-height:420px; overflow:auto; color:var(--code-fg); font:calc(var(--reader-size) * 0.71875)/1.88 "DM Mono","Noto Sans SC","Noto Sans",monospace; white-space:pre; overscroll-behavior:contain; scrollbar-color:var(--code-scroll) var(--code-bg); }
+.prose .codebox pre { margin:0; border:0; background:transparent; padding:16px 0; overflow:auto; color:var(--code-fg); font:calc(var(--reader-size) * 0.71875)/1.88 "DM Mono","Noto Sans SC","Noto Sans",monospace; white-space:pre; overscroll-behavior:contain; scrollbar-color:var(--code-scroll) var(--code-bg); }
 .prose .codebox pre.code[hidden] { display:none; }
 .prose .codebox pre code { border:0; padding:0; background:transparent; color:inherit; font:inherit; overflow-wrap:normal; white-space:pre; }
 .prose .codebox pre code.code-source { display:block; width:max-content; min-width:100%; white-space:normal; font-size:0; line-height:0; }
