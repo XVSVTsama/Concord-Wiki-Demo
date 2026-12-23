@@ -1,15 +1,86 @@
 # 解析流程
 
+## 示例配置
+
+```{.yaml linenums="1"}
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  nameserver:
+    - https://doh.pub/dns-query
+  fallback:
+    - https://8.8.8.8/dns-query
+  direct-nameserver:
+    - system
+  proxy-server-nameserver:
+    - https://doh.pub/dns-query
+  nameserver-policy:
+    "geosite:cn,private":
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    geosite:
+      - gfw
+    ipcidr:
+      - 240.0.0.0/4
+    domain:
+      - '+.google.com'
+      - '+.facebook.com'
+      - '+.youtube.com'
+
+rules:
+- DOMAIN-SUFFIX,google.com,PROXY
+- GEOIP,CN,DIRECT
+- MATCH,PROXY
+```
+
 ## 流程
 
-<div class="dns-flow" role="group" aria-label="DNS 解析流程">
-<div class="flow-row flow-row-start"><div class="flow-main"><span class="flow-node flow-start">DNS 查询</span></div></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-condition">use-hosts 且 IN 类 A/AAAA/CNAME 查询命中 hosts？</div></div><div class="flow-exit"><span class="flow-tag" aria-hidden="true">是</span><div class="flow-node flow-answer">以 hosts 结果应答</div></div><span class="flow-no" aria-hidden="true">否</span></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-condition">fake-ip 模式且未被 fake-ip-filter 过滤？</div></div><div class="flow-exit"><span class="flow-tag" aria-hidden="true">是</span><div class="flow-node flow-answer">分配 fake-ip 应答</div></div><span class="flow-no" aria-hidden="true">否</span></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-condition">缓存命中？</div></div><div class="flow-exit"><span class="flow-tag" aria-hidden="true">是</span><div class="flow-node flow-answer">返回结果</div></div><span class="flow-no" aria-hidden="true">否</span></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-condition">命中 nameserver-policy？</div></div><div class="flow-exit"><span class="flow-tag" aria-hidden="true">是</span><div class="flow-node flow-answer">按 policy 查询 <span class="flow-sep" aria-hidden="true">→</span> 返回结果</div></div><span class="flow-no" aria-hidden="true">否</span></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-condition">配置 fallback 且 IN 类 A/AAAA/CNAME 域名命中 fallback-filter 的 geosite/domain？</div></div><div class="flow-exit"><span class="flow-tag" aria-hidden="true">是</span><div class="flow-node flow-answer">只查 fallback <span class="flow-sep" aria-hidden="true">→</span> 返回结果</div></div><span class="flow-no" aria-hidden="true">否</span></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-action">使用 nameserver 查询</div></div></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-condition">nameserver 失败、无 IP，或任一 IP 触发 fallback-filter 的 geoip/ipcidr？</div></div><div class="flow-exit"><span class="flow-tag" aria-hidden="true">是</span><div class="flow-node flow-answer">采用 fallback 结果 <span class="flow-sep" aria-hidden="true">→</span> 返回结果</div></div><span class="flow-no" aria-hidden="true">否</span></div>
-<div class="flow-row flow-row-end"><div class="flow-main"><span class="flow-node flow-end">返回结果</span></div></div>
-</div>
+!!! note ""
+    此部分仅说明 DNS 模块的处理过程。
+
+```mermaid
+flowchart TD
+  Rule[匹配规则]
+  Domain[命中域名规则]
+  NeedIP[需要目标 IP]
+  Resolve[解析域名]
+  Policy[命中 nameserver-policy]
+  FallbackGate[IN A/AAAA/CNAME<br/>且配置了 fallback]
+  FallbackDomain[域名命中 fallback-filter<br/>的 geosite/domain]
+  FallbackOnly[只使用 fallback 查询]
+  Concurrent[使用 nameserver 与 fallback 查询]
+  Filter[按 fallback-filter 取舍]
+  NameServer[使用 nameserver 查询]
+  GetIP[查询得到 IP]
+  DirectNS[使用 direct-nameserver 解析]
+  ProxyServer[解析代理服务器域名]
+  Proxy[发送域名给代理]
+  Direct[使用 IP 直接连接]
+
+  Rule --> Domain
+  Rule --> NeedIP
+  NeedIP --> Resolve
+  Domain -- 直连，未配置 direct-nameserver --> Resolve
+  Domain -- 直连，配置了 direct-nameserver --> DirectNS
+  Domain -- 目标为代理 --> ProxyServer
+  Resolve -- 配置了 nameserver-policy --> Policy
+  Policy -- 命中 --> GetIP
+  Policy -- 未匹配到 --> FallbackGate
+  Resolve -- 未配置 nameserver-policy --> FallbackGate
+  FallbackGate -- 否 --> NameServer
+  NameServer --> GetIP
+  FallbackGate -- 是 --> FallbackDomain
+  FallbackDomain -- 是 --> FallbackOnly
+  FallbackOnly --> GetIP
+  FallbackDomain -- 否 --> Concurrent
+  Concurrent --> Filter
+  Filter --> GetIP
+  GetIP -- 直连，配置了 direct-nameserver --> DirectNS
+  GetIP -- 直连，未配置 direct-nameserver --> Direct
+  GetIP -- 目标为代理 --> ProxyServer
+  DirectNS --> Direct
+  ProxyServer -- proxy-server-nameserver / 主解析组 --> Proxy
+```

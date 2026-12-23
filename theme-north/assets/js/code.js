@@ -53,6 +53,7 @@
   function setup({ t, motion }) {
     const preIds = new Map([...document.querySelectorAll(".prose pre")].map((pre, index) => [pre, index]));
     for (const pre of preIds.keys()) {
+      if (pre.classList.contains("mermaid")) continue;
       if (!pre.querySelector("code")) continue;
       if (!pre.closest(".codebox")) {
         const table = pre.closest("table.highlighttable"), wrapper = table ? (table.closest(".highlight") || table) : null;

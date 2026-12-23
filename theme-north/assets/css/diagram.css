@@ -1,114 +1,38 @@
-/* NORTH flow diagrams (DNS resolution flow and reusable flow rows). */
-.dns-flow {
-  --flow-gap: clamp(22px, 4vw, 42px);
-  --flow-line: var(--edge-strong);
-  margin: 26px 0 30px;
-  padding: clamp(18px, 3.4vw, 30px);
-  border: 1px solid var(--edge);
-  border-radius: 3px;
-  background: var(--bg-elevated);
+/* NORTH diagrams — Mermaid flowcharts. */
+.prose pre.mermaid {
+  margin: 24px 0 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   color: var(--fg);
-  font-family: var(--sans);
+  font: inherit;
+  line-height: normal;
+  white-space: normal;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
 }
-.flow-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  column-gap: var(--flow-gap);
-  align-items: center;
-  padding-bottom: 28px;
-}
-.flow-row:last-child { padding-bottom: 0; }
-.flow-row:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: calc((100% - var(--flow-gap)) * 0.275);
-  bottom: 0;
-  width: 1px;
-  height: 28px;
-  background: var(--flow-line);
-}
-.flow-row:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  left: calc((100% - var(--flow-gap)) * 0.275);
-  bottom: -1px;
-  border: 4px solid transparent;
-  border-top-color: var(--flow-line);
-  transform: translateX(-50%);
-}
-.flow-main { min-width: 0; }
-.flow-row-start .flow-main, .flow-row-end .flow-main { display: flex; justify-content: center; }
-.flow-node {
+.prose pre.mermaid svg {
   display: block;
-  min-width: 0;
-  padding: 9px 12px;
-  border: 1px solid var(--edge-strong);
-  border-radius: 2px;
-  background: var(--panel);
-  color: var(--fg);
-  font-size: calc(var(--reader-size) * 0.86);
-  line-height: 1.55;
-  overflow-wrap: anywhere;
-  text-align: left;
+  width: 100%;
+  max-width: min(100%, calc(var(--reader-size) * 56)) !important;
+  height: auto;
+  margin: 0 auto;
 }
-.flow-condition { border-left: 2px solid var(--gold); }
-.flow-action { text-align: center; background: var(--panel-subtle); border-color: var(--edge); }
-.flow-start, .flow-end {
-  width: auto;
-  text-align: center;
-  padding: 8px 18px;
-  border-color: var(--gold);
-  color: var(--gold-bright);
-  background: var(--gold-tint);
-  font-weight: 600;
-  letter-spacing: 0.04em;
+.prose pre.mermaid[aria-busy="true"] {
+  min-height: 180px;
 }
-.flow-exit { position: relative; display: flex; align-items: center; min-width: 0; }
-.flow-exit::before {
-  content: "";
-  position: absolute;
-  right: 100%;
-  top: 50%;
-  width: var(--flow-gap);
-  height: 1px;
-  background: var(--flow-line);
+.prose pre.mermaid svg .edgeLabel rect {
+  stroke: none;
 }
-.flow-exit::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  border: 4px solid transparent;
-  border-left-color: var(--flow-line);
-  transform: translateY(-50%);
+@media (max-width: 720px) {
+  .prose pre.mermaid {
+    margin: 20px 0 26px;
+  }
 }
-.flow-tag {
-  position: absolute;
-  right: 100%;
-  top: calc(50% - 1.7em);
-  width: var(--flow-gap);
-  text-align: center;
-  font-size: 11px;
-  line-height: 1;
-  color: var(--gold-bright);
-  letter-spacing: 0.06em;
+@media print {
+  .prose pre.mermaid { overflow: visible; }
+  .prose pre.mermaid svg { min-width: 0; }
 }
-.flow-no {
-  position: absolute;
-  left: calc((100% - var(--flow-gap)) * 0.275 + 8px);
-  bottom: 4px;
-  font-size: 11px;
-  line-height: 1;
-  color: var(--muted);
-  letter-spacing: 0.06em;
-}
-.flow-answer { text-align: left; border-left: 2px solid var(--gold); }
-.flow-sep { color: var(--muted); font-size: 0.85em; }
-@media (max-width: 520px) {
-  .dns-flow { padding: 16px 14px; }
-  .flow-row { column-gap: clamp(20px, 5vw, 28px); }
-  .flow-node { padding: 8px 10px; }
-  .flow-start, .flow-end { padding: 7px 14px; }
-}
-@media print { .dns-flow { break-inside: avoid; } }

@@ -1,15 +1,86 @@
 # Resolution flow
 
+## Example configuration
+
+```{.yaml linenums="1"}
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  nameserver:
+    - https://doh.pub/dns-query
+  fallback:
+    - https://8.8.8.8/dns-query
+  direct-nameserver:
+    - system
+  proxy-server-nameserver:
+    - https://doh.pub/dns-query
+  nameserver-policy:
+    "geosite:cn,private":
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    geosite:
+      - gfw
+    ipcidr:
+      - 240.0.0.0/4
+    domain:
+      - '+.google.com'
+      - '+.facebook.com'
+      - '+.youtube.com'
+
+rules:
+- DOMAIN-SUFFIX,google.com,PROXY
+- GEOIP,CN,DIRECT
+- MATCH,PROXY
+```
+
 ## Flow
 
-<div class="dns-flow" role="group" aria-label="DNS resolution flow">
-<div class="flow-row flow-row-start"><div class="flow-main"><span class="flow-node flow-start">DNS query</span></div></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-condition">use-hosts and IN-class A/AAAA/CNAME query matches hosts?</div></div><div class="flow-exit"><span class="flow-tag" aria-hidden="true">yes</span><div class="flow-node flow-answer">Answer with hosts result</div></div><span class="flow-no" aria-hidden="true">no</span></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-condition">fake-ip mode and not filtered by fake-ip-filter?</div></div><div class="flow-exit"><span class="flow-tag" aria-hidden="true">yes</span><div class="flow-node flow-answer">Allocate fake-ip answer</div></div><span class="flow-no" aria-hidden="true">no</span></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-condition">Cache hit?</div></div><div class="flow-exit"><span class="flow-tag" aria-hidden="true">yes</span><div class="flow-node flow-answer">Return result</div></div><span class="flow-no" aria-hidden="true">no</span></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-condition">Matches nameserver-policy?</div></div><div class="flow-exit"><span class="flow-tag" aria-hidden="true">yes</span><div class="flow-node flow-answer">Query policy servers <span class="flow-sep" aria-hidden="true">→</span> return result</div></div><span class="flow-no" aria-hidden="true">no</span></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-condition">fallback configured and IN-class A/AAAA/CNAME domain matches fallback-filter geosite/domain?</div></div><div class="flow-exit"><span class="flow-tag" aria-hidden="true">yes</span><div class="flow-node flow-answer">Query fallback only <span class="flow-sep" aria-hidden="true">→</span> return result</div></div><span class="flow-no" aria-hidden="true">no</span></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-action">Query with nameserver</div></div></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-condition">nameserver fails, returns no IP, or any IP triggers fallback-filter geoip/ipcidr?</div></div><div class="flow-exit"><span class="flow-tag" aria-hidden="true">yes</span><div class="flow-node flow-answer">Use fallback result <span class="flow-sep" aria-hidden="true">→</span> return result</div></div><span class="flow-no" aria-hidden="true">no</span></div>
-<div class="flow-row flow-row-end"><div class="flow-main"><span class="flow-node flow-end">Return result</span></div></div>
-</div>
+!!! note ""
+    This section describes only how the DNS module works.
+
+```mermaid
+flowchart TD
+  Rule[Match rules]
+  Domain[Domain rule matched]
+  NeedIP[Needs destination IP]
+  Resolve[Resolve domain]
+  Policy[Matches nameserver-policy]
+  FallbackGate[IN A/AAAA/CNAME<br/>and fallback set]
+  FallbackDomain[Domain matches fallback-filter<br/>geosite/domain]
+  FallbackOnly[Query fallback only]
+  Concurrent[Query nameservers and fallback]
+  Filter[Decide by fallback-filter]
+  NameServer[Query nameservers]
+  GetIP[Obtain IP]
+  DirectNS[Resolve with direct-nameserver]
+  ProxyServer[Resolve proxy server domain]
+  Proxy[Send domain to proxy]
+  Direct[Connect directly using IP]
+
+  Rule --> Domain
+  Rule --> NeedIP
+  NeedIP --> Resolve
+  Domain -- Direct, direct-nameserver unset --> Resolve
+  Domain -- Direct, direct-nameserver set --> DirectNS
+  Domain -- Proxy target --> ProxyServer
+  Resolve -- nameserver-policy set --> Policy
+  Policy -- Matched --> GetIP
+  Policy -- No match --> FallbackGate
+  Resolve -- nameserver-policy unset --> FallbackGate
+  FallbackGate -- No --> NameServer
+  NameServer --> GetIP
+  FallbackGate -- Yes --> FallbackDomain
+  FallbackDomain -- Yes --> FallbackOnly
+  FallbackOnly --> GetIP
+  FallbackDomain -- No --> Concurrent
+  Concurrent --> Filter
+  Filter --> GetIP
+  GetIP -- Direct, direct-nameserver set --> DirectNS
+  GetIP -- Direct, direct-nameserver unset --> Direct
+  GetIP -- Proxy target --> ProxyServer
+  DirectNS --> Direct
+  ProxyServer -- proxy-server-nameserver / main groups --> Proxy
+```

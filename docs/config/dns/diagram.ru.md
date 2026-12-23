@@ -1,15 +1,86 @@
 # Процесс разрешения
 
+## Пример конфигурации
+
+```{.yaml linenums="1"}
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  nameserver:
+    - https://doh.pub/dns-query
+  fallback:
+    - https://8.8.8.8/dns-query
+  direct-nameserver:
+    - system
+  proxy-server-nameserver:
+    - https://doh.pub/dns-query
+  nameserver-policy:
+    "geosite:cn,private":
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    geosite:
+      - gfw
+    ipcidr:
+      - 240.0.0.0/4
+    domain:
+      - '+.google.com'
+      - '+.facebook.com'
+      - '+.youtube.com'
+
+rules:
+- DOMAIN-SUFFIX,google.com,PROXY
+- GEOIP,CN,DIRECT
+- MATCH,PROXY
+```
+
 ## Процесс
 
-<div class="dns-flow" role="group" aria-label="Процесс разрешения DNS">
-<div class="flow-row flow-row-start"><div class="flow-main"><span class="flow-node flow-start">DNS-запрос</span></div></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-condition">use-hosts и IN-запрос A/AAAA/CNAME совпал с hosts?</div></div><div class="flow-exit"><span class="flow-tag" aria-hidden="true">да</span><div class="flow-node flow-answer">Ответ из hosts</div></div><span class="flow-no" aria-hidden="true">нет</span></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-condition">Режим fake-ip и не отфильтрован fake-ip-filter?</div></div><div class="flow-exit"><span class="flow-tag" aria-hidden="true">да</span><div class="flow-node flow-answer">Выделить fake-ip и ответить</div></div><span class="flow-no" aria-hidden="true">нет</span></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-condition">Есть в кеше?</div></div><div class="flow-exit"><span class="flow-tag" aria-hidden="true">да</span><div class="flow-node flow-answer">Вернуть результат</div></div><span class="flow-no" aria-hidden="true">нет</span></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-condition">Совпал nameserver-policy?</div></div><div class="flow-exit"><span class="flow-tag" aria-hidden="true">да</span><div class="flow-node flow-answer">Через policy <span class="flow-sep" aria-hidden="true">→</span> вернуть результат</div></div><span class="flow-no" aria-hidden="true">нет</span></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-condition">Настроен fallback, и IN-домен A/AAAA/CNAME совпал с fallback-filter geosite/domain?</div></div><div class="flow-exit"><span class="flow-tag" aria-hidden="true">да</span><div class="flow-node flow-answer">Только fallback <span class="flow-sep" aria-hidden="true">→</span> вернуть результат</div></div><span class="flow-no" aria-hidden="true">нет</span></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-action">Запрос через nameserver</div></div></div>
-<div class="flow-row"><div class="flow-main"><div class="flow-node flow-condition">nameserver не ответил, не вернул IP или любой IP попал под fallback-filter geoip/ipcidr?</div></div><div class="flow-exit"><span class="flow-tag" aria-hidden="true">да</span><div class="flow-node flow-answer">Взять результат fallback <span class="flow-sep" aria-hidden="true">→</span> вернуть результат</div></div><span class="flow-no" aria-hidden="true">нет</span></div>
-<div class="flow-row flow-row-end"><div class="flow-main"><span class="flow-node flow-end">Вернуть результат</span></div></div>
-</div>
+!!! note ""
+    Здесь описана только работа DNS-модуля.
+
+```mermaid
+flowchart TD
+  Rule[Сопоставление правил]
+  Domain[Совпало доменное правило]
+  NeedIP[Нужен IP назначения]
+  Resolve[Разрешение домена]
+  Policy[Совпал nameserver-policy]
+  FallbackGate[IN-запрос A/AAAA/CNAME<br/>и задан fallback]
+  FallbackDomain[Домен совпал с fallback-filter<br/>geosite/domain]
+  FallbackOnly[Запрос только к fallback]
+  Concurrent[Запрос к nameserver и fallback]
+  Filter[Выбор по fallback-filter]
+  NameServer[Запрос к nameserver]
+  GetIP[Получен IP]
+  DirectNS[Разрешение через direct-nameserver]
+  ProxyServer[Разрешение домена прокси-сервера]
+  Proxy[Передать домен прокси]
+  Direct[Прямое подключение по IP]
+
+  Rule --> Domain
+  Rule --> NeedIP
+  NeedIP --> Resolve
+  Domain -- Прямой выход без direct-nameserver --> Resolve
+  Domain -- Прямой выход с direct-nameserver --> DirectNS
+  Domain -- Выход через прокси --> ProxyServer
+  Resolve -- nameserver-policy задан --> Policy
+  Policy -- Совпало --> GetIP
+  Policy -- Нет совпадения --> FallbackGate
+  Resolve -- nameserver-policy не задан --> FallbackGate
+  FallbackGate -- Нет --> NameServer
+  NameServer --> GetIP
+  FallbackGate -- Да --> FallbackDomain
+  FallbackDomain -- Да --> FallbackOnly
+  FallbackOnly --> GetIP
+  FallbackDomain -- Нет --> Concurrent
+  Concurrent --> Filter
+  Filter --> GetIP
+  GetIP -- Прямой выход с direct-nameserver --> DirectNS
+  GetIP -- Прямой выход без direct-nameserver --> Direct
+  GetIP -- Выход через прокси --> ProxyServer
+  DirectNS --> Direct
+  ProxyServer -- proxy-server-nameserver / основная группа --> Proxy
+```
