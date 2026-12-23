@@ -23,4 +23,12 @@ hosts:
 
 `localhost` 默认指向 `127.0.0.1`，可以通过写入同名条目覆盖。
 
+`hosts` 的查询行为：
+
+- A/AAAA 查询遇到别名时，在 `hosts` 表内继续跟随别名链；链尾是 IP 时直接用该 IP 应答，不附带 CNAME。
+- 链尾不在表中时，改为查询最终目标，并在应答中附上从原名称指向最终目标的 CNAME，不再继续查询 `hosts`。
+- CNAME 查询只命中别名条目，只返回 CNAME 记录，不查询目标地址。
+- A/AAAA 查询命中条目但地址族不匹配时，返回空应答，不继续向上游查询。
+- 内部解析遇到指向表外的别名时，保持按原名称查询，不改查别名目标。
+
 是否在 DNS 应答中使用这里的 `hosts` 由 [`dns.use-hosts`](./index.md#use-hosts) 控制，是否读取系统 hosts 文件由 [`dns.use-system-hosts`](./index.md#use-system-hosts) 控制。

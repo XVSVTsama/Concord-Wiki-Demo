@@ -70,6 +70,8 @@ dns:
 
 是否启用内置 DNS。默认关闭，此时使用系统 DNS 解析；启用后 `nameserver`（含 `append-system` 追加的 `system://`）不能为空。
 
+启用后，`listen` 地址（非空时）、TUN 中目标命中 `tun.dns-hijack` 的查询与 `dns` 类型出站发出的查询进入同一条处理链。关闭时不监听，后两者仍会应答，但只使用系统 DNS 与 `hosts`，不启用 fake-ip、redir-host、`nameserver-policy` 与 `fallback`。
+
 ## cache-algorithm
 
 可选的缓存淘汰算法如下：
@@ -95,7 +97,9 @@ DNS 服务的监听地址，会同时开启 UDP 与 TCP，格式为 `地址:端�
 
 ## ipv6
 
-是否向上游解析并返回 AAAA 记录，默认关闭。关闭时上游 AAAA 查询会得到空应答（`hosts` 中直接配置的 AAAA 应答不受影响）；要实际生效还要求顶层 `ipv6` 为 `true`。
+是否向上游解析并返回 AAAA 记录，默认关闭。要实际生效还要求顶层 `ipv6` 为 `true`；顶层 `ipv6` 默认为 `true`。
+
+DNS 查询链中两者任一为 `false` 时，发往上游的 AAAA 查询返回空应答；`hosts` 中直接配置的应答不受影响，SVCB/HTTPS 应答会剥除 IPv6 hints。内部解析只受顶层 `ipv6` 影响。
 
 ## ipv6-timeout
 
@@ -103,11 +107,11 @@ DNS 服务的监听地址，会同时开启 UDP 与 TCP，格式为 `地址:端�
 
 ## enhanced-mode
 
-增强模式可取 `normal`、`fake-ip` 或 `redir-host`，默认 `redir-host`。
+增强模式可取 `normal`、`fake-ip` 或 `redir-host`，默认 `redir-host`；仅在 `dns.enable: true` 时生效。
 
 - `normal`：直接返回上游解析结果，不保存 IP 与域名的对应关系。
-- `redir-host`：返回真实 IP 并记录对应关系，后续连接可以从 IP 还原域名。
-- `fake-ip`：从 `fake-ip-range`（及 `fake-ip-range6`）分配地址并记录映射，连接时根据该地址还原域名。
+- `redir-host`：返回真实 IP 并记录对应关系，后续连接可以从 IP 还原域名。映射只记录全局单播 IP；由 `hosts` 直接应答的 IP 不受此限制。
+- `fake-ip`：从 `fake-ip-range`（及 `fake-ip-range6`）分配地址并记录映射，连接时根据该地址还原域名。A/AAAA 查询从对应地址池分配 fake-ip，没有对应地址池或分配失败时返回空应答；SVCB/HTTPS 查询直接返回空应答，不转发给上游，其他记录类型继续真实的上游查询。被 `fake-ip-filter` 过滤、走真实查询的域名，其 SVCB/HTTPS 应答会剥除全部 IP hints。
 
 ## fake-ip-range
 
@@ -154,7 +158,7 @@ dns:
 
 ## use-hosts
 
-是否在 DNS 应答中使用配置中的 [hosts](./hosts.md)，默认开启。
+是否在 DNS 应答中使用配置中的 [hosts](./hosts.md)，默认开启。此项只控制 DNS 查询链中的 `hosts` 阶段；内部域名解析会先查询 `hosts`，但不分配 fake-ip，也不记录 IP 与域名的映射，不受此项控制。
 
 ## use-system-hosts
 
@@ -190,7 +194,7 @@ dns:
 
 ## proxy-server-nameserver
 
-专门用于解析代理节点域名的服务器；未配置时遵循 `nameserver-policy`、`nameserver` 与 `fallback`。
+专门用于解析代理节点域名的服务器；未配置时遵循 `nameserver-policy`、`nameserver` 与 `fallback`。配置后该组不使用 `fallback`，可配合 `proxy-server-nameserver-policy`。
 
 ## proxy-server-nameserver-policy
 
@@ -198,7 +202,7 @@ dns:
 
 ## direct-nameserver
 
-解析 direct 出口目标域名时使用的 DNS 服务器；未配置时遵循 `nameserver-policy`、`nameserver` 与 `fallback`。
+解析 direct 出口目标域名时使用的 DNS 服务器；未配置时遵循 `nameserver-policy`、`nameserver` 与 `fallback`。配置后该组不使用 `fallback`。
 
 ## direct-nameserver-follow-policy
 
@@ -215,7 +219,9 @@ dns:
     - tls://223.5.5.5:853
 ```
 
-同一列表内的服务器会并发查询，采用最先得到的可用结果。
+同一列表内的服务器会并发查询，采用最先得到的可用结果；错误、SERVFAIL 与 REFUSED 不算可用结果，NXDOMAIN 与空应答算可用结果。
+
+各类型的结果按 TTL 缓存，`_acme-challenge` 的 TXT 查询除外；缓存 TTL 取应答各段的最小值，TTL 为 0 时不缓存。每个解析组拥有独立缓存；过期条目以 TTL 1 应答，同时在后台刷新。
 
 ## fallback
 

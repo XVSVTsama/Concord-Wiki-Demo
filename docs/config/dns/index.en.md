@@ -70,6 +70,8 @@ See [DNS types](./type.md) for how server lists are written, and [resolution flo
 
 Whether to enable the built-in DNS. Disabled by default, in which case system DNS resolution is used; once enabled, `nameserver` (including `system://` appended by `append-system`) must not be empty.
 
+When enabled, the `listen` address (when non-empty), TUN queries whose destination matches `tun.dns-hijack`, and queries sent by `dns`-type outbounds enter the same processing chain. When disabled, nothing is listened on; the latter two still answer, but only system DNS and `hosts` are used, without fake-ip, redir-host, `nameserver-policy`, or `fallback`.
+
 ## cache-algorithm
 
 The available cache eviction algorithms are:
@@ -95,7 +97,9 @@ Sets the routing mark of the DNS listening socket; default `0` means not set.
 
 ## ipv6
 
-Whether to query upstream for and return AAAA records; disabled by default. When disabled, upstream AAAA queries get an empty answer (`hosts` entries that directly configure an AAAA answer are unaffected); taking effect also requires the top-level `ipv6` to be `true`.
+Whether to query upstream for and return AAAA records; disabled by default. Taking effect also requires the top-level `ipv6` to be `true`, which defaults to `true`.
+
+In the DNS query chain, when either one is `false`, upstream AAAA queries return an empty answer; `hosts` answers configured directly are unaffected, and IPv6 hints are stripped from SVCB/HTTPS answers. Internal resolution is affected only by the top-level `ipv6`.
 
 ## ipv6-timeout
 
@@ -103,11 +107,11 @@ When querying A and AAAA together, the upper limit for continuing to wait for th
 
 ## enhanced-mode
 
-Enhanced mode can be `normal`, `fake-ip`, or `redir-host`; default `redir-host`.
+Enhanced mode can be `normal`, `fake-ip`, or `redir-host`; default `redir-host`; effective only when `dns.enable: true`.
 
 - `normal`: returns the upstream resolution result directly and does not save the IP-to-domain correspondence.
-- `redir-host`: returns real IPs and records the correspondence, so later connections can recover the domain from the IP.
-- `fake-ip`: allocates addresses from `fake-ip-range` (and `fake-ip-range6`) and records the mapping, recovering the domain from that address at connection time.
+- `redir-host`: returns real IPs and records the correspondence, so later connections can recover the domain from the IP. The mapping records only global unicast IPs; IPs answered directly by `hosts` are not subject to this restriction.
+- `fake-ip`: allocates addresses from `fake-ip-range` (and `fake-ip-range6`) and records the mapping, recovering the domain from that address at connection time. A/AAAA queries allocate a fake-ip from the corresponding address pool and return an empty answer when there is no such pool or allocation fails; SVCB/HTTPS queries return an empty answer directly without forwarding upstream, and other record types continue with real upstream queries. For domains filtered by `fake-ip-filter` that undergo real queries, all IP hints are stripped from their SVCB/HTTPS answers.
 
 ## fake-ip-range
 
@@ -156,6 +160,8 @@ Configures the TTL (in seconds) returned for fake-ip queries; default `1`; value
 
 Whether to use the configured [hosts](./hosts.md) in DNS answers; enabled by default.
 
+This option controls only the `hosts` stage in the DNS query chain; internal domain resolution queries `hosts` first but does not allocate fake-ip or record the IP-to-domain mapping, and is not controlled by this option.
+
 ## use-system-hosts
 
 Whether to query the system hosts file; enabled by default; takes effect only when `dns` is enabled.
@@ -190,7 +196,7 @@ Values can be a single string or an array.
 
 ## proxy-server-nameserver
 
-Servers dedicated to resolving proxy node domain names; when not configured, `nameserver-policy`, `nameserver`, and `fallback` are followed.
+Servers dedicated to resolving proxy node domain names; when not configured, `nameserver-policy`, `nameserver`, and `fallback` are followed. When configured, this group does not use `fallback` and can be combined with `proxy-server-nameserver-policy`.
 
 ## proxy-server-nameserver-policy
 
@@ -198,7 +204,7 @@ Same format as `nameserver-policy`, used only for proxy node domain resolution; 
 
 ## direct-nameserver
 
-DNS servers used to resolve target domain names for direct outbounds; when not configured, `nameserver-policy`, `nameserver`, and `fallback` are followed.
+DNS servers used to resolve target domain names for direct outbounds; when not configured, `nameserver-policy`, `nameserver`, and `fallback` are followed. When configured, this group does not use `fallback`.
 
 ## direct-nameserver-follow-policy
 
@@ -215,7 +221,9 @@ dns:
     - tls://223.5.5.5:853
 ```
 
-Servers in the same list are queried concurrently, and the first usable result obtained is used.
+Servers in the same list are queried concurrently, and the first usable result obtained is used; errors, SERVFAIL, and REFUSED do not count as usable results, while NXDOMAIN and empty answers do.
+
+Results of all types are cached according to TTL, except TXT queries for `_acme-challenge`; the cache TTL is the minimum across the answer sections, and a TTL of 0 is not cached. Each resolution group has its own cache; expired entries are answered with TTL 1 while a refresh is started in the background.
 
 ## fallback
 
