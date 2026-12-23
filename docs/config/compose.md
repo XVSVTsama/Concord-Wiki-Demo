@@ -4,25 +4,9 @@ description: "Concord 配置配方：用 compose 将来源配置、脚本与 JSO
 
 # 配置配方
 
-配置配方（`compose`）把一个没有直接编辑的来源配置（例如订阅文件）作为来源，依次经过可选脚本和补丁，生成最终交给核心的 profile。
+配置配方（`compose`）以一份来源配置（例如订阅文件）为来源，依次经过可选脚本和补丁，生成交给核心的 profile。
 
-只含 `compose` 一个顶层键的 YAML 文件就是配方；`concord run -c` 会运行它生成的 profile。例如：
-
-```{.yaml linenums="1"}
-compose:
-  source:
-    path: subscription.yaml   # 相对路径从配方文件所在目录读取
-    inbounds: false           # 来源不打开端口、监听器、隧道或自己的 DNS 服务
-    system: false             # 来源不启用 iptables、不写系统时钟、不添加受信任证书
-  script: rename.js
-  providers: providers/subscription
-  patch:
-    - { op: replace, path: /mode, value: rule }
-    - { op: merge, path: /dns, value: { ipv6: false, nameserver: [223.5.5.5] } }
-    - { op: prepend, path: /rules, value: ["DOMAIN-SUFFIX,example.com,DIRECT"] }
-```
-
-配方生成 profile 时不会覆盖它所读取的来源文件。
+只含 `compose` 一个顶层键的 YAML 文件称为配方。配方生成 profile 时不会覆盖它所读取的来源文件。
 
 ## 文件结构
 
@@ -32,13 +16,21 @@ compose:
 
 来源配置及其允许设置的范围；这些限制既作用于来源原文，也作用于脚本的输出。
 
+```{.yaml linenums="1"}
+compose:
+  source:
+    path: subscription.yaml   # 来源配置文件路径
+    inbounds: true            # 默认值
+    system: true              # 默认值
+```
+
 ### source.path
 
 必填，来源配置文件路径。空的来源会导致配方失败。
 
 ### source.inbounds
 
-默认 `true`。设为 `false` 时关闭来源配置中会接受连接的入口：`port`、`socks-port`、`mixed-port`、`redir-port`、`tproxy-port`、`listeners`、`tunnels`、`ss-config`、`vmess-config`、`tuic-server`、Tailscale 入站与 `dns.listen`。补丁之后设置的内容属于你，不受这一限制。
+默认 `true`。设为 `false` 时关闭来源配置中会接受连接的入口：`port`、`socks-port`、`mixed-port`、`redir-port`、`tproxy-port`、`listeners`、`tunnels`、`ss-config`、`vmess-config`、`tuic-server`、Tailscale 入站与 `dns.listen`。补丁之后设置的内容不受这一限制。
 
 ### source.system
 
@@ -46,15 +38,37 @@ compose:
 
 ## script
 
-可选，指向一段在来源上运行的脚本。脚本提供 `main(config)`，参数是来源配置转换成的 JSON（`rules` 是列表，来源未写的配置段为空）；返回值是新的 profile，返回空值则沿用来源。脚本只有 `console`，不能访问文件或网络；返回结果还会再次按来源的规则检查。
+可选，指向一段在来源上运行的脚本。
+
+```{.yaml linenums="1"}
+compose:
+  script: rename.js
+```
+
+脚本提供 `main(config)`，参数是来源配置转换成的 JSON（`rules` 是列表，来源未写的配置段为空）；返回值是新的 profile，返回空值则沿用来源。脚本只有 `console`，不能访问文件或网络；返回结果还会再次按来源的规则检查。
 
 ## providers
 
-可选，目录路径。设为某个目录后，来源中每个从 URL 或文件读取的代理集合与规则集合都会在该目录下获得自己的文件，来源不能自行决定核心把文件写到哪里。
+可选，目录路径。
+
+```{.yaml linenums="1"}
+compose:
+  providers: providers/example
+```
+
+设为某个目录后，来源中每个从 URL 或文件读取的代理集合与规则集合都会在该目录下获得自己的文件，来源不能自行决定核心把文件写到哪里。
 
 ## patch
 
-补丁条目列表，按顺序应用。每个条目用 JSON Pointer（RFC 6901）指定位置：例如 `/dns/nameserver-policy/+.lan`，键里的 `/` 写作 `~1`、`~` 写作 `~0`，列表第一项写作 `/proxies/0`。空指针表示整个 profile，只有 `replace` 与 `merge` 接受。列表下标必须是不带前导零的数字，且指向已经存在的项；RFC 6902 中表示列表末尾的 `-` 不被接受，请用 `append` 追加。
+补丁条目列表，按顺序应用。每个条目用 JSON Pointer（RFC 6901）指定位置：例如 `/dns/nameserver-policy/+.lan`，键里的 `/` 写作 `~1`、`~` 写作 `~0`，列表第一项写作 `/proxies/0`。空指针表示整个 profile，只有 `replace` 与 `merge` 接受。列表下标必须是不带前导零的数字，且指向已经存在的项；RFC 6902 中表示列表末尾的 `-` 不被接受；追加用 `append`。
+
+```{.yaml linenums="1"}
+compose:
+  patch:
+    - { op: replace, path: /mode, value: rule }
+    - { op: merge, path: /dns, value: { ipv6: false } }
+    - { op: prepend, path: /rules, value: ["DOMAIN-SUFFIX,example.com,DIRECT"] }
+```
 
 | `op` | 作用 |
 |---|---|
@@ -92,12 +106,12 @@ compose:
 
 ## host-effects
 
-默认 `true`。设为 `false` 时，无论来源、脚本还是补丁怎样设置，profile 都会关闭 TUN、外部控制器、`listeners`、`tunnels`、`ss-config`、`vmess-config`、`tuic-server`、Tailscale 入站、`iptables`、`ntp.write-to-system` 与 `dns.listen`。普通代理端口仍然保留，`tls` 信任的证书也仍然有效（`source.system: false` 会丢弃来源自带的证书）。当一份 profile 弄坏了设备网络时，这是安全的恢复方式。
+默认 `true`。设为 `false` 时，无论来源、脚本还是补丁怎样设置，profile 都会关闭 TUN、外部控制器、`listeners`、`tunnels`、`ss-config`、`vmess-config`、`tuic-server`、Tailscale 入站、`iptables`、`ntp.write-to-system` 与 `dns.listen`。普通代理端口仍然保留，`tls` 信任的证书也仍然有效（`source.system: false` 会丢弃来源自带的证书）。
 
-## 命令行与宿主
+## 配置来源
 
-- `concord run -c <recipe>`：运行配方生成的 profile。
-- `concord run --compose <file>`：把配方文件中的字段覆盖到 `-c` 指定的配方上；若 `-c` 指定的是普通 profile，则把它当作来源。
-- `concord -t -c <recipe>`：只检查配方生成的 profile；加 `--document` 还会输出生成的 profile 与 `digest`，生成失败时指出出错的步骤。
+`-c` 指向配方文件时，核心运行它生成的 profile；`--compose <file>` 把文件中的配方字段覆盖到 `-c` 指定的配方上，`-c` 指向普通 profile 时，该 profile 作为来源。`-t -c <recipe>` 只检查配方生成的 profile，加 `--document` 时同时输出生成的 profile 与 `digest`。
 
-配方生成不出内容或 profile 无法加载时，错误会指明出错的步骤与位置；重载时当前运行配置不变，启动时核心使用内置默认配置，之后可由控制器替换。宿主可以用 `config.apply` 设置配方、用 `config.compose` 修改其中一部分：给出的字段覆盖当前值，`patch` 整体替换列表；这样设置的配方会优先于文件与 `--compose`，在 SIGHUP 重新读取时继续生效。配方关闭的设置与丢弃的引用不会保留到下一次应用；`profile.preview` 可以在不应用的情况下显示配方生成的结果。
+宿主用 `config.apply` 设置整份配方，用 `config.compose` 修改其中一部分：给出的字段覆盖当前值，`patch` 整体替换列表。这样设置的配方优先于文件与 `--compose`，在 SIGHUP 重新读取时继续生效；配方关闭的设置与丢弃的引用不会保留到下一次应用。`profile.preview` 显示配方生成的结果而不应用。
+
+配方生成不出内容或 profile 无法加载时，错误会指明出错的步骤与位置；重载时当前运行配置不变，启动时核心使用内置默认配置，之后可由控制器替换。

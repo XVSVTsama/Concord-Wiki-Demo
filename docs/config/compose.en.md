@@ -4,25 +4,9 @@ description: "Concord configuration recipes: combine a source profile, a script 
 
 # Configuration Recipes
 
-A configuration recipe (`compose`) takes a source profile you do not edit directly (such as a subscription file), runs an optional script and applies patches in order, and produces the final profile handed to the core.
+A configuration recipe (`compose`) takes a source profile (such as a subscription file), runs an optional script and applies patches in order, and produces the final profile handed to the core.
 
-A YAML file whose only top-level key is `compose` is a recipe; `concord run -c` runs the profile it makes. For example:
-
-```{.yaml linenums="1"}
-compose:
-  source:
-    path: subscription.yaml   # relative paths are read from the recipe file's directory
-    inbounds: false           # the source opens no port, listener, tunnel or DNS service of its own
-    system: false             # the source turns on no iptables, writes no system clock and adds no trusted certificates
-  script: rename.js
-  providers: providers/subscription
-  patch:
-    - { op: replace, path: /mode, value: rule }
-    - { op: merge, path: /dns, value: { ipv6: false, nameserver: [223.5.5.5] } }
-    - { op: prepend, path: /rules, value: ["DOMAIN-SUFFIX,example.com,DIRECT"] }
-```
-
-A recipe never overwrites the source file it reads.
+A YAML file whose only top-level key is `compose` is a recipe. A recipe never overwrites the source file it reads.
 
 ## File Structure
 
@@ -32,13 +16,21 @@ A recipe never overwrites the source file it reads.
 
 The source profile and what it may set. The restriction applies both to the source as written and to the output of the script.
 
+```{.yaml linenums="1"}
+compose:
+  source:
+    path: subscription.yaml   # source profile path
+    inbounds: true            # default
+    system: true              # default
+```
+
 ### source.path
 
 Required; the path of the source profile. An empty source fails the recipe.
 
 ### source.inbounds
 
-Default `true`. When `false`, what would accept connections is turned off in the source: `port`, `socks-port`, `mixed-port`, `redir-port`, `tproxy-port`, `listeners`, `tunnels`, `ss-config`, `vmess-config`, `tuic-server`, the Tailscale inbound and `dns.listen`. What the patch sets later is yours and stays.
+Default `true`. When `false`, what would accept connections is turned off in the source: `port`, `socks-port`, `mixed-port`, `redir-port`, `tproxy-port`, `listeners`, `tunnels`, `ss-config`, `vmess-config`, `tuic-server`, the Tailscale inbound and `dns.listen`. What the patch sets later is not subject to this restriction.
 
 ### source.system
 
@@ -46,15 +38,37 @@ Default `true`. When `false`, `iptables` and `ntp.write-to-system` are turned of
 
 ## script
 
-Optional; a script run over the source. The script provides `main(config)`, whose argument is the source as JSON (`rules` is a list, and sections the source omitted are empty); the return value is the new profile, and returning nothing keeps the source. The script has `console` only and no file or network access; its result is held to the source's rules again.
+Optional; a script run over the source.
+
+```{.yaml linenums="1"}
+compose:
+  script: rename.js
+```
+
+The script provides `main(config)`, whose argument is the source as JSON (`rules` is a list, and sections the source omitted are empty); the return value is the new profile, and returning nothing keeps the source. The script has `console` only and no file or network access; its result is held to the source's rules again.
 
 ## providers
 
-Optional directory path. When set, every proxy provider and rule provider the source reads from a URL or a file gets a file of its own in that directory, so the source cannot choose where the core writes.
+Optional directory path.
+
+```{.yaml linenums="1"}
+compose:
+  providers: providers/example
+```
+
+When set, every proxy provider and rule provider the source reads from a URL or a file gets a file of its own in that directory, so the source cannot choose where the core writes.
 
 ## patch
 
-A list of patch entries applied in order. Each entry names its place with a JSON Pointer (RFC 6901): for example, `/dns/nameserver-policy/+.lan`, with `/` in a key written as `~1`, `~` as `~0`, and the first list item as `/proxies/0`. The empty pointer is the whole profile, which only `replace` and `merge` take. A list index is a number without leading zeros that names an item already there; `-`, which RFC 6902 reads as the end of a list, is not taken — use `append`.
+A list of patch entries applied in order. Each entry names its place with a JSON Pointer (RFC 6901): for example, `/dns/nameserver-policy/+.lan`, with `/` in a key written as `~1`, `~` as `~0`, and the first list item as `/proxies/0`. The empty pointer is the whole profile, which only `replace` and `merge` take. A list index is a number without leading zeros that names an item already there; `-`, which RFC 6902 reads as the end of a list, is not taken; appending is done with `append`.
+
+```{.yaml linenums="1"}
+compose:
+  patch:
+    - { op: replace, path: /mode, value: rule }
+    - { op: merge, path: /dns, value: { ipv6: false } }
+    - { op: prepend, path: /rules, value: ["DOMAIN-SUFFIX,example.com,DIRECT"] }
+```
 
 | `op` | Does |
 |---|---|
@@ -92,12 +106,12 @@ A rule or field a patch writes may refer to outbounds by candidates; references 
 
 ## host-effects
 
-Default `true`. When `false`, the profile turns off the TUN, the external controller, `listeners`, `tunnels`, `ss-config`, `vmess-config`, `tuic-server`, the Tailscale inbound, `iptables`, `ntp.write-to-system` and `dns.listen`, whoever set them. The plain proxy ports stay, as do the certificates `tls` trusts (`source.system: false` drops a source's). This is the safe mode for a profile that broke the device's network.
+Default `true`. When `false`, the profile turns off the TUN, the external controller, `listeners`, `tunnels`, `ss-config`, `vmess-config`, `tuic-server`, the Tailscale inbound, `iptables`, `ntp.write-to-system` and `dns.listen`, whoever set them. The plain proxy ports stay, as do the certificates `tls` trusts (`source.system: false` drops a source's).
 
-## Command Line and Host
+## Configuration Sources
 
-- `concord run -c <recipe>`: runs the profile the recipe makes.
-- `concord run --compose <file>`: sets a recipe file's fields over the one `-c` names; when `-c` names a profile, it is the source.
-- `concord -t -c <recipe>`: checks what a recipe makes; with `--document` it also prints the profile it makes and its `digest`, and a generated profile that does not load fails at the step at fault.
+When `-c` names a recipe file, the core runs the profile it makes; `--compose <file>` sets the recipe fields of the file over the recipe `-c` names, and when `-c` names an ordinary profile, that profile is the source. `-t -c <recipe>` only checks the profile the recipe makes; with `--document` it also prints that profile and its `digest`.
 
-When a recipe makes nothing, or a profile it makes does not load, the error names the step and place at fault; on a reload the running configuration stays, and at start the core runs the built-in default, which the controller can replace. A host sets a recipe with `config.apply` and changes part of it with `config.compose`: a field it gives replaces the one in force, and the patch is replaced as a whole list. A recipe set that way stays in force over the file and `--compose` when SIGHUP reads them again. What a recipe turned off and the references it dropped do not stay in force for a later apply; `profile.preview` shows what a recipe makes without applying it.
+A host sets a whole recipe with `config.apply` and changes part of it with `config.compose`: a field it gives replaces the value in force, and `patch` is replaced as a whole list. A recipe set that way takes precedence over the file and `--compose` and stays in force when SIGHUP reads them again; settings a recipe turned off and references it dropped do not carry over to the next apply. `profile.preview` shows what a recipe makes without applying it.
+
+When a recipe makes nothing or a profile it makes does not load, the error names the step and place at fault; on a reload the running configuration stays, and at start the core runs the built-in default, which the controller can replace.
