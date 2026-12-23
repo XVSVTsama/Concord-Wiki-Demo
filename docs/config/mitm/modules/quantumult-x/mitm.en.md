@@ -54,7 +54,7 @@ In an entry, `*` matches zero or more characters and `?` matches one character; 
 hostname = *.example.com, -ads.example.com
 ```
 
-A `-` prefix before an entry marks it as excluded; a matched host is not decrypted. The list takes the first matching entry in order, so an exclusion entry must come before a broader entry that would cover it; otherwise an include entry matched first can block it.
+A `-` prefix before an entry marks it as excluded; a matched host is not decrypted. The list takes the first matching entry in order; a broader entry placed before an exclusion entry matches first.
 
 ### `api.example.org:8443` {#hostname-port}
 

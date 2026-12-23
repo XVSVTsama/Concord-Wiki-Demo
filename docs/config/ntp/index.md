@@ -14,15 +14,11 @@ ntp:
 
 NTP 服务开关，默认 `false`。
 
-可设为 `true` 或 `false`。
-
 启用后会按周期向 NTP 服务器查询时间，并据此校正内核内部时钟；`server` 为空或 `interval` 为 `0` 时任务不会运行。
 
 ## write-to-system
 
 是否将校正结果写入系统时间，默认 `false`。
-
-可设为 `true` 或 `false`。
 
 需要 root 或管理员权限；Android 上会忽略该项并记录警告。
 

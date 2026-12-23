@@ -26,4 +26,4 @@ Filter-rule lines in this section enter the rule table and rewrite lines enter t
 
 ### MITM key lines {#task-local-mitm-key}
 
-MITM key lines are not read here; written into this section they are ignored as unreadable lines, and must be written as bare lines or in the `[mitm]` section instead.
+MITM key lines are not read here; written into this section they are ignored as unreadable lines; such key lines are read only as bare lines and in the `[mitm]` section.

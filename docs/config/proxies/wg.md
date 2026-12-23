@@ -141,7 +141,7 @@ IP 协议栈相关配置。
 
 ### amnezia-wg-option
 
-把 `version` 设为 `3` 时使用 V3，其余取值都走 Legacy，仅分这两档。具体字段可参考上方示例：`jc`、`jmin`、`jmax`、`s1`–`s4`、`h1`–`h4`、`i1`–`i5` 在两档中都存在；`j1`–`j3` 和 `itime` 只属于 Legacy，V3 没有这些字段；`header-protection-key`、`content-padding-addition`、`rekey-after-time`、`rekey-timeout`、`reject-after-time`、`keepalive-timeout`、`max-handshake-attempts`、`random-trailers`、`disable-cookies` 则属于 V3。若这些参数没有改变实际线格式，节点会按普通 WireGuard 运行。
+把 `version` 设为 `3` 时使用 V3，其余取值都走 Legacy，仅分这两档。具体字段见上方示例：`jc`、`jmin`、`jmax`、`s1`–`s4`、`h1`–`h4`、`i1`–`i5` 在两档中都存在；`j1`–`j3` 和 `itime` 只属于 Legacy，V3 没有这些字段；`header-protection-key`、`content-padding-addition`、`rekey-after-time`、`rekey-timeout`、`reject-after-time`、`keepalive-timeout`、`max-handshake-attempts`、`random-trailers`、`disable-cookies` 则属于 V3。若这些参数没有改变实际线格式，节点会按普通 WireGuard 运行。
 
 ### remote-dns-resolve
 

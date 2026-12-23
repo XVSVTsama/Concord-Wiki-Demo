@@ -58,7 +58,7 @@ daily = type=cron,cronexp="0 9 * * *",script-path=daily.js
 
 ### 引号 {#script-line-quotes}
 
-值中带空格或需要把逗号包含在同一个值里时，用引号括住整个值；引号、字符类或花括号内部的逗号不会被当作分隔符。
+值中含空格或逗号时以引号括住整个值；引号、字符类或花括号内部的逗号不会被当作分隔符。
 
 ### 逗号分隔 {#script-line-commas}
 

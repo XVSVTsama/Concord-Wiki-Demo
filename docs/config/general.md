@@ -20,8 +20,6 @@ tproxy-port: 7894  # TProxy 入站端口
 
 是否允许局域网中的其他设备通过 Concord 的[代理端口](inbound/port.md)访问网络，默认 `false`。
 
-可设为 `true` 或 `false`。
-
 ```{.yaml linenums="1"}
 allow-lan: true
 ```
@@ -113,9 +111,7 @@ log-level: info
 
 ## ipv6
 
-控制内核是否处理 IPv6 流量。
-
-可设为 `true` 或 `false`，默认 `true`。
+控制内核是否处理 IPv6 流量，默认 `true`。
 
 ```{.yaml linenums="1"}
 ipv6: true

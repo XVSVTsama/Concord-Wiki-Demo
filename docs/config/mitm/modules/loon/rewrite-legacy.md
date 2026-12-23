@@ -20,7 +20,7 @@
 ^https://api\.example\.com/config mock-response-body data='hello world'
 ```
 
-单引号只在字段开头或 `=` 之后才起包裹作用，同样把含空白的值合成一个参数，适合与带双引号的 JSON 文本混用。
+单引号只在字段开头或 `=` 之后才起包裹作用，同样把含空白的值合成一个参数。
 
 ## - {#separator}
 

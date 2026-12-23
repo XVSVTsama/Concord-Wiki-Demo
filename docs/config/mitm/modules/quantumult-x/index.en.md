@@ -20,7 +20,7 @@ A setting line in `key = value` form can appear as a bare line or inside the `[m
 ^https://ads\.example\.com/ url reject-dict
 ```
 
-A URL regex followed by `url` and a specific type; when the request header also needs to match, use the `url-and-header` form instead.
+A URL regex followed by `url` and a specific type; the `url-and-header` form also matches request headers.
 
 ### Filter rule {#form-filter}
 

@@ -25,7 +25,7 @@ proxies:
 
 [Common Fields](./index.md)
 
-The server should configure `nodelay: true` so that CONNECT requests are answered before application data arrives.
+Answering CONNECT requests before application data arrives requires the server to set `nodelay: true`.
 
 If the client enables `mux`, the server must set `mux.version` to `1`.
 

@@ -107,7 +107,7 @@ When a reference is concatenated with other text, it expands to the text form of
       argument: "${args.region|json}"
 ```
 
-`|json` encodes the parameter value as JSON text: strings are quoted with special characters escaped, while booleans and numbers are written as in JSON; this suits JSON parameters that a script needs.
+`|json` encodes the parameter value as JSON text: strings are quoted with special characters escaped, while booleans and numbers are written as in JSON; this is used for embedding JSON parameters that scripts need.
 
 ### `$${args.region}` {#args-escaped}
 

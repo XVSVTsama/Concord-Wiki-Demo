@@ -4,11 +4,11 @@ description: "Concord external control API overview: access, authentication, rel
 
 # API Overview
 
-Once the external controller is enabled in the configuration, HTTP and WebSocket requests can read runtime state, operate proxy groups, manage connections, and adjust the running configuration.
+The external controller provides runtime state reading, proxy group operations, connection management, and running configuration adjustment over HTTP and WebSocket.
 
 ## Access
 
-Enable the external controller and set an access secret in the configuration first (see [External Controller](../config/general/external-controller.md)). Below, `<API base>` means the controller's listen address.
+See [External Controller](../config/general/external-controller.md) for enabling the external controller and setting the access secret. Below, `<API base>` means the controller's listen address.
 
 - Normal requests: `Authorization: Bearer <secret>`. When no secret is set, authentication is not required.
 - WebSocket: besides headers, the secret may be passed as `token=<secret>` in the query string.
@@ -22,12 +22,12 @@ curl -H 'Authorization: Bearer <secret>' 'http://<API base>/proxies/auto/delay?u
 
 ## Relation to configuration
 
-Configuration pages describe fields, values, and loading rules; these pages describe how to operate the running core.
+Configuration pages describe field semantics, values, and loading rules; these pages describe the operating interfaces of the running core.
 
 - The core reads configuration on start and reload; API calls read or modify the running configuration, proxy groups, rules, connections, and statistics.
 - `/configs` reads, patches, or reloads the running configuration; proxy groups, rules, connections, and live data have their own endpoints.
 - The controller's own listen address, secret, and cross-origin settings belong to the configuration, as described in [External Controller](../config/general/external-controller.md).
-- Field semantics are documented in the configuration section and are not repeated here.
+- Field semantics and syntax are documented in the configuration section and are not repeated here.
 
 ## Endpoint index
 

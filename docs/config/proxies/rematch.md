@@ -14,13 +14,13 @@ proxies:
 
 ## target-rematch-name
 
-改写传入的 metadata 里原有的 rematch-name，之后就能用 [REMATCH-NAME](../rules/index.md#rematch-name) 规则去匹配它；把它设为空字符串会清掉之前带有的 rematch-name。
+改写传入的 metadata 里原有的 rematch-name，之后可由 [REMATCH-NAME](../rules/index.md#rematch-name) 规则匹配；把它设为空字符串会清掉之前带有的 rematch-name。
 
 ## target-sub-rule
 
 一旦指定，后续匹配会直接改用该 [sub-rule](../sub-rule.md)。如果这个名称不存在或留空，则退回主 `rules` 处理。
 
-## 使用示例
+## 示例
 
 ### 标记后继续匹配主规则
 

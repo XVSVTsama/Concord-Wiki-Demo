@@ -14,13 +14,13 @@ proxies:
 
 ## target-rematch-name
 
-Rewrites the original rematch-name in the incoming metadata, which can then be matched with the [REMATCH-NAME](../rules/index.md#rematch-name) rule; setting it to an empty string clears any existing rematch-name.
+Rewrites the original rematch-name in the incoming metadata, which can then be matched by the [REMATCH-NAME](../rules/index.md#rematch-name) rule; setting it to an empty string clears any existing rematch-name.
 
 ## target-sub-rule
 
 Once specified, subsequent matching switches directly to that [sub-rule](../sub-rule.md). If the name does not exist or is left empty, processing falls back to the main `rules`.
 
-## Usage Examples
+## Examples
 
 ### Mark and then continue matching main rules
 

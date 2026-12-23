@@ -76,4 +76,4 @@ QUIC 使用的拥塞控制算法，可选 `bbr`、`cubic`、`reno`。留空时�
 
 ## TLS 字段
 
-`sni`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`ech-opts` 等 TLS 选项的含义请见 [TLS 配置](./tls.md)。
+`sni`、`skip-cert-verify`、`name-cert-verify`、`fingerprint`、`ech-opts` 等 TLS 选项见 [TLS 配置](./tls.md)。

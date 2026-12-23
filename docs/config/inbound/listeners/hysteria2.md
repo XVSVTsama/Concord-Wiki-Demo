@@ -26,7 +26,7 @@ listeners:
     # initial-connection-receive-window: 0
     # max-connection-receive-window: 0
     # realm-opts:
-    #   enable: true # 必须手动开启
+    #   enable: true # 默认 false
     #   server-url: https://realm.example.com
     #   token: public
     #   realm-id: my-cabin-1f3a8c2e9b

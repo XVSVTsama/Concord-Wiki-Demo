@@ -53,7 +53,7 @@ proxy-groups:
 
 ## type
 
-必填，决定选路方式，可取 `select`、`url-test`、`fallback`、`load-balance` 或 `smart`。旧式的 `relay` 组已移除，串联出站请改用 `dialer-proxy`。
+必填，决定选路方式，可取 `select`、`url-test`、`fallback`、`load-balance` 或 `smart`。旧式的 `relay` 组已移除；串联出站使用 `dialer-proxy`。
 
 ## proxies
 
@@ -91,7 +91,7 @@ proxy-groups:
 
 ## empty-fallback
 
-组内没有任何成员时使用的回退出站，默认值为 `COMPATIBLE`，不能指向代理组或 `GLOBAL`，只能写节点或内置出站名称。需要留意：如果组因成员全部不受支持而变空（或组被标记为拒绝），且没有显式写出该字段，连接会被直接拒绝；显式配置后才会真正启用这个回退出站。
+组内没有任何成员时使用的回退出站，默认值为 `COMPATIBLE`，不能指向代理组或 `GLOBAL`，只能写节点或内置出站名称。组因成员全部不受支持而变空（或组被标记为拒绝）且没有显式写出该字段时，连接会被直接拒绝；显式配置后才会真正启用这个回退出站。
 
 ## timeout
 

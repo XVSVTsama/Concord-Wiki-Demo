@@ -35,7 +35,7 @@ dns:
     - h3://dns.example.com/dns-query
 ```
 
-除 `h3://` 外，带协议的写法要求 `://` 后的内容非空且不含空白，因此不要写成空的 `system://`、`dhcp://` 或 `rcode://`。裸写 `system` 或 `syslib` 会被规范化为 `system://`。`dhcp://` 在运行时按系统 DNS 处理，不会启动 DHCP 客户端，也不绑定指定接口。`h3://` 会转换为 `https://...`：没有片段时追加 `#h3=true`，已有片段时追加 `&h3=true`。`rcode://<code>` 直接返回对应的 DNS 响应码，可在 `nameserver-policy` 中用来拦截域名。
+除 `h3://` 外，带协议的写法要求 `://` 后的内容非空且不含空白。裸写 `system` 或 `syslib` 会被规范化为 `system://`。`dhcp://` 在运行时按系统 DNS 处理，不会启动 DHCP 客户端，也不绑定指定接口。`h3://` 会转换为 `https://...`：没有片段时追加 `#h3=true`，已有片段时追加 `&h3=true`。`rcode://<code>` 直接返回对应的 DNS 响应码，可在 `nameserver-policy` 中用来拦截域名。
 
 ## 列表顺序 {#list-order}
 

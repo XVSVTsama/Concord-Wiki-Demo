@@ -12,13 +12,13 @@ tun-excluded-routes = 192.168.0.0/16
 tun-included-routes = 10.0.0.0/8
 ```
 
-List values in a module may be prefixed with `%INSERT%` to be inserted before the configuration list, or with `%APPEND%` to be attached after the configuration list; when neither is written, the list is replaced as a whole by the module's contents. `force-http-engine-hosts` and `tun-included-routes` do not follow this placement rule: the prefix does not change their position, and values simply accumulate in written order.
+List values in a module may be prefixed with `%INSERT%` to be inserted before the configuration list, or with `%APPEND%` to be attached after the configuration list; when neither is written, the list is replaced as a whole by the module's contents. `force-http-engine-hosts` and `tun-included-routes` do not follow this placement rule: the prefix does not change their position, and values accumulate in written order.
 
 ## DNS {#dns}
 
 ### `dns-server`
 
-A comma-separated group of ordinary DNS servers; entry syntax matches `encrypted-dns-server`. You may enter IP addresses, `IP:port`, or directly write `system`/`syslib` or protocol addresses such as `udp://`, `tcp://`, `tls://`, `https://`, `http://`, `quic://`, `dhcp://`, `rcode://` and `h3://`; a protocol address must have content after `://`. System DNS is written only as bare `system` or `syslib` and is converted to `system://` when read.
+A comma-separated group of ordinary DNS servers; entry syntax matches `encrypted-dns-server`. Accepts IP addresses, `IP:port`, `system`/`syslib` written directly, and protocol addresses such as `udp://`, `tcp://`, `tls://`, `https://`, `http://`, `quic://`, `dhcp://`, `rcode://` and `h3://`; a protocol address must have content after `://`. System DNS is written only as bare `system` or `syslib` and is converted to `system://` when read.
 
 ```text
 dns-server = 223.5.5.5, 223.5.5.5:5353, system, https://dns.example/dns-query

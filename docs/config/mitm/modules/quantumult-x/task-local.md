@@ -26,4 +26,4 @@ event-network https://cdn.test/on-network.js, tag=Network
 
 ### MITM 键行 {#task-local-mitm-key}
 
-MITM 键行不在这里读取；写进本段会按不可读行忽略，需改用裸行或 `[mitm]` 段。
+MITM 键行不在这里读取；写进本段会按不可读行忽略；这类键行只在裸行与 `[mitm]` 段读取。

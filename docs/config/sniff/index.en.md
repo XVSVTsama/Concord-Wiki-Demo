@@ -68,7 +68,7 @@ sniffer:
 
 List of domains to sniff forcibly. Even when a connection already carries a domain, matching this list still enters the sniffing flow; whether it runs remains limited by protocol, port, and skipped addresses. The sniffing failure cache does not block forced sniffing, but if the sniffed result matches `skip-domain`, the result is not adopted.
 
-Domain wildcards are supported: `*.example.com` matches one level of subdomain, `+.example.com` matches the domain itself and all subdomains, `.example.com` matches all subdomains, and `*` can also appear in the middle. You can also write `geosite:<set-name>` and `rule-set:<rule-set-name>`, and multiple names can be separated by commas.
+Domain wildcards are supported: `*.example.com` matches one level of subdomain, `+.example.com` matches the domain itself and all subdomains, `.example.com` matches all subdomains, and `*` can also appear in the middle. `geosite:<set-name>` and `rule-set:<rule-set-name>` can also be written, and multiple names can be separated by commas.
 
 ## skip-domain
 

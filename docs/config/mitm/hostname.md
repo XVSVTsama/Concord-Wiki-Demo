@@ -94,7 +94,7 @@ hostname:
 - "[fd7a::1]:8443"
 ```
 
-裸 IPv6 地址没有附带端口限制，会对任意端口生效；要限定端口请使用上面的方括号写法。
+裸 IPv6 地址没有端口限制，对所有端口生效；限定端口使用方括号写法。
 
 ## hostname-disabled {#hostname-disabled}
 

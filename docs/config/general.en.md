@@ -20,8 +20,6 @@ tproxy-port: 7894  # TProxy inbound port
 
 Whether to allow other devices on the LAN to access the network through Concord's [proxy ports](inbound/port.md); default `false`.
 
-Can be set to `true` or `false`.
-
 ```{.yaml linenums="1"}
 allow-lan: true
 ```
@@ -113,9 +111,7 @@ log-level: info
 
 ## ipv6
 
-Controls whether the kernel handles IPv6 traffic.
-
-Can be set to `true` or `false`; default `true`.
+Controls whether the kernel handles IPv6 traffic; default `true`.
 
 ```{.yaml linenums="1"}
 ipv6: true

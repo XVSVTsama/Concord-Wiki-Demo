@@ -1,12 +1,10 @@
 ---
-description: "Concord 完整配置示例：全部配置段与字段的带注释全集，可直接修改使用。"
+description: "Concord 完整配置示例：全部配置段与字段的带注释全集。"
 ---
 
 # 完整示例
 
-一份字段全集的带注释配置：顶层、DNS、TUN、入站、出站、代理组、集合、规则、嗅探、MITM、Mesh 等全部配置段逐字段给出，注释写用途、取值与默认值。各协议节点与各类型入站的专属字段见各自页面，示例中以通用字段加一个节点示范。
-
-用法：整段复制保存为 `config.yaml`，把 `example.com`、`127.0.0.1` 等占位值换成自己的，不需要的段整段删除，互斥字段按注释二选一。默认启用部分自洽；MITM 与 Mesh 完整给出但默认关闭。
+一份字段全集的带注释配置：顶层、DNS、TUN、入站、出站、代理组、集合、规则、嗅探、MITM、Mesh 等全部配置段逐字段给出，注释写用途、取值与默认值。各协议节点与各类型入站的专属字段见各自页面；示例为每种类型给出一个通用节点。
 
 ```yaml
 # ===== 顶层：端口与入站 =====
@@ -41,7 +39,7 @@ etag-support: true      # 代理集合与规则集合的 HTTP 更新使用 ETag 
 
 # ===== 外部控制（API）=====
 external-controller: 127.0.0.1:9090 # API 监听地址，默认空（不监听）
-secret: ''              # API 访问密钥（Bearer），默认空，换成自己的随机串
+secret: ''              # API 访问密钥（Bearer），默认空
 external-controller-cors:
   allow-origins: ['*']  # CORS 允许来源，默认 ['*']
   allow-private-network: true # 允许私有网络来源，默认 true
@@ -169,8 +167,8 @@ listeners: []
 #     rule: sub-rule-name # 命中的子规则名
 #     proxy: DIRECT     # 直接指定出站，跳过规则
 
-# ss-config: 'ss://aes-128-gcm:pass@0.0.0.0:8388' # 快速创建 SS 入站
-# vmess-config: 'vmess://user:00000000-0000-0000-0000-000000000000@0.0.0.0:10086' # 快速创建 VMess 入站
+# ss-config: 'ss://aes-128-gcm:pass@0.0.0.0:8388' # SS 服务端配置入口
+# vmess-config: 'vmess://user:00000000-0000-0000-0000-000000000000@0.0.0.0:10086' # VMess 服务端配置入口
 # tuic-server: {enable: false, listen: 0.0.0.0:10443, token: [token], certificate: '', private-key: ''} # TUIC 快捷入站
 
 # ===== tunnels：端口转发 =====
@@ -374,6 +372,5 @@ mesh:
 
 ## 说明
 
-- 占位值（`example.com`、订阅地址、用户名密码、密钥）换成自己的。
-- 不需要的段整段删除即可，删除后引用它的组与规则一并调整。字段细节见[配置](../config/index.md)各页。
+- 占位值包括 `example.com`、订阅地址、用户名密码与密钥。
 - 配置配方（`compose`）是单独的文件格式，不能与 profile 的其他顶层键写在一起，见[配置配方](../config/compose.md)。

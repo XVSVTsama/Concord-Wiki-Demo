@@ -73,9 +73,7 @@ rules:
 - MATCH,DIRECT
 ```
 
-For a complete configuration including subscriptions, a `smart` proxy group, and commented switches, see the [complete example](../handbook/example.md).
-
-To turn a source profile you do not edit directly, such as a subscription, into a profile with a script and patches, use a [configuration recipe](compose.md).
+A complete configuration including subscriptions, a `smart` proxy group, and commented switches is in the [complete example](../handbook/example.md); the format that combines source profiles into a profile through scripts and patches is described in the [configuration recipe](compose.md).
 
 Unsupported nodes or nodes that cannot be built are set aside with a warning, and the rest loads as usual. Malformed rules, invalid fields, or references to non-existent objects reject the entire configuration: a core running its own profile keeps the configuration it is running; under a host, or with nothing running, the core falls back to its built-in empty configuration and refuses every connection until a profile is applied (hijacked DNS queries are still answered, and the core's own downloads and probes still go out). `concord -t -c <file>` only loads the configuration and outputs warnings, without starting listeners or building outbounds.
 

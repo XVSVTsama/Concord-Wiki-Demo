@@ -24,7 +24,7 @@ Within the same request phase or response phase, the first script whose URL rege
 
 ## body {#rewrite-script-body}
 
-In a script, `body` is a string when the body is UTF-8, and otherwise a `Uint8Array` byte array. Use `bodyBytes` below when always accessing by bytes is needed.
+In a script, `body` is a string when the body is UTF-8, and otherwise a `Uint8Array` byte array.
 
 ## bodyBytes {#rewrite-script-bodybytes}
 

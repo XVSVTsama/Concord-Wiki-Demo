@@ -40,4 +40,4 @@ Rewrite lines are routed by type: URL rewrites enter `mitm.url-rewrite`, header 
 
 ### MITM key lines {#rewrite-local-mitm-key}
 
-MITM key lines cannot be written into this section and are ignored as unreadable lines when encountered; write them as bare lines or in the `[mitm]` section instead.
+MITM key lines are not read in this section and are ignored as unreadable lines when encountered; such key lines are read only as bare lines and in the `[mitm]` section.

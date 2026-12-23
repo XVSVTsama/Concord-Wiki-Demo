@@ -50,4 +50,4 @@ DOMAIN-SUFFIX,example.com,Proxy,extended-matching
 RULE-SET,https://example.com/list.txt,REJECT,update-interval=43200
 ```
 
-当作 IP 类规则的目标是域名时，匹配过程中可能顺带触发一次 DNS 查询；不希望出现这种解析时请加上 `no-resolve`。
+作为 IP 类规则的目标是域名时，匹配过程中可能顺带触发一次 DNS 查询；加上 `no-resolve` 时不触发该解析。

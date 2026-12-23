@@ -7,7 +7,6 @@ description: "Concord Mesh: networking configuration for joining a Tailscale tai
 `mesh` declares the mesh networks this machine joins; currently there is only one, `mesh.tailscale`:
 this machine joins a Tailscale tailnet, or connects to a self-hosted control service, as a single node; one configuration file joins at most one tailnet.
 After joining, the tailnet's names, addresses, and routes are taken over by that network, taking effect ahead of the running mode and routing rules.
-The following describes the fields and runtime behavior of this type in turn.
 
 ```{.yaml linenums="1"}
 mesh:

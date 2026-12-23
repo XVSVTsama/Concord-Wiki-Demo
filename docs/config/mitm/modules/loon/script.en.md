@@ -45,7 +45,7 @@ Runs on schedule according to a five- or six-field cron expression: the five fie
 generic then script("tool.js")
 ```
 
-`generic` does not run automatically by condition or time and can only be triggered from the App or the currently used manual entry; it is suitable for one-off tool scripts.
+`generic` does not run automatically by condition or time and can only be triggered from the App or the currently used manual entry.
 
 ### network-changed {#network-changed}
 
@@ -165,7 +165,7 @@ Request and Response scripts select at most one rule at each stage: the first li
 
 HTTP conditions support `==` (exact equality of the same type), `~=` (regex search), `&&`, `||`, and parentheses, with precedence from comparison, then `&&`, then `||`. Available variables are `${url}`, `${request.method}`, `${request.header['name']}`, `${response.status}`, `${response.header['name']}`, and plugin arguments. Reading response variables at the request stage raises an error; header name matching is case-insensitive, a missing header is `null`, and a header that exists with an empty value is an empty string.
 
-Conditions cannot read the request or response body; when processing based on the body is needed, use `requires_body` to make the script wait for the body, then read `$request.body` or `$response.body` in JavaScript.
+Conditions cannot read the request or response body; with `requires_body` the script waits for the body and can read `$request.body` or `$response.body` in JavaScript.
 
 ## Legacy syntax {#legacy}
 

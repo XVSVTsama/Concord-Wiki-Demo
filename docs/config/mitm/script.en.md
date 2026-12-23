@@ -58,7 +58,7 @@ Parameter names, like `type`, are case-insensitive.
 
 ### Quotes {#script-line-quotes}
 
-When a value contains spaces or needs to include a comma, enclose the whole value in quotes; commas inside quotes, character classes, or braces are not treated as separators.
+A value containing spaces or commas is enclosed in quotes; commas inside quotes, character classes, or braces are not treated as separators.
 
 ### Comma separation {#script-line-commas}
 

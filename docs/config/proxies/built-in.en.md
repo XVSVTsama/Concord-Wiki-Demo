@@ -1,6 +1,6 @@
 # Built-in Outbounds
 
-Rules and proxy groups can directly reference the following built-in names without declaring them under `proxies` first. If you need `direct` or `reject` nodes, you can also define them explicitly under `proxies`; see [Common Fields](./index.md#节点类型) for the syntax.
+Rules and proxy groups can directly reference the following built-in names without declaring them under `proxies` first. `direct` or `reject` nodes can also be defined explicitly under `proxies`; see [Common Fields](./index.md#节点类型) for the syntax.
 
 ## DIRECT
 

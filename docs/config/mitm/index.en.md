@@ -107,7 +107,3 @@ script:
 ```
 
 A list of script lines, empty by default; each line declares a script executed by QuickJS. For the script line syntax and runtime API, see [Scripts](script.md).
-
-## Example {#example}
-
-Examples of usable configurations for the fields in this section are listed above.

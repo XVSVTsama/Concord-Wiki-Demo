@@ -35,7 +35,7 @@ dns:
     - h3://dns.example.com/dns-query
 ```
 
-Except for `h3://`, a scheme-prefixed form requires the content after `://` to be non-empty and free of whitespace, so do not write empty `system://`, `dhcp://`, or `rcode://`. Bare `system` or `syslib` is normalized to `system://`. At runtime, `dhcp://` is treated as system DNS: it does not start a DHCP client and does not bind the specified interface. `h3://` is converted to `https://...`: `#h3=true` is appended when there is no fragment, and `&h3=true` when a fragment already exists. `rcode://<code>` directly returns the corresponding DNS response code and can be used in `nameserver-policy` to intercept domains.
+Except for `h3://`, a scheme-prefixed form requires the content after `://` to be non-empty and free of whitespace. Bare `system` or `syslib` is normalized to `system://`. At runtime, `dhcp://` is treated as system DNS: it does not start a DHCP client and does not bind the specified interface. `h3://` is converted to `https://...`: `#h3=true` is appended when there is no fragment, and `&h3=true` when a fragment already exists. `rcode://<code>` directly returns the corresponding DNS response code and can be used in `nameserver-policy` to intercept domains.
 
 ## List order {#list-order}
 

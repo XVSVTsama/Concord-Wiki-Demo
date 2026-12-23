@@ -141,7 +141,7 @@ MTU туннеля, по умолчанию `1408`; допустимый диа�
 
 ### amnezia-wg-option
 
-При `version` равном `3` используется V3, а все остальные значения относятся к Legacy — всего два варианта. Поля можно посмотреть в примере выше: `jc`, `jmin`, `jmax`, `s1`–`s4`, `h1`–`h4`, `i1`–`i5` есть в обоих вариантах; `j1`–`j3` и `itime` относятся только к Legacy и отсутствуют в V3; `header-protection-key`, `content-padding-addition`, `rekey-after-time`, `rekey-timeout`, `reject-after-time`, `keepalive-timeout`, `max-handshake-attempts`, `random-trailers`, `disable-cookies` относятся к V3. Если эти параметры не изменяют фактический сетевой формат, узел работает как обычный WireGuard.
+При `version` равном `3` используется V3, а все остальные значения относятся к Legacy — всего два варианта. Поля см. в примере выше: `jc`, `jmin`, `jmax`, `s1`–`s4`, `h1`–`h4`, `i1`–`i5` есть в обоих вариантах; `j1`–`j3` и `itime` относятся только к Legacy и отсутствуют в V3; `header-protection-key`, `content-padding-addition`, `rekey-after-time`, `rekey-timeout`, `reject-after-time`, `keepalive-timeout`, `max-handshake-attempts`, `random-trailers`, `disable-cookies` относятся к V3. Если эти параметры не изменяют фактический сетевой формат, узел работает как обычный WireGuard.
 
 ### remote-dns-resolve
 

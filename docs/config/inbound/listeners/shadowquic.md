@@ -118,4 +118,4 @@ UDP datagram frame 的最大尺寸，单位字节，默认 `1400`。
 
 ### disable-mtu-discovery
 
-置为 `true` 可禁用路径 MTU 发现；默认 `false`。
+设为 `true` 时禁用路径 MTU 发现；默认 `false`。

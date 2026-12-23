@@ -154,7 +154,7 @@ proxy-providers:
 
 ### override.proxy-name
 
-按正则表达式重命名节点。列表中的规则按顺序逐条执行，每项都必须给出 `pattern`（匹配正则）与 `target`（替换文本），替换文本可以使用 `$1`、`${1}` 等捕获组引用；后接字母、数字或下划线时请写成 `${1}` 形式。重命名发生在添加 `additional-prefix` / `additional-suffix` 之前。
+按正则表达式重命名节点。列表中的规则按顺序逐条执行，每项都必须给出 `pattern`（匹配正则）与 `target`（替换文本），替换文本可以使用 `$1`、`${1}` 等捕获组引用；后接字母、数字或下划线时写作 `${1}` 形式。重命名发生在添加 `additional-prefix` / `additional-suffix` 之前。
 
 ### override.tfo
 

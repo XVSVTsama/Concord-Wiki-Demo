@@ -228,7 +228,7 @@ While the request has not yet been read by the MITM engine, it is in an undeterm
 
 Scripts can be declared in `mitm.script`, or in a module's `[Script]` section in the form `<name> = type=rule,script-path=…`. At runtime the script reads `$request` and returns its result via `$done({matched})`.
 
-Within the same connection, the same script runs at most once; when the MITM engine routes requests one by one, it runs at most once per request. When written inside a logic rule, use `SCRIPT,script-name` without a target.
+Within the same connection, the same script runs at most once; when the MITM engine routes requests one by one, it runs at most once per request. When written inside a logic rule, it is written `SCRIPT,script-name` without a target.
 
 Scripts run only when `mitm` is enabled; if no corresponding declaration is found, the rule never matches. If the script does not exist, throws an exception, times out, or returns something other than a boolean, it is likewise treated as not matching.
 
@@ -236,7 +236,7 @@ With `requires-resolve`, the hostname is resolved first, and all discovered addr
 
 ### RULE-SET
 
-Use `RULE-SET` to reference a named rule collection; the collection itself must be declared in [rule-providers](../rule-providers/index.md).
+`RULE-SET` references a named rule collection; the collection itself is declared in [rule-providers](../rule-providers/index.md).
 
 ### Logic rules
 

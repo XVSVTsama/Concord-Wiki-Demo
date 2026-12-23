@@ -4,7 +4,7 @@ description: "Common fields for Concord outbound proxies: shared node options an
 
 # Common Fields
 
-`proxies` is an array of nodes. This page describes options shared by all nodes; for protocol-specific fields, see the corresponding page, and if a protocol page explains an option differently, that protocol page takes precedence.
+`proxies` is an array of nodes. This section lists options shared by all nodes; for protocol-specific fields, see the corresponding page, and when a protocol page explains an option differently, that protocol page takes precedence.
 
 ```{.yaml linenums="1"}
 proxies:
@@ -177,7 +177,7 @@ Allowed values are `dual`, `ipv4`, `ipv6`, `ipv4-prefer`, and `ipv6-prefer`; def
 
 Controls whether the node carries UDP traffic; disabled by default.
 
-UDP is already enabled by default for `direct`, `hysteria`, `hysteria2`, `tuic`, `shadowquic`, and `openvpn` nodes, so no extra setting is needed.
+UDP is enabled by default for `direct`, `hysteria`, `hysteria2`, `tuic`, `shadowquic`, and `openvpn` nodes.
 
 
 
@@ -199,7 +199,7 @@ Enables Multipath TCP. Only Linux supports it (excluding Android); other platfor
 
 ## dialer-proxy
 
-Causes the current node to establish its network connection through another node first; the value is the `name` of a [proxy group](../proxy-groups/index.md) or outbound proxy. See [dialer-proxy](./dialer-proxy.md) for details.
+Causes the current node to establish its network connection through another node first; the value is the `name` of a [proxy group](../proxy-groups/index.md) or outbound proxy. See [dialer-proxy](./dialer-proxy.md).
 
 ## smux
 

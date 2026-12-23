@@ -12,8 +12,6 @@ Databases needed by rules but missing from the home directory are downloaded acc
 
 Whether to automatically update Geo databases; default `false`.
 
-Can be set to `true` or `false`.
-
 ```{.yaml linenums="1"}
 geo-auto-update: false
 ```
@@ -28,7 +26,7 @@ geo-update-interval: 24
 
 ### geox-url
 
-Custom download URLs for Geo databases. `mmdb` corresponds to the GeoIP database, `asn` to the ASN database, and `geosite` to GeoSite data. The following are the built-in defaults, provided only as default download examples; you may replace them with other addresses or mirrors as needed—they are not fixed sources that must be used:
+Custom download URLs for Geo databases. `mmdb` corresponds to the GeoIP database, `asn` to the ASN database, and `geosite` to GeoSite data. The following are the built-in defaults:
 
 ```{.yaml linenums="1"}
 geox-url:

@@ -63,7 +63,7 @@ Whether to enable this encryption layer; disabled by default.
 
 Specifies the encryption algorithm; when left empty, `aes-128-gcm` is used. Allowed values are `dummy`, `aes-128-gcm`, `aes-256-gcm`, `aes-128-ccm`, `aes-256-ccm`, `chacha20-ietf-poly1305`, `xchacha20-ietf-poly1305`, `rc4-md5`, `aes-128-ctr`, `aes-192-ctr`, `aes-256-ctr`, `aes-128-cfb`, `aes-192-cfb`, `aes-256-cfb`, `chacha20-ietf`, `chacha20`, `xchacha20`; AEAD algorithms can also be written in forms such as `aead_aes_128_gcm` using the `aead_...` form, case-insensitively.
 
-Note: `AES-192-GCM`, `AES-192-CCM`, `CHACHA8-IETF-POLY1305` and `XCHACHA8-IETF-POLY1305` are not supported, compared case-insensitively.
+`AES-192-GCM`, `AES-192-CCM`, `CHACHA8-IETF-POLY1305` and `XCHACHA8-IETF-POLY1305` are not supported, compared case-insensitively.
 
 ### ss-opts.password
 

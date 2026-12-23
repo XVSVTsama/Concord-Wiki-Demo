@@ -11,7 +11,7 @@ skip-server-cert-verify = true
 
 ## `hostname` {#hostname}
 
-`hostname` lists the host scope that needs decryption; without a port, 443 is assumed. It supports `*` and `?` wildcards and exclusion entries starting with `-`; entries match in the order they appear, so broader rules should be placed later and exclusions earlier. A non-default port is written as `example.com:8443`, and `:0` means covering all ports. The module merges with the configuration `mitm.hostname` as follows: the configuration's own entries take priority and come first, then all lines carrying `%INSERT%` across modules (in module order and line order), and finally the remaining entries are appended; unmarked and `%APPEND%` entries both belong to this last batch.
+`hostname` lists the host scope that needs decryption; without a port, 443 is assumed. It supports `*` and `?` wildcards and exclusion entries starting with `-`; entries match in the order they appear; a broader rule placed before an exclusion matches first. A non-default port is written as `example.com:8443`, and `:0` means covering all ports. The module merges with the configuration `mitm.hostname` as follows: the configuration's own entries take priority and come first, then all lines carrying `%INSERT%` across modules (in module order and line order), and finally the remaining entries are appended; unmarked and `%APPEND%` entries both belong to this last batch.
 
 ```text
 hostname = -*.apple.com, -*.icloud.com, *

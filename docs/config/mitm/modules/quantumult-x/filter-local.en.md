@@ -26,4 +26,4 @@ If rewrite or task lines appear in this section, they enter the rewrite lists an
 
 ### MITM key lines {#filter-local-mitm-key}
 
-MITM key lines are not read here: keys such as `hostname = …` written into this section are ignored as unreadable lines; write them as bare lines or in the `[mitm]` section instead.
+MITM key lines are not read here: keys such as `hostname = …` written into this section are ignored as unreadable lines; such key lines are read only as bare lines or in the `[mitm]` section.

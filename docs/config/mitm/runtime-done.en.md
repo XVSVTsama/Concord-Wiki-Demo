@@ -46,7 +46,7 @@ Returning an empty object means no modification, and the request is sent upstrea
 $done({url, headers, body})
 ```
 
-Use the returned object to update the request URL, request headers, and request body; `path` may also be written to modify only the path and query string.
+The returned object updates the request URL, request headers, and request body; `path` may also be written to modify only the path and query string.
 
 #### $done("body") {#done-request-body}
 
@@ -62,7 +62,7 @@ When a string is returned directly, that string becomes the new request body.
 $done({response: {status, headers, body}})
 ```
 
-Construct a response directly at the request stage and return it without contacting upstream; `status`, `headers`, and `body` are placed inside `response`, and these fields may also be written directly in the top-level object.
+A response is constructed directly at the request stage and returned without contacting upstream; `status`, `headers`, and `body` are placed inside `response`, and these fields may also be written directly in the top-level object.
 
 #### $done({abort: true}) {#done-request-abort}
 
@@ -88,7 +88,7 @@ An empty object means the response is not modified, and the original response is
 $done({status, headers, body, trailers})
 ```
 
-Use the returned object to overwrite the status code, response headers, response body, and trailers; besides a number, `status` can also be a string such as `"HTTP/1.1 404 Not Found"`, and parsing takes the three-digit status code from it.
+The returned object overwrites the status code, response headers, response body, and trailers; besides a number, `status` can also be a string such as `"HTTP/1.1 404 Not Found"`, and parsing takes the three-digit status code from it.
 
 #### $done("body") {#done-response-body}
 
@@ -122,11 +122,11 @@ $done({address: "1.2.3.4"})
 
 #### address {#done-dns-address}
 
-Use `{address: "IP"}` to return a single resolved address.
+`{address: "IP"}` returns a single resolved address.
 
 #### addresses {#done-dns-addresses}
 
-Use `{addresses: ["IP1", "IP2"]}` to return multiple addresses at once.
+`{addresses: ["IP1", "IP2"]}` returns multiple addresses at once.
 
 #### ttl {#done-dns-ttl}
 
@@ -134,11 +134,11 @@ A `ttl` field may be appended to the result; the unit is seconds and it must be 
 
 #### server {#done-dns-server}
 
-Use `{server}` to specify which upstream DNS server handles it; write an IP or `IP:port`, and port 53 is used when the port is omitted.
+`{server}` specifies which upstream DNS server handles it; an IP or `IP:port` may be written, and port 53 is used when the port is omitted.
 
 #### servers {#done-dns-servers}
 
-Use `{servers: [...]}` to provide multiple upstream DNS servers, each item in the same format as `server`.
+`{servers: [...]}` provides multiple upstream DNS servers, each item in the same format as `server`.
 
 ### cron {#done-cron}
 

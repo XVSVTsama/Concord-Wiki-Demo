@@ -50,4 +50,4 @@ DOMAIN-SUFFIX,example.com,Proxy,extended-matching
 RULE-SET,https://example.com/list.txt,REJECT,update-interval=43200
 ```
 
-When the target of an IP-type rule is a domain name, matching may incidentally trigger a DNS query; add `no-resolve` if you do not want such resolution.
+When the target of an IP-type rule is a domain name, matching may incidentally trigger a DNS query; when `no-resolve` is added, that resolution is not triggered.

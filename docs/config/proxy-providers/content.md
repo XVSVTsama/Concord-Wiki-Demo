@@ -36,7 +36,7 @@
 
 ## uri
 
-每行写一个分享链接，整份内容不需要 `proxies:` 字段。空行和无法识别的行会被跳过；遇到重名节点时，会追加数字后缀加以区分。
+每行一个分享链接；整份内容不需要 `proxies:` 字段。空行和无法识别的行会被跳过；遇到重名节点时，会追加数字后缀加以区分。
 
 可识别的 scheme 有：`ss`、`ssr`、`vmess`、`vless`、`trojan`、`hysteria`、`hysteria2`（含 `hy2` 与 `+realm` 形式）、`tuic`、`socks`、`socks5`、`socks5h`、`http`、`https`、`anytls`、`naive+https`、`naive+quic`、`mierus`。
 

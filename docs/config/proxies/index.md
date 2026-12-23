@@ -4,7 +4,7 @@ description: "Concord 出站代理通用字段：节点通用选项与各协议�
 
 # 通用字段
 
-`proxies` 是一个节点数组。这里说明所有节点共用的选项；各协议自有字段请查看对应页面，若协议页对某项另有解释，则以该协议页为准。
+`proxies` 是节点数组。本节列出所有节点共用的选项；各协议自有字段见对应页面，协议页对某项另有解释时以协议页为准。
 
 ```{.yaml linenums="1"}
 proxies:
@@ -177,7 +177,7 @@ EasyTier 以覆盖网络的方式提供代理，通过 `network-name`、`peers`�
 
 控制该节点是否承载 UDP 流量，默认关闭。
 
-`direct`、`hysteria`、`hysteria2`、`tuic`、`shadowquic`、`openvpn` 这几类节点的 UDP 本来就默认开启，不需要另行设置。
+`direct`、`hysteria`、`hysteria2`、`tuic`、`shadowquic`、`openvpn` 这几类节点默认启用 UDP。
 
 
 
@@ -199,7 +199,7 @@ EasyTier 以覆盖网络的方式提供代理，通过 `network-name`、`peers`�
 
 ## dialer-proxy
 
-让当前节点先经由另一个节点建立网络连接，取值为[策略组](../proxy-groups/index.md)或出站代理的 `name`。具体用法见 [dialer-proxy](./dialer-proxy.md)。
+让当前节点先经由另一个节点建立网络连接，取值为[策略组](../proxy-groups/index.md)或出站代理的 `name`。见 [dialer-proxy](./dialer-proxy.md)。
 
 ## smux
 

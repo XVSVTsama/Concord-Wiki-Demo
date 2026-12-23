@@ -18,7 +18,7 @@ Matching is performed against the complete URL using an unanchored search; `^` a
 
 ### Case {#pattern-case}
 
-Matching is case-sensitive by default; add `(?i)` to the expression to make matching case-insensitive.
+Matching is case-sensitive by default; inline flags such as `(?i)` in the expression make matching case-insensitive.
 
 ### Legacy lines {#pattern-legacy}
 

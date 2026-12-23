@@ -22,7 +22,7 @@ mitm:
         hostname = %APPEND% *.example.com
 ```
 
-`mitm.modules` перечисляет модули для загрузки. Concord читает модули четырёх форматов: Surge, Loon, Quantumult X и Stash. Содержимое одного модуля берётся из `path` или `text`, достаточно указать одно из двух.
+`mitm.modules` перечисляет модули для загрузки. Concord читает модули четырёх форматов: Surge, Loon, Quantumult X и Stash. Содержимое одного модуля берётся из `path` или `text`, одно из двух.
 
 ## Surge {#format-surge}
 
@@ -56,7 +56,7 @@ hostname = %APPEND% *.example.com
 http:
 ```
 
-Модули Stash используют формат YAML-переопределения `.stoverride`; подробнее см. [Переопределения Stash](stash/index.md). Формат определяется по особенностям содержимого; точные правила см. в разделе [Распознавание формата](recognition.md#recognition).
+Модули Stash используют формат YAML-переопределения `.stoverride`; см. [Переопределения Stash](stash/index.md). Формат определяется по особенностям содержимого; точные правила см. в разделе [Распознавание формата](recognition.md#recognition).
 
 ## name {#name}
 

@@ -40,4 +40,4 @@ host-suffix, ads.example.com, reject
 
 ### MITM 键行 {#rewrite-local-mitm-key}
 
-MITM 键行不能写进本段，遇到时会作为不可读行忽略；请改为裸行或写入 `[mitm]` 段。
+MITM 键行不在本段读取，遇到时作为不可读行忽略；这类键行只在裸行与 `[mitm]` 段读取。

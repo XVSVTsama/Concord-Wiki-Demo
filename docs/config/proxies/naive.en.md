@@ -76,4 +76,4 @@ Congestion control algorithm used by QUIC; can be `bbr`, `cubic`, or `reno`. The
 
 ## TLS Fields
 
-See [TLS Configuration](./tls.md) for the meaning of TLS options such as `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint`, and `ech-opts`.
+TLS options such as `sni`, `skip-cert-verify`, `name-cert-verify`, `fingerprint`, and `ech-opts` are described in [TLS Configuration](./tls.md).

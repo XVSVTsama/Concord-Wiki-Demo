@@ -25,7 +25,7 @@ proxies:
 
 [通用字段](./index.md)
 
-服务端应配置 `nodelay: true`，这样 CONNECT 请求会在应用数据到达前就得到回应。
+CONNECT 请求在应用数据到达前得到回应需要服务端设置 `nodelay: true`。
 
 客户端如果打开了 `mux`，服务端必须把 `mux.version` 设为 `1`。
 

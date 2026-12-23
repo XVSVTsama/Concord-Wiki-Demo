@@ -31,7 +31,7 @@ This site records its configuration fields and behaviour.
 
     ---
 
-    A complete example covering the main configuration sections, useful for cross-checking field references and source behaviour.
+    An annotated complete example covering the main configuration sections.
 
     [:octicons-arrow-right-24: Open the complete example](handbook/example.md)
 

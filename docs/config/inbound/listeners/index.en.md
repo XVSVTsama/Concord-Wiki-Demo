@@ -24,7 +24,7 @@ Protocol type; required. Available values are listed in [Inbound Configuration](
 
 ## listen
 
-IP address to listen on; must be an IP literal. Defaults to `0.0.0.0` (all addresses) when omitted; the top-level `allow-lan` does not narrow the listen scope of a named Listener.
+IP address to listen on; must be an IP literal. Defaults to `0.0.0.0` when omitted; the top-level `allow-lan` does not narrow the listen scope of a named Listener.
 
 ## port
 
@@ -37,11 +37,11 @@ Sets routing-mark on the listening socket. Supported only on Linux and Android; 
 
 ## rule
 
-Use the specified [sub-rule](../../sub-rule.md) as the matching rules of this inbound; when empty, [`rules`](../../rules/index.md) is used.
+The specified [sub-rule](../../sub-rule.md) is used as the matching rules of this inbound; when empty, [`rules`](../../rules/index.md) is used.
 
 ## proxy
 
-Hand the traffic of this inbound directly to the specified [outbound proxy](../../proxies/index.md) or [proxy group](../../proxy-groups/index.md), without going through rule matching.
+The traffic of this inbound is handed directly to the specified [outbound proxy](../../proxies/index.md) or [proxy group](../../proxy-groups/index.md), without going through rule matching.
 When empty, traffic is matched by `rules`, or by the sub-rule specified by `rule`.
 
 
@@ -134,7 +134,7 @@ jls-config:
   # rate-limit: 0 # fallback forwarding rate limit in bit/s, 0 means unlimited
 ```
 
-In `shadow-tls`, `wildcard-sni: all` amounts to letting anyone forward through this inbound to port 443 of any host; use `authed` instead.
+In `shadow-tls`, `wildcard-sni: all` allows any source to forward through this inbound to port 443 of any host.
 
 ## Transport {#carriers}
 

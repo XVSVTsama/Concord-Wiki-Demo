@@ -45,7 +45,7 @@ cron ${schedule} then script("daily.js")
 generic then script("tool.js")
 ```
 
-`generic` 不按条件或时间自动运行，只能从 App 或现用的手动入口触发，适合放一次性的工具脚本。
+`generic` 不按条件或时间自动运行，只能从 App 或现用的手动入口触发。
 
 ### network-changed {#network-changed}
 
@@ -165,7 +165,7 @@ Request 与 Response 脚本在各自阶段最多选中一条：按配置顺序�
 
 HTTP 条件支持 `==`（同类型精确相等）、`~=`（正则查找）、`&&`、`||` 和括号，优先级为比较运算、`&&`、`||`。可用变量有 `${url}`、`${request.method}`、`${request.header['name']}`、`${response.status}`、`${response.header['name']}` 以及插件参数。请求阶段读取响应变量会报错；头名匹配不分大小写，缺失的头是 `null`，存在但值为空则是空字符串。
 
-条件不能读取请求或响应正文；需要按正文处理时，用 `requires_body` 让脚本等到正文，再在 JavaScript 中读取 `$request.body` 或 `$response.body`。
+条件不能读取请求或响应正文；启用 `requires_body` 后脚本会等待正文，并可在 JavaScript 中读取 `$request.body` 或 `$response.body`。
 
 ## 旧式语法 {#legacy}
 

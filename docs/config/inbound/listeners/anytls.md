@@ -51,7 +51,7 @@ TLS 字段的完整说明在[通用字段](./index.md#tls)。`shadow-tls` 和 `j
 ### padding-scheme
 
 填充方案的字符串；不填写时使用默认方案。
-格式说明请参考 [AnyTLS 协议文档](https://github.com/anytls/anytls-go/blob/main/docs/protocol.md#cmdupdatepaddingscheme)。
+格式说明见 [AnyTLS 协议文档](https://github.com/anytls/anytls-go/blob/main/docs/protocol.md#cmdupdatepaddingscheme)。
 
 ### allow-insecure
 

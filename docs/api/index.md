@@ -4,11 +4,11 @@ description: "Concord 外部控制 API 概览：接入方式、鉴权、与配�
 
 # API 总览
 
-通过配置开启外部控制器后，可以用 HTTP 与 WebSocket 读取运行状态、操作策略、管理连接和调整运行配置。
+外部控制器通过 HTTP 与 WebSocket 提供运行状态读取、策略操作、连接管理与运行配置调整。
 
 ## 接入
 
-先在配置中开启外部控制器并设置访问密钥（字段说明见 [外部控制](../config/general/external-controller.md)）。下文用 `<API 地址>` 表示外部控制器的监听地址。
+外部控制器的开启与访问密钥见 [外部控制](../config/general/external-controller.md)。下文用 `<API 地址>` 表示外部控制器的监听地址。
 
 - 常规请求：`Authorization: Bearer <secret>`。未设置密钥时不需要认证。
 - WebSocket：除请求头外，也可用查询参数 `token=<secret>` 传入密钥。
@@ -22,12 +22,12 @@ curl -H 'Authorization: Bearer <secret>' 'http://<API 地址>/proxies/自动选�
 
 ## 与配置的关系
 
-配置文档说明字段含义、取值和加载规则；本组页面只说明如何操作正在运行的内核。
+配置文档说明字段含义、取值和加载规则；本组页面说明运行中内核的操作接口。
 
 - 内核在启动和重载时读取配置；API 读取或修改的是当前运行中的配置、策略组、规则、连接与统计。
 - `/configs` 用于读取、局部修改或重载运行配置；策略、规则、连接与实时信息由对应端点管理。
 - 修改 API 自身所需的监听地址、密钥与跨域设置属于配置范围，见 [外部控制](../config/general/external-controller.md)。
-- 配置字段的语义与写法请查阅配置文档，本页树不重复定义。
+- 配置字段的语义与写法见配置文档，本组页面不重复定义。
 
 ## 端点索引
 

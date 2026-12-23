@@ -22,7 +22,7 @@ mitm:
         hostname = %APPEND% *.example.com
 ```
 
-`mitm.modules` lists the modules to load. Concord can read modules in four formats: Surge, Loon, Quantumult X, and Stash. A single module's content comes from `path` or `text`, and only one of the two needs to be provided.
+`mitm.modules` lists the modules to load. Concord can read modules in four formats: Surge, Loon, Quantumult X, and Stash. A single module's content comes from either `path` or `text`.
 
 ## Surge {#format-surge}
 
@@ -56,7 +56,7 @@ Quantumult X snippets can contain both bare lines without a section header and s
 http:
 ```
 
-Stash modules use the `.stoverride` YAML override format; see [Stash overrides](stash/index.md) for usage. The format is determined from content characteristics; see [Format recognition](recognition.md#recognition) for the exact rules.
+Stash modules use the `.stoverride` YAML override format; see [Stash overrides](stash/index.md). The format is determined from content characteristics; see [Format recognition](recognition.md#recognition) for the exact rules.
 
 ## name {#name}
 

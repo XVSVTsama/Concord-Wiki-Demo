@@ -18,7 +18,7 @@ hostname = {{{host}}}
 #!arguments=first:one,second:"two, two"
 ```
 
-When an entry gives only a name, its default value is the empty string; when a colon follows the name, the text to the right of the colon is the default. If the default needs a comma, wrap it in double quotes; the outer quotes are removed when the value is substituted into the body. Whitespace at both ends of the name and default is trimmed.
+When an entry gives only a name, its default value is the empty string; when a colon follows the name, the text to the right of the colon is the default. A default containing a comma is wrapped in double quotes; the outer quotes are removed when the value is substituted into the body. Whitespace at both ends of the name and default is trimmed.
 
 Parameters whose default is exactly `true` or `false` are declared as switches; the rest are treated as text parameters. Parameter values given in the module configuration take precedence over defaults and are always substituted as text.
 

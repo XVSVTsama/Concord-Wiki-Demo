@@ -24,7 +24,7 @@ Quantumult X предоставляет шесть типов скриптово
 
 ## body {#rewrite-script-body}
 
-`body` в скрипте — строка, если тело является UTF-8, иначе — массив байтов `Uint8Array`. Для постоянного побайтового доступа используйте `bodyBytes` ниже.
+`body` в скрипте — строка, если тело является UTF-8, иначе — массив байтов `Uint8Array`.
 
 ## bodyBytes {#rewrite-script-bodybytes}
 

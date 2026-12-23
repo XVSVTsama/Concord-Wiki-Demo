@@ -4,8 +4,6 @@
 
 开启后，URL 测速会在同一条连接上先完成第一次请求，再发送第二次请求，并以第二次请求的耗时作为结果，以减小连接建立与握手过程的影响；默认 `false`。
 
-可设为 `true` 或 `false`。
-
 ```{.yaml linenums="1"}
 unified-delay: true
 ```
@@ -13,8 +11,6 @@ unified-delay: true
 ## tcp-concurrent
 
 设为 `true` 时会并行尝试同一目标解析出的多个 IP 地址，并采用最先连接成功的那个；默认 `false`。
-
-可设为 `true` 或 `false`。
 
 ```{.yaml linenums="1"}
 tcp-concurrent: true

@@ -24,7 +24,7 @@ listeners:
 
 ## listen
 
-监听的 IP 地址，需写 IP 字面量。不填时默认 `0.0.0.0`，也就是所有地址；顶层的 `allow-lan` 不会缩小命名 Listener 的监听范围。
+监听的 IP 地址，需写 IP 字面量。不填时默认 `0.0.0.0`；顶层的 `allow-lan` 不会缩小命名 Listener 的监听范围。
 
 ## port
 
@@ -134,7 +134,7 @@ jls-config:
   # rate-limit: 0 # 回落转发限速，单位 bit/s，0 表示不限速
 ```
 
-`shadow-tls` 的 `wildcard-sni: all` 等于让任何人都能借这个入站向任意主机的 443 端口发起转发；应改用 `authed`。
+`shadow-tls` 的 `wildcard-sni: all` 允许任何来源借这个入站向任意主机的 443 端口发起转发。
 
 ## 传输层 {#carriers}
 
@@ -172,4 +172,3 @@ mux-option:
 TUIC、Hysteria2 和 ShadowQUIC 会解析 `mux-option` 但不使用它：这些类型不接受 sing-mux 连接，`padding` 和 `brutal` 都不会生效。
 
 把 `brutal.enabled` 设为 `true` 后，在 Linux 和 Android 以外的平台上整个入站都会被跳过（TUIC、Hysteria2、ShadowQUIC 也一样）；在 Linux、Android 上则需要内核先加载 tcp-brutal 模块。
-

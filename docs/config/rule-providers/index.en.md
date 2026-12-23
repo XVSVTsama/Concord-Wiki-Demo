@@ -1,6 +1,6 @@
 # rule-provider
 
-Named rule collections can be declared under `rule-providers` for [`RULE-SET`](../rules/index.md#rule-set) rules to reference; for how to write a collection file, see [Rule Provider Content](content.md).
+Named rule collections can be declared under `rule-providers` for [`RULE-SET`](../rules/index.md#rule-set) rules to reference; for the collection file format, see [Rule Provider Content](content.md).
 
 ```{.yaml linenums="1"}
 rule-providers:

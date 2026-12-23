@@ -94,7 +94,7 @@ A trailing root dot is stripped when the entry is parsed, so the two spellings m
 - "[fd7a::1]:8443"
 ```
 
-A bare IPv6 address has no attached port restriction and applies to any port; to restrict the port, use the bracketed form above.
+A bare IPv6 address has no port restriction and applies to all ports; the bracketed form above is used to limit the port.
 
 ## hostname-disabled {#hostname-disabled}
 

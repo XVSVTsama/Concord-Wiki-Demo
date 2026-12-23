@@ -1,6 +1,6 @@
 # TLS 配置
 
-下面汇总各协议节点可以配置的 TLS 选项。某个协议支持哪些字段、SNI 使用 `sni` 还是 `servername`，并不完全相同，请对照对应协议页的示例。
+本节汇总各协议节点可配置的 TLS 选项。协议支持的字段与 SNI 使用的键（`sni` 或 `servername`）见各协议页。
 
 ```{.yaml linenums="1"}
 proxies:
@@ -46,7 +46,7 @@ proxies:
 
 TLS 握手中的服务器名称指示（SNI）。使用 `sni` 的协议有 `trojan`、`anytls`、`hysteria`、`hysteria2`、`tuic`、`http`、`gost-relay` 和 `naive`。
 
-不填写时会取 `server` 中的地址。`masque` 与 `shadowquic` 的 `sni` 有各自的默认值，请查看协议页。
+不填写时会取 `server` 中的地址。`masque` 与 `shadowquic` 的 `sni` 有各自的默认值，见协议页。
 
 ## servername
 

@@ -1,6 +1,6 @@
 # rule-provider
 
-在 `rule-providers` 下可以声明命名规则集合，供 [`RULE-SET`](../rules/index.md#rule-set) 规则引用；集合文件该怎么写，见[规则集合内容](content.md)。
+在 `rule-providers` 下可以声明命名规则集合，供 [`RULE-SET`](../rules/index.md#rule-set) 规则引用；集合文件格式见[规则集合内容](content.md)。
 
 ```{.yaml linenums="1"}
 rule-providers:

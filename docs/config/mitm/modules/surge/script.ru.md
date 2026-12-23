@@ -34,4 +34,4 @@ resolve = type=dns,script-path=resolve.js
 - `binary-body-mode=true`: передаёт `body` скрипту в двоичном виде; `full-header-mode=true`: передаёт `headers` скрипту в виде массива элементов.
 - `enable=false` / `enabled=false`: отключает строку, и соответствующий скрипт не выполняется.
 
-HTTP-скрипты, которым нужно читать или переписывать тело, буферизуют всё тело, поэтому включайте `requires-body` только при необходимости. У скриптов `event` параметр `event-name` поддерживает только три значения: `network-changed`, `engine-started` и `profile-reloaded`; такие имена, как `notification`, отклоняются. Кроме того, `script-update-interval`, `engine` и `debug` не разбираются, и их запись не даёт никакого эффекта.
+HTTP-скрипт при включённом `requires-body` буферизует всё тело. У скриптов `event` параметр `event-name` поддерживает только три значения: `network-changed`, `engine-started` и `profile-reloaded`; такие имена, как `notification`, отклоняются. Кроме того, `script-update-interval`, `engine` и `debug` не разбираются, и их запись не даёт никакого эффекта.

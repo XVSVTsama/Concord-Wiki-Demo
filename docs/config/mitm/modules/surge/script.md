@@ -34,4 +34,4 @@ resolve = type=dns,script-path=resolve.js
 - `binary-body-mode=true`：把 `body` 以二进制形式交给脚本；`full-header-mode=true`：把 `headers` 以条目数组的形式交给脚本。
 - `enable=false` / `enabled=false`：禁用该行，不执行对应脚本。
 
-需要读取或改写正文的 HTTP 脚本会缓存整个正文，因此应仅在必要时打开 `requires-body`。`event` 脚本的 `event-name` 仅支持 `network-changed`、`engine-started`、`profile-reloaded` 三个值，`notification` 等名称会被拒绝。另外，`script-update-interval`、`engine`、`debug` 并不被解析，写了也不会产生作用。
+HTTP 脚本开启 `requires-body` 时会缓存整个正文。`event` 脚本的 `event-name` 仅支持 `network-changed`、`engine-started`、`profile-reloaded` 三个值，`notification` 等名称会被拒绝。另外，`script-update-interval`、`engine`、`debug` 并不被解析，写了也不会产生作用。

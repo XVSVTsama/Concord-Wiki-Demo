@@ -12,8 +12,6 @@
 
 是否自动更新 Geo 数据库，默认 `false`。
 
-可设为 `true` 或 `false`。
-
 ```{.yaml linenums="1"}
 geo-auto-update: false
 ```
@@ -28,7 +26,7 @@ geo-update-interval: 24
 
 ### geox-url
 
-自定义 Geo 数据库的下载地址。`mmdb` 对应 GeoIP 数据库，`asn` 对应 ASN 数据库，`geosite` 对应 GeoSite 数据。以下是内置默认值，仅作为默认下载示例，可按需替换为其他地址或镜像，并非必须使用的固定来源：
+自定义 Geo 数据库的下载地址。`mmdb` 对应 GeoIP 数据库，`asn` 对应 ASN 数据库，`geosite` 对应 GeoSite 数据。以下为内置默认值：
 
 ```{.yaml linenums="1"}
 geox-url:

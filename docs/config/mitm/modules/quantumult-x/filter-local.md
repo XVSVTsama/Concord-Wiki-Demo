@@ -26,4 +26,4 @@ host-suffix, ads.example.com, reject
 
 ### MITM 键行 {#filter-local-mitm-key}
 
-MITM 键行不在这里读取：`hostname = …` 之类的键写进本段会按不可读行忽略，应改写到裸行或 `[mitm]` 段。
+MITM 键行不在这里读取：`hostname = …` 之类的键写进本段会按不可读行忽略；这类键行只在裸行与 `[mitm]` 段读取。

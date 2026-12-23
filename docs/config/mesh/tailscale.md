@@ -7,7 +7,6 @@ description: "Concord Mesh：以节点身份加入 Tailscale tailnet 或自建�
 `mesh` 用于声明本机要加入的组网网络，目前只有 `mesh.tailscale` 一种：
 本机以单个节点身份加入 Tailscale tailnet，或连接自建的控制服务；一个配置文件最多加入一个 tailnet。
 加入后，tailnet 的名称、地址与路由由该网络接管，优先于运行模式和路由规则生效。
-下文依次说明该类型的字段与运行行为。
 
 ```{.yaml linenums="1"}
 mesh:

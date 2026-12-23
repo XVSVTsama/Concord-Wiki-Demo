@@ -228,7 +228,7 @@ rules:
 
 脚本可以声明在 `mitm.script` 中，也可以在模块的 `[Script]` 段里按 `<name> = type=rule,script-path=…` 的格式声明。运行时脚本读取 `$request`，并通过 `$done({matched})` 返回结果。
 
-在同一条连接里，同一个脚本最多执行一次；当 MITM 引擎逐个路由请求时，则是每个请求最多执行一次。写在逻辑规则内部时应使用 `SCRIPT,脚本名`，不写目标。
+在同一条连接里，同一个脚本最多执行一次；当 MITM 引擎逐个路由请求时，则是每个请求最多执行一次。写在逻辑规则内部时写作 `SCRIPT,脚本名`，不写目标。
 
 只有启用 `mitm` 时脚本才会运行；如果找不到对应声明，规则永远不命中。脚本不存在、抛出异常、执行超时或者返回的不是布尔值，同样视为不命中。
 
@@ -236,7 +236,7 @@ rules:
 
 ### RULE-SET
 
-用 `RULE-SET` 引用命名规则集合，集合本身要在 [rule-providers](../rule-providers/index.md) 中声明。
+`RULE-SET` 引用命名规则集合；集合本身在 [rule-providers](../rule-providers/index.md) 中声明。
 
 ### 逻辑规则
 

@@ -28,4 +28,4 @@ http-response ^http://example.com header-replace-regex Date 2022 2023
 ^http://example.com header-add DNT 1
 ```
 
-如果希望某个字段“有就替换、没有就补上”，可以把 `header-del` 和 `header-add` 连续写两行，参考上面的示例。涉及 `Content-Length` 或 `Transfer-Encoding` 的行在解析阶段就会被拒绝，不会生效；消息分帧应当交给传输层处理，不要靠头部重写来改动。
+字段“有就替换、没有就补上”由连续两行的 `header-del` 与 `header-add` 表达，见上方示例。涉及 `Content-Length` 或 `Transfer-Encoding` 的行在解析阶段即被拒绝。

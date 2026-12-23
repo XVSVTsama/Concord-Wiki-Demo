@@ -17,7 +17,7 @@ The URL regex is taken as the first whitespace-separated segment on the line, so
 
 ### Regex case {#regex-case}
 
-Regexes are case-sensitive by default; to ignore case, use inline flags such as `(?i)` in the expression.
+Regexes are case-sensitive by default; inline flags such as `(?i)` make matching case-insensitive.
 
 ### Where the types land {#rewrite-targets}
 

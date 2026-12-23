@@ -10,15 +10,15 @@ Concord's inbound entry points fall into three categories: proxy ports, TUN and 
 
 On Android, privileged ports 1–1023 in the configuration are skipped and no listen is attempted.
 
-## Configuration Methods
+## Top-level Entries
 
 ### Proxy Ports
 
-When only one fixed set of proxy ports is needed, set the top-level `port`, `socks-port`, `mixed-port`, `redir-port` and `tproxy-port` directly; see [Proxy Ports](./port.md) for their behavior.
+The top-level `port`, `socks-port`, `mixed-port`, `redir-port` and `tproxy-port` declare fixed proxy ports; see [Proxy Ports](./port.md) for their behavior.
 
 ### TUN
 
-To have system traffic processed by a virtual network interface, use the top-level `tun` configuration; see [TUN](./tun.md).
+The top-level `tun` declares a virtual network interface inbound; see [TUN](./tun.md).
 
 ### Listeners
 
@@ -36,8 +36,6 @@ listeners:
 ```
 
 See [Listener Common Fields](./listeners/index.md) for the meaning of these common fields.
-
-`listen: 0.0.0.0` in the configuration means listening on all network interfaces.
 
 ## Listener Types {#listener-types}
 

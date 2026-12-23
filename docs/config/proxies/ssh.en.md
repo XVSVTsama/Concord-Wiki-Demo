@@ -28,7 +28,7 @@ Required; the SSH login username.
 
 ## password
 
-SSH login password. You can provide only this or `private-key`, or provide both.
+SSH login password. Either this or `private-key`, or both, may be provided.
 
 ## private-key
 

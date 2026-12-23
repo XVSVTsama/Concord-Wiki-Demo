@@ -118,4 +118,4 @@ Connection-level receive window, in bytes; writing `0` uses the internal default
 
 ### disable-mtu-discovery
 
-Set to `true` to disable path MTU discovery; default `false`.
+`true` disables path MTU discovery; default `false`.

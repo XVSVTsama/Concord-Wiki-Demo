@@ -54,7 +54,7 @@ hostname = api?.example.org
 hostname = *.example.com, -ads.example.com
 ```
 
-条目前加 `-` 表示排除，命中的主机不会解密。列表按顺序取首个匹配条目，所以排除项要放在会覆盖它的宽条目之前，否则可能被先命中的包含项挡住。
+条目前加 `-` 表示排除，命中的主机不会解密。列表按顺序取首个匹配条目；覆盖更宽的条目位于排除项之前时会先命中。
 
 ### `api.example.org:8443` {#hostname-port}
 

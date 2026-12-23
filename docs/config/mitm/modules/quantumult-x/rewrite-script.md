@@ -24,7 +24,7 @@ Quantumult X 提供六种脚本重写类型，按请求或响应阶段在报文�
 
 ## body {#rewrite-script-body}
 
-脚本中的 `body` 在正文是 UTF-8 时是字符串，否则是 `Uint8Array` 字节数组。需要始终按字节访问时使用下面的 `bodyBytes`。
+脚本中的 `body` 在正文是 UTF-8 时是字符串，否则是 `Uint8Array` 字节数组。
 
 ## bodyBytes {#rewrite-script-bodybytes}
 

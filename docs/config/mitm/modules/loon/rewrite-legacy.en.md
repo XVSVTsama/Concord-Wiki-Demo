@@ -20,7 +20,7 @@ Double quotes wrap a value containing whitespace into a single whole, and the qu
 ^https://api\.example\.com/config mock-response-body data='hello world'
 ```
 
-Single quotes act as wrappers only at the start of a field or after `=`, likewise joining a value containing whitespace into one argument, which is convenient for mixing with JSON text that contains double quotes.
+Single quotes act as wrappers only at the start of a field or after `=`, likewise joining a value containing whitespace into one argument.
 
 ## - {#separator}
 

@@ -22,7 +22,7 @@ mitm:
         hostname = %APPEND% *.example.com
 ```
 
-`mitm.modules` 数组列出要加载的模块。Concord 能读取 Surge、Loon、Quantumult X 和 Stash 四种模块格式；单个模块的内容来自 `path` 或 `text`，两者只需提供其一。
+`mitm.modules` 数组列出要加载的模块。Concord 能读取 Surge、Loon、Quantumult X 和 Stash 四种模块格式；单个模块的内容来自 `path` 或 `text`，两者取其一。
 
 ## Surge {#format-surge}
 
@@ -56,7 +56,7 @@ Quantumult X 片段既可以包含不带段头的裸行，也可以包含 `[rewr
 http:
 ```
 
-Stash 模块使用 `.stoverride` 的 YAML 覆写格式，详细用法见[Stash 覆写](stash/index.md)。格式由内容特征判断，具体规则见[格式识别](recognition.md#recognition)。
+Stash 模块使用 `.stoverride` 的 YAML 覆写格式，见[Stash 覆写](stash/index.md)。格式由内容特征判断，具体规则见[格式识别](recognition.md#recognition)。
 
 ## name {#name}
 

@@ -1,6 +1,6 @@
 # mock {#http-mock}
 
-`http.mock` returns a static response directly without sending the request upstream; items match in list order, and only the first matching item executes. Use a JavaScript script when a dynamic response is needed:
+`http.mock` returns a static response directly without sending the request upstream; items match in list order, and only the first matching item executes. Dynamic responses are provided by JavaScript scripts:
 
 ```yaml
 http:

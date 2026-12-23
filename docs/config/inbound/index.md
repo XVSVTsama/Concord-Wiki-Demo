@@ -10,15 +10,15 @@ Concord 的入站入口分为代理端口、TUN 与 Listeners 三类。某个入
 
 在 Android 上，配置中的 1–1023 特权端口会被跳过，不会尝试监听。
 
-## 配置方式
+## 顶层入口
 
 ### 代理端口
 
-只需要一组固定代理端口时，直接写顶层的 `port`、`socks-port`、`mixed-port`、`redir-port` 和 `tproxy-port` 即可；它们的具体行为见[代理端口](./port.md)。
+顶层的 `port`、`socks-port`、`mixed-port`、`redir-port` 和 `tproxy-port` 声明固定代理端口；具体行为见[代理端口](./port.md)。
 
 ### TUN
 
-要让系统流量经过虚拟网卡处理，使用顶层的 `tun` 配置，说明见 [TUN](./tun.md)。
+顶层 `tun` 声明虚拟网卡入站，见 [TUN](./tun.md)。
 
 ### Listeners
 
@@ -36,8 +36,6 @@ listeners:
 ```
 
 这些通用字段的含义见 [Listener 通用字段](./listeners/index.md)。
-
-配置里的 `listen: 0.0.0.0` 表示在所有网络接口上监听。
 
 ## Listener 类型 {#listener-types}
 
@@ -120,4 +118,3 @@ tuic-server:
 它不接受 `client-auth-type`、`client-auth-cert`、`bbr-profile` 和 `mux-option`；此外，如果 `enable: true` 而 `ech-key` 非空，整个 `tuic-server` 入口会被跳过。
 
 只有 `enable: true` 时才会创建这个入口；`enable` 为 `false` 或缺省时保持关闭。
-

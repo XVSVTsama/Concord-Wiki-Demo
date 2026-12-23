@@ -53,7 +53,7 @@ Required. The name used by the proxy group in rules, in other proxy groups' memb
 
 ## type
 
-Required. Determines the routing method and can be `select`, `url-test`, `fallback`, `load-balance`, or `smart`. The old `relay` group has been removed; use `dialer-proxy` for chained outbounds.
+Required. Determines the routing method and can be `select`, `url-test`, `fallback`, `load-balance`, or `smart`. The old `relay` group has been removed; chained outbounds use `dialer-proxy`.
 
 ## proxies
 
@@ -91,7 +91,7 @@ The default is `true`, enabling lazy testing. When enabled, the first test at st
 
 ## empty-fallback
 
-The fallback outbound used when the group has no members. The default is `COMPATIBLE`. It cannot point to a proxy group or `GLOBAL`; only a node or built-in outbound name is allowed. Note: if the group becomes empty because all members are unsupported (or the group is marked refused) and this field is not written explicitly, connections are rejected directly; the fallback outbound is actually enabled only when it is configured explicitly.
+The fallback outbound used when the group has no members. The default is `COMPATIBLE`. It cannot point to a proxy group or `GLOBAL`; only a node or built-in outbound name is allowed. If the group becomes empty because all members are unsupported (or the group is marked refused) and this field is not written explicitly, connections are rejected directly; the fallback outbound is actually enabled only when it is configured explicitly.
 
 ## timeout
 

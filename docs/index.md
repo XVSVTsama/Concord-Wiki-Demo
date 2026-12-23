@@ -31,7 +31,7 @@ Concord 是 Rust 编写的代理内核，读取 Clash 格式配置。
 
     ---
 
-    覆盖主要配置段的完整示例，便于对照字段说明与源码行为。
+    覆盖主要配置段的带注释完整示例。
 
     [:octicons-arrow-right-24: 打开完整示例](handbook/example.md)
 

@@ -34,4 +34,4 @@ Declarations take the form `name = key=value,...`, with multiple parameters sepa
 - `binary-body-mode=true`: passes `body` to the script in binary form; `full-header-mode=true`: passes `headers` to the script as an array of entries.
 - `enable=false` / `enabled=false`: disables the line so the corresponding script is not executed.
 
-HTTP scripts that need to read or rewrite bodies buffer the entire body, so enable `requires-body` only when necessary. For `event` scripts, `event-name` supports only the three values `network-changed`, `engine-started` and `profile-reloaded`; names such as `notification` are refused. In addition, `script-update-interval`, `engine` and `debug` are not parsed, and writing them has no effect.
+HTTP scripts buffer the entire body when `requires-body` is enabled. For `event` scripts, `event-name` supports only the three values `network-changed`, `engine-started` and `profile-reloaded`; names such as `notification` are refused. In addition, `script-update-interval`, `engine` and `debug` are not parsed, and writing them has no effect.

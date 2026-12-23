@@ -1,12 +1,10 @@
 ---
-description: "A complete Concord configuration example: an annotated catalogue of every configuration section and field, ready to edit and use."
+description: "A complete Concord configuration example: an annotated catalogue of every configuration section and field."
 ---
 
 # Complete example
 
-An annotated configuration covering the full field catalogue: every section — top level, DNS, TUN, inbounds, outbounds, proxy groups, providers, rules, sniffing, MITM, Mesh and more — is given field by field, with comments stating purpose, values and defaults. Protocol-specific node fields and inbound-type-specific fields are on their own pages; the example shows the common fields plus one sample node.
-
-Usage: copy the whole block and save it as `config.yaml`, replace placeholder values such as `example.com` and `127.0.0.1` with your own, delete whole sections you do not need, and pick one of each pair of mutually exclusive fields as the comments indicate. The parts enabled by default are self-consistent; MITM and Mesh are given in full but disabled by default.
+An annotated configuration covering the full field catalogue: every section — top level, DNS, TUN, inbounds, outbounds, proxy groups, providers, rules, sniffing, MITM, Mesh and more — is given field by field, with comments stating purpose, values and defaults. Protocol-specific node fields and inbound-type-specific fields are on their own pages; the example provides one generic node for each type.
 
 ```yaml
 # ===== Top level: ports and inbounds =====
@@ -41,7 +39,7 @@ etag-support: true      # HTTP updates of proxy and rule providers use ETag cond
 
 # ===== External control (API) =====
 external-controller: 127.0.0.1:9090 # API listen address, default empty (not listening)
-secret: ''              # API access secret (Bearer), default empty; replace with your own random string
+secret: ''              # API access secret (Bearer), default empty
 external-controller-cors:
   allow-origins: ['*']  # CORS allowed origins, default ['*']
   allow-private-network: true # Allow private-network origins, default true
@@ -169,8 +167,8 @@ listeners: []
 #     rule: sub-rule-name # Name of the sub-rule set to match against
 #     proxy: DIRECT     # Specify the outbound directly, skipping rules
 
-# ss-config: 'ss://aes-128-gcm:pass@0.0.0.0:8388' # quick Shadowsocks inbound
-# vmess-config: 'vmess://user:00000000-0000-0000-0000-000000000000@0.0.0.0:10086' # quick VMess inbound
+# ss-config: 'ss://aes-128-gcm:pass@0.0.0.0:8388' # Shadowsocks server configuration entry point
+# vmess-config: 'vmess://user:00000000-0000-0000-0000-000000000000@0.0.0.0:10086' # VMess server configuration entry point
 # tuic-server: {enable: false, listen: 0.0.0.0:10443, token: [token], certificate: '', private-key: ''} # quick TUIC inbound
 
 # ===== tunnels: port forwarding =====
@@ -374,6 +372,5 @@ mesh:
 
 ## Notes
 
-- Replace placeholder values (`example.com`, the subscription URL, username and password, secrets) with your own.
-- Sections you do not need can simply be deleted whole; adjust the groups and rules that referenced them accordingly. For field details see the pages under [Configuration](../config/index.md).
+- Placeholder values include `example.com`, the subscription URL, username and password, and secrets.
 - A configuration recipe (`compose`) is a separate file format and cannot be written beside other top-level profile keys; see [Configuration Recipes](../config/compose.md).

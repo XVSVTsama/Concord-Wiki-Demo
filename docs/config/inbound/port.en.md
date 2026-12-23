@@ -1,6 +1,6 @@
 # Proxy Ports
 
-The five top-level port fields all default to `0`; setting a field to `0` does not start the corresponding inbound, and only an actual port number opens the listener.
+The five top-level port fields all default to `0`; setting a field to `0` does not start the corresponding inbound.
 
 ```{.yaml linenums="1"}
 port: 7890 # HTTP proxy port; HTTPS via CONNECT tunnel

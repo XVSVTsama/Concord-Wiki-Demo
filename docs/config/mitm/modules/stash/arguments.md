@@ -107,7 +107,7 @@ http:
       argument: "${args.region|json}"
 ```
 
-`|json` 把参数值编码为 JSON 文本：字符串带引号并转义特殊字符，布尔值与数字按 JSON 原样写出，适合嵌入脚本所需的 JSON 参数。
+`|json` 把参数值编码为 JSON 文本：字符串带引号并转义特殊字符，布尔值与数字按 JSON 原样写出，用于嵌入脚本所需的 JSON 参数。
 
 ### `$${args.region}` {#args-escaped}
 

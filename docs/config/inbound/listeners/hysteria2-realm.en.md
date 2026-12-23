@@ -45,7 +45,7 @@ Upper limit on the number of Realms a single client IP can register; default `4`
 
 ### trusted-proxy-header
 
-Which request header (for example `X-Forwarded-For`) to read the real client IP from; when empty, the source address of the TCP connection is used. Enable this only when a trusted reverse proxy in front overwrites and sanitizes this request header, because the read IP participates in the per-IP Realm quota calculation.
+Which request header (for example `X-Forwarded-For`) to read the real client IP from; when empty, the source address of the TCP connection is used. The read IP participates in the per-IP Realm quota calculation.
 
 
 ### realm-name-pattern

@@ -28,4 +28,4 @@ An ordinary line gives, in order, the direction, URL regex, action, field name a
 ^http://example.com header-add DNT 1
 ```
 
-To replace a field when it exists and fill it in when absent, write `header-del` and `header-add` on two consecutive lines, as in the example above. Lines involving `Content-Length` or `Transfer-Encoding` are rejected at the parsing stage and do not take effect; message framing should be left to the transport layer, not changed through header rewriting.
+Replacing a field when it exists and filling it in when absent is expressed by `header-del` and `header-add` on two consecutive lines, as in the example above. Lines involving `Content-Length` or `Transfer-Encoding` are rejected at the parsing stage.

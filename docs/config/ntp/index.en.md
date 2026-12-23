@@ -14,15 +14,11 @@ ntp:
 
 Switch for the NTP service; default `false`.
 
-Can be set to `true` or `false`.
-
 Once enabled, it queries the NTP server periodically and corrects the kernel's internal clock accordingly; the task does not run when `server` is empty or `interval` is `0`.
 
 ## write-to-system
 
 Whether to write the correction result to the system time; default `false`.
-
-Can be set to `true` or `false`.
 
 Requires root or administrator privileges; on Android this option is ignored and a warning is logged.
 

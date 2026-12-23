@@ -8,4 +8,4 @@ proxies:
   type: dns
 ```
 
-此类型不读取 `server` 和 `port`，其他选项请参阅[通用字段](./index.md)。
+此类型不读取 `server` 和 `port`，其他选项见[通用字段](./index.md)。

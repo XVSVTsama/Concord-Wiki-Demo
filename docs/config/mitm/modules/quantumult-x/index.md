@@ -20,7 +20,7 @@ hostname = *.example.com
 ^https://ads\.example\.com/ url reject-dict
 ```
 
-URL 正则后接 `url` 与具体类型；需要同时匹配请求头时改用 `url-and-header` 形式。
+URL 正则后接 `url` 与具体类型；`url-and-header` 形式同时匹配请求头。
 
 ### 过滤规则 {#form-filter}
 

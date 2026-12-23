@@ -1,6 +1,6 @@
 # TLS Configuration
 
-This page summarizes the TLS options that each protocol node can configure. Which fields a protocol supports, and whether SNI uses `sni` or `servername`, are not completely the same; refer to the examples on the corresponding protocol pages.
+This page summarizes the TLS options that each protocol node can configure. The fields a protocol supports and the key SNI uses (`sni` or `servername`) are described on each protocol page.
 
 ```{.yaml linenums="1"}
 proxies:
@@ -46,7 +46,7 @@ The `trojan`, `anytls`, `hysteria`, `hysteria2`, `tuic`, `shadowquic`, and `naiv
 
 The Server Name Indication (SNI) in the TLS handshake. The protocols that use `sni` are `trojan`, `anytls`, `hysteria`, `hysteria2`, `tuic`, `http`, `gost-relay`, and `naive`.
 
-When not filled in, the address in `server` is used. The `masque` and `shadowquic` protocols each have their own default for `sni`; see their protocol pages.
+When not filled in, the address in `server` is used. The `masque` and `shadowquic` protocols each have their own default for `sni`, described on their protocol pages.
 
 ## servername
 

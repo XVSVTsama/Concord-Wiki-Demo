@@ -51,4 +51,4 @@ See [Rewrite (new syntax)](rewrite-new.md) for `[Rewrite]` lines in the `request
 
 ## Scripts (new syntax) {#script-new}
 
-See [Scripts (new syntax)](script.md) for how to write script lines such as `request`, `response`, `cron`, `generic`, and `network-changed`.
+See [Scripts (new syntax)](script.md) for the syntax of script lines such as `request`, `response`, `cron`, `generic`, and `network-changed`.

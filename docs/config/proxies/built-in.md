@@ -1,6 +1,6 @@
 # 预置出站
 
-规则和策略组可以直接引用下列内置名称，不必先把它们声明到 `proxies`。如需 `direct` 或 `reject` 节点，也可以在 `proxies` 中显式定义，写法见[通用字段](./index.md#节点类型)。
+规则和策略组可以直接引用下列内置名称，不必先在 `proxies` 中声明。`direct` 或 `reject` 节点也可以在 `proxies` 中显式定义，写法见[通用字段](./index.md#节点类型)。
 
 ## DIRECT
 

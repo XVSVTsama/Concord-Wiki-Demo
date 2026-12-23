@@ -4,8 +4,6 @@
 
 When enabled, URL latency testing completes a first request on the same connection, then sends a second request and uses the second request's duration as the result, reducing the impact of connection establishment and handshakes; default `false`.
 
-Can be set to `true` or `false`.
-
 ```{.yaml linenums="1"}
 unified-delay: true
 ```
@@ -13,8 +11,6 @@ unified-delay: true
 ## tcp-concurrent
 
 When set to `true`, it tries multiple IP addresses resolved for the same target in parallel and uses the first one that connects successfully; default `false`.
-
-Can be set to `true` or `false`.
 
 ```{.yaml linenums="1"}
 tcp-concurrent: true

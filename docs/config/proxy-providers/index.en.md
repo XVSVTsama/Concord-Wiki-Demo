@@ -154,7 +154,7 @@ Adds a fixed suffix to node names.
 
 ### override.proxy-name
 
-Renames nodes by regular expression. Rules in the list are executed one by one in order; each item must provide `pattern` (the matching regex) and `target` (the replacement text). The replacement text can use capture-group references such as `$1` and `${1}`; when followed by a letter, digit, or underscore, write it as `${1}`. Renaming occurs before `additional-prefix` / `additional-suffix` are added.
+Renames nodes by regular expression. Rules in the list are executed one by one in order; each item must provide `pattern` (the matching regex) and `target` (the replacement text). The replacement text can use capture-group references such as `$1` and `${1}`; when followed by a letter, digit, or underscore, it is written as `${1}`. Renaming occurs before `additional-prefix` / `additional-suffix` are added.
 
 ### override.tfo
 

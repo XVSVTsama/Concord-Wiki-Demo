@@ -23,11 +23,11 @@ proxies:
   sni: server.com
   skip-cert-verify: false
   name-cert-verify: example.com
-  fingerprint: xxxx # 配置指纹将实现 SSL Pining 效果, 可使用 openssl x509 -noout -fingerprint -sha256 -inform pem -in yourcert.pem 获取
+  fingerprint: xxxx # 服务端证书指纹，配置后启用证书指纹校验
   alpn:
     - h3
   # realm-opts:
-  #   enable: true # 必须手动开启
+  #   enable: true # 默认 false
   #   server-url: https://realm.hy2.io
   #   token: public
   #   realm-id: my-cabin-1f3a8c2e9b
@@ -35,7 +35,7 @@ proxies:
   #     - stun.nextcloud.com:3478
   #     - stun.sip.us:3478
   #     - global.stun.twilio.com:3478
-  #   # 下面支持填写针对server-url的TLS配置(sni, skip-cert-verify, name-cert-verify, fingerprint, certificate, private-key)
+  #   # 针对 server-url 的 TLS 配置（sni, skip-cert-verify, name-cert-verify, fingerprint, certificate, private-key）
   #   # skip-cert-verify： false
   #   # name-cert-verify: example.com
   #   # ......

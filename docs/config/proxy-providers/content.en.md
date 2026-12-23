@@ -36,7 +36,7 @@ The top level must be a `proxies` list; each item in the list describes a node, 
 
 ## uri
 
-Write one share link per line; the content does not need a `proxies:` field. Empty lines and unrecognized lines are skipped; when duplicate node names occur, a numeric suffix is appended to distinguish them.
+One share link per line; the content does not need a `proxies:` field. Empty lines and unrecognized lines are skipped; when duplicate node names occur, a numeric suffix is appended to distinguish them.
 
 Recognizable schemes: `ss`, `ssr`, `vmess`, `vless`, `trojan`, `hysteria`, `hysteria2` (including the `hy2` and `+realm` forms), `tuic`, `socks`, `socks5`, `socks5h`, `http`, `https`, `anytls`, `naive+https`, `naive+quic`, `mierus`.
 
