@@ -4,7 +4,7 @@ description: "Concord external control API overview: access, authentication, rel
 
 # API Overview
 
-The external control API is for standalone cores, routers, dashboards, server administration, and automation scripts. Once the external controller is enabled in the configuration, HTTP and WebSocket requests can read runtime state, operate proxy groups, manage connections, and adjust the running configuration.
+Once the external controller is enabled in the configuration, HTTP and WebSocket requests can read runtime state, operate proxy groups, manage connections, and adjust the running configuration.
 
 ## Access
 
