@@ -1,4 +1,4 @@
-/* NORTH diagrams — Mermaid flowcharts. */
+/* NORTH diagrams — interactive Mermaid flowcharts. */
 .prose pre.mermaid {
   margin: 24px 0 30px;
   padding: 0;
@@ -27,12 +27,265 @@
 .prose pre.mermaid svg .edgeLabel rect {
   stroke: none;
 }
+
+/* Interactive viewer. */
+.prose .atlas {
+  margin: 24px 0 30px;
+  min-width: 0;
+}
+.atlas-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 38px;
+  padding: 7px 0;
+  border-top: 1px solid var(--edge);
+  border-bottom: 1px solid var(--edge);
+}
+.atlas-hint {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font: 10px/1.5 var(--mono);
+  letter-spacing: 0.02em;
+}
+.atlas-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.atlas-button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: transparent;
+  color: var(--soft);
+  font: 10px/1 var(--mono);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.atlas-button:hover {
+  color: var(--fg);
+  border-color: var(--gold);
+}
+.atlas-button:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+}
+.atlas-zoom {
+  min-width: 38px;
+  text-align: center;
+  color: var(--muted);
+  font: 10px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.atlas-view {
+  position: relative;
+  height: clamp(440px, 70vh, 760px);
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-top: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.atlas-view:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: -1px;
+}
+.atlas-view.is-panning {
+  cursor: grabbing;
+}
+.atlas-view pre.mermaid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: max-content;
+  max-width: none;
+  height: auto;
+  margin: 0 !important;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  transform-origin: 0 0;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.atlas-view pre.mermaid[aria-busy="true"] {
+  min-height: 0;
+}
+.atlas-view pre.mermaid svg {
+  display: block;
+  width: auto;
+  max-width: none !important;
+  height: auto;
+  margin: 0;
+}
+.atlas-view .node, .atlas-view .edge, .atlas-view .edgeLabel {
+  transition: opacity 0.12s ease;
+}
+.atlas-view .node {
+  cursor: pointer;
+}
+.atlas-view .node:focus-visible {
+  outline: none;
+}
+.atlas-view .node.is-focus rect,
+.atlas-view .node:focus-visible rect {
+  stroke: var(--gold-bright);
+  stroke-width: 1.5;
+}
+.atlas-focus .node {
+  opacity: 0.22;
+}
+.atlas-focus .node.is-focus,
+.atlas-focus .node.is-neighbor {
+  opacity: 1;
+}
+.atlas-focus .edge {
+  opacity: 0.16;
+}
+.atlas-focus .edge.is-active {
+  opacity: 1;
+}
+.atlas-focus .edgeLabel {
+  opacity: 0.16;
+}
+.atlas-focus .edgeLabel.is-active {
+  opacity: 1;
+}
+
+/* Full-screen viewer. */
+html.atlas-modal-open,
+html.atlas-modal-open body {
+  overflow: hidden;
+}
+.atlas-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--fg);
+  z-index: 1000;
+}
+.atlas-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.atlas-dialog::backdrop {
+  background: var(--bg);
+}
+.atlas-dialog .atlas-bar {
+  flex: 0 0 auto;
+  padding: 10px 20px;
+  border-top: 0;
+  border-bottom: 1px solid var(--edge);
+}
+.atlas-dialog .atlas-view {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  border: 0;
+  touch-action: none;
+}
+.atlas-dialog .atlas-view pre.mermaid {
+  position: absolute;
+}
+
 @media (max-width: 720px) {
-  .prose pre.mermaid {
-    margin: 20px 0 26px;
+  .prose .atlas {
+    margin: 18px 0 24px;
+  }
+  .atlas-view {
+    height: min(62vh, 540px);
+  }
+  .atlas-bar {
+    justify-content: flex-end;
+  }
+  .atlas-hint {
+    display: none;
+  }
+  .atlas-button {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+  }
+  .atlas-dialog .atlas-bar {
+    padding: 9px 12px;
+  }
+  .prose .atlas-bar .atlas-button:last-child {
+    border-color: var(--gold);
+    color: var(--gold-bright);
   }
 }
+
+/* Diagram pages use the full document column. */
+.document-layout:has(.atlas) {
+  grid-template-columns: 92px minmax(0, 1fr);
+}
+.document-layout:has(.atlas) .page-toc {
+  display: none;
+}
+@media (min-width: 1500px) {
+  .document-layout:has(.atlas) {
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 60px;
+  }
+}
+@media (max-width: 1200px) and (min-width: 1051px) {
+  .document-layout:has(.atlas) {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+@media (max-width: 1050px) {
+  .document-layout:has(.atlas) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media print {
+  .atlas-bar {
+    display: none;
+  }
+  .atlas-view {
+    height: auto !important;
+    overflow: visible;
+    border: 0;
+  }
+  .atlas-view pre.mermaid {
+    position: static !important;
+    transform: none !important;
+  }
+  .atlas-focus .node, .atlas-focus .edge, .atlas-focus .edgeLabel {
+    opacity: 1 !important;
+  }
   .prose pre.mermaid { overflow: visible; }
   .prose pre.mermaid svg { min-width: 0; }
 }
