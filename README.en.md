@@ -4,7 +4,7 @@
 
 [![License](https://img.shields.io/github/license/XVSVTsama/Concord-Wiki-Demo?style=flat-square&label=License&color=informational)](LICENSE)
 [![Deploy](https://github.com/XVSVTsama/Concord-Wiki-Demo/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/XVSVTsama/Concord-Wiki-Demo/actions/workflows/deploy.yml)
-[![Demo Site](https://img.shields.io/badge/Concord%20Wiki-Demo%20Site-informational?style=flat-square)](https://xvsvtsama.github.io/Concord-Wiki-Demo/)
+[![Demo Site](https://img.shields.io/badge/Concord%20Wiki-Demo%20Site-informational?style=flat-square)](https://concord-wiki.sinking.top/)
 
 English · [简体中文](README.md) · [Русский](README.ru.md)
 
@@ -98,9 +98,9 @@ GeoIP / GeoSite URLs in the examples are defaults or usage examples, not require
 This repository is a third-party unofficial documentation demo. It is not affiliated with, partnered with, or endorsed by the [concord-net/concord][source] project. If you use, modify, or redistribute its contents, assess the risks yourself and follow the laws that apply to you.
 
 [source]: https://github.com/concord-net/concord
-[site]: https://xvsvtsama.github.io/Concord-Wiki-Demo/en/
-[config]: https://xvsvtsama.github.io/Concord-Wiki-Demo/en/config/
-[example]: https://xvsvtsama.github.io/Concord-Wiki-Demo/en/handbook/example/
+[site]: https://concord-wiki.sinking.top/en/
+[config]: https://concord-wiki.sinking.top/en/config/
+[example]: https://concord-wiki.sinking.top/en/handbook/example/
 [baseline]: CONCORD_BASELINE.md
 [requirements]: requirements.txt
 [license]: LICENSE

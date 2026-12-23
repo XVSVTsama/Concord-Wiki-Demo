@@ -1,7 +1,7 @@
 # Site configuration for the standalone documentation builder.
 site_name: Concord 非官方文档
 site_description: Concord 内核非官方配置文档：入站、出站代理、代理组、DNS、路由规则、MITM 与 Mesh 的字段说明。
-site_url: https://xvsvtsama.github.io/Concord-Wiki-Demo/
+site_url: https://concord-wiki.sinking.top/
 site_dir: site
 docs_dir: docs
 use_directory_urls: true

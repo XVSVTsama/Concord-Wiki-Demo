@@ -4,7 +4,7 @@
 
 [![License](https://img.shields.io/github/license/XVSVTsama/Concord-Wiki-Demo?style=flat-square&label=License&color=informational)](LICENSE)
 [![Deploy](https://github.com/XVSVTsama/Concord-Wiki-Demo/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/XVSVTsama/Concord-Wiki-Demo/actions/workflows/deploy.yml)
-[![Demo Site](https://img.shields.io/badge/Concord%20Wiki-Demo%20Site-informational?style=flat-square)](https://xvsvtsama.github.io/Concord-Wiki-Demo/)
+[![Demo Site](https://img.shields.io/badge/Concord%20Wiki-Demo%20Site-informational?style=flat-square)](https://concord-wiki.sinking.top/)
 
 简体中文 · [English](README.en.md) · [Русский](README.ru.md)
 
@@ -98,9 +98,9 @@ python3 -m venv .venv
 这是第三方非官方文档 Demo，与 [concord-net/concord][source] 官方项目没有隶属、合作或背书关系。使用、修改或转发仓库内容前，请自行评估风险，并遵守所在地区的法律法规。
 
 [source]: https://github.com/concord-net/concord
-[site]: https://xvsvtsama.github.io/Concord-Wiki-Demo/
-[config]: https://xvsvtsama.github.io/Concord-Wiki-Demo/config/
-[example]: https://xvsvtsama.github.io/Concord-Wiki-Demo/handbook/example/
+[site]: https://concord-wiki.sinking.top/
+[config]: https://concord-wiki.sinking.top/config/
+[example]: https://concord-wiki.sinking.top/handbook/example/
 [baseline]: CONCORD_BASELINE.md
 [requirements]: requirements.txt
 [license]: LICENSE
